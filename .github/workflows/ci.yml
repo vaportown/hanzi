@@ -22,10 +22,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2
           persist-credentials: false
       - run: bash Scripts/preflight.sh
-      - name: Swift package tests
-        run: swift test --disable-automatic-resolution -j 4
+      - name: Swift package tests and offline upgrade from the first parent
+        run: python3 Scripts/test.py HEAD^1
       - name: Unsigned iPhone release build
         run: |
           xcodebuild -project Hanzi.xcodeproj -scheme Hanzi -configuration Release \
@@ -43,8 +44,6 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - name: Install XcodeGen if needed
-        run: command -v xcodegen || HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
       - name: Check the reading journey, screenshots and gestures on one iPhone
         env:
           HANZI_CI_CONTROLS: 1

@@ -1,6 +1,6 @@
 # Editing the library
 
-The first edition runs from checked-in files. Normal app builds, tests and reading never invoke a model. A content release is a reviewed data change to this repository. A new iOS build is only needed to change app behavior, support a new schema or bundle a newer starting point.
+Each edition runs from checked-in files. Normal app builds, tests and reading never invoke a model. A content release is a reviewed data change to this repository. A new iOS build is only needed to change app behavior, support a new schema or bundle a newer starting point.
 
 ## Reading sources
 
@@ -14,7 +14,7 @@ The first edition runs from checked-in files. Normal app builds, tests and readi
 | `examples.tsv` | An example in conversation and translation for every saying |
 | `history.tsv` | Written form, lookup key and an original English historical note |
 
-Each written form has one stable key. Every character in a term needs a character entry. A multi-character expression has one home scene or collection. Other connections are computed across all scenes. Use dictionary tones for 一, 不 and third-tone sequences and leave neutral syllables unmarked. Keep one syllable per written character for alignment. The packer starts with a syllable override, then applies matching subwords at the tapped index from shortest to longest. An exact term therefore takes priority. Use a separate final `r` for 儿化 as in `nǎ r`. The line display joins this as *nǎr*.
+Each written form has one stable key. Keep expressions within 16 characters. Every character needs its own entry and at least two different expressions you can reach from it. A multi-character expression has one home scene or collection. Other connections are computed across all scenes. Use dictionary tones for 一, 不 and third-tone sequences and leave neutral syllables unmarked. Keep one syllable per written character for alignment. The packer starts with a syllable override, then applies matching subwords at the tapped index from shortest to longest. An exact term therefore takes priority. When two equally long matches disagree, add a longer context that disambiguates the occurrence. Remove any clue made redundant by more specific matches. Use a separate final `r` for 儿化 as in `nǎ r`. The line display joins this as *nǎr*.
 
 Use a concrete clue someone can try on a sign or in conversation. If a visual trick is invented, present it as a memory aid. For a historical claim, check the corresponding scholarly entry and supply a reference. Character keys point to [CUHK’s Multi-function Chinese Character Database](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/) using the appropriate older form. A key like `moe380` identifies a numbered entry in the [Ministry of Education Dictionary of Chinese Idioms](https://dict.idioms.moe.edu.tw/idiomView.jsp?ID=380&la=0&webMd=2). Distinguish a traditional explanation from a secure reading. A radical used to index a character can have a different role in its history.
 
@@ -23,10 +23,12 @@ Use a concrete clue someone can try on a sign or in conversation. If a visual tr
 For a wording, pronunciation or history correction use Python 3. Check the largest edition already published in `Library/current.json`, then choose the next number.
 
 ```sh
-python3 Tools/pack.py --edition 2
+python3 Tools/pack.py --edition 3
 bash Scripts/preflight.sh
-swift test --disable-automatic-resolution -j 4
+python3 Scripts/test.py origin/main
 ```
+
+The last command runs the package tests and stages the five public files from the specified Git revision in a temporary directory. It opens the previous edition, exercises the real update code against the working copy, checks which files were fetched, and reopens the cache offline. CI runs this against the first parent of the merge commit. An unchanged library fetches only its manifest.
 
 For a new chapter, first add the scene and review new terms, context clues and character entries. For a new component hint, label or form rebuild the dictionary too. Rebuild the Atlas when the list of expressions or their grouping changes. Run the final pack command only after rebuilding all affected resources.
 
@@ -45,7 +47,7 @@ curl -fL --max-time 120 "$model/tokenizer.json" -o "$SOURCES/tokenizer.json"
 python Tools/review.py Readings
 python Tools/forms.py "$SOURCES/makemeahanzi"
 python Tools/map.py "$SOURCES"
-python Tools/pack.py --edition 2
+python Tools/pack.py --edition 3
 bash Scripts/preflight.sh
 ```
 

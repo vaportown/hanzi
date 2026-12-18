@@ -124,7 +124,7 @@
 孙女|孙|grandchild
 姥爷|姥|maternal side
 姥爷|爷|grandfather
-堂哥|堂|through a paternal uncle
+堂哥|堂|cousin via dad’s brother
 公斤|公|metric
 公斤|斤|part of 公斤, kilogram
 公交|公|public
@@ -312,7 +312,7 @@
 意思|思|part of 意思, meaning
 名字|字|part of 名字, name
 认识|认|recognize
-故事|故|past, former
+故事|故|part of 故事, story
 成语|成|established, fixed
 青色|青|blue-green
 三心二意|意|intention
@@ -422,8 +422,8 @@
 听懂|听|listen
 煎饼果子|子|noun ending
 上车|上|get on
-土豆|土|earth
-土豆|豆|bean
+土豆|土|earth in 土豆, potato
+土豆|豆|bean in 土豆, potato
 小米|小|part of 小米, millet
 门口|口|entrance
 同学|同|fellow
@@ -434,3 +434,397 @@
 关门时间|关|close
 饭店|店|restaurant
 关门|门|door
+鸡丝面|面|noodles
+素面|面|noodles
+米饭|米|rice
+盒饭|饭|meal
+单点|单|individually
+单点|点|order
+有素的吗|的|a vegetarian option
+有热的吗|的|a hot one
+绿豆|豆|bean
+红豆|豆|bean
+红豆包|包|stuffed bun
+薯条|薯|potato
+奶油|油|fat
+乌龙奶茶|乌|part of 乌龙, oolong
+乌龙奶茶|龙|part of 乌龙, oolong
+蒜头|头|bulb, head
+胡椒|胡|part of 胡椒, pepper
+生菜|生|raw
+一条鱼|条|counts fish
+便宜点|点|a little
+不要太贵的|的|one, item
+点餐|点|order
+取餐口|口|opening, counter
+叫号|叫|call out
+特价|特|special
+米醋|米|rice
+还要一双|还|also, in addition
+一张|张|counts flat things
+请问还要等多久|要|need to
+请问还要等多久|等|wait
+还要几分钟|要|need
+地铁口|口|entrance or exit
+换乘口|口|opening, passage
+站点|点|point, stop
+运营|运|operate, run
+运营|营|manage, run
+请扶好扶手|好|securely
+时刻|刻|moment in time
+时刻|时|time
+时刻表|表|table, chart
+预计|计|estimate
+转机|转|change, transfer
+转机|机|flight
+误机|误|miss
+误机|机|flight
+深圳|深|part of 深圳, Shenzhen
+深圳|圳|part of 深圳, Shenzhen
+虹桥机场|虹|part of 虹桥, Hongqiao
+虹桥机场|桥|part of 虹桥, Hongqiao
+飞机|机|aircraft
+安检口|口|checkpoint
+上车点|点|designated spot
+下车点|点|designated spot
+地下|下|below
+堵塞|塞|blocked
+晚高峰|晚|evening
+市中心|市|city
+车牌|牌|plate
+前面|面|side
+请到北门来|到|to
+路口|口|intersection
+双床|双|two
+服务|服|serve
+服务|务|duty, work
+前台|前|front
+开关|开|on
+开关|关|off
+开水|开|boiled
+床单|单|sheet
+无线|线|wire
+上网|上|go on, access
+一间|间|counts rooms
+一条毛巾|条|counts long items
+开空调|开|switch on
+需要|要|need
+运动|运|move
+家庭装|装|pack, package size
+手提|提|carry
+几楼|楼|floor
+双鞋|双|pair
+小一号|号|size
+小一号的|的|one in a smaller size
+单价|单|per unit
+小计|计|sum
+实收|实|actual
+电子|电|part of 电子, electronic
+电子|子|part of 电子, electronic
+标价|标|mark, label
+零钱|零|small change
+打印|打|print
+找您五元|找|give change
+开发票|开|issue
+快递|快|fast
+快递单|单|shipping slip
+寄存|寄|leave for safekeeping
+存放|放|put away
+文件|文|writing
+文件|件|document, item
+邮件|件|piece of mail
+地址|地|place
+外卖柜|柜|locker
+楼下|下|below
+上楼|上|go up
+手机|机|device
+号码|码|number
+登录|录|part of 登录, log in
+照相|相|image
+语音|语|speech
+语音消息|消|part of 消息, message
+语音消息|息|part of 消息, message
+微信号|号|ID
+结果|结|part of 结果, result
+结果|果|outcome
+收到|到|successful completion
+稍等|等|wait
+不对|对|correct
+我爸|我|my
+我妈|我|my
+我哥|我|my
+我姐|我|my
+我弟|我|my
+我妹|我|my
+我表妹|我|my
+我舅舅|我|my
+堂姐|堂|cousin via dad’s brother
+堂弟|堂|cousin via dad’s brother
+堂妹|堂|cousin via dad’s brother
+表弟|弟|younger male cousin
+表妹|妹|younger female cousin
+堂姐|姐|older female cousin
+堂弟|弟|younger male cousin
+堂妹|妹|younger female cousin
+叔叔阿姨|叔|uncle or family friend
+二叔|二|second
+大伯|大|eldest
+姑父|父|uncle by marriage
+舅妈|妈|aunt by marriage
+姨父|父|uncle by marriage
+姨父|姨|mother’s sister
+小姨|小|younger
+小姨|姨|mother’s sister
+亲兄弟|亲|by birth
+一家三口|口|counts people in a family
+想家|想|miss
+想你|想|miss
+团圆饭|饭|meal
+团团圆圆|圆|whole, reunited
+过年|过|celebrate
+回老家|回|return
+过生日|过|celebrate
+喜糖|糖|candy
+结婚|结|join, tie
+拍张照|张|counts flat things
+好运|运|luck
+发红包|包|envelope
+@dōu|都|all
+多云转晴|转|become
+阴转小雨|转|become
+晴转多云|转|become
+大风|大|strong
+雷电|电|lightning
+下大雨|下|fall, come down
+气温|温|temperature
+零下|下|below
+度假|度|spend time
+日光|日|sun
+蓝天|天|sky
+带上|上|along
+轮渡|轮|boat
+湖面|面|surface
+台阶|阶|step
+稻米|米|rice
+远足|足|foot
+脚下|下|under
+上船|上|board
+课文|文|text
+上课|上|attend, begin
+下课|下|finish
+小学|学|school
+中学|学|school
+大学|学|school
+汉字表|表|chart
+复习|复|again
+复习|习|practice
+发音|发|produce
+举手|举|raise
+写给我看|给|for
+听得懂|得|can, able to
+看得懂|得|can, able to
+放学|放|let out
+放学|学|school
+打篮球|打|play
+打球|打|play
+听歌|听|listen
+歌手|手|performer
+看电影|看|watch
+老虎|老|part of 老虎, tiger
+花猫|花|patterned
+拍手|拍|clap
+笑一笑|一|a little, briefly
+别害怕|别|don’t
+喜欢|喜|like
+喜欢|欢|enjoy
+下次|下|next
+消防|消|put out
+安全|全|safe, intact
+施工中|中|in progress
+靠右|靠|keep to
+游客|客|visitor
+守则|守|observe, abide by
+守则|则|rule
+安静|安|peaceful
+住院|院|hospital
+处方|处|prescribe
+处方|方|formula
+过敏原|原|cause
+异地|异|different
+异地|地|region, place
+牙医|医|doctor
+体温|体|body
+体温|温|temperature
+值班|值|be on duty
+值班|班|shift
+咨询台|台|counter
+证明|明|make clear
+我对花生过敏|对|to
+有点|有|part of 有点, a little
+有点|点|a little
+叫车|叫|call for
+修理|理|put in order
+加油站|油|fuel
+配钥匙|配|make a matching copy
+理发师|师|skilled professional
+洗头|头|hair
+头发|头|head
+头发|发|hair
+复印件|件|document
+文件夹|夹|holder, clip
+明信片|明|part of 明信片, postcard
+明信片|信|letter, message
+附件|附|attach
+附件|件|item, document
+我要两份|份|copies
+分钟|分|minute
+分钟|钟|time
+一家便利店|家|counts businesses
+一家书店|家|counts businesses
+庙会|会|gathering
+纪念日|日|day
+故宫|故|former
+城市|市|city
+市民|市|city
+市内|市|city
+之前|之|links a time to 前
+之后|之|links a time to 后
+等我|等|wait for
+里面|面|side
+急转弯|急|sharp
+小吃|吃|something to eat
+麻酱|麻|sesame
+麻酱|酱|paste
+派对|派|sound in 派对, party
+派对|对|sound in 派对, party
+刚烤好的|好|finished, ready
+来一份|来|bring, I’ll have
+放心|放|put down
+心意|意|intention
+意见|见|view
+意外|意|expectation
+事情|情|matter, situation
+工作|作|do
+实习|实|practical
+实习|习|practice
+实用|实|practical
+失望|望|hope
+目的|目|aim
+目的|的|target
+目的地|地|place
+昨晚|晚|evening
+讲故事|讲|tell
+记牢|牢|firmly
+虚心|虚|modest, open
+比如|如|such as
+甘心|甘|be willing
+在想|在|ongoing action
+在想|想|think
+我有个问题|问|ask
+我有个问题|题|question
+这么|这|this way
+这么|么|part of 这么, like this
+这么想|想|think
+故乡|故|old, former
+乡下|下|part of 乡下, countryside
+风俗|风|custom
+四川|四|part of 四川, Sichuan
+四川|川|part of 四川, Sichuan
+源头|头|beginning
+一株树|株|counts plants and trees
+锦江|锦|Jin, a place name
+锦州|锦|Jin, a place name
+干净|干|clean
+我的|我|my
+我家乡|我|my
+台上|上|on
+台上|台|stage
+故事会|会|gathering
+弹琴|琴|piano or stringed instrument
+对牛弹琴|琴|zither
+琴声|琴|piano or stringed instrument
+耳机|机|device
+声调|调|tone
+盾牌|牌|shield
+故事片|片|film
+威风|风|bearing, air
+存亡|存|survive
+存亡|亡|perish
+听见|见|perceive
+你会弹琴吗|会|can, know how
+声音小|小|quiet, low
+我给你讲|给|to, for
+我给你讲|讲|tell
+好听|听|hear, listen
+警报|警|warning
+警报|报|signal
+火警|警|alarm
+防盗|盗|theft
+拥堵|拥|crowded
+临时|临|part of 临时, temporary
+临时|时|time
+放慢|放|make, let
+放慢|慢|slow
+守时|守|observe, keep
+守时|时|time
+等待|等|wait for
+集中|中|one place
+补票|补|make up a shortfall
+失误|误|error
+失误|失|slip
+失去|失|lose
+失去|去|away
+事故|故|mishap
+废纸|废|discarded
+作废|废|invalid
+碰到|到|result of contact
+乱放|放|leave, put down
+乱停|乱|carelessly
+乱放|乱|carelessly
+打扰|打|part of 打扰, disturb
+打个电话|打|make a call
+打开|打|part of 打开, open
+关掉|掉|off, completely
+关掉|关|turn off
+觉得|觉|feel, think
+觉得|得|part of 觉得, think
+着急|着|become, feel
+着急|急|anxious
+怪不得|怪|part of 怪不得, no wonder
+怪不得|不|part of 怪不得, no wonder
+怪不得|得|part of 怪不得, no wonder
+糟糕|糕|part of 糟糕, awful
+正巧|正|just
+正巧|巧|by chance
+正好|正|just
+正好|好|right
+顺路|顺|along
+顺利|利|favorable
+当时|时|time
+当时|当|at
+一致|致|in agreement
+财运|运|luck
+苦瓜|苦|bitter
+熟人|熟|familiar
+熟了|熟|cooked, ripe
+回来|回|return
+因为|为|part of 因为, because
+花生|花|part of 花生, peanut
+春节|春|spring
+我给你讲个故事|我|I
+雨天|天|day
+大伯|伯|father’s older brother
+表哥|哥|older male cousin
+表姐|姐|older female cousin
+堂哥|哥|older male cousin
+我的|的|possession marker
+头痛|头|head
+头疼|头|head
+请给我一张纸巾|张|counts flat things
+二叔|叔|father’s younger brother
+想家|家|home
+我觉得很好|好|good
+草莓|草|part of 草莓, strawberry
+香蕉|香|part of 香蕉, banana
+红豆包|豆|bean
+充电|充|charge

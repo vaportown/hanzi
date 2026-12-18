@@ -24,9 +24,13 @@ An iPhone reader for people who can hear more Mandarin than they can read. Start
   <img src="Docs/story.png" width="30%" alt="The story of drawing feet on a snake and when to say 画蛇添足">
 </p>
 
-## How far the first library goes
+## What you can read
 
-The bundled edition includes **841 simplified characters, 788 words, 175 practical phrases and 60 four-character expressions**. Each expression has a usage example and translation. Some common four-character wishes sit alongside traditional chengyu. Short usage and memory cues are separate from linked form histories and source stories. A visible shape can help you remember a character even if its historical role is uncertain.
+Edition 2 includes **841 simplified characters, 1,453 words, 346 practical phrases and 60 four-character expressions**. Each character appears in at least two distinct expressions. Try 井 in 水井 (a well), reverse it to get 井水 (well water), then look up 井底之蛙, the frog at the bottom of a well.
+
+**On TestFlight build 1**, open Notebook → Settings → Check for updates. The first edition already works offline. The second adds 836 expressions across 28 new walks, reusing the same 841 characters. You can reopen it offline with your bookmarks and reviews intact.
+
+Each entry in the four collections of sayings has a usage example and translation. Some common four-character wishes sit alongside traditional chengyu. Short usage and memory cues are separate from linked form histories and source stories. A visible shape can help you remember a character even if its historical role is uncertain.
 
 | Try these walks | Distinct characters encountered so far |
 | --- | ---: |
@@ -34,6 +38,9 @@ The bundled edition includes **841 simplified characters, 788 words, 175 practic
 | 9–16 · breakfast, tea, markets, taxis, hotels, time and payments | 448 |
 | 17–24 · deliveries, family, weather, sightseeing, errands and celebrations | 607 |
 | 25–36 · reading, conversation, visiting relatives and changing trains | 759 |
+| 37–48 · dish names, transit changes, shopping, receipts and deliveries | 765 |
+| 49–56 · family messages, weather, studying together and appointments | 778 |
+| 57–64 · repairs, street food, old towns, stories and everyday warnings | 837 |
 | Add the four collections of sayings | 841 |
 
 Everything is open on day one. A first pass takes about 71, 106 or 169 days at 12, 8 or 5 new characters a day. The notebook counts characters you’ve explored. Remembering them takes further encounters.
@@ -51,7 +58,7 @@ bash Scripts/ra.sh map
 bash Scripts/ra.sh walk follow-the-rice
 ```
 
-The headless walk uses XcodeGen, Node 22.18+ and a dedicated simulator. See [contributor instructions](AGENTS.md) for the environment, UI tests and the signed export path. The [library guide](Docs/Library.md) covers editing, optional model assistance, source pins and offline updates.
+The headless walk uses Node 22.18+ and a dedicated simulator. See [contributor instructions](AGENTS.md) for the environment, UI tests and the signed export path. The [library guide](Docs/Library.md) covers editing, optional model assistance, source pins and offline updates.
 
 ## Data and licensing
 
