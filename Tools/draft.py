@@ -31,14 +31,20 @@ The theme is {title}. Four-character expressions: """
 HAN = re.compile(r"[\u3400-\u9fff]+")
 
 
-def chapters():
+def chapters(missing=False):
+    edited = set()
+    if missing:
+        for line in (ROOT / "Readings/words.tsv").read_text().splitlines():
+            if line and not line.startswith("#"):
+                edited.add(line.split("\t", 1)[0])
     for file in ("places", "sayings"):
         for line in (ROOT / f"Readings/{file}.txt").read_text().splitlines():
             if line and not line.startswith("#"):
                 parts = line.split("|")
                 prompt = WORD if file == "places" else STORY
                 terms = " ".join(parts[6:]) if file == "places" else parts[2]
-                yield parts[0], terms.split(), INSTRUCTIONS + prompt.format(title=parts[1]) + terms
+                pending = [term for term in terms.split() if term not in edited]
+                yield parts[0], pending, INSTRUCTIONS + prompt.format(title=parts[1]) + " ".join(pending)
 
 
 def run(folder, slug, model, prompt, limit=150):
@@ -56,7 +62,7 @@ def run(folder, slug, model, prompt, limit=150):
     for ext in (".tsv", ".partial", ".request"):
         if (folder / (slug + ext)).exists():
             raise FileExistsError(folder / (slug + ext))
-    floor = int(os.environ.get("HANZI_DEVIN_RESERVE", "80"))
+    floor = int(os.environ.get("HANZI_DEVIN_RESERVE", "90"))
     if not 0 <= floor <= 100:
         raise ValueError("HANZI_DEVIN_RESERVE must be a percentage")
     allowance = remaining()
@@ -85,14 +91,19 @@ def run(folder, slug, model, prompt, limit=150):
 def main():
     p = ArgumentParser(description=__doc__)
     p.add_argument("chapters", nargs="+")
+    p.add_argument("--missing", action="store_true", help="Skip expressions already in Readings/words.tsv")
     p.add_argument("--execute", type=Path, metavar="PRIVATE_DIRECTORY")
     p.add_argument("--model", choices=[ASTRA, DEEPSEEK], default=ASTRA)
     args = p.parse_args()
-    index = {k: (terms, prompt) for k, terms, prompt in chapters()}
-    if len(args.chapters) > 6 or set(args.chapters) - index.keys():
-        sys.exit("Choose one to six chapter ids")
+    index = {k: (terms, prompt) for k, terms, prompt in chapters(missing=args.missing)}
+    if (len(args.chapters) > 6 or len(set(args.chapters)) != len(args.chapters)
+            or set(args.chapters) - index.keys()):
+        sys.exit("Choose one to six distinct chapter ids")
     for name in args.chapters:
         terms, prompt = index[name]
+        if not terms:
+            print(name, "has no missing expressions. Skipped.")
+            continue
         if args.execute is None:
             print(prompt)
             continue

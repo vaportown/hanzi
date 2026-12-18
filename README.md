@@ -26,13 +26,13 @@ An iPhone reader for people who can hear more Mandarin than they can read. Start
 
 ## What you can read
 
-Edition 3 includes **841 simplified characters, 1,453 words, 346 practical phrases and 60 four-character expressions**. Each character appears in at least two distinct expressions. Try 井 in 水井 (a well), reverse it to get 井水 (well water), then look up 井底之蛙, the frog at the bottom of a well.
+Edition 4 includes **865 simplified characters, 1,630 words, 409 practical phrases and 75 four-character expressions**. Each character appears in at least two distinct expressions. Try 井 in 水井 (a well), reverse it to get 井水 (well water), then look up 井底之蛙, the frog at the bottom of a well.
 
-**On TestFlight build 1**, open Notebook → Settings → Check for updates. Build 1 already works offline. One update adds 836 more expressions across 28 new walks, plus the latest character notes. Your bookmarks and review dates stay in place.
+**On TestFlight build 1**, open Notebook → Settings → Check for updates. Build 1 already works offline. One update adds 24 characters, 36 walks and a collection of sayings. That’s 1,091 more expressions. Your bookmarks and review dates stay in place.
 
-Each of the 841 characters has a linked history note. Tap any part for a short clue about that particular shape. For example, the same three strokes appear beside water in 汤, soup, and earth in 场, a place. The note shows where the longer 昜 went. You can trace 763 characters in parts. The other 78 stay whole, with individual strokes available in both views.
+Each of the 865 characters has a linked history note. Tap any part for a short clue about that particular shape. For example, the same three strokes appear beside water in 汤, soup, and earth in 场, a place. The note shows where the longer 昜 went. You can trace 785 characters in parts. The other 80 stay whole, with individual strokes available in both views.
 
-Every saying has an example and translation. The four collections include chengyu and everyday four-character expressions. Open 画蛇添足 to read why giving a snake legs can ruin a good thing. There are 57 source links for the sayings. Common wishes like 心想事成 have a usage note without an origin story.
+Every saying has an example and translation. The five collections include chengyu and everyday four-character expressions. Open 画蛇添足 to read why giving a snake legs can ruin a good thing. There are 72 source links for the sayings. Common wishes like 心想事成 have a usage note without an origin story.
 
 | Try these walks | Distinct characters encountered so far |
 | --- | ---: |
@@ -43,9 +43,12 @@ Every saying has an example and translation. The four collections include chengy
 | 37–48 · dish names, transit changes, shopping, receipts and deliveries | 765 |
 | 49–56 · family messages, weather, studying together and appointments | 778 |
 | 57–64 · repairs, street food, old towns, stories and everyday warnings | 837 |
-| Add the four collections of sayings | 841 |
+| 65–72 · Sichuan menus, library returns, station boards, family photos and songs | 861 |
+| Add the five collections of sayings | 865 |
 
-Everything is open on day one. A first pass takes about 71, 106 or 169 days at 12, 8 or 5 new characters a day. The notebook counts characters you’ve explored. Remembering them takes further encounters.
+Everything is open on day one. A first pass takes about 73, 109 or 173 days at 12, 8 or 5 new characters a day. The notebook counts characters you’ve explored. Remembering them takes further encounters.
+
+For an ear-first route, try **Borrowing and returning**. Listen for 还 twice in 我还没还书, “I still haven’t returned the book.” Reveal one 还 at a time. The first is *hái* in 还没, “still haven’t.” The second is *huán* in 还书, “return a book.” Then open **Looking through family photos** and try 长 in 长发, long hair, and 长大, grow up.
 
 Under Places, the viewfinder accepts a photo from Photos or text you paste. You can edit the recognized text and follow the parts that appear in this edition. Check prices and directions against the original sign.
 

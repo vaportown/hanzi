@@ -32,10 +32,18 @@ for key, value in terms.items():
     if other != value:
         print(key, value, "/", other)
 print("Multiple readings across contexts")
+# Repeated characters can have different readings in one sentence (我还没还书).
+samples = {key: {} for key in singles}
+for term, reading in terms.items():
+    for index, (letter, sound) in enumerate(zip(term, reading.split())):
+        if letter in samples:
+            if term.count(letter) > 1:
+                samples[letter][sound] = f"{term}[{index + 1}]"
+            else:
+                samples[letter].setdefault(sound, term)
 for key, value in singles.items():
-    alts = {term: reading.split()[term.index(key)] for term, reading in terms.items() if key in term}
-    if set(alts.values()) != {value}:
-        sample = {p: w for w, p in alts.items()}
+    sample = samples[key]
+    if set(sample) != {value}:
         print(key, value, " ".join(f"{k} {v}" for k, v in sample.items()))
 
 # Compare the labels independently of the readings in the word list. Editors

@@ -6,6 +6,7 @@ git diff --check
 git diff --cached --check
 python3 Tools/pack.py --check
 python3 Scripts/preflight.py
+python3 Scripts/check_drafts.py
 for script in Scripts/*.sh; do bash -n "$script"; done
 if command -v actionlint >/dev/null 2>&1; then
     actionlint .github/workflows/ci.yml
