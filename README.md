@@ -50,6 +50,8 @@ Everything is open on day one. A first pass takes about 73, 109 or 173 days at 1
 
 For an ear-first route, try **Borrowing and returning**. Listen for 还 twice in 我还没还书, “I still haven’t returned the book.” Reveal one 还 at a time. The first is *hái* in 还没, “still haven’t.” The second is *huán* in 还书, “return a book.” Then open **Looking through family photos** and try 长 in 长发, long hair, and 长大, grow up.
 
+Try the [six practice pictures and printable guide](Docs/Practice/README.md). Start with a message from home, a Sichuan menu or a row of shops. You can save any image to Photos or paste its Chinese text into Hanzi.
+
 Under Places, the viewfinder accepts a photo from Photos or text you paste. You can edit the recognized text and follow the parts that appear in this edition. Check prices and directions against the original sign.
 
 ## Run on a Mac
