@@ -720,8 +720,8 @@
 甘心|甘|be willing
 在想|在|ongoing action
 在想|想|think
-我有个问题|问|ask
-我有个问题|题|question
+个问题|问|ask
+个问题|题|question
 这么|这|this way
 这么|么|part of 这么, like this
 这么想|想|think
@@ -954,3 +954,5 @@
 身教|身|one’s own conduct
 相印|印|match, confirm
 知足|足|enough
+有没有清淡一点的|的|a lighter option
+太咸了|了|marks an exclamation

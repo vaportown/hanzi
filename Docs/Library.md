@@ -53,8 +53,8 @@ model=https://huggingface.co/Xenova/bge-small-zh-v1.5/resolve/75c43b069aac4d136b
 curl -fL --max-time 600 "$model/onnx/model_quantized.onnx" -o "$SOURCES/bge.onnx"
 curl -fL --max-time 120 "$model/tokenizer.json" -o "$SOURCES/tokenizer.json"
 
-python Tools/review.py Readings
 python Tools/forms.py "$SOURCES/makemeahanzi"
+python Tools/review.py Readings
 python Tools/map.py "$SOURCES"
 python Tools/pack.py --edition 5
 bash Scripts/preflight.sh

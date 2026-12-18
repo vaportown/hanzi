@@ -348,6 +348,7 @@ private func remoteFiles(edition: Int, corrupt: Bool = false) throws -> [String:
         ("列车长", 2, "zhǎng", "person in charge"), ("超重", 1, "zhòng", "heavy, weight"),
         ("重庆北", 0, "chóng", "part of 重庆, Chongqing"), ("好学", 0, "hào", "like, enjoy"),
         ("味道", 1, "dao", "part of 味道, taste or smell"), ("等一等", 2, "děng", "wait"),
+        ("还有一个问题", 5, "tí", "question"), ("我有个问题", 3, "wèn", "ask"),
         ("小时候", 0, "xiǎo", "little, young"), ("这道菜有肉吗", 1, "dào", "measure word for dishes")
     ] {
         let word = try #require(lib.items[text])
