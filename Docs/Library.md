@@ -7,7 +7,7 @@ Each edition runs from checked-in files. Normal app builds, tests and reading ne
 | File under `Readings/` | Contents |
 | --- | --- |
 | `places.txt` | Ordered scenes, one anchor character and a mix of words and spoken phrases |
-| `sayings.txt` | Four themed collections of common four-character expressions |
+| `sayings.txt` | Five themed collections of common four-character expressions |
 | `characters.tsv`, `words.tsv` | Written form, pinyin, concise English gloss, usage or memory cue |
 | `groups.txt` | Stroke assignments for whole characters and hand-edited groups |
 | `parts.txt`, `components.txt` | Character-specific roles and cues, component pronunciations, glosses and full forms |
@@ -15,7 +15,7 @@ Each edition runs from checked-in files. Normal app builds, tests and reading ne
 | `examples.tsv` | An example in conversation and translation for every saying |
 | `history.tsv` | Written form, lookup key and an original English historical note |
 
-Each written form has one stable key. Keep expressions within 16 characters. Every character needs its own entry and at least two different expressions you can reach from it. A multi-character expression has one home scene or collection. Other connections are computed across all scenes. Use dictionary tones for 一, 不 and third-tone sequences and leave neutral syllables unmarked. Keep one syllable per written character for alignment. The packer starts with a syllable override, then applies matching subwords at the tapped index from shortest to longest. An exact term therefore takes priority. When two equally long matches disagree, add a longer context that disambiguates the occurrence. Remove any clue made redundant by more specific matches. Use a separate final `r` for 儿化 as in `nǎ r`. The line display joins this as *nǎr*.
+Each written form has one stable key. Keep expressions within 16 characters. Every character needs its own entry and at least two different expressions you can reach from it. A multi-character expression has one home scene or collection. Other connections are computed across all scenes. Use the underlying tones for 一, 不 and third-tone sequences before tone sandhi. Leave neutral syllables unmarked, including 不 in 看不懂 and 睡不着. Keep one syllable per written character for alignment. The packer starts with a syllable override, then applies matching subwords at the tapped index from shortest to longest. An exact term therefore takes priority. When two equally long matches disagree, add a longer context that disambiguates the occurrence. Remove any clue made redundant by more specific matches. Use a separate final `r` for 儿化 as in `nǎ r`. The line display joins this as *nǎr*.
 
 Use a concrete clue someone can try on a sign or in conversation. If a visual trick is invented, present it as a memory aid. For a historical claim, check the corresponding scholarly entry and supply a reference. Character keys point to [CUHK’s Multi-function Chinese Character Database](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/) using the appropriate older form. A key like `moe380` identifies a numbered entry in the [Ministry of Education Dictionary of Chinese Idioms](https://dict.idioms.moe.edu.tw/idiomView.jsp?ID=380&la=0&webMd=2). Distinguish a traditional explanation from a secure reading. A radical used to index a character can have a different role in its history.
 
@@ -32,7 +32,7 @@ Run the preflight after repacking. It checks the edited ownership, exact coverag
 For a wording, pronunciation or history correction use Python 3. Check the largest edition already published in `Library/current.json`, then choose the next number.
 
 ```sh
-python3 Tools/pack.py --edition 4
+python3 Tools/pack.py --edition 5
 bash Scripts/preflight.sh
 python3 Scripts/test.py origin/main
 ```
@@ -56,11 +56,11 @@ curl -fL --max-time 120 "$model/tokenizer.json" -o "$SOURCES/tokenizer.json"
 python Tools/review.py Readings
 python Tools/forms.py "$SOURCES/makemeahanzi"
 python Tools/map.py "$SOURCES"
-python Tools/pack.py --edition 4
+python Tools/pack.py --edition 5
 bash Scripts/preflight.sh
 ```
 
-`review.py` lists differences with pypinyin for a reader to resolve. With a packed dictionary it also compares component readings and flags possible conflicts between sound cues and the characters they describe. It never changes a reading by itself. Spoken neutral tones, context-dependent readings and erhua can differ from automatic suggestions. `forms.py` checks the two source digests and maps source stroke matches to component indices. Interleaved strokes in enclosing forms such as 国 stay with the correct part. Some forms stay whole where geometric cuts would imply a misleading origin. Each path belongs to exactly one selectable group.
+`review.py` lists differences with pypinyin for a reader to resolve. It looks at each occurrence, including the two readings in 我还没还书. The numbers in brackets are one-based positions. With a packed dictionary it also compares component readings and flags possible conflicts between sound cues and the characters they describe. It never changes a reading by itself. Spoken neutral tones, context-dependent readings and erhua can differ from automatic suggestions. `forms.py` checks the two source digests and maps source stroke matches to component indices. Interleaved strokes in enclosing forms such as 国 stay with the correct part. Some forms stay whole where geometric cuts would imply a misleading origin. Each path belongs to exactly one selectable group.
 
 ## Optional assisted drafting
 
@@ -72,15 +72,15 @@ python3 Tools/senses.py 0
 python3 Tools/character_drafts.py --missing 0
 ```
 
-The middle command prepares a check of contextual glyph meanings. Each group covers up to 96 expressions. The last command takes zero-based groups of up to 36 new characters. Run it only when you have added characters. For a bounded pass, set `DRAFTS` to a fresh, trusted directory outside the checkout with mode 700. Never include notebook data, credentials or private examples. To generate draft rows with an existing subscription, use the chapter IDs from your change.
+The middle command prepares a check of contextual glyph meanings. Each group covers up to 96 expressions. The last command takes zero-based groups of up to 36 new characters. Run it only when you have added characters. For a bounded pass, set `DRAFTS` to a fresh, trusted directory outside the checkout with mode 700. Never include notebook data, credentials or private examples. Use the chapter IDs from your change. The `--missing` flag skips every expression already in `Readings/words.tsv`. With the published chapters below this makes zero requests. Add new words to a scene first, then preview that selection with `python3 Tools/draft.py --missing menu`.
 
 ```sh
 export HANZI_DEVIN_RESERVE=90
-python3 Tools/draft.py --execute "$DRAFTS" menu metro
-python3 Tools/draft.py --execute "$DRAFTS" --model deepseek-v4-1-flash-1214-low shops
+python3 Tools/draft.py --missing --execute "$DRAFTS" menu metro
+python3 Tools/draft.py --missing --execute "$DRAFTS" --model deepseek-v4-1-flash-1214-low shops
 ```
 
-Each command takes up to six groups. The default model is `gpt-6-3-astra-low`. Before each request the tool checks the visible Devin Max remaining percentage and stops if it is missing or at or below the reserve. The default reserve is 80%. The displayed number can be delayed or rounded. The tool checks between requests. A single request can consume more than the remaining margin. Each attempt leaves a receipt with model, time, prompt hash and starting percentage. Existing receipts prevent accidental reruns in that directory. Timeouts, malformed rows or a CLI trust prompt require review. There is no scheduled job, automatic retry or automatic publication. Move only reviewed rows into the source tables.
+Each command takes up to six groups. The default model is `gpt-6-3-astra-low`. Before each request the tool checks the visible Devin Max remaining percentage and stops if it is missing or at or below the reserve. The default reserve is 90%. The displayed number can be delayed or rounded. The tool checks between requests. A single request can consume more than the remaining margin. Each attempt leaves a receipt with model, time, prompt hash and starting percentage. Existing receipts prevent accidental reruns in that directory. Timeouts, malformed rows or a CLI trust prompt require review. There is no scheduled job, automatic retry or automatic publication. Move only reviewed rows into the source tables.
 
 ## Semantic grid
 

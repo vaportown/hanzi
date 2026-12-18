@@ -73,8 +73,9 @@ private func canTap(_ partIndex: Int, of brush: Brush) -> Bool {
 @Test func shapesAndHistoriesAreDistinct() throws {
     let library = try Library.bundled(at: folder)
     let covered = library.characters.filter { library.items[$0]?.source != nil && library.items[$0]?.history != nil }
-    #expect(covered.count >= 841)
-    #expect(library.collections.flatMap(\.terms).filter { library.items[$0]?.history != nil }.count >= 57)
+    #expect(covered.count == library.characters.count)
+    #expect(covered.count >= 865)
+    #expect(library.collections.flatMap(\.terms).filter { library.items[$0]?.history != nil }.count >= 72)
     #expect(library.items["饭"]?.source == "飯")
     #expect(library.items["画蛇添足"]?.source?.hasPrefix("moe") == true)
     #expect(library.forms["茶"]?.parts.first { $0.symbol == "人" }?.role == .shape)

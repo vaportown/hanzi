@@ -828,3 +828,129 @@
 香蕉|香|part of 香蕉, banana
 红豆包|豆|bean
 充电|充|charge
+川菜|川|short for Sichuan
+四川菜|川|part of 四川, Sichuan
+家常|家|at home
+家常|常|everyday
+回锅|回|back into
+肉片|片|slice
+排骨|排|row
+鱼香|鱼|part of 鱼香, a seasoning style
+花菜|花|part of 花菜, cauliflower
+拍黄瓜|拍|smash
+黄瓜|黄|part of 黄瓜, cucumber
+蛋花|花|wisps, like blossoms
+清淡|清|light, not rich
+道菜|道|measure word for dishes
+味道|道|part of 味道, taste or smell
+甜点|点|snack
+甜品|品|food, item
+淡水|淡|fresh, not salty
+晚饭|晚|evening
+你吃了吗|了|marks completion
+还没|没|haven’t yet
+多吃点|多|more
+吃点|点|a little
+吃不下|不|can’t
+吃不下|下|get down
+放点|点|a little
+做的菜|做|cook
+图书|图|part of 图书, books
+小说|小|part of 小说, fiction
+小说|说|part of 小说, fiction
+@huán|还|give back, return
+借书证|证|card, certificate
+还款|款|sum of money
+退还押金|金|money
+@chǔ|处|handle, deal with
+处理|理|manage
+用处|处|use, benefit
+到处|到|part of 到处, everywhere
+相处|处|get along
+一本书|本|measure word for books
+今天要还书|要|need to
+行车|行|move, drive
+一行|行|row, line of text
+上一行|上|previous, above
+下一行|下|next, below
+列车长|长|person in charge
+转车|转|transfer
+等车|等|wait for
+等一等|等|wait
+等一等|一|a little, briefly
+@gēng|更|change
+更早|早|early
+开车时间|开|set off
+行不行|行|okay, possible
+这样行吗|行|acceptable
+这样|样|way, manner
+广州|广|part of 广州, Guangzhou
+广州|州|part of 广州, Guangzhou
+重庆|重|part of 重庆, Chongqing
+重庆|庆|part of 重庆, Chongqing
+@zhòng|重|heavy, weight
+超重|超|exceed
+体重|体|body
+重要|重|important
+重要|要|essential
+记得|得|part of 记得, remember
+得到|到|attain
+得分|分|points
+这件行李|件|measure word for luggage
+有多重|多|how
+@děi|得|have to
+我得走了|走|leave
+说得|得|links a verb to a description
+说得对|对|right, correct
+@jiào|觉|sleep, nap
+睡着|着|succeed in falling asleep
+睡不着|着|fall asleep
+睡不着|不|can’t
+早睡|早|early
+早点|早|early
+早点|点|a little
+着火|着|catch, ignite
+睡前|前|before
+小时候|小|little, young
+别着急|别|don’t
+睡得|得|links a verb to a description
+睡得好|好|well
+合影|影|photograph
+长城|城|wall, fortification
+@zhǎng|长|grow
+成长|成|become, mature
+家长|长|elder, parent
+长得|长|look, grow to be
+长得|得|links a verb to a description
+方言|方|local
+发张照片|张|measure word for photos
+音乐会|会|gathering, concert
+音乐家|家|specialist, artist
+乐器|器|instrument
+乐队|队|group
+游乐|游|play
+可乐|可|part of 可乐, cola
+可乐|乐|part of 可乐, cola
+生词|生|unfamiliar
+首歌|首|measure word for songs
+@hào|好|like, enjoy
+@jiào|教|teaching, education
+会唱|会|know how to
+心直口快|直|frank
+心直口快|快|quick
+心口不一|一|the same
+一见|一|as soon as, on first
+如故|如|like
+如故|故|old acquaintance
+一言|言|word, promise
+@wéi|为|make, be
+为定|定|settled
+有信|信|trustworthiness
+信口|信|at will
+入木三分|分|a small unit of length
+言之|之|it
+有理|理|reason
+言传|传|pass on
+身教|身|one’s own conduct
+相印|印|match, confirm
+知足|足|enough

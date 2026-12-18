@@ -328,3 +328,42 @@ private func remoteFiles(edition: Int, corrupt: Bool = false) throws -> [String:
     #expect(lib.items["我在这儿"]?.displayReading == "wǒ zài zhèr")
     #expect(lib.familiarPositions(in: "你爸妈好吗", seen: ["爸妈"]) == [1, 2])
 }
+
+@Test func twoReadingsOfTheSameCharacter() throws {
+    let lib = try sample.get()
+    let phrase = try #require(lib.items["我还没还书"])
+    #expect(phrase.syllables == ["wǒ", "hái", "méi", "huán", "shū"])
+    let still = try #require(phrase.position(of: "还", at: 1))
+    let giveBack = try #require(phrase.position(of: "还", at: 3))
+    #expect(lib.meaning(of: phrase, at: still) == "still")
+    #expect(lib.meaning(of: phrase, at: giveBack) == "give back, return")
+    #expect(lib.familiarPositions(in: phrase.text, seen: ["还书"]) == [3, 4])
+    #expect(lib.inside(phrase.text).contains("还书"))
+    for (text, index, sound, gloss) in [
+        ("睡觉", 1, "jiào", "sleep, nap"), ("觉得", 0, "jué", "feel, think"),
+        ("你早点睡", 1, "zǎo", "early"), ("我睡不着", 2, "bu", "can’t"),
+        ("我得重新打包", 1, "děi", "have to"), ("得到", 0, "dé", "gain"),
+        ("你说得对", 2, "de", "links a verb to a description"),
+        ("变更", 1, "gēng", "change"), ("更早", 0, "gèng", "more, even more"),
+        ("列车长", 2, "zhǎng", "person in charge"), ("超重", 1, "zhòng", "heavy, weight"),
+        ("重庆北", 0, "chóng", "part of 重庆, Chongqing"), ("好学", 0, "hào", "like, enjoy"),
+        ("味道", 1, "dao", "part of 味道, taste or smell"), ("等一等", 2, "děng", "wait"),
+        ("小时候", 0, "xiǎo", "little, young"), ("这道菜有肉吗", 1, "dào", "measure word for dishes")
+    ] {
+        let word = try #require(lib.items[text])
+        #expect(word.syllables[index] == sound, "\(text) pronunciation")
+        #expect(lib.meaning(of: word, at: index) == gloss, "\(text) meaning")
+    }
+}
+
+@Test func aSichuanMenuAndAFamilyMessage() throws {
+    let lib = try sample.get()
+    let lines = lib.signMatches(lib.segments(in: "水煮鱼 38元\n鱼香茄子 ¥22\n干锅花菜 26元"))
+    #expect(lines.map(\.key) == ["水煮鱼", "鱼香茄子", "干锅花菜"])
+    #expect(lines.map(\.price) == ["38元", "¥22", "26元"])
+    #expect(Set(lib.inside("鱼香茄子")) == ["鱼香", "茄子"])
+    #expect(lib.items["我小时候常听这首歌"]?.kind == .phrase)
+    #expect(lib.familiarPositions(in: "我小时候常听这首歌", seen: ["小时候", "这首歌"]) == [1, 2, 3, 6, 7, 8])
+    #expect(lib.items["一见如故"]?.example?.sentence.contains("一见如故") == true)
+    #expect(lib.items["一见如故"]?.source == "moe261")
+}
