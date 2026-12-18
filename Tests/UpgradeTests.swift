@@ -49,5 +49,6 @@ func updateFromPreviousLibrary() async throws {
     let reopened = try await offline.open()
     #expect(reopened.edition == after.edition)
     #expect(reopened.items == next.items)
+    #expect(reopened.forms.mapValues(\.parts) == next.forms.mapValues(\.parts))
     print("Library \(before.edition) → \(after.edition), \(received.values.reduce(0, +)) bytes including manifest")
 }

@@ -1,4 +1,6 @@
 """List independent pronunciation disagreements for editorial review, without auto-fixing tones."""
+import json
+import re
 import sys
 from pathlib import Path
 from pypinyin import lazy_pinyin, pinyin, Style
@@ -35,3 +37,28 @@ for key, value in singles.items():
     if set(alts.values()) != {value}:
         sample = {p: w for w, p in alts.items()}
         print(key, value, " ".join(f"{k} {v}" for k, v in sample.items()))
+
+# Compare the labels independently of the readings in the word list. Editors
+# should check ambiguous and contracted forms against the intended example.
+dictionary = Path(sys.argv[1]).parent / "Library" / "dictionary.json"
+if dictionary.exists():
+    print("Component labels and sound comparisons")
+    data = json.loads(dictionary.read_text())
+    for key, label in data["labels"].items():
+        sound = label["reading"]
+        if not sound:
+            continue
+        choices = pinyin(key, style=Style.TONE, heteronym=True, strict=False)[0]
+        if key not in choices and sound not in choices:
+            print("component", key, sound, "/", " ".join(choices))
+    for key, form in data["forms"].items():
+        for part in form["parts"]:
+            if part["role"] != "sound" or not part.get("hint"):
+                continue
+            symbol = part["symbol"]
+            a, b = data["labels"][symbol]["reading"], singles.get(key)
+            if not b or a == b:
+                continue
+            if re.search(r"\b(?:both (?:read|say|sound|are)|exact(?:ly)? (?:the )?same|same (?:sound|tone))\b",
+                         part["hint"], re.IGNORECASE):
+                print("compare", symbol, a, key, b, "/", part["hint"])

@@ -9,6 +9,7 @@ Each edition runs from checked-in files. Normal app builds, tests and reading ne
 | `places.txt` | Ordered scenes, one anchor character and a mix of words and spoken phrases |
 | `sayings.txt` | Four themed collections of common four-character expressions |
 | `characters.tsv`, `words.tsv` | Written form, pinyin, concise English gloss, usage or memory cue |
+| `groups.txt` | Stroke assignments for whole characters and hand-edited groups |
 | `parts.txt`, `components.txt` | Character-specific roles and cues, component pronunciations, glosses and full forms |
 | `context.txt` | Sense overrides within an expression or under a particular pronunciation |
 | `examples.tsv` | An example in conversation and translation for every saying |
@@ -18,12 +19,20 @@ Each written form has one stable key. Keep expressions within 16 characters. Eve
 
 Use a concrete clue someone can try on a sign or in conversation. If a visual trick is invented, present it as a memory aid. For a historical claim, check the corresponding scholarly entry and supply a reference. Character keys point to [CUHK’s Multi-function Chinese Character Database](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/) using the appropriate older form. A key like `moe380` identifies a numbered entry in the [Ministry of Education Dictionary of Chinese Idioms](https://dict.idioms.moe.edu.tw/idiomView.jsp?ID=380&la=0&webMd=2). Distinguish a traditional explanation from a secure reading. A radical used to index a character can have a different role in its history.
 
+## Read a character from the ink
+
+Start with the outlines and matches in the pinned Make Me a Hanzi files. A group needs a readable label, a role and a short hint for this character. Use `meaning` or `sound` for a supported clue. Use `shape` for a visual resemblance, including modern shortcuts that only happen to sound alike. Use `whole` for a character learned as one unit. Each `character|symbol` pair gets one entry in `parts.txt`. The three 口 in 品 share a single cue and can still be tapped separately. The code takes every role and cue from these entries.
+
+When a split would leave unnamed strokes or suggest a misleading relationship, add a row in `groups.txt`. Take `州|川丿丶丶|213141`. Part 1 is 川. In pen order, strokes 2, 4 and 6 belong to it. The three shorter marks are parts 2, 3 and 4. A single shape such as `毛|毛|1111` keeps all strokes together. Check the colored paths on the phone. For a variant without an available font glyph, use an identifiable full form and explain the visible difference in the hint. The three strokes on the right of 汤 and 场 share the label 昜 this way.
+
+Run the preflight after repacking. It checks the edited ownership, exact coverage, labels and cue text. The Swift tests sample visible points on every group, call the same hit test used on the phone, and check the Chinese characters in the text with Core Text. For a new label or rare variant, also check the target iOS runtime.
+
 ## Prepare a change
 
 For a wording, pronunciation or history correction use Python 3. Check the largest edition already published in `Library/current.json`, then choose the next number.
 
 ```sh
-python3 Tools/pack.py --edition 3
+python3 Tools/pack.py --edition 4
 bash Scripts/preflight.sh
 python3 Scripts/test.py origin/main
 ```
@@ -47,11 +56,11 @@ curl -fL --max-time 120 "$model/tokenizer.json" -o "$SOURCES/tokenizer.json"
 python Tools/review.py Readings
 python Tools/forms.py "$SOURCES/makemeahanzi"
 python Tools/map.py "$SOURCES"
-python Tools/pack.py --edition 3
+python Tools/pack.py --edition 4
 bash Scripts/preflight.sh
 ```
 
-`review.py` lists differences with pypinyin for a reader to resolve. It never changes a reading by itself. Spoken neutral tones, context-dependent readings and erhua can differ from automatic suggestions. `forms.py` checks the two source digests and maps source stroke matches to component indices. Interleaved strokes in enclosing forms such as 国 stay with the correct part. Some forms stay whole where geometric cuts would imply a misleading origin. Each path belongs to exactly one selectable group.
+`review.py` lists differences with pypinyin for a reader to resolve. With a packed dictionary it also compares component readings and flags possible conflicts between sound cues and the characters they describe. It never changes a reading by itself. Spoken neutral tones, context-dependent readings and erhua can differ from automatic suggestions. `forms.py` checks the two source digests and maps source stroke matches to component indices. Interleaved strokes in enclosing forms such as 国 stay with the correct part. Some forms stay whole where geometric cuts would imply a misleading origin. Each path belongs to exactly one selectable group.
 
 ## Optional assisted drafting
 

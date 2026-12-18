@@ -9,7 +9,7 @@
 扌|shǒu|hand, action|手
 钅|jīn|metal|金
 宀|mián|roof, shelter|
-广|yǎn|shelter, building|
+广|guǎng|wide, also yǎn as a shelter|
 疒|nè|illness|
 艹|cǎo|grass, plants|草
 灬|huǒ|four dots, often fire|火
@@ -26,7 +26,7 @@
 冂|jiōng|outer frame|
 冖|mì|cover|
 匚|fāng|open box|
-匸|xǐ|concealing frame|
+匸|xì|concealing frame|
 亠|tóu|lid shape|
 丷|bā|two dots|
 龶||top of 青|
@@ -78,7 +78,7 @@
 力|lì|strength|
 乙|yǐ|second, bent stroke|
 寸|cùn|unit of length|
-丁|dīng|fourth heavenly stem|
+丁|dīng|a small cube, also a surname|
 勺|sháo|spoon|
 白|bái|white|
 心|xīn|heart, mind|
@@ -89,7 +89,7 @@
 耳|ěr|ear|
 方|fāng|direction, square|
 戈|gē|dagger-axe|
-龹||top of 卷|
+龹|juǎn|top of 卷|
 罒|wǎng|net|网
 穴|xué|cave|
 隹|zhuī|short-tailed bird|
@@ -117,7 +117,6 @@
 今|jīn|now, today|
 兑|duì|exchange|
 兀|wù|high and bare|
-刖|yuè|shape found in 前|
 夷|yí|level, even|
 孰|shú|which, who|
 尧|yáo|a legendary ruler|
@@ -191,7 +190,47 @@
 乃|nǎi|then|
 冉|rǎn|gradual|
 虎|hǔ|tiger|
-圤|pǔ|earth with a vertical mark|
+圤|pú|a clod of earth|
 干|gān|dry, stem|
 兴|xīng|to thrive, rise|
 公|gōng|public, common|
+# Hand-checked stroke groups. Some are useful shapes without their own reading.
+㇏||right-falling stroke|
+㇇||horizontal turn to the left|
+㇆||horizontal turn with a hook|
+㇗||vertical turn to the right|
+㇙||vertical stroke with a rising tip|
+〢||pair of vertical strokes|
+𠂉||slanted stroke over a bar|
+𠂇||upper strokes of 左 and 右|
+𠂎||two outer strokes on the left of 印|
+𠂢||shape on the right of 派|
+𧘇||lower folds of 衣|
+𡗗||the five strokes above 日 in 春|
+⺁||two sloping strokes|
+⺧||top of 先|
+龴||falling bend and a dot|
+龰||foot shape below 足 and 走|
+叀||shape above the heart in 惠|
+丆||top of 页|
+龷||top of 黄|
+䒑||two dots on a bar|
+昜|yáng|shortened here from 昜|
+仌|bīng|a form of ice, two pairs of strokes|
+幺|yāo|tiny, also one in a number|
+儿|ér|child, also a pair of legs|
+介|jiè|between, introduce|
+呙|guō|sound clue in 锅|
+氐|dī|氏 with a dot below|
+亥|hài|the last of the twelve earthly branches|
+卓|zhuó|outstanding|
+丬|qiáng|left side of 将|
+仑|lún|short form of 侖|
+尗|shū|left side of 叔|
+艮|gèn|mountain trigram|
+夆|féng|sound clue in 峰|
+夋|qūn|right side of 酸|
+吴|wú|surname, old state of Wu|
+耑|duān|top of an object, start|
+罗|luó|gauze, net|
+罙|shēn|old shape for deep|

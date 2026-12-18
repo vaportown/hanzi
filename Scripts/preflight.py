@@ -10,6 +10,8 @@ import struct
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "Tools"))
+from forms import cues, groups
 
 
 def require(value, message):
@@ -65,15 +67,27 @@ def library():
     dictionary = read("Library/dictionary.json")
     ink = read("Library/ink.json")["strokes"]
     require(ink.keys() == dictionary["forms"].keys(), "Missing character outlines")
+    overrides = groups({c: len(strokes) for c, strokes in ink.items()})
+    notes = cues()
+    used = set()
     for text, shape in dictionary["forms"].items():
-        owners = Counter(s for part in shape["parts"] for s in part["strokes"])
+        parts = shape["parts"]
+        owners = Counter(s for part in parts for s in part["strokes"])
         require(owners == Counter(range(len(ink[text]))), f"Check stroke ownership of {text}")
-    for line in (ROOT / "Readings/parts.txt").read_text().splitlines():
-        if line and not line.startswith("#"):
-            char, symbol, role, hint = line.split("|")
-            parts = dictionary["forms"][char]["parts"]
-            require(any((p["symbol"], p["role"], p.get("hint")) == (symbol, role, hint) for p in parts),
-                    f"Run Tools/forms.py after changing the cue for {char} / {symbol}")
+        require(len(parts) > 1 or text in overrides, f"Declare whole forms in Readings/groups.txt for {text}")
+        if text in overrides:
+            actual = [dict(symbol=part["symbol"], strokes=part["strokes"]) for part in parts]
+            require(actual == overrides[text], f"Rebuild the groupings for {text}")
+        for part in parts:
+            key = (text, part["symbol"])
+            require(key in notes and notes[key] == (part["role"], part.get("hint")),
+                    f"Check the cue for {key} and run Tools/forms.py")
+            require((part["role"] == "whole") == (len(parts) == 1), f"Check the role of {key}")
+            label = dictionary["labels"][part["symbol"]]
+            require(label["meaning"] and (part["role"] != "sound" or label["reading"]),
+                    f"Missing component gloss or sound for {key}")
+            used.add(key)
+    require(used == set(notes), f"Unused cues for {set(notes) - used}")
     for line in (ROOT / "Readings/components.txt").read_text().splitlines():
         if line and not line.startswith("#"):
             symbol, reading, gloss, full = line.split("|")
