@@ -31,12 +31,6 @@ def mapped_symbols(row):
 
 def divide(row, count):
     ch = row["character"]
-    et = row.get("etymology", {})
-    # Overlays like 七 and 十 inside 车 or 冂 and 一 inside 口 are shape matches, not origins.
-    # Keep these elemental shapes intact. Individual strokes remain selectable in stroke mode.
-    whole = [dict(symbol=ch, strokes=list(range(count)), role="whole")]
-    if ch in "车口日月目青王火水木山土田小大中十上下米人女白父石鱼手心马门天母雨力井牛耳羊气子":
-        return whole
     if len(row["matches"]) != count:
         raise ValueError(f"Stroke count mismatch for {ch}")
     parts = []
@@ -46,31 +40,49 @@ def divide(row, count):
         if not strokes:
             continue
         remaining.difference_update(strokes)
-        role = "shape"
-        if et.get("type") == "pictophonetic":
-            if form == et.get("semantic"):
-                role = "meaning"
-            elif form == et.get("phonetic"):
-                role = "sound"
-        # Withhold disputed, ambiguous and heavily simplified sound assignments.
-        # Show these as visual components unless an editor supplies a specific note.
-        if role == "sound" and ch in "可铁到退李登原浆有宫保拿饮量医礼家参雪炭穿觉树烦酱经设旁意联确补认树":
-            role = "shape"
-        if ch == "可":
-            role = "shape"
-        # 子 is also a sound indicator in 字. 宀 is the enclosing house.
-        if ch == "字":
-            role = "sound" if form == "子" else "meaning"
-        parts.append(dict(symbol=form, strokes=strokes, role=role))
-    if remaining and parts:
-        parts.append(dict(symbol="", strokes=sorted(remaining), role="remainder"))
-    return parts if len(parts) > 1 else whole
+        parts.append(dict(symbol=form, strokes=strokes))
+    if remaining or len(parts) < 2:
+        raise ValueError(f"Assign the strokes of {ch} or mark it as a whole in Readings/groups.txt")
+    return parts
+
+
+def groups(counts):
+    """Read the editorial overrides in pen order, including strokes inside a frame."""
+    result = {}
+    for line_no, line in enumerate((ROOT / "Readings/groups.txt").read_text().splitlines(), 1):
+        if not line or line.startswith("#"):
+            continue
+        char, symbols, owners = line.split("|")
+        if (char in result or char not in counts or not 1 <= len(symbols) <= 5
+                or len(owners) != counts[char] or set(owners) != set("12345"[:len(symbols)])
+                or (len(symbols) == 1 and symbols != char) or (len(symbols) > 1 and char in symbols)):
+            raise ValueError(f"Check Readings/groups.txt line {line_no} for {char}")
+        result[char] = [
+            dict(symbol=symbol, strokes=[j for j, owner in enumerate(owners) if owner == str(i)])
+            for i, symbol in enumerate(symbols, 1)
+        ]
+    return result
+
+
+def cues():
+    """A role describes this part here. Its meaning on its own may differ."""
+    notes = {}
+    for line in (ROOT / "Readings/parts.txt").read_text().splitlines():
+        if not line or line.startswith("#"):
+            continue
+        key, symbol, role, note = line.split("|")
+        if ((key, symbol) in notes or not symbol or not 1 <= len(note.strip()) <= 240
+                or role not in {"meaning", "sound", "shape", "whole"}):
+            raise ValueError(f"Check component note for {key} {symbol}")
+        notes[key, symbol] = (role, note)
+    return notes
 
 
 def build(src):
     chars = list(dict.fromkeys("".join(t for _, ts, _ in chapters() for t in ts)))
     d = load(src / "dictionary.txt", "744bb05d5b0742e9ee35c37791f94d56a173349b3367569e7ca11e510364d203")
     g = load(src / "graphics.txt", "a28c478b5178e98f67f510b2d52fde08a69dc664654ef43498253b9b764d46ee", set(chars))
+    edited = groups({c: len(g[c]["strokes"]) for c in chars})
     labels = {}
     for line in (ROOT / "Readings/components.txt").read_text().splitlines():
         if line and not line.startswith("#"):
@@ -78,24 +90,18 @@ def build(src):
             if form in labels:
                 raise ValueError(f"Duplicate label for {form}")
             labels[form] = dict(meaning=gloss, reading=reading, full=full or None)
-    notes = {}
-    for line in (ROOT / "Readings/parts.txt").read_text().splitlines():
-        if not line or line.startswith("#"):
-            continue
-        key, symbol, role, note = line.split("|")
-        if (key, symbol) in notes or role not in {"meaning", "sound", "shape", "whole"}:
-            raise ValueError(f"Check component note for {key} {symbol}")
-        notes[key, symbol] = (role, note)
+    notes = cues()
     used = set()
     shapes = {}
     for char in chars:
         raw = d[char]
-        parts = divide(raw, len(g[char]["strokes"]))
+        parts = edited.get(char) or divide(raw, len(g[char]["strokes"]))
         for part in parts:
             key = (char, part["symbol"])
-            if key in notes:
-                part["role"], part["hint"] = notes[key]
-                used.add(key)
+            if key not in notes or (notes[key][0] == "whole") != (len(parts) == 1):
+                raise ValueError(f"Supply a cue and the appropriate role for {key} in Readings/parts.txt")
+            part["role"], part["hint"] = notes[key]
+            used.add(key)
         shapes[char] = dict(parts=parts, radical=raw["radical"])
         for symbol in {p["symbol"] for p in parts} | {raw["radical"]}:
             if not symbol or symbol in labels:

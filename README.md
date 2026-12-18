@@ -26,11 +26,13 @@ An iPhone reader for people who can hear more Mandarin than they can read. Start
 
 ## What you can read
 
-Edition 2 includes **841 simplified characters, 1,453 words, 346 practical phrases and 60 four-character expressions**. Each character appears in at least two distinct expressions. Try 井 in 水井 (a well), reverse it to get 井水 (well water), then look up 井底之蛙, the frog at the bottom of a well.
+Edition 3 includes **841 simplified characters, 1,453 words, 346 practical phrases and 60 four-character expressions**. Each character appears in at least two distinct expressions. Try 井 in 水井 (a well), reverse it to get 井水 (well water), then look up 井底之蛙, the frog at the bottom of a well.
 
-**On TestFlight build 1**, open Notebook → Settings → Check for updates. The first edition already works offline. The second adds 836 expressions across 28 new walks, reusing the same 841 characters. You can reopen it offline with your bookmarks and reviews intact.
+**On TestFlight build 1**, open Notebook → Settings → Check for updates. Build 1 already works offline. One update adds 836 more expressions across 28 new walks, plus the latest character notes. Your bookmarks and review dates stay in place.
 
-Each entry in the four collections of sayings has a usage example and translation. Some common four-character wishes sit alongside traditional chengyu. Short usage and memory cues are separate from linked form histories and source stories. A visible shape can help you remember a character even if its historical role is uncertain.
+Each of the 841 characters has a linked history note. Tap any part for a short clue about that particular shape. For example, the same three strokes appear beside water in 汤, soup, and earth in 场, a place. The note shows where the longer 昜 went. You can trace 763 characters in parts. The other 78 stay whole, with individual strokes available in both views.
+
+Every saying has an example and translation. The four collections include chengyu and everyday four-character expressions. Open 画蛇添足 to read why giving a snake legs can ruin a good thing. There are 57 source links for the sayings. Common wishes like 心想事成 have a usage note without an origin story.
 
 | Try these walks | Distinct characters encountered so far |
 | --- | ---: |
