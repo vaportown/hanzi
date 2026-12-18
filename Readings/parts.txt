@@ -18,7 +18,7 @@
 单|十|shape|Follow the vertical line up through the box. It turns the bottom of 单 into a cross.
 点|占|sound|占 gave a sound clue in 點. Its modern zhàn is quite far from diǎn.
 点|灬|shape|These dots remain from 黑 in the older 點. Picture a tiny spot of dark ink.
-服|月|shape|The left looks like 月. Read the same word two ways in 服务, to serve, and 衣服, clothes.
+服|月|shape|The left side looks like 月. Say fú in 服务, service, and a light fu in 衣服, clothes.
 服|卩|shape|Watch the turn between 月 and 又. Spot 服 at the start of 服务, service, and the end of 衣服, clothes.
 服|又|shape|Look for the final crossing on the right. You’ll see a similar hand shape on the right of 友.
 务|夂|shape|Look for the long stroke reaching over 力. Compare the top of each 务 in 服务 and 业务.
@@ -53,7 +53,7 @@
 结|纟|meaning|Imagine pulling two threads into a knot. 结账 ties up the meal when you settle the bill.
 结|吉|sound|The sound of 吉 jí leads into 结 jié. Both start with j and rise. Try 结账 and 结婚.
 账|贝|meaning|The shell points to money. Compare 账单, the bill, and 付款, making the payment.
-账|长|sound|长 has more than one reading. Starting from zhǎng, change to a falling tone for 账 zhàng.
+账|长|sound|长 can be cháng, long, or zhǎng, to grow. Take zhǎng and drop the tone for 账 zhàng, an account.
 现|王|shape|Look at the narrow stack of lines. It’s also on the left of 理 in 理发店.
 现|见|sound|In 现代 and 现在, the old sound clue survives as 见. Hear jiàn turn into xiàn.
 金|人|shape|Start with the two slopes at the top. Picture a stack of coins underneath.
@@ -296,7 +296,7 @@
 左|工|shape|Compare the 工 here with 口 in 右. A workbench shape on a sign can remind you to turn left.
 转|车|meaning|A wheel turns. Find 车 when you’re turning a corner, 转弯, or catching a connection, 中转.
 转|专|sound|Compare 专 zhuān and 转 zhuǎn in 左转. You can hear the same sound with a different tone.
-右|𠂇|shape|The slant reaches down to the left in both directions. The 口 below tells you this one is right.
+右|𠂇|shape|The two top strokes are the same in 左 and 右. The little box underneath tells you this one is right.
 右|口|shape|One little box tells 右 from 左. Look at the lower part of the two signs before turning.
 直|十|shape|Find a cross over the long eye shape. Imagine it marking the junction where you keep going straight.
 直|目|shape|Follow the eye shape straight down from the crossing. On the road 直行 tells you to keep straight.
@@ -534,8 +534,8 @@
 早|日|meaning|A sun at the top is a good start to the day. Follow it into 早饭, 早上 and 早安.
 早|十|shape|A little cross holds up the sun. Use the same shape for a morning greeting, 早, and for breakfast, 早餐.
 子|子|whole|Follow the curl into the vertical hook. Put a roof over the child and you can read the app’s second character, 字.
-馒|饣|meaning|The same food sign as 包子’s neighbor 饺子. Look at the larger side on the right to tell them apart.
-馒|曼|sound|曼 and 馒 both read màn. Compare the same sound on the right of 慢, slow.
+馒|饣|meaning|Look for the food sign in 馒 and 饺. Compare 馒头, a steamed bun, with 饺子, dumplings.
+馒|曼|sound|Change 曼 màn to a rising mán when you spot the food sign in 馒头.
 头|⺀|shape|Look for two marks beside the long horizontal. In 买, they’re still there under the bent top.
 头|大|shape|The simplified 头 looks like 大 with two extra marks. Use the dots as a reminder of a head.
 饺|饣|meaning|Three strokes tell you this is food. Compare the left side of 饺子 with the left side of 饭.
@@ -562,7 +562,7 @@
 脑|凶|shape|Look for a cross in an open box. The same shape can stand on its own, but here it helps you recognize 脑.
 白|白|whole|Look for the extra short stroke over 日. On the menu it can tell you a bowl of porridge is plain.
 粥|弓|shape|Find the same bow shape on both sides of the rice. A pair of pot handles is a picture you can use at breakfast.
-粥|米|meaning|Start at the center. Rice 米 is the grain in the porridge. The pair of bends around it mirror each other like brackets.
+粥|米|meaning|Start at the center. 米 is the rice in the porridge. The same 弓 repeats on either side.
 鸡|又|shape|A crossing beside 鸟. The older 雞 used a different sound clue here, so learn jī with the whole character.
 鸡|鸟|meaning|Cover the left half and see the bird. Compare 鸡, chicken, with 鸭, duck. Only the left half changes.
 茶|艹|meaning|Tea leaves grow on a plant. Look for this same top on 菜, 蔬 and 药.
@@ -608,7 +608,7 @@
 莉|利|sound|利 lì gives the sound in 莉. Its knife on the far right lets you find the end of 茉莉 quickly.
 拿|合|sound|合 was an old sound clue. Today try its meaning, bring together. Imagine the hand below closing around something.
 拿|手|meaning|A full hand sits under 合. Imagine an open palm when you hear 请拿好, please hold on to it.
-美|羊|shape|Follow the two horns above 大. That’s an old way to divide the shape. Check the earlier drawings in the history below.
+美|羊|shape|Follow the horns above 大. An old explanation uses 羊, sheep. Other accounts describe a person in a headdress.
 美|大|shape|See 大 below the sheep-like top. Think of a big smile after the first bite of something 美味, delicious.
 式|弋|shape|Trace the long diagonal hook on the right and look for the small dot above it. Now try 美式, American style.
 式|工|shape|工 is tucked inside a long curving stroke. Find it again at the end of 中式, Chinese-style, and 西式, Western-style.
@@ -938,7 +938,7 @@
 裹|衣|meaning|The top and bottom of 衣 stay together even with a fruit between them. Tap the wrapping, then the filling.
 裹|果|sound|Start with 果 guǒ and wrap it up. In 包裹, the parcel keeps exactly the same tone.
 寄|宀|shape|A roof over 奇. Picture something sent to another home to remember 寄, to mail.
-寄|奇|sound|Compare 奇 jī in 奇数, odd numbers, with 寄 jì. Add a roof and let the tone fall when you send a package.
+寄|奇|sound|奇 usually reads qí. In 奇数, odd numbers, it sounds like jī. Let the tone fall for 寄 jì, to send.
 件|亻|shape|Find a person next to 牛. Use 件 to count things in 一件衣服, one item of clothing, or 两件行李, two pieces of luggage.
 件|牛|shape|A whole ox next to a person. When a message says 取件, it’s an item you need to pick up.
 邮|由|shape|Match 由 yóu to 邮 yóu. The older 郵 had a different left side, so this is a modern sound reminder.
@@ -1003,7 +1003,7 @@
 见|冂|shape|Imagine the frame as a window to look through. Two long strokes reach out below it in 见面, to meet.
 见|儿|shape|Imagine a pair of feet under the outline of an eye. In 看见 and 再见 the thing you do is see.
 慢|忄|meaning|The heart sign is on its side. In 慢慢吃, you’re being invited to relax and take your time.
-慢|曼|sound|Keep the same sound, màn, in 曼, 慢 and 馒. Heart or food on the left tells you which word you’re reading.
+慢|曼|sound|Hear the same falling tone in 曼 and 慢, màn. With the food sign in 馒, switch to a rising tone, mán.
 气|气|whole|Look for three lines like air streaming in one direction. Water drops on the left turn 气 into 汽.
 晴|日|meaning|A sun next to 青 marks clear weather. Compare 晴天 with 清水.
 晴|青|sound|Raise qīng to qíng. You’ll hear the same qíng in 心情, mood.
@@ -1021,7 +1021,7 @@
 低|亻|meaning|The person on the left helps you picture someone ducking down. Try 低头, lower your head.
 低|氐|sound|Keep the high level sound dī. Look at the extra small dot at the base of 氐. It distinguishes this side from 氏.
 摄|扌|shape|The hand is a clue to an earlier lifting action. In 摄氏度, the first word names a temperature scale.
-摄|聂|sound|Look for 耳 above two 又 shapes. 聂 niè keeps the ending and tone of 摄 shè.
+摄|聂|sound|Find 耳 above two 又 shapes in the old sound clue. Both 聂 niè and 摄 shè have a falling tone.
 氏|氏|whole|Follow the last curved stroke rightward. Add a small dot underneath it and compare the right side of 低.
 度|广|shape|A dot and a sloping cover reach over the inside. Try reading the same wide top on 度 and 床.
 度|廿|shape|Spot the small open shape between 广 and 又. Compare the top of 革, then read 度 in 温度, temperature.
@@ -1104,7 +1104,7 @@
 修|攸|sound|The old sound clue contains two uprights with four busy strokes beside them. Look below for three long slants.
 修|彡|meaning|Three fine strokes on the right hint at decoration. In 修理, think of doing careful work on something.
 印|𠂎|shape|Picture the fingers of a hand on the top left. Imagine pressing a stamp down in 印章, a seal.
-印|一|shape|The little line nearly touches the last two strokes. Compare 印 with 卯 and look for the extra bar in 打印.
+印|一|shape|The third stroke of 印 is a short bar. In 卯 the third stroke slopes down to the left. Look for the bar in 打印.
 印|卩|shape|The shape on the right can recall a kneeling figure. Picture a hand pressing down when you see 打印.
 复|𠂉|shape|The two strokes above the box form a short cap here. Compare the top of 每.
 复|日|shape|In the middle find the box with one horizontal line. In 复印, imagine making another copy.
@@ -1260,7 +1260,7 @@
 怪|忄|meaning|The narrow heart on the left marks a reaction. Think of the feeling behind 好奇怪, how strange.
 怪|圣|sound|圣 once gave a sound clue. For a visual trick, find 又 above 土 and picture a strange hand reaching out of the ground.
 张|弓|meaning|Trace the bends of the bow. Picture stretching a sheet of paper wide for 一张纸.
-张|长|sound|Try the zhǎng reading of 长 from 长大. Hold that syllable high and level for 张 zhāng.
+张|长|sound|长 can mean long, cháng, or grow, zhǎng. Hold zhǎng high and level for 张 zhāng.
 望|亡|sound|Say 亡 wáng with a falling tone for 望 wàng. Find the small 亡 over 王 in 希望, hope.
 望|月|shape|Spot 月 above the long base. Imagine looking far into the distance at the rising moon.
 望|王|shape|The long line underneath reaches across both upper shapes. Picture someone standing high up to look into the distance.
@@ -1609,7 +1609,7 @@
 州|丿|shape|The first small stroke goes to the left. The other two small ones go right. Follow them between the river lines.
 州|丶|shape|Check the two dots between the long strokes. The additional short slant on the far left finishes the contrast with 川.
 深|氵|meaning|The three water drops suggest depth. See if you can read 水深 on a sign by a pool.
-深|罙|sound|The right side was the sound clue. Imagine a tree at the bottom of a deep pool for 深水.
+深|罙|sound|Listen for shēn in both 罙 and 深. Picture a tree at the bottom of a deep pool for 深水.
 圳|土|shape|Picture the banks of a water channel. The three strokes of 土 on the left can help you find 深圳北 on a board.
 圳|川|shape|The three river strokes make this part of 深圳 easy to spot. Say zhèn for the whole second character.
 都|者|sound|者 once helped with sound. The dot-free box is on the left for both dū in 首都 and dōu in 都是.

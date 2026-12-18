@@ -26,7 +26,7 @@
 冂|jiōng|outer frame|
 冖|mì|cover|
 匚|fāng|open box|
-匸|xǐ|concealing frame|
+匸|xì|concealing frame|
 亠|tóu|lid shape|
 丷|bā|two dots|
 龶||top of 青|
@@ -190,7 +190,7 @@
 乃|nǎi|then|
 冉|rǎn|gradual|
 虎|hǔ|tiger|
-圤|pǔ|earth with a vertical mark|
+圤|pú|a clod of earth|
 干|gān|dry, stem|
 兴|xīng|to thrive, rise|
 公|gōng|public, common|
@@ -232,3 +232,5 @@
 夋|qūn|right side of 酸|
 吴|wú|surname, old state of Wu|
 耑|duān|top of an object, start|
+罗|luó|gauze, net|
+罙|shēn|old shape for deep|
