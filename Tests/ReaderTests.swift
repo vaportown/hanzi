@@ -318,7 +318,8 @@ private func remoteFiles(edition: Int, corrupt: Bool = false) throws -> [String:
         ("吹头发", 2, "fa", "hair"), ("理发师", 1, "fà", "hair"),
         ("看着", 1, "zhe", "continuing action"), ("着急", 0, "zháo", "become, feel"),
         ("时刻表", 2, "biǎo", "table, chart"), ("我听得懂", 2, "de", "can, able to"),
-        ("目的地", 1, "dì", "target"), ("记牢", 1, "láo", "firmly")
+        ("目的地", 1, "dì", "target"), ("记牢", 1, "láo", "firmly"),
+        ("对牛弹琴", 3, "qín", "zither"), ("弹琴", 1, "qín", "piano or stringed instrument")
     ] {
         let entry = try #require(lib.items[text])
         #expect(entry.syllables[index] == sound, "\(text) pronunciation")

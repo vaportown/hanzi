@@ -741,6 +741,7 @@
 台上|台|stage
 故事会|会|gathering
 弹琴|琴|piano or stringed instrument
+对牛弹琴|琴|zither
 琴声|琴|piano or stringed instrument
 耳机|机|device
 声调|调|tone

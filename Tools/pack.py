@@ -10,6 +10,7 @@ from draft import ROOT
 READINGS = ROOT / "Readings"
 OUTPUT = ROOT / "Library"
 PARTS = ["reader", "dictionary", "ink", "atlas"]
+SWAP = re.compile(r"\b(?:Swap|Replace|Change) ([\u3400-\u9fff]+) (?:for|with|to) [\u3400-\u9fff]+ in ([\u3400-\u9fff]+)")
 
 
 def rows(name, fields, sep="|"):
@@ -67,6 +68,8 @@ def compile_reader():
                 sys.exit(f"Check entry length or kind for {text}")
             if any(sound == "r" and ch != "儿" for ch, sound in zip(text, reading.split())):
                 sys.exit(f"Check contracted reading for {text}")
+            if any(original not in phrase for original, phrase in SWAP.findall(note)):
+                sys.exit(f"The substitution in the clue for {text} needs its original phrase.")
             term = dict(text=text, kind=roles.get(text, "character"), reading=reading, meaning=meaning, note=note)
             if text in examples:
                 term["example"] = examples[text]
