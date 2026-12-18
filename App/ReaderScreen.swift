@@ -1,0 +1,351 @@
+import SwiftUI
+import HanziKit
+
+struct ReaderScreen: View {
+    let text: String
+    let context: String?
+    var home = false
+    var practice = false
+    @Environment(ReaderModel.self) private var model
+    @State private var selected: Int?
+    @State private var step: Int?
+    @State private var revealed = false
+    @State private var grade: Recall?
+    @State private var brush: Brush?
+
+    var body: some View {
+        let library = model.library
+        let location = context.flatMap { library.placeFor[$0] } ?? library.placeFor[text]
+        let place = location.map { library.places[$0] }
+        let item = library.items[text]
+        Page(gap: 14) {
+            TopBar(home ? "Hanzi" : item?.kind.title ?? "Explore", root: home) {
+                SearchTool()
+                SaveTool(text: text)
+            }
+        } content: {
+            if let item {
+                locationLine(item: item, place: place)
+                study(item)
+                if revealed {
+                    meaning(item)
+                    if let brush { PartsPanel(text: text, brush: brush, selected: $selected, step: $step) }
+                    if let example = item.example { InConversation(item: item, example: example) }
+                    Origin(item: item)
+                    RecallPanel(text: text, grade: $grade)
+                    if item.kind == .character {
+                        usesAndFamilies(item, place: place)
+                    } else {
+                        wordConnections(item)
+                    }
+                } else {
+                    if let place {
+                        SceneSlip(place: place, text: text, context: context)
+                    } else if item.kind == .idiom {
+                        LabelLine("Try reading the four beats aloud")
+                        Text("Open the expression for a picture to remember and a moment to use it.")
+                            .foregroundStyle(Color.secondaryInk)
+                    }
+                    Ambient(excluding: text)
+                }
+                next(text, place: place)
+            } else {
+                ContentUnavailableView("Outside this edition", systemImage: "book.closed",
+                                       description: Text("Use search to find another place to start."))
+            }
+        }
+        .onAppear {
+            if brush == nil { brush = library.brush(for: text) }
+            if text.count > 1 && !practice { reveal() }
+        }
+    }
+
+    private func reveal() {
+        guard !revealed else { return }
+        if selected == nil, let brush { selected = brush.parts.indices.first }
+        revealed = true
+        model.record(Mark(text, "reveal"))
+    }
+
+    @ViewBuilder private func locationLine(item: Reading, place: Place?) -> some View {
+        HStack {
+            if let place {
+                Button { model.route.append(.place(place.id)) } label: {
+                    HStack(spacing: 7) {
+                        Image(systemName: place.symbol).font(.footnote)
+                        LabelLine(place.title, tint: .jade)
+                        Image(systemName: "chevron.down").font(.caption2.weight(.bold))
+                    }.foregroundStyle(Color.jade).frame(minHeight: 40)
+                }.buttonStyle(.plain).accessibilityIdentifier("open.place")
+            } else {
+                LabelLine(item.kind == .idiom ? "成语   ·   Chéngyǔ" : "Follow the strokes", tint: .jade)
+            }
+            Spacer(minLength: 6)
+            if let context, context.contains(text), context != text {
+                Button { model.open(context) } label: {
+                    Highlight(context, match: text).font(.chinese(19)).lineLimit(1).minimumScaleFactor(0.72)
+                        .frame(minHeight: 40)
+                }.buttonStyle(.plain)
+            } else if let place {
+                Text(place.name).font(.chinese(18)).foregroundStyle(Color.secondaryInk)
+            }
+        }
+    }
+
+    @ViewBuilder private func study(_ entry: Reading) -> some View {
+        VStack(spacing: 11) {
+            if entry.kind == .character {
+                if let brush {
+                    InkStudy(text: text, brush: brush, selected: $selected, step: $step, reveal: reveal)
+                        .frame(maxWidth: 240)
+                } else {
+                    Button(action: reveal) { Text(text).font(.chinese(150)) }.frame(height: 248)
+                }
+            } else {
+                WordStudy(item: entry, revealed: revealed, reveal: reveal)
+            }
+            if !revealed {
+                HStack(spacing: 13) {
+                    Button(action: reveal) {
+                        Label(entry.kind == .character ? "Tap a stroke to explore" : "Tap to read", systemImage: "hand.tap")
+                            .foregroundStyle(Color.secondaryInk).frame(minHeight: 44)
+                    }.accessibilityIdentifier("reveal")
+                    Rectangle().fill(Color.rule).frame(width: 1, height: 16)
+                    Button { model.say(context ?? text) } label: {
+                        Label("Listen", systemImage: "ear").foregroundStyle(Color.jade)
+                            .frame(minHeight: 44)
+                    }.accessibilityIdentifier("listen")
+                }.font(.subheadline.weight(.medium))
+            }
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    @ViewBuilder private func meaning(_ item: Reading) -> some View {
+        let use = context.flatMap { model.library.items[$0] }
+        let index = use?.letters.firstIndex(of: text)
+        let reading = index.flatMap { use?.syllables[$0] } ?? item.reading
+        let sense = index.flatMap { i in use.map { model.library.meaning(of: $0, at: i) } } ?? item.meaning
+        let differs = reading != item.reading || sense != item.meaning
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .center) {
+                VStack(alignment: .leading, spacing: 2) {
+                    if item.kind == .character {
+                        Text(reading).font(.title3.weight(.medium)).foregroundStyle(Color.jade)
+                    }
+                    Text(sense).font(.book(sense.count > 27 ? 24 : 30)).fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("meaning")
+                }
+                Spacer(minLength: 8)
+                Tool("speaker.wave.2", differs ? "Hear the whole word" : "Hear Mandarin", "hear") {
+                    model.say(differs ? context ?? text : text)
+                }
+                    .foregroundStyle(Color.jade)
+                    .background(Color.jade.opacity(0.1), in: Circle())
+            }
+            if reading != item.reading, let context, item.kind == .character {
+                Text("In \(context) you hear \(reading). Another reading is \(item.reading), “\(item.meaning).”")
+                    .font(.subheadline.weight(.medium)).foregroundStyle(Color.secondaryInk)
+            }
+            Text(item.note).font(.body).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityLabel("Reading tip. " + item.note)
+        }.padding(.bottom, 2)
+    }
+
+    @ViewBuilder private func usesAndFamilies(_ item: Reading, place: Place?) -> some View {
+        let related = model.library.uses[text] ?? []
+        let sayings = related.filter { model.library.items[$0]?.kind == .idiom }
+        let common = related.filter { model.library.items[$0]?.kind != .idiom }
+        if let place { SceneSlip(place: place, text: text, context: context) }
+        if !common.isEmpty {
+            LabelLine("Read it in context")
+            WordList(terms: common)
+        }
+        if !sayings.isEmpty {
+            LabelLine("In four beats")
+            WordList(terms: sayings)
+        }
+        if let family = model.library.families[text], !family.isEmpty {
+            LabelLine("Built with " + text)
+            GlyphStrip(keys: family)
+        }
+    }
+
+    @ViewBuilder private func wordConnections(_ item: Reading) -> some View {
+        let inner = model.library.inside(item.text)
+        if !inner.isEmpty {
+            LabelLine("Words inside " + item.text)
+            WordList(terms: inner)
+        }
+        LabelLine("Character by character")
+        VStack(spacing: 0) {
+            ForEach(item.letters.indices, id: \.self) { i in
+                let ch = item.letters[i]
+                Button { model.open(ch, within: item.text) } label: {
+                    HStack(spacing: 15) {
+                        Text(ch).font(.chinese(31))
+                        Text(item.syllables[i]).foregroundStyle(Color.jade).font(.callout)
+                        Spacer()
+                        Text(model.library.meaning(of: item, at: i)).font(.subheadline).multilineTextAlignment(.trailing)
+                        Image(systemName: "chevron.right").font(.caption2)
+                    }.padding(.vertical, 9).contentShape(Rectangle())
+                }.buttonStyle(.plain).accessibilityIdentifier("open.letter.\(i)")
+                Rule()
+            }
+        }
+        Button { model.showAtlas(text) } label: {
+            Label("Find nearby meanings", systemImage: "square.grid.3x3")
+        }.buttonStyle(ReadingAction())
+        let relatives = model.library.near(text).filter { $0 != text }
+        WordList(terms: Array(relatives.prefix(4)))
+    }
+
+    @ViewBuilder private func next(_ key: String, place: Place?) -> some View {
+        if let place {
+            let targets = place.terms.flatMap { $0.map(String.init) }
+            let others = targets.filter { $0 != key }
+            if let next = others.first(where: { !model.notebook.seen.contains($0) }) ?? others.first {
+                Button {
+                    if home { model.homeText = next; model.homeContext = place.terms.first { $0.contains(next) } }
+                    else { model.open(next, within: place.terms.first { $0.contains(next) }) }
+                } label: {
+                    HStack {
+                        Text("Another character").font(.subheadline.weight(.medium))
+                        Spacer()
+                        Text(next).font(.chinese(24))
+                        Image(systemName: "arrow.right")
+                    }.foregroundStyle(Color.jade).frame(minHeight: 48)
+                }.accessibilityIdentifier("another")
+            }
+        }
+    }
+}
+
+struct Highlight: View {
+    let phrase, match: String
+    init(_ phrase: String, match: String) { self.phrase = phrase; self.match = match }
+    var body: some View {
+        var string = AttributedString(phrase)
+        if let range = string.range(of: match) {
+            string[range].foregroundColor = Color.vermilion
+        }
+        return Text(string)
+    }
+}
+
+struct InConversation: View {
+    @Environment(ReaderModel.self) private var model
+    let item: Reading
+    let example: Example
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                LabelLine("In conversation", tint: .jade)
+                Spacer()
+                Tool("speaker.wave.2", "Hear example", "example.audio") { model.say(example.sentence) }
+                    .foregroundStyle(Color.jade)
+            }
+            Highlight(example.sentence, match: item.text).font(.chinese(22)).lineSpacing(5)
+                .fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+            Text(example.translation).font(.subheadline).lineSpacing(3).foregroundStyle(Color.secondaryInk)
+        }
+    }
+}
+
+struct Origin: View {
+    let item: Reading
+    var body: some View {
+        if let note = item.history, let source = item.source {
+            VStack(alignment: .leading, spacing: 9) {
+                LabelLine(item.kind == .idiom ? "The story" : "Form history", tint: .jade)
+                Text(note).font(.body).lineSpacing(3)
+                if let link = Self.url(source) {
+                    Link(destination: link) {
+                        Label(source.hasPrefix("moe") ? "Dictionary of Chinese Idioms" : "CUHK · \(source)",
+                              systemImage: "arrow.up.forward.square")
+                            .font(.footnote.weight(.medium)).foregroundStyle(Color.jade)
+                    }
+                }
+            }.frame(maxWidth: .infinity, alignment: .leading).padding(16)
+                .background(Color.jade.opacity(0.065), in: RoundedRectangle(cornerRadius: 13))
+        }
+    }
+
+    static func url(_ key: String) -> URL? {
+        if key.hasPrefix("moe"), let n = Int(key.dropFirst(3)) {
+            return URL(string: "https://dict.idioms.moe.edu.tw/idiomView.jsp?ID=\(n)&la=0&webMd=2")
+        }
+        guard key.count == 1 else { return nil }
+        var components = URLComponents(string: "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php")
+        components?.queryItems = [URLQueryItem(name: "word", value: key)]
+        return components?.url
+    }
+}
+
+struct RecallPanel: View {
+    @Environment(ReaderModel.self) private var model
+    let text: String
+    @Binding var grade: Recall?
+    @State private var expanded = false
+    private func schedule(_ choice: Recall) {
+        guard grade == nil else { return }
+        model.record(Mark(text, "rate", value: choice.rawValue))
+        grade = choice
+    }
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if grade != nil, let date = model.notebook.nextReview(of: text) {
+                Label {
+                    Text("Returns \(date, style: .relative) from now").font(.subheadline)
+                } icon: { Image(systemName: "checkmark.circle") }
+                .foregroundStyle(Color.jade).accessibilityIdentifier("review.saved")
+            } else {
+                let due = model.notebook.nextReview(of: text).map { $0 <= .now } ?? false
+                Button { expanded.toggle() } label: {
+                    HStack {
+                        Image(systemName: "arrow.triangle.2.circlepath")
+                        Text(due ? "Did you remember?" : "Practice this later").font(.subheadline.weight(.medium))
+                        Spacer()
+                        Image(systemName: expanded ? "chevron.up" : "chevron.down").font(.caption2)
+                    }.foregroundStyle(Color.jade).frame(minHeight: 44).contentShape(Rectangle())
+                }.buttonStyle(.plain).accessibilityIdentifier("practice")
+                    .walk("practice") { expanded.toggle() }
+                if expanded || due {
+                    let now = Date()
+                    let preview = model.notebook.preview(text, now: now)
+                    Text("How easily did you read this before the reveal?").font(.footnote).foregroundStyle(Color.secondaryInk)
+                    HStack(spacing: 6) {
+                        ForEach(Recall.allCases, id: \.self) { choice in
+                            Button { schedule(choice) } label: {
+                                VStack(spacing: 4) {
+                                    Text(choice.title).font(.subheadline.weight(.semibold))
+                                    if let date = preview[choice] {
+                                        Text(date, style: .relative).font(.caption2).lineLimit(1).minimumScaleFactor(0.75)
+                                    }
+                                }.frame(maxWidth: .infinity, minHeight: 54)
+                                    .foregroundStyle(choice == .again ? Color.vermilion : Color.jade)
+                                    .background(Color.wash, in: RoundedRectangle(cornerRadius: 10))
+                            }.buttonStyle(.plain).accessibilityIdentifier("rate." + choice.title)
+                                .walk("good") { if choice == .good { schedule(choice) } }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+struct Ambient: View {
+    @Environment(ReaderModel.self) private var model
+    let excluding: String
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 60)) { timeline in
+            if let key = model.notebook.due(at: timeline.date, in: model.library).first(where: { $0 != excluding }) {
+                VStack(alignment: .leading, spacing: 1) {
+                    LabelLine("You’ve met this one")
+                    RowLink(text: key, hideAnswer: true, practice: true)
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,163 @@
+import Foundation
+import FSRS
+
+public enum Recall: Int, CaseIterable, Sendable {
+    case again = 1, hard, good, easy
+
+    public var title: String {
+        switch self {
+        case .again: "Again"
+        case .hard: "Hard"
+        case .good: "Good"
+        case .easy: "Easy"
+        }
+    }
+
+    var rating: Rating {
+        switch self {
+        case .again: .again
+        case .hard: .hard
+        case .good: .good
+        case .easy: .easy
+        }
+    }
+}
+
+public enum NotebookError: Error, Equatable {
+    case invalidBackup, outOfSequence, unreadable
+}
+
+/// Portable source of truth. Text is the stable id across library editions.
+/// A new action does not require migrating existing rows or saving library text.
+public struct Mark: Codable, Identifiable, Hashable, Sendable {
+    public let id: UUID
+    public let date: Date
+    public let text: String
+    public let action: String
+    public let value: Int?
+
+    public init(_ text: String, _ action: String, value: Int? = nil, at date: Date = Date(), id: UUID = UUID()) {
+        self.id = id
+        self.date = date
+        self.text = text
+        self.action = action
+        self.value = value
+    }
+}
+
+public struct Notebook: Sendable {
+    private static let fsrs = FSRS(parameters: .init(requestRetention: 0.90, w: FSRSDefaults.defaultWv6,
+                                                    enableFuzz: false, enableShortTerm: true,
+                                                    learningSteps: ["1m", "10m"], relearningSteps: ["10m"]))
+    public private(set) var marks = [Mark]()
+    public private(set) var saved = Set<String>()
+    public private(set) var seen = Set<String>()
+    public private(set) var opened = [String: Date]()
+    public private(set) var firstRead = [String: Date]()
+    private var cards = [String: Card]()
+    private var ids = Set<UUID>()
+    public var reviewed: Int { cards.count }
+
+    public init() {}
+
+    public func nextReview(of text: String) -> Date? { cards[text]?.due }
+
+    public func due(at now: Date, in library: Library) -> [String] {
+        cards.filter { $0.value.due <= now && library.items[$0.key] != nil }
+            .sorted { ($0.value.due, $0.key) < ($1.value.due, $1.key) }.map(\.key)
+    }
+
+    public func preview(_ text: String, now: Date) -> [Recall: Date] {
+        let card = cards[text] ?? Card(due: now)
+        guard let results = try? Self.fsrs.repeat(card: card, now: now) else { return [:] }
+        return Recall.allCases.reduce(into: [:]) { $0[$1] = results[$1.rating]?.card.due }
+    }
+
+    public func today(at now: Date, calendar: Calendar = .current) -> Int {
+        firstRead.filter { $0.key.count == 1 && calendar.isDate($0.value, inSameDayAs: now) }.count
+    }
+
+    public func recent(limit: Int, in library: Library) -> [String] {
+        Array(opened.filter { library.items[$0.key] != nil }.sorted { $0.value > $1.value }.prefix(limit).map(\.key))
+    }
+
+    public mutating func apply(_ mark: Mark) throws {
+        guard !ids.contains(mark.id) else { return }
+        guard (1...16).contains(mark.text.count),
+              mark.text.unicodeScalars.allSatisfy({ (0x3400...0x9fff).contains($0.value) }),
+              !mark.action.isEmpty, mark.action.utf8.count <= 32,
+              (0...32_503_680_000).contains(mark.date.timeIntervalSince1970)
+        else { throw NotebookError.invalidBackup }
+        switch mark.action {
+        case "reveal":
+            opened[mark.text] = mark.date
+            if seen.insert(mark.text).inserted { firstRead[mark.text] = mark.date }
+        case "save": saved.insert(mark.text)
+        case "remove": saved.remove(mark.text)
+        case "rate":
+            guard let value = mark.value, let grade = Recall(rawValue: value) else { throw NotebookError.invalidBackup }
+            let card = cards[mark.text] ?? Card(due: mark.date)
+            if let last = card.lastReview, last > mark.date { throw NotebookError.outOfSequence }
+            let result = try Self.fsrs.next(card: card, now: mark.date, grade: grade.rating)
+            cards[mark.text] = result.card
+        default: break // Preserve future event types when exporting.
+        }
+        marks.append(mark)
+        ids.insert(mark.id)
+    }
+
+    private struct Backup: Codable {
+        let version: Int
+        let marks: [Mark]
+    }
+
+    public func backup() throws -> Data {
+        try JSONEncoder().encode(Backup(version: 1, marks: marks))
+    }
+
+    public func merging(_ data: Data) throws -> Notebook {
+        guard data.count < 24 * 1024 * 1024 else { throw NotebookError.invalidBackup }
+        let other = try JSONDecoder().decode(Backup.self, from: data)
+        guard other.version == 1 else { throw NotebookError.invalidBackup }
+        var merged = Notebook()
+        let candidates = marks + other.marks.filter { !ids.contains($0.id) }
+        for mark in candidates.sorted(by: { $0.date < $1.date }) { try merged.apply(mark) }
+        return merged
+    }
+
+    public init(directory: URL) throws {
+        self.init()
+        let file = directory.appendingPathComponent("marks.ndjson")
+        guard FileManager.default.fileExists(atPath: file.path) else { return }
+        let data = try Data(contentsOf: file)
+        let decoder = JSONDecoder()
+        for line in data.split(separator: 10) { try apply(decoder.decode(Mark.self, from: line)) }
+    }
+
+    public func write(to directory: URL) throws {
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let encoder = JSONEncoder()
+        var data = Data()
+        for mark in marks {
+            data.append(try encoder.encode(mark))
+            data.append(10)
+        }
+        try data.write(to: directory.appendingPathComponent("marks.ndjson"), options: .atomic)
+    }
+
+    /// One small append per deliberate action. A failed write leaves the in-memory notebook usable.
+    public static func append(_ mark: Mark, to directory: URL) throws {
+        let file = directory.appendingPathComponent("marks.ndjson")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        var data = try JSONEncoder().encode(mark)
+        data.append(10)
+        guard FileManager.default.fileExists(atPath: file.path) else {
+            try data.write(to: file, options: .atomic)
+            return
+        }
+        let handle = try FileHandle(forWritingTo: file)
+        defer { try? handle.close() }
+        try handle.seekToEnd()
+        try handle.write(contentsOf: data)
+    }
+}

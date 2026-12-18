@@ -1,0 +1,7 @@
+# Preserve the exact whitespace in these two upstream license texts.
+Library/Notices/ARPHICPL.TXT whitespace=-trailing-space
+Library/Notices/LGPL.txt whitespace=-trailing-space
+# Source tables and preparation scripts are the reviewable inputs.
+Library/*.json linguist-generated=true
+Hanzi.xcodeproj/project.pbxproj linguist-generated=true
+Design/*.svg linguist-generated=true

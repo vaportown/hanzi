@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "journeys": {
+    "follow-the-rice": {
+      "title": "Recognize a dish, follow its sounds and recover from an unfamiliar sign",
+      "start": "Use a Mac with Xcode, XcodeGen and an available iOS 17+ iPhone Simulator runtime. This walk creates an isolated headless simulator. It never opens Simulator.app. The synthetic notebook never signs in or contacts a server.",
+      "steps": [
+        {
+          "action": "Open the bundled reader for the first time.",
+          "expect": "A large handwritten 饭 appears over today's menu. It is picked out in 蛋炒饭 and 米饭. Pinyin and meaning are hidden.",
+          "image": "01-menu.png"
+        },
+        {
+          "action": "Tap the left-hand strokes of 饭.",
+          "expect": "The food component 饣 turns red, fàn and the reading tip appear. Exposure has no FSRS grade.",
+          "image": "02-food.png"
+        },
+        {
+          "action": "Tap the middle of the right-hand strokes.",
+          "expect": "The highlight moves to 反 and the sound clue identifies fǎn. The food side returns to ink.",
+          "image": "03-sound.png"
+        },
+        {
+          "action": "Save the character, expand practice, choose Good and open 蛋炒饭.",
+          "expect": "The notebook reloads with the saved character and a scheduled review. The dish opens with one pinyin syllable per character.",
+          "image": "04-dish.png"
+        },
+        {
+          "action": "Explore nearby meanings around 米饭.",
+          "expect": "Rice is centered among fourteen neighboring entries. The selection has pinyin, English and audio.",
+          "image": "05-atlas.png"
+        },
+        {
+          "action": "Return to Places.",
+          "expect": "Explore city walks in practical order and see the first character reflected in progress.",
+          "image": "06-places.png"
+        },
+        {
+          "action": "Open Read a sign with text containing only Latin letters and a price.",
+          "expect": "Hanzi offers a recovery path and leaves the original text editable.",
+          "image": "07-unfamiliar.png"
+        },
+        {
+          "action": "Replace that text with a short Chinese menu with prices.",
+          "expect": "牛肉面 and 蛋炒饭 appear as separate tappable words with the prices on the same rows. Open the first dish.",
+          "image": "08-recovered.png"
+        },
+        {
+          "action": "Read 画蛇添足.",
+          "expect": "The four syllables sit above the meaning, usage tip, linked story and character connections.",
+          "image": "09-story.png"
+        },
+        {
+          "action": "Open the notebook.",
+          "expect": "Today counts characters separately from words. The bookmark and recent readings remain available.",
+          "image": "10-notebook.png"
+        },
+        {
+          "action": "Look at the characters containing 青.",
+          "expect": "Shared strokes are red in 请, 清, 晴, 情 and 睛, with different meaning components in ink.",
+          "image": "11-family.png"
+        },
+        {
+          "action": "Choose Listen first in the noodle shop after opening 牛肉面.",
+          "expect": "The last three characters are visible in 来一碗牛肉面. The first three are blank. Merely listening leaves the notebook unchanged. Spoken audio stays muted in rehearsal.",
+          "image": "12-voice.png"
+        },
+        {
+          "action": "Show the whole line.",
+          "expect": "New characters appear in red beside 牛肉面. The pinyin, meaning and a direct link into the phrase appear without a grade.",
+          "image": "13-line.png"
+        }
+      ],
+      "run": [
+        "python3",
+        "Scripts/walk.py"
+      ],
+      "sources": [
+        "App/HanziApp.swift",
+        "App/ReaderScreen.swift",
+        "App/Ink.swift",
+        "App/Street.swift",
+        "App/Walk.swift",
+        "App/Browse.swift",
+        "App/Atlas.swift",
+        "App/SignScreen.swift",
+        "App/NotebookScreen.swift",
+        "Core/Brush.swift",
+        "Core/Segmentation.swift",
+        "Core/Notebook.swift",
+        "Tests/ReaderTests.swift",
+        "UITests/HanziUITests.swift",
+        "Scripts/walk.py",
+        "App/Listen.swift"
+      ]
+    }
+  }
+}
