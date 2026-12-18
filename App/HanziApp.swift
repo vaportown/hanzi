@@ -11,7 +11,7 @@ struct HanziApp: App {
 }
 
 enum Destination: Hashable {
-    case read(String, String?, Bool)
+    case read(String, String?, Bool, at: Int? = nil)
     case place(String)
     case family(String)
     case sayings(String)
@@ -133,35 +133,46 @@ private struct Opening: View {
         } catch {
             self.notebook = Notebook()
             self.progressIntact = false
-            self.issue = "This notebook could not be opened. You can still read. The original file will stay untouched."
+            self.issue = "This notebook could not be opened. You can still read. Restore a backup from Notebook settings to resume saving."
         }
+        if notebook.recoveredTail { issue = "Recovered your notebook after an interrupted save. The last change may be missing." }
         if let last = notebook.recent(limit: 1, in: library).first {
             homeText = last
             homeContext = library.uses[last]?.first
         }
     }
 
-    func record(_ mark: Mark) {
+    @discardableResult func record(_ mark: Mark) -> Bool {
+        guard progressIntact else {
+            if mark.action != "reveal" { issue = "Restore a backup from Notebook settings to resume saving." }
+            return false
+        }
+        var next = notebook
+        do { try next.apply(mark) }
+        catch {
+            issue = "Couldn’t record this change. Check the date and time on this iPhone."
+            return false
+        }
         do {
-            try notebook.apply(mark)
-            guard progressIntact else { return }
-            if dirty {
-                try notebook.write(to: directory)
-                dirty = false
-            } else {
-                try Notebook.append(mark, to: directory)
-            }
+            if dirty { try next.write(to: directory) }
+            else { try Notebook.append(mark, to: directory) }
+            dirty = false
+            notebook = next
+            return true
         } catch {
+            // A partial line may be present. Replace it with the last known
+            // good state plus the next successful action before appending again.
             dirty = true
-            issue = "Couldn’t save this change. Keep the app open and export a copy from Notebook."
+            issue = "Couldn’t save this change. Check available space and try again."
+            return false
         }
     }
 
     func save(_ text: String) { record(Mark(text, notebook.saved.contains(text) ? "remove" : "save")) }
 
-    func open(_ text: String, within context: String? = nil, practice: Bool = false) {
+    func open(_ text: String, within context: String? = nil, at position: Int? = nil, practice: Bool = false) {
         guard library.items[text] != nil else { return }
-        route.append(.read(text, context, practice))
+        route.append(.read(text, context, practice, at: position))
     }
 
     func changeProfile(_ id: String?, bringNotes: Bool = false) throws {
@@ -175,6 +186,7 @@ private struct Opening: View {
         defaults.set(id, forKey: "profile")
         profile = id
         notebook = next
+        if next.recoveredTail { issue = "Recovered your notebook after an interrupted save. The last change may be missing." }
         progressIntact = true
         dirty = false
         homeText = next.recent(limit: 1, in: library).first ?? "饭"
@@ -183,10 +195,11 @@ private struct Opening: View {
     }
 
     func restore(_ bytes: Data) throws {
-        guard progressIntact else { throw NotebookError.unreadable }
         let next = try notebook.merging(bytes)
-        try next.write(to: directory)
+        guard progressIntact || !next.marks.isEmpty else { throw NotebookError.invalidBackup }
+        try next.write(to: directory, preservingOriginal: !progressIntact)
         notebook = next
+        progressIntact = true
         dirty = false
     }
 
@@ -231,8 +244,8 @@ struct Home: View {
             }
             .navigationDestination(for: Destination.self) { item in
                 switch item {
-                case .read(let key, let context, let practice):
-                    ReaderScreen(text: key, context: context, practice: practice)
+                case .read(let key, let context, let practice, let position):
+                    ReaderScreen(text: key, context: context, position: position, practice: practice)
                 case .place(let key):
                     if let place = model.library.places.first(where: { $0.id == key }) { PlaceScreen(place: place) }
                 case .family(let key): FamilyScreen(key: key)

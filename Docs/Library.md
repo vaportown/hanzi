@@ -14,7 +14,7 @@ The first edition runs from checked-in files. Normal app builds, tests and readi
 | `examples.tsv` | An example in conversation and translation for every saying |
 | `history.tsv` | Written form, lookup key and an original English historical note |
 
-Each written form has one stable key. Every character in a term needs a character entry. A multi-character expression has one home scene or collection. Other connections are computed across all scenes. Use dictionary tones for 一, 不 and third-tone sequences and leave neutral syllables unmarked. Keep one syllable per written character for alignment. Use a separate final `r` for 儿化 as in `nǎ r`. The line display joins this as *nǎr*.
+Each written form has one stable key. Every character in a term needs a character entry. A multi-character expression has one home scene or collection. Other connections are computed across all scenes. Use dictionary tones for 一, 不 and third-tone sequences and leave neutral syllables unmarked. Keep one syllable per written character for alignment. The packer starts with a syllable override, then applies matching subwords at the tapped index from shortest to longest. An exact term therefore takes priority. Use a separate final `r` for 儿化 as in `nǎ r`. The line display joins this as *nǎr*.
 
 Use a concrete clue someone can try on a sign or in conversation. If a visual trick is invented, present it as a memory aid. For a historical claim, check the corresponding scholarly entry and supply a reference. Character keys point to [CUHK’s Multi-function Chinese Character Database](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/) using the appropriate older form. A key like `moe380` identifies a numbered entry in the [Ministry of Education Dictionary of Chinese Idioms](https://dict.idioms.moe.edu.tw/idiomView.jsp?ID=380&la=0&webMd=2). Distinguish a traditional explanation from a secure reading. A radical used to index a character can have a different role in its history.
 
@@ -57,10 +57,11 @@ The initial set used headless Devin with Astra and DeepSeek for drafts and langu
 
 ```sh
 python3 Tools/draft.py menu
+python3 Tools/senses.py 0
 python3 Tools/character_drafts.py --missing 0
 ```
 
-The latter command takes zero-based groups of up to 36 new characters. Run it only when you have added characters. For a bounded pass, set `DRAFTS` to a fresh, trusted directory outside the checkout with mode 700. Never include notebook data, credentials or private examples. To generate draft rows with an existing subscription, use the chapter IDs from your change.
+The middle command prepares a check of contextual glyph meanings. Each group covers up to 96 expressions. The last command takes zero-based groups of up to 36 new characters. Run it only when you have added characters. For a bounded pass, set `DRAFTS` to a fresh, trusted directory outside the checkout with mode 700. Never include notebook data, credentials or private examples. To generate draft rows with an existing subscription, use the chapter IDs from your change.
 
 ```sh
 export HANZI_DEVIN_RESERVE=90

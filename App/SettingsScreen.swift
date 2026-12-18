@@ -64,16 +64,18 @@ struct SettingsScreen: View {
                 notice = "Couldn’t read this file. Choose a Hanzi notebook exported from Settings."
             }
         }
-        .alert("Combine notebooks?", isPresented: Binding(
+        .alert(model.progressIntact ? "Combine notebooks?" : "Restore this backup?", isPresented: Binding(
             get: { proposed != nil }, set: { if !$0 { proposed = nil } }
         ), presenting: proposed) { data in
-            Button("Combine") {
+            Button(model.progressIntact ? "Combine" : "Restore") {
                 do { try model.restore(data); notice = "Notes combined. Duplicate entries were skipped." }
                 catch { notice = "Couldn’t import this file. Your notebook is unchanged." }
             }
             Button("Cancel", role: .cancel) {}
         } message: { _ in
-            Text("Saved items and reviews will be combined in time order. The most recent bookmark choice wins.")
+            Text(model.progressIntact
+                 ? "Saved items and reviews will be combined in time order. The most recent bookmark choice wins."
+                 : "Your original unreadable file will be kept separately. You can resume saving in the restored notebook.")
         }
         .sheet(isPresented: Binding(get: { selected != nil }, set: { if !$0 { selected = nil } })) {
             if let selected { LicenseText(file: selected) }
@@ -138,10 +140,10 @@ struct SettingsScreen: View {
                     document = try NotebookDocument(model.notebook.backup())
                     exporting = true
                 } catch { notice = "Couldn’t prepare a copy." }
-            }
-            row("Import a notebook", "square.and.arrow.down", "import") {
-                importing = true
             }.disabled(!model.progressIntact)
+            row(model.progressIntact ? "Import a notebook" : "Restore a backup", "square.and.arrow.down", "import") {
+                importing = true
+            }
             if let notice { Text(notice).font(.subheadline) }
         }
     }

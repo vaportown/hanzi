@@ -50,6 +50,7 @@ public struct Notebook: Sendable {
                                                     enableFuzz: false, enableShortTerm: true,
                                                     learningSteps: ["1m", "10m"], relearningSteps: ["10m"]))
     public private(set) var marks = [Mark]()
+    public private(set) var recoveredTail = false
     public private(set) var saved = Set<String>()
     public private(set) var seen = Set<String>()
     public private(set) var opened = [String: Date]()
@@ -131,10 +132,30 @@ public struct Notebook: Sendable {
         guard FileManager.default.fileExists(atPath: file.path) else { return }
         let data = try Data(contentsOf: file)
         let decoder = JSONDecoder()
-        for line in data.split(separator: 10) { try apply(decoder.decode(Mark.self, from: line)) }
+        for line in data.split(separator: 10) {
+            do {
+                try apply(decoder.decode(Mark.self, from: line))
+            } catch {
+                // A failed append can leave an incomplete final JSON object. A
+                // valid JSON object with an unknown format may be from a newer
+                // reader. Never discard that object or skip an interior error.
+                guard line.endIndex == data.endIndex, data.last != 10,
+                      (try? JSONSerialization.jsonObject(with: line, options: .fragmentsAllowed)) == nil
+                else { throw error }
+                try write(to: directory, preservingOriginal: true)
+                recoveredTail = true
+                return
+            }
+        }
+        // A final object can be complete even when its newline was lost.
+        if !data.isEmpty, data.last != 10 {
+            var repaired = data
+            repaired.append(10)
+            try repaired.write(to: file, options: .atomic)
+        }
     }
 
-    public func write(to directory: URL) throws {
+    public func write(to directory: URL, preservingOriginal: Bool = false) throws {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let encoder = JSONEncoder()
         var data = Data()
@@ -142,7 +163,12 @@ public struct Notebook: Sendable {
             data.append(try encoder.encode(mark))
             data.append(10)
         }
-        try data.write(to: directory.appendingPathComponent("marks.ndjson"), options: .atomic)
+        let file = directory.appendingPathComponent("marks.ndjson")
+        if preservingOriginal {
+            let prior = directory.appendingPathComponent("prior-" + UUID().uuidString + ".ndjson")
+            try FileManager.default.copyItem(at: file, to: prior)
+        }
+        try data.write(to: file, options: .atomic)
     }
 
     /// One small append per deliberate action. A failed write leaves the in-memory notebook usable.

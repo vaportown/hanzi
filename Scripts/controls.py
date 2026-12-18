@@ -3,23 +3,17 @@
 import os
 from pathlib import Path
 import subprocess
-from walk import sim, runtime
+import sys
 
-if os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted":
-    raise SystemExit("XCUITest belongs on a dedicated hosted CI runner. Use the headless ra walk locally.")
+if (os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted"
+        or len(sys.argv) != 2):
+    raise SystemExit("XCUITest runs inside the dedicated hosted CI walk. Use a headless ra walk locally.")
 
-model, system = runtime()
-device = sim("create", "Hanzi CI controls", model, system)
-try:
-    sim("bootstatus", device, "-b", timeout=540)
-    subprocess.run([
-        "xcodebuild", "-project", "Hanzi.xcodeproj", "-scheme", "Hanzi", "-configuration", "Debug",
-        "-derivedDataPath", Path(".build/Walk").resolve(), "-destination", "platform=iOS Simulator,id=" + device,
-        "-onlyUsePackageVersionsFromResolvedFile", "-parallel-testing-enabled", "NO",
-        "-resultBundlePath", ".build/Controls.xcresult", "-jobs", "4", "-quiet", "test"
-    ], timeout=680, check=True)
-finally:
-    try:
-        sim("shutdown", device, timeout=90)
-    finally:
-        sim("delete", device, timeout=90)
+# Reuse the walk's already booted, disposable simulator. The test app creates
+# a new synthetic notebook, then verifies it across two launches.
+subprocess.run([
+    "xcodebuild", "-project", "Hanzi.xcodeproj", "-scheme", "Hanzi", "-configuration", "Debug",
+    "-derivedDataPath", Path(".build/Walk").resolve(), "-destination", "platform=iOS Simulator,id=" + sys.argv[1],
+    "-onlyUsePackageVersionsFromResolvedFile", "-parallel-testing-enabled", "NO",
+    "-resultBundlePath", ".build/Controls.xcresult", "-jobs", "4", "-quiet", "test"
+], timeout=680, check=True)

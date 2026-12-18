@@ -34,7 +34,7 @@ jobs:
 
   read:
     runs-on: macos-26
-    timeout-minutes: 28
+    timeout-minutes: 34
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -45,12 +45,12 @@ jobs:
           package-manager-cache: false
       - name: Install XcodeGen if needed
         run: command -v xcodegen || HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
-      - name: Read the journey and collect iPhone screens
+      - name: Check the reading journey, screenshots and gestures on one iPhone
+        env:
+          HANZI_CI_CONTROLS: 1
         run: |
           bash Scripts/ra.sh map
           bash Scripts/ra.sh walk follow-the-rice
-      - name: Exercise the controls on a dedicated hosted runner
-        run: python3 Scripts/controls.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

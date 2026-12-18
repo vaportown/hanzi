@@ -100,7 +100,7 @@ struct ListenScreen: View {
                 let letter = letters[index]
                 Button {
                     if visible {
-                        model.open(letter, within: item.text)
+                        model.open(letter, within: item.text, at: index)
                     } else {
                         uncovered.insert(index)
                     }

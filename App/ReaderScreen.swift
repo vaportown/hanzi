@@ -4,6 +4,7 @@ import HanziKit
 struct ReaderScreen: View {
     let text: String
     let context: String?
+    var position: Int? = nil
     var home = false
     var practice = false
     @Environment(ReaderModel.self) private var model
@@ -29,7 +30,10 @@ struct ReaderScreen: View {
                 study(item)
                 if revealed {
                     meaning(item)
-                    if let brush { PartsPanel(text: text, brush: brush, selected: $selected, step: $step) }
+                    if let brush {
+                        PartsPanel(text: text, brush: brush, selected: $selected, step: $step,
+                                   contextualReading: contextualReading)
+                    }
                     if let example = item.example { InConversation(item: item, example: example) }
                     Origin(item: item)
                     RecallPanel(text: text, grade: $grade)
@@ -83,7 +87,7 @@ struct ReaderScreen: View {
             Spacer(minLength: 6)
             if let context, context.contains(text), context != text {
                 Button { model.open(context) } label: {
-                    Highlight(context, match: text).font(.chinese(19)).lineLimit(1).minimumScaleFactor(0.72)
+                    Highlight(context, match: text, at: position).font(.chinese(19)).lineLimit(1).minimumScaleFactor(0.72)
                         .frame(minHeight: 40)
                 }.buttonStyle(.plain)
             } else if let place {
@@ -121,10 +125,16 @@ struct ReaderScreen: View {
         .frame(maxWidth: .infinity)
     }
 
+    private var contextualReading: String? {
+        guard let context, let word = model.library.items[context],
+              let index = word.position(of: text, at: position) else { return nil }
+        return word.syllables[index]
+    }
+
     @ViewBuilder private func meaning(_ item: Reading) -> some View {
         let use = context.flatMap { model.library.items[$0] }
-        let index = use?.letters.firstIndex(of: text)
-        let reading = index.flatMap { use?.syllables[$0] } ?? item.reading
+        let index = use?.position(of: text, at: position)
+        let reading = contextualReading ?? item.reading
         let sense = index.flatMap { i in use.map { model.library.meaning(of: $0, at: i) } } ?? item.meaning
         let differs = reading != item.reading || sense != item.meaning
         VStack(alignment: .leading, spacing: 10) {
@@ -181,7 +191,7 @@ struct ReaderScreen: View {
         VStack(spacing: 0) {
             ForEach(item.letters.indices, id: \.self) { i in
                 let ch = item.letters[i]
-                Button { model.open(ch, within: item.text) } label: {
+                Button { model.open(ch, within: item.text, at: i) } label: {
                     HStack(spacing: 15) {
                         Text(ch).font(.chinese(31))
                         Text(item.syllables[i]).foregroundStyle(Color.jade).font(.callout)
@@ -223,10 +233,20 @@ struct ReaderScreen: View {
 
 struct Highlight: View {
     let phrase, match: String
-    init(_ phrase: String, match: String) { self.phrase = phrase; self.match = match }
+    let position: Int?
+    init(_ phrase: String, match: String, at position: Int? = nil) {
+        self.phrase = phrase
+        self.match = match
+        self.position = position
+    }
     var body: some View {
         var string = AttributedString(phrase)
-        if let range = string.range(of: match) {
+        if let position, (0..<phrase.count).contains(position),
+           phrase.dropFirst(position).hasPrefix(match) {
+            let start = string.characters.index(string.startIndex, offsetBy: position)
+            let end = string.characters.index(start, offsetBy: match.count)
+            string[start..<end].foregroundColor = Color.vermilion
+        } else if let range = string.range(of: match) {
             string[range].foregroundColor = Color.vermilion
         }
         return Text(string)
@@ -289,8 +309,7 @@ struct RecallPanel: View {
     @State private var expanded = false
     private func schedule(_ choice: Recall) {
         guard grade == nil else { return }
-        model.record(Mark(text, "rate", value: choice.rawValue))
-        grade = choice
+        if model.record(Mark(text, "rate", value: choice.rawValue)) { grade = choice }
     }
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {

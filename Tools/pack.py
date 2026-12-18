@@ -50,7 +50,8 @@ def compile_reader():
         sys.exit("Give every four-character expression a usage example")
     contexts = {}
     for token, letter, gloss in rows("context.txt", 3):
-        if (token, letter) in contexts or len(letter) != 1:
+        if ((token, letter) in contexts or len(letter) != 1 or len(gloss) > 100 or
+                (not token.startswith("@") and (letter not in token or len(token) < 2))):
             sys.exit(f"Check context for {letter} in {token}")
         contexts[token, letter] = gloss
     used = set()
@@ -71,11 +72,15 @@ def compile_reader():
                 term["example"] = examples[text]
             if len(text) > 1:
                 senses = []
-                for letter, sound in zip(text, reading.split()):
-                    specific = (text, letter)
-                    pronunciation = ("@" + sound, letter)
+                for i, (letter, sound) in enumerate(zip(text, reading.split())):
+                    # A matching syllable gives a fallback. Prefer the longest
+                    # subword containing this exact position, then the full line.
+                    choices = [("@" + sound, letter)]
+                    for width in range(2, len(text) + 1):
+                        for start in range(max(0, i - width + 1), min(i + 1, len(text) - width + 1)):
+                            choices.append((text[start:start + width], letter))
                     sense = ""
-                    for key in [pronunciation, specific]:
+                    for key in choices:
                         if key in contexts:
                             used.add(key)
                             sense = contexts[key]

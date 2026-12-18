@@ -98,12 +98,16 @@ struct InkStudy: View {
                 }.padding(.top, 5)
             }
         }
+        .onChange(of: step) { _, newStep in
+            if newStep == nil { replay = false }
+        }
         .task(id: replay) {
             guard replay else { return }
             while let current = step, current + 1 < brush.paths.count {
                 do { try await Task.sleep(for: .milliseconds(reduceMotion ? 850 : 500)) }
                 catch { return }
                 guard !Task.isCancelled && replay else { return }
+                guard step == current else { replay = false; return }
                 step = current + 1
             }
             replay = false
@@ -117,6 +121,7 @@ struct PartsPanel: View {
     let brush: Brush
     @Binding var selected: Int?
     @Binding var step: Int?
+    let contextualReading: String?
 
     var body: some View {
         let parts = brush.parts
@@ -169,7 +174,8 @@ struct PartsPanel: View {
                         HStack(spacing: 8) {
                             Text(part.role.title).font(.subheadline.weight(.semibold)).foregroundStyle(Color.vermilion)
                             if part.role == .sound, !label.reading.isEmpty, let target = model.library.items[text] {
-                                Text(label.reading + " → " + target.reading).font(.subheadline)
+                                let other = contextualReading != nil && contextualReading != target.reading
+                                Text(label.reading + " → " + target.reading + (other ? " (base)" : "")).font(.subheadline)
                             } else {
                                 Text(label.meaning).font(.subheadline).multilineTextAlignment(.leading)
                             }
@@ -208,7 +214,7 @@ struct WordStudy: View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: count), spacing: 14) {
             ForEach(keys.indices, id: \.self) { index in
                 Button {
-                    if revealed { model.open(keys[index], within: item.text) }
+                    if revealed { model.open(keys[index], within: item.text, at: index) }
                     else { reveal() }
                 } label: {
                     VStack(spacing: 5) {

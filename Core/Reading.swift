@@ -46,6 +46,13 @@ public struct Reading: Codable, Identifiable, Sendable, Equatable {
     public var syllables: [String] { reading.split(separator: " ").map(String.init) }
     public var letters: [String] { text.map(String.init) }
 
+    /// Preserve the tapped occurrence in pairs such as 妈妈 (mā ma).
+    public func position(of letter: String, at hint: Int?) -> Int? {
+        let keys = letters
+        if let hint, keys.indices.contains(hint), keys[hint] == letter { return hint }
+        return keys.firstIndex(of: letter)
+    }
+
     public init(text: String, reading: String, meaning: String, note: String, kind: Kind,
                 history: String? = nil, source: String? = nil, example: Example? = nil, senses: [String]? = nil) {
         self.text = text
