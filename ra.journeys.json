@@ -3,7 +3,7 @@
   "journeys": {
     "follow-the-rice": {
       "title": "Recognize a dish, follow its sounds and recover from an unfamiliar sign",
-      "start": "Use a Mac with Xcode, XcodeGen and an available iOS 17+ iPhone Simulator runtime. This walk creates an isolated headless simulator. It never opens Simulator.app. The synthetic notebook never signs in or contacts a server.",
+      "start": "Use a Mac with Xcode and an available iOS 17+ iPhone Simulator runtime. This walk creates an isolated headless simulator. It never opens Simulator.app. The synthetic notebook never signs in or contacts a server.",
       "steps": [
         {
           "action": "Open the bundled reader for the first time.",

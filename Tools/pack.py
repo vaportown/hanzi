@@ -59,7 +59,7 @@ def compile_reader():
     terms = {}
     for file in ["characters.tsv", "words.tsv"]:
         for text, reading, meaning, note in rows(file, 4, "\t"):
-            if not re.fullmatch(r"[\u3400-\u9fff]+", text) or text in terms:
+            if not re.fullmatch(r"[\u3400-\u9fff]{1,16}", text) or text in terms:
                 sys.exit(f"Invalid or duplicate text {text}")
             if len(text) != len(reading.split()) or re.search(r"[^a-züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ ]", reading):
                 sys.exit(f"Review the reading {text} {reading}")
@@ -79,12 +79,19 @@ def compile_reader():
                     for width in range(2, len(text) + 1):
                         for start in range(max(0, i - width + 1), min(i + 1, len(text) - width + 1)):
                             choices.append((text[start:start + width], letter))
-                    sense = ""
-                    for key in choices:
-                        if key in contexts:
-                            used.add(key)
-                            sense = contexts[key]
-                    senses.append(sense)
+                    # Overlapping words can be equally long. Reject conflicting
+                    # definitions instead of silently picking the one on the right.
+                    matching = [key for key in choices[1:] if key in contexts]
+                    if matching:
+                        width = len(matching[-1][0])
+                        best = [key for key in matching if len(key[0]) == width]
+                    else:
+                        best = [choices[0]] if choices[0] in contexts else []
+                    values = {contexts[key] for key in best}
+                    if len(values) > 1:
+                        sys.exit(f"Ambiguous gloss for {letter} at {i + 1} in {text}. Add a longer context.")
+                    used.update(best)
+                    senses.append(next(iter(values), ""))
                 if any(senses):
                     term["senses"] = senses
             if text in notes:

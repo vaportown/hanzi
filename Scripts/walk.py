@@ -41,7 +41,8 @@ def runtime():
 
 
 def build(derived):
-    run("bash", "Scripts/generate.sh")
+    # Read the same checked-in project we distribute. XcodeGen uses the local
+    # checkout directory for a package label, which would dirty a clean walk.
     cmd = ["xcodebuild", "-project", "Hanzi.xcodeproj", "-scheme", "Hanzi", "-configuration", "Debug",
            "-derivedDataPath", derived, "-destination", "generic/platform=iOS Simulator",
            "-onlyUsePackageVersionsFromResolvedFile", "-jobs", "4", "ARCHS=" + os.uname().machine, "build"]

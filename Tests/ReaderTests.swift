@@ -289,3 +289,41 @@ private func remoteFiles(edition: Int, corrupt: Bool = false) throws -> [String:
     #expect(lib.labels["兴"]?.reading == "xīng")
     #expect(lib.labels["干"]?.reading == "gān")
 }
+
+@Test func aSecondContextForEveryCharacter() throws {
+    let lib = try sample.get()
+    for ch in lib.characters {
+        let examples = Set(lib.uses[ch] ?? [])
+        #expect(examples.count >= 2, "Give \(ch) another distinct expression")
+        #expect(examples.allSatisfy { $0.count > 1 && $0.contains(ch) })
+    }
+    #expect(lib.uses["虾"]?.contains("虾仁炒饭") == true)
+    #expect(lib.uses["虾"]?.contains("虾仁") == true)
+    #expect(lib.uses["妈"]?.contains("爸妈") == true)
+    #expect(lib.uses["株"]?.contains("守株待兔") == true)
+    #expect(lib.uses["株"]?.contains("一株树") == true)
+    #expect(lib.inside("虾仁炒饭").contains("炒饭"))
+    #expect(lib.near("米饭").contains("虾仁炒饭"))
+    #expect(lib.near("换乘").contains("同站换乘"))
+    let rows = lib.signMatches(lib.segments(in: "虾仁炒饭 29元\n酸辣土豆丝 ¥12"))
+    #expect(rows.map(\.key) == ["虾仁炒饭", "酸辣土豆丝"])
+    #expect(rows.map(\.price) == ["29元", "¥12"])
+}
+
+@Test func soundAndMeaningTravelTogether() throws {
+    let lib = try sample.get()
+    for (text, index, sound, gloss) in [
+        ("处方", 0, "chǔ", "prescribe"), ("取药处", 2, "chù", "place"),
+        ("交通堵塞", 3, "sè", "blocked"), ("大家都来了", 2, "dōu", "all"),
+        ("吹头发", 2, "fa", "hair"), ("理发师", 1, "fà", "hair"),
+        ("看着", 1, "zhe", "continuing action"), ("着急", 0, "zháo", "become, feel"),
+        ("时刻表", 2, "biǎo", "table, chart"), ("我听得懂", 2, "de", "can, able to"),
+        ("目的地", 1, "dì", "target"), ("记牢", 1, "láo", "firmly")
+    ] {
+        let entry = try #require(lib.items[text])
+        #expect(entry.syllables[index] == sound, "\(text) pronunciation")
+        #expect(lib.meaning(of: entry, at: index) == gloss, "\(text) context")
+    }
+    #expect(lib.items["我在这儿"]?.displayReading == "wǒ zài zhèr")
+    #expect(lib.familiarPositions(in: "你爸妈好吗", seen: ["爸妈"]) == [1, 2])
+}

@@ -9,14 +9,14 @@ bash Scripts/ra.sh map
 bash Scripts/ra.sh walk follow-the-rice
 ```
 
-Use macOS, Xcode 26+, an installed iPhone Simulator runtime, XcodeGen 2.46+, Python 3 and Node 22.18+. The runner downloads a checksum-pinned ra archive on first use. On a machine without a foreground display, `xcrun simctl` boots a dedicated headless iPhone. The walk uses production views and a synthetic notebook. It skips audio and sign-in. It checks tapping the two parts of 饭, saving, practice, navigation, recovery from an unfamiliar sign, four-character expressions, shared strokes and listening before reading. An opt-in `HANZI_CHECK_PHOTO=1 bash Scripts/ra.sh walk follow-the-rice` also tests Chinese Vision recognition on a generated menu. That requires the simulator’s Chinese recognition assets.
+Use macOS, Xcode 26+, an installed iPhone Simulator runtime, Python 3 and Node 22.18+. The runner downloads a checksum-pinned ra archive on first use. On a machine without a foreground display, `xcrun simctl` boots a dedicated headless iPhone. The walk uses production views and a synthetic notebook. It skips audio and sign-in. It checks tapping the two parts of 饭, saving, practice, navigation, recovery from an unfamiliar sign, four-character expressions, shared strokes and listening before reading. An opt-in `HANZI_CHECK_PHOTO=1 bash Scripts/ra.sh walk follow-the-rice` also tests Chinese Vision recognition on a generated menu. That requires the simulator’s Chinese recognition assets.
 
 Keep the desktop undisturbed. Never launch Simulator.app for agent tests. Run XCUITest on the dedicated hosted CI runner via `Scripts/controls.py`. It also tests real gestures, offline recovery and persistence across launches. Keep network and device waits bounded. Set `NotificationTimeoutSeconds` on non-daemon background commands. Change the journey when changing a key flow.
 
 ## Verification
 
-- Run `bash Scripts/generate.sh` after changing target membership, assets or project settings. Check in the generated project and keep its Swift package pins aligned.
-- Run `bash Scripts/preflight.sh` before pushing and `swift test --disable-automatic-resolution -j 4` after data, scheduler or core changes. Source `Scripts/env.sh` when the default developer directory only contains Command Line Tools.
+- Use XcodeGen 2.46+ to run `bash Scripts/generate.sh` after changing target membership, assets or project settings. Check in the generated project and keep its Swift package pins aligned.
+- Run `bash Scripts/preflight.sh` before pushing and `swift test --disable-automatic-resolution -j 4` after scheduler or core changes. For library changes use `python3 Scripts/test.py origin/main` to include the offline upgrade check against the published edition. Source `Scripts/env.sh` when the default developer directory only contains Command Line Tools.
 - Keep raw drafts, prompts, downloaded sources, signing material, local profiles and build directories outside the repository. See [library editing](Docs/Library.md) before changing the edition.
 - Use an independently reviewed pull request for main. Confirm the CI pull request run targets the pushed head. Wait for every gate and verify the remote main commit after a squash merge.
 
