@@ -1,0 +1,291 @@
+import Foundation
+import Testing
+@testable import HanziKit
+
+private let bundle = URL(fileURLWithPath: #filePath)
+    .deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Library")
+private let sample = Result { try Library.bundled(at: bundle) }
+private let now = Date(timeIntervalSince1970: 1_780_000_000)
+
+@Test func contextAndFamilies() throws {
+    let lib = try sample.get()
+    #expect(lib.places.count >= 27)
+    #expect(lib.characters.count >= 767)
+    #expect(lib.items["饭"]?.reading == "fàn")
+    #expect(lib.items["银行"]?.reading == "yín háng")
+    #expect(lib.items["行李"]?.reading.hasPrefix("xíng") == true)
+    #expect(lib.uses["行"]?.contains("银行") == true)
+    #expect(Set(lib.families["青"] ?? []).isSuperset(of: ["请", "清", "晴", "睛", "情"]))
+    #expect(lib.families["水"]?.contains("河") == true)
+    #expect(lib.items["刻舟求剑"]?.kind == .idiom)
+    #expect(lib.search("NiuRouMian").first == "牛肉面")
+    #expect(lib.search("yín háng").contains("银行"))
+    #expect(lib.search("station").contains("车站"))
+    #expect(lib.search("饭").first == "饭")
+    #expect(lib.search("  ").isEmpty)
+    #expect(lib.near("米饭").contains("炒饭"))
+    #expect(lib.near("换乘").contains("地铁"))
+    #expect(!lib.near("换乘").contains("我要换货"))
+    #expect(lib.near("入乡随俗")[7] == "入乡随俗")
+}
+
+@Test func everyPathAndOwnership() throws {
+    let lib = try sample.get()
+    for ch in lib.characters {
+        let glyph = try #require(lib.brush(for: ch), "Invalid outline in \(ch)")
+        for (i, path) in glyph.paths.enumerated() {
+            #expect(glyph.partIndex(for: i) != nil)
+            #expect(!path.boundingBoxOfPath.isEmpty)
+        }
+    }
+    #expect(throws: PackError.badStroke) { try Brush.path("M 1 3 Q - 42 Z") }
+    #expect(throws: PackError.badStroke) { try Brush.path("M 0 0 L 10000000 0 Z") }
+}
+
+@Test func actualInkHitTesting() throws {
+    let lib = try sample.get()
+    let glyph = try #require(lib.brush(for: "饭"))
+    #expect(glyph.parts.map(\.symbol) == ["饣", "反"])
+    #expect(glyph.parts.map(\.role) == [.meaning, .sound])
+    let rect = CGRect(x: 8, y: 16, width: 265, height: 235)
+    let t = glyph.transform(in: rect)
+    var hit = Set<Int>()
+    for path in glyph.paths {
+        let b = path.boundingBoxOfPath
+        for step in 1...9 {
+            let loc = CGPoint(x: b.minX + b.width * CGFloat(step) / 10, y: b.midY)
+            if path.contains(loc), let index = glyph.hit(at: loc.applying(t), in: rect, tolerance: 0),
+               let part = glyph.partIndex(for: index) { hit.insert(part) }
+        }
+    }
+    #expect(hit == [0, 1])
+    #expect(glyph.hit(at: .zero, in: rect) == nil)
+    let enclosure = try #require(lib.brush(for: "国"))
+    #expect(enclosure.parts[0].strokes == [0, 1, 7])
+    #expect(enclosure.parts[1].symbol == "玉")
+}
+
+@Test func exposureDoesNotGrade() throws {
+    let lib = try sample.get()
+    var notebook = Notebook()
+    let first = Mark("饭", "reveal", at: now)
+    try notebook.apply(first)
+    try notebook.apply(first)
+    try notebook.apply(Mark("米饭", "reveal", at: now))
+    #expect(notebook.seen.count == 2)
+    #expect(notebook.marks.count == 2)
+    #expect(notebook.today(at: now) == 1)
+    #expect(notebook.nextReview(of: "饭") == nil)
+    #expect(lib.start(in: lib.places[0], excluding: notebook.seen) == "米")
+    let preview = notebook.preview("饭", now: now)
+    #expect(preview.count == 4)
+    #expect(try #require(preview[.easy]) > #require(preview[.again]))
+    try notebook.apply(Mark("饭", "rate", value: 1, at: now))
+    let next = try #require(notebook.nextReview(of: "饭"))
+    #expect(next == preview[.again])
+    #expect(notebook.due(at: now, in: lib).isEmpty)
+    #expect(notebook.due(at: next, in: lib) == ["饭"])
+    try notebook.apply(Mark("饭", "rate", value: 3, at: next))
+    #expect(notebook.due(at: next, in: lib).isEmpty)
+    #expect(notebook.nextReview(of: "米饭") == nil)
+    #expect(throws: NotebookError.invalidBackup) { try notebook.apply(Mark("米饭", "rate", value: 8)) }
+}
+
+@Test func notebookRoundTripAndForwardCompatibility() throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: root) }
+    for (i, action) in ["reveal", "save", "future", "rate"].enumerated() {
+        try Notebook.append(Mark("车", action, value: action == "rate" ? 4 : nil,
+                                 at: now.addingTimeInterval(Double(i))), to: root)
+    }
+    var loaded = try Notebook(directory: root)
+    let data = try loaded.backup()
+    try loaded.apply(Mark("车", "remove", at: now.addingTimeInterval(10)))
+    let copy = try loaded.merging(data)
+    #expect(copy.marks.count == 5)
+    #expect(copy.saved.isEmpty)
+    #expect(copy.nextReview(of: "车") == loaded.nextReview(of: "车"))
+    try copy.write(to: root)
+    #expect(try Notebook(directory: root).marks == copy.marks)
+    #expect(throws: (any Error).self) { try copy.merging(Data("{}".utf8)) }
+}
+
+private func remoteFiles(edition: Int, corrupt: Bool = false) throws -> [String: Data] {
+    var manifest = try #require(JSONSerialization.jsonObject(with: Data(contentsOf:
+        bundle.appendingPathComponent("current.json"))) as? [String: Any])
+    manifest["edition"] = edition
+    var files = try #require(manifest["files"] as? [String: Any])
+    var reader = try Data(contentsOf: bundle.appendingPathComponent("reader.json"))
+    reader.append(Data(repeating: 32, count: edition % 16 + 1))
+    files["reader"] = ["size": reader.count, "sha256": Resource.digest(reader)]
+    manifest["files"] = files
+    if corrupt { reader.append(32) }
+    return ["current": try JSONSerialization.data(withJSONObject: manifest), "reader": reader]
+}
+
+@Test func lastKnownGoodEdition() async throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: root) }
+    let edition = try sample.get().edition
+    let files = try remoteFiles(edition: edition + 1)
+    let shelf = Shelf(bundled: bundle, cache: root) { name, _ in
+        guard let bytes = files[name] else { throw PackError.download }
+        return bytes
+    }
+    #expect(try await shelf.open().edition == edition)
+    let one = try await shelf.refresh()?.edition
+    #expect(one == edition + 1)
+    let persisted = try Edition.decode(Data(contentsOf: root.appendingPathComponent("current.json")))
+    #expect(persisted.edition == edition + 1)
+    for (name, spec) in persisted.files {
+        let blob = root.appendingPathComponent(spec.sha256 + ".json")
+        let bytes = try Data(contentsOf: blob)
+        try spec.check(bytes, name: name)
+    }
+    let second = try await shelf.refresh()?.edition
+    #expect(second == nil)
+    let broken = try remoteFiles(edition: edition + 2, corrupt: true)
+    let bad = Shelf(bundled: bundle, cache: root) { name, _ in broken[name] ?? Data() }
+    await #expect(throws: PackError.damaged("reader")) { try await bad.refresh() }
+    #expect(try await bad.open().edition == edition + 1)
+    let offline = Shelf(bundled: bundle, cache: root) { _, _ in throw PackError.download }
+    #expect(try await offline.open().edition == edition + 1)
+    try Data("broken".utf8).write(to: root.appendingPathComponent("current.json"))
+    #expect(try await offline.open().edition == edition)
+}
+
+@Test func readASign() throws {
+    let lib = try sample.get()
+    let sign = "牛肉面 28元\n蛋炒饭 18元→换乘二号线"
+    let spans = lib.segments(in: sign)
+    #expect(spans.map(\.text).joined() == sign)
+    #expect(spans.filter(\.known).map(\.text) == ["牛肉面", "元", "蛋炒饭", "元", "换乘", "二号线"])
+    #expect(lib.segments(in: "🧭 abc 123").allSatisfy { !$0.known })
+    #expect(lib.segments(in: "出\n口").count == 3)
+    #expect(lib.segments(in: "请先下后上").count == 1)
+    #expect(lib.segments(in: "").isEmpty)
+}
+
+@Test func pricesStayWithDishes() throws {
+    let lib = try sample.get()
+    let rows = lib.signMatches(lib.segments(in: "牛肉面 28元   蛋炒饭 18元\n米饭 ¥3.50\n换乘二号线"))
+    #expect(rows.map(\.key) == ["牛肉面", "蛋炒饭", "米饭", "换乘", "二号线"])
+    #expect(rows.map(\.price) == ["28元", "18元", "¥3.50", nil, nil])
+    #expect(lib.signMatches(lib.segments(in: "牛肉面\n28元")).first?.price == nil)
+    #expect(lib.signMatches(lib.segments(in: "行李 28")).first?.price == nil)
+    #expect(lib.inside("牛肉面") == ["牛肉"])
+    #expect(lib.inside("蛋炒饭") == ["炒饭"])
+}
+
+@Test func contextualSensesAndExamples() throws {
+    let lib = try sample.get()
+    for (text, index, target) in [("理发店", 1, "hair"), ("音乐", 1, "music"), ("有空房吗", 1, "vacant"),
+                                  ("一举两得", 3, "gain"), ("狐假虎威", 1, "borrow")] {
+        let item = try #require(lib.items[text])
+        #expect(lib.meaning(of: item, at: index) == target)
+    }
+    for entry in lib.items.values where entry.kind == .idiom {
+        #expect(entry.example?.sentence.contains(entry.text) == true)
+    }
+}
+
+@Test func hearingBeforeReading() throws {
+    let lib = try sample.get()
+    #expect(lib.familiarPositions(in: "来一碗牛肉面", seen: ["牛肉面", "米饭"]) == [3, 4, 5])
+    #expect(lib.familiarPositions(in: "来一碗牛肉面", seen: ["来", "一", "牛肉面"]) == [0, 1, 3, 4, 5])
+    #expect(lib.familiarPositions(in: "一心一意", seen: ["一"]) == [0, 2])
+    #expect(lib.familiarPositions(in: "炒饭", seen: []).isEmpty)
+    #expect(lib.familiarPositions(in: "炒饭", seen: ["炒饭"]) == [0, 1])
+    #expect(lib.familiarPositions(in: "牛肉面", seen: ["牛肉面包"]).isEmpty)
+}
+
+@Test func tappedSyllableIsPositional() throws {
+    let library = try sample.get()
+    for (text, first, second) in [("妈妈", "mā", "ma"), ("谢谢", "xiè", "xie")] {
+        let word = try #require(library.items[text])
+        let letter = String(text.prefix(1))
+        let a = try #require(word.position(of: letter, at: 0))
+        let b = try #require(word.position(of: letter, at: 1))
+        #expect(word.syllables[a] == first)
+        #expect(word.syllables[b] == second)
+        #expect(word.position(of: letter, at: -1) == 0)
+        #expect(word.position(of: "米", at: 0) == nil)
+    }
+    let term = try #require(library.items["牛肉面"])
+    #expect(term.position(of: "面", at: 1) == 2)
+}
+
+@Test func interruptedAppendRecoversWithoutDroppingHistory() throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: root) }
+    let file = root.appendingPathComponent("marks.ndjson")
+    let original = Mark("字", "save", at: now)
+    try Notebook.append(original, to: root)
+    let good = try Data(contentsOf: file)
+    let torn = good + Data("{\"text\":\"饭\"".utf8)
+    try torn.write(to: file)
+    let loaded = try Notebook(directory: root)
+    #expect(loaded.recoveredTail)
+    #expect(loaded.marks == [original])
+    let files = try FileManager.default.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)
+    let prior = try #require(files.first { $0.lastPathComponent.hasPrefix("prior-") })
+    #expect(try Data(contentsOf: prior) == torn)
+
+    let next = Mark("米", "reveal", at: now.addingTimeInterval(30))
+    try Notebook.append(next, to: root)
+    #expect(try Notebook(directory: root).marks == [original, next])
+    try good.dropLast().write(to: file)
+    #expect(try Notebook(directory: root).marks == [original])
+    try Notebook.append(next, to: root)
+    #expect(try Notebook(directory: root).marks == [original, next])
+}
+
+@Test func interiorCorruptionAndFutureFormatsNeedExplicitRestore() throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: root) }
+    let file = root.appendingPathComponent("marks.ndjson")
+    try Notebook.append(Mark("书", "save", at: now), to: root)
+    let copy = try Notebook(directory: root)
+    let good = try Data(contentsOf: file)
+    let bad = good + Data("{bad\n".utf8) + good
+    for data in [good + Data("{}".utf8), bad] {
+        try data.write(to: file)
+        #expect(throws: (any Error).self) { try Notebook(directory: root) }
+        #expect(try Data(contentsOf: file) == data)
+    }
+    try copy.write(to: root, preservingOriginal: true)
+    #expect(try Notebook(directory: root).saved == ["书"])
+    let files = try FileManager.default.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)
+    let prior = try #require(files.first { $0.lastPathComponent.hasPrefix("prior-") })
+    #expect(try Data(contentsOf: prior) == bad)
+}
+
+@Test func glossesFollowTheWordAtTheTappedPosition() throws {
+    let lib = try sample.get()
+    let cases = [
+        ("奶奶", 0, "paternal grandmother"), ("奶奶", 1, "paternal grandmother"),
+        ("外公", 1, "grandfather"), ("姥爷", 0, "maternal side"), ("女儿", 1, "child"),
+        ("我看不懂", 2, "can’t, unable to"), ("我在路上", 3, "on, along"),
+        ("请随手关门", 3, "close"), ("可以打包吗", 2, "pack"), ("行李寄存", 0, "travel"),
+        ("衣服", 1, "clothes"), ("单人间", 0, "single"), ("一点儿", 2, "r-colored ending"),
+        ("煎饼果子", 2, "part of 果子, fried dough"), ("不远千里", 3, "a unit of distance"),
+        ("有大一点的吗", 4, "a bigger one"), ("有空房吗", 1, "vacant")
+    ]
+    for (term, offset, gloss) in cases {
+        let entry = try #require(lib.items[term])
+        #expect(lib.meaning(of: entry, at: offset) == gloss, "Wrong gloss in \(term)")
+    }
+    #expect(lib.items["哪儿"]?.displayReading == "nǎr")
+    #expect(lib.items["一点儿"]?.displayReading == "yī diǎnr")
+}
+
+@Test func simplifiedShortcutsStaySeparateFromSourceClaims() throws {
+    let lib = try sample.get()
+    for (key, symbol) in [("尝", "云"), ("药", "约"), ("点", "灬"), ("象", "豕"), ("员", "贝"), ("辣", "束")] {
+        let part = try #require(lib.brush(for: key)?.parts.first { $0.symbol == symbol })
+        #expect(part.role == .shape)
+        #expect(part.hint != nil)
+    }
+    #expect(lib.labels["兴"]?.reading == "xīng")
+    #expect(lib.labels["干"]?.reading == "gān")
+}

@@ -1,0 +1,30 @@
+# Working on Hanzi
+
+## Start with the reading journey
+
+Read `ra.journeys.json` in order. Use the pinned ra 0.4.1 runner and inspect the checkpoint images in the reported `.ra/walks` folder.
+
+```sh
+bash Scripts/ra.sh map
+bash Scripts/ra.sh walk follow-the-rice
+```
+
+Use macOS, Xcode 26+, an installed iPhone Simulator runtime, XcodeGen 2.46+, Python 3 and Node 22.18+. The runner downloads a checksum-pinned ra archive on first use. On a machine without a foreground display, `xcrun simctl` boots a dedicated headless iPhone. The walk uses production views and a synthetic notebook. It skips audio and sign-in. It checks tapping the two parts of 饭, saving, practice, navigation, recovery from an unfamiliar sign, four-character expressions, shared strokes and listening before reading. An opt-in `HANZI_CHECK_PHOTO=1 bash Scripts/ra.sh walk follow-the-rice` also tests Chinese Vision recognition on a generated menu. That requires the simulator’s Chinese recognition assets.
+
+Keep the desktop undisturbed. Never launch Simulator.app for agent tests. Run XCUITest on the dedicated hosted CI runner via `Scripts/controls.py`. It also tests real gestures, offline recovery and persistence across launches. Keep network and device waits bounded. Set `NotificationTimeoutSeconds` on non-daemon background commands. Change the journey when changing a key flow.
+
+## Verification
+
+- Run `bash Scripts/generate.sh` after changing target membership, assets or project settings. Check in the generated project and keep its Swift package pins aligned.
+- Run `bash Scripts/preflight.sh` before pushing and `swift test --disable-automatic-resolution -j 4` after data, scheduler or core changes. Source `Scripts/env.sh` when the default developer directory only contains Command Line Tools.
+- Keep raw drafts, prompts, downloaded sources, signing material, local profiles and build directories outside the repository. See [library editing](Docs/Library.md) before changing the edition.
+- Use an independently reviewed pull request for main. Confirm the CI pull request run targets the pushed head. Wait for every gate and verify the remote main commit after a squash merge.
+
+## TestFlight
+
+Hanzi is a native iPhone app, deployed with bundle identifier `town.vapor.hanzi`. A signing team is supplied only on an authorized release machine. The local display name is Hanzi. The App Store Connect record is Hanzi by Vapor.
+
+1. Bump `CURRENT_PROJECT_VERSION` in `project.yml` for a new upload, regenerate, test and commit.
+2. From a clean checkout, use `python3 Scripts/distribute.py --team "$APPLE_TEAM_ID" --output "$HOME/Builds/Hanzi-1"` with a fresh private output directory. This exports a signed IPA locally from an immutable Git snapshot. The script checks the app identity, entitlements, privacy manifest, icon and every bundled data file.
+3. Include `--upload` on an authorized TestFlight run. The script performs the same checks before sending the archive. Keep Xcode signed into the appropriate team. Do not commit account data or copy signing credentials into build scripts.
+4. Verify processing and tester group assignment in App Store Connect. Check new builds in airplane mode. External distribution can require TestFlight App Review and separate contact information. This procedure does not submit to the public App Store.

@@ -1,0 +1,7 @@
+numpy==2.5.5
+onnxruntime==1.32.0
+pypinyin==0.55.0
+scikit-learn==1.10.0
+scipy==1.18.1
+shufflesnap==0.7.0
+tokenizers==1.0.0

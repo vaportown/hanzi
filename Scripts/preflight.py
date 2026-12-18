@@ -1,0 +1,94 @@
+"""Fast, offline project, distribution and editorial checks for a clean checkout."""
+
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+import plistlib
+import re
+import struct
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def require(value, message):
+    if not value:
+        sys.exit(message)
+
+
+def read(file):
+    return json.loads((ROOT / file).read_text())
+
+
+def project():
+    project = ROOT / "Hanzi.xcodeproj"
+    pbx = (project / "project.pbxproj").read_text()
+    for path in [*ROOT.glob("App/**/*.swift"), *ROOT.glob("UITests/**/*.swift")]:
+        require(pbx.count(f"/* {path.name} in Sources */") == 2, f"Regenerate the Xcode project for {path.name}")
+    package = project / "project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+    require(read(package)["pins"] == read("Package.resolved")["pins"], "Project and Swift package pins differ")
+    spec = (ROOT / "project.yml").read_text()
+    for key in ["MARKETING_VERSION", "CURRENT_PROJECT_VERSION", "PRODUCT_BUNDLE_IDENTIFIER"]:
+        value = re.search(rf' {key}: "?([.\w]+)', spec).group(1)
+        require(f"{key} = {value};" in pbx, f"Rebuild the project after changing {key}")
+    privacy = plistlib.loads((ROOT / "App/PrivacyInfo.xcprivacy").read_bytes())
+    require(privacy["NSPrivacyTracking"] is False, "Review tracking disclosure")
+    require("PrivacyInfo.xcprivacy in Resources" in pbx and "Library in Resources" in pbx, "Missing resources")
+    info = plistlib.loads((ROOT / "App/Info.plist").read_bytes())
+    require(info.get("CFBundleDisplayName") == "Hanzi", "Review app display name")
+    icons = ROOT / "App/Assets.xcassets/AppIcon.appiconset"
+    icon = (icons / read(icons / "Contents.json")["images"][0]["filename"]).read_bytes()
+    require(icon.startswith(b"\x89PNG") and struct.unpack(">II", icon[16:24]) == (1024, 1024)
+            and icon[25] == 2, "A 1024×1024 opaque RGB icon is required")
+    notices = ROOT / "Library/Notices"
+    require((ROOT / "LICENSE").read_bytes() == (notices / "Hanzi.txt").read_bytes(), "License copy is stale")
+    for name in ["FSRS.txt", "MakeMeAHanzi.txt", "LGPL.txt", "GPL.txt", "ARPHICPL.TXT"]:
+        require((notices / name).is_file(), f"Missing notice {name}")
+    journey = read("ra.journeys.json")["journeys"]["follow-the-rice"]
+    walk = (ROOT / "App/Walk.swift").read_text()
+    for step in journey["steps"]:
+        require(f'capture("{Path(step["image"]).stem}"' in walk, f"Missing checkpoint for {step['image']}")
+    require(all((ROOT / path).exists() for path in journey["sources"]), "Missing journey source")
+    for folder in ("Tools", "Scripts"):
+        for path in (ROOT / folder).glob("*.py"):
+            compile(path.read_bytes(), path.name, "exec")
+
+
+def library():
+    pack = read("Library/current.json")
+    require(pack["schema"] == 1 and pack["edition"] >= 1, "Unknown schema or edition")
+    for name, item in pack["files"].items():
+        data = (ROOT / "Library" / (name + ".json")).read_bytes()
+        require(len(data) == item["size"] <= 16_777_216
+                and sha256(data).hexdigest() == item["sha256"], f"Check {name} digest or size")
+    dictionary = read("Library/dictionary.json")
+    ink = read("Library/ink.json")["strokes"]
+    require(ink.keys() == dictionary["forms"].keys(), "Missing character outlines")
+    for text, shape in dictionary["forms"].items():
+        owners = Counter(s for part in shape["parts"] for s in part["strokes"])
+        require(owners == Counter(range(len(ink[text]))), f"Check stroke ownership of {text}")
+    for line in (ROOT / "Readings/parts.txt").read_text().splitlines():
+        if line and not line.startswith("#"):
+            char, symbol, role, hint = line.split("|")
+            parts = dictionary["forms"][char]["parts"]
+            require(any((p["symbol"], p["role"], p.get("hint")) == (symbol, role, hint) for p in parts),
+                    f"Run Tools/forms.py after changing the cue for {char} / {symbol}")
+    for line in (ROOT / "Readings/components.txt").read_text().splitlines():
+        if line and not line.startswith("#"):
+            symbol, reading, gloss, full = line.split("|")
+            label = dictionary["labels"][symbol]
+            require((label["reading"], label["meaning"], label["full"]) == (reading, gloss, full or None),
+                    f"Rebuild the label for {symbol}")
+    atlas = read("Library/atlas.json")
+    terms = atlas["neighborhoods"].keys()
+    require(Counter(t for t in atlas["cells"] if t) == Counter(terms), "Incomplete map")
+    for term, group in atlas["neighborhoods"].items():
+        require(len(set(group)) == len(group) == 15 and group[7] == term and set(group) <= terms,
+                f"Check the neighborhood around {term}")
+
+
+if __name__ == "__main__":
+    project()
+    library()
+    print("Project, sources, licenses, stroke ownership, atlas and journey checked.")

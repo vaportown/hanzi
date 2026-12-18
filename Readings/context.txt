@@ -1,0 +1,436 @@
+# Senses use the tapped position. Longest matching words override shorter words and @syllable fallbacks.
+@fà|发|hair
+@xíng|行|walk, go
+行李|行|travel
+@li|李|part of 行李, luggage
+@mian|面|side
+@zi|子|noun ending
+儿子|子|noun ending
+@tou|头|noun ending
+@fu|腐|part of 豆腐, tofu
+@mai|卖|part of 烧卖, shumai
+@pián|便|part of 便宜, inexpensive
+@yi|宜|part of 便宜, inexpensive
+@kòng|空|available, free
+@shang|上|on, along
+消息|息|news
+眼睛|睛|eye
+@liǎo|了|clear
+@jiǎ|假|borrow
+@xiāng|相|each other
+@dé|得|gain
+@yuè|乐|music
+八折|折|tenths of the price
+十字路口|十|cross shape
+前面|前|front
+后面|后|back
+酒店|酒|part of 酒店, hotel
+银行|行|business establishment
+地铁|地|ground
+地铁|铁|rail
+高铁|铁|rail
+开往|开|depart, head toward
+请先下后上|下|get off
+请先下后上|上|get on
+车次|次|numbered service
+下一站|下|next
+下一站到了|下|next
+登机口|口|gate
+入口|口|opening
+检票口|口|gate
+国际|际|between
+值机|值|part of 值机, check in
+少冰|少|less
+不要辣|要|want
+菜单|菜|dishes
+点菜|点|order
+炒饭|饭|cooked rice
+米饭|饭|cooked rice
+蛋炒饭|饭|cooked rice
+牛肉面|面|noodles
+牛肉面|牛|cattle
+打包|打|pack
+打包|包|wrap up
+饭店|饭|meals
+红茶|红|red
+拿铁|拿|sound of latte
+拿铁|铁|sound of latte
+乌龙茶|乌|black
+美式|美|American
+冰的还是热的|还|part of 还是, or
+三分糖|分|one tenth
+半糖|半|half
+一斤|斤|500 grams
+有空房吗|空|vacant
+好久不见|好|very
+请勿打扰|打|part of 打扰, disturb
+一举两得|举|action
+井底之蛙|之|of
+画蛇添足|足|foot
+画龙点睛|点|dot
+对牛弹琴|牛|ox
+刻舟求剑|求|look for
+守株待兔|株|tree stump
+马路|马|part of 马路, road
+一心一意|意|intention
+对牛弹琴|对|toward
+一干二净|干|clean
+走马观花|走|make a horse run
+一路平安|平|safe
+一目了然|目|glance
+四面八方|面|side
+温故知新|温|review
+温故知新|故|the old
+饮水思源|思|think of
+饮水思源|源|source
+学以致用|用|practical use
+见多识广|广|broad
+脚踏实地|实|solid
+将心比心|心|heart
+同甘共苦|苦|hardship
+老家|家|home
+好久不见|见|see each other
+早上|早|morning
+现在|现|present
+开门|开|open
+关门|关|close
+开门|门|door
+红绿灯|红|red
+@r|儿|r-colored ending
+@dao|道|part of 知道, know
+@bai|白|clear
+不好意思|好|easy, comfortable
+中辣|中|medium
+一起吃饭吧|饭|meal
+有空常回来|回|return
+时间|时|time
+时间|间|span, interval
+晚上|上|time ending
+早上|上|time ending
+对不起|不|part of an apology
+对不起|对|part of 对不起, sorry
+对不起|起|part of 对不起, sorry
+看不懂|不|can’t, unable to
+妈妈|妈|mom
+爸爸|爸|dad
+奶奶|奶|paternal grandmother
+外公|外|maternal side
+外公|公|grandfather
+外婆|外|maternal side
+外婆|婆|grandmother
+女儿|儿|child
+儿童|儿|child
+儿子|儿|son
+孙女|孙|grandchild
+姥爷|姥|maternal side
+姥爷|爷|grandfather
+堂哥|堂|through a paternal uncle
+公斤|公|metric
+公斤|斤|part of 公斤, kilogram
+公交|公|public
+公园|公|public
+公共|共|shared, common
+汽车|汽|part of 汽车, motor vehicle
+服装|服|clothing
+衣服|服|clothes
+单行道|单|single, one
+单人间|单|single
+单元|单|part of 单元, unit
+单元|元|part of 单元, unit
+牙刷|刷|brush
+胡萝卜|胡|part of 胡萝卜, carrot
+灯笼|笼|lantern frame
+摄氏|摄|part of 摄氏, Celsius
+摄氏|氏|part of 摄氏, Celsius
+元旦|元|first
+元宵|元|first
+快乐|快|happy
+愉快|快|happy
+下次|次|time, occasion
+不远千里|里|a unit of distance
+如果|果|part of 如果, if
+熟能生巧|生|produce
+煎饼果子|果|part of 果子, fried dough
+房间|间|room
+海关|关|customs barrier
+@lǐ|里|inside, in
+点菜|菜|dish
+买单|买|pay
+买单|单|bill
+招牌|招|part of 招牌, signature
+招牌|牌|signboard, signature
+来一碗|来|bring, serve
+可以|以|part of 可以, can
+终点|点|point
+安检|安|security
+便利|利|part of 便利, convenience
+酒店|店|lodging establishment
+面包|面|flour
+面包|包|part of 面包, bread
+咖啡|咖|sound in 咖啡, coffee
+咖啡|啡|sound in 咖啡, coffee
+欢迎|欢|gladly
+光临|光|honor with your presence
+小时|小|part of 小时, hour
+对面|面|side
+中山路|中|part of the name Zhongshan
+中山路|山|part of the name Zhongshan
+一直|一|part of 一直, straight on
+一等|等|class, grade
+二等|等|class, grade
+正点|正|exactly on schedule
+正点|点|scheduled time
+晚点|点|scheduled time
+出发|发|set out
+出示|出|present
+靠窗|靠|next to
+机场|机|aircraft
+值机|机|flight
+登机|机|aircraft
+登机牌|牌|pass, card
+取消|取|part of 取消, cancel
+中转|转|transfer
+护照|照|official document
+正在|正|right now
+正在|在|ongoing action
+价格|格|part of 价格, price
+找零|零|small change
+多少|多|part of 多少, how much
+多少|少|part of 多少, how much
+一共|一|part of 一共, in total
+正门|正|main
+卫生|卫|part of 卫生, hygiene
+卫生|生|part of 卫生, hygiene
+服务台|台|counter, desk
+小心|小|part of 小心, be careful
+小心|心|part of 小心, be careful
+包子|包|stuffed bun
+豆腐脑|脑|soft curds
+小米|米|grain
+肉包|包|stuffed bun
+菜包|包|stuffed bun
+小笼包|包|stuffed bun
+烧卖|烧|part of 烧卖, shumai
+这里|里|place ending
+哪里|里|place ending
+带走|走|away
+吸管|吸|suck, draw in
+冰的|冰|iced, cold
+冰的还是热的|的|turns a description into a noun
+还是|是|part of 还是, or
+海鲜|鲜|fresh delicacies
+花生|生|part of 花生, peanut
+红烧|烧|braise
+麻婆|麻|part of the name Mapo
+宫保|宫|part of 宫保, official title
+宫保|保|part of 宫保, official title
+清蒸|清|plain, lightly seasoned
+推荐|推|put forward
+葡萄|葡|part of 葡萄, grape
+葡萄|萄|part of 葡萄, grape
+生姜|生|fresh, raw
+葱花|花|small chopped pieces
+太贵了|了|marks an exclamation
+一点|点|a small amount
+一下|下|a brief action
+出租|出|rent out
+下车|下|get off
+停车|停|park, stop
+起点|起|start
+导航|航|navigate
+前台|台|desk, counter
+网络|网|network
+几点|点|o’clock
+明天|明|next
+现在|在|part of 现在, now
+上午|上|before noon
+下午|下|after noon
+晚上|晚|evening
+九点|点|o’clock
+十点|点|o’clock
+费用|用|expense
+会员|会|association
+会员|员|member
+打折|打|apply
+微信|信|message
+信用|用|part of 信用, credit
+小票|票|receipt slip
+发票|票|invoice
+收银台|银|money
+收银台|台|counter
+短信|信|message
+消息|消|part of 消息, news
+登录|登|part of 登录, log in
+退出|退|withdraw
+订单|订|order
+一楼|楼|floor
+方式|方|method
+放在|放|put, place
+马上|马|part of 马上, immediately
+马上|上|part of 马上, immediately
+下雨|下|fall
+下雪|下|fall
+大雨|大|heavy
+小雨|小|light
+花园|园|garden
+日出|出|rise
+会下雨|会|likely to
+注意|意|attention
+景点|点|spot, location
+中心|心|center, core
+开放|放|allow access
+成人|成|grown, mature
+学生|生|student
+参观|参|part of 参观, visit
+提前|提|move forward
+上衣|上|upper
+尺码|尺|measurement
+大号|号|size
+中号|号|size
+小号|号|size
+维修|维|maintain
+时候|时|time
+时候|候|time, occasion
+招领|招|call for someone to claim
+医生|生|practitioner
+门诊|门|part of 门诊, outpatient care
+过敏|过|excessively
+发烧|发|develop
+发烧|烧|fever
+证件|件|document
+身份|份|part of 身份, identity
+写下来|来|part of 下来, record in writing
+团圆|圆|complete
+春联|联|couplet
+端午|午|part of 端午, Dragon Boat Festival
+生日|生|birth
+婚礼|礼|ceremony
+发财|发|gain, acquire
+中文|中|Chinese
+普通话|通|general, common
+意思|意|meaning
+意思|思|part of 意思, meaning
+名字|字|part of 名字, name
+认识|认|recognize
+故事|故|past, former
+成语|成|established, fixed
+青色|青|blue-green
+三心二意|意|intention
+一目了然|然|marks a state
+大惊小怪|怪|find strange
+自言自语|语|speak
+半信半疑|信|believe
+千方百计|方|method
+川流不息|息|cease
+水到渠成|成|take shape
+日新月异|月|month
+名不虚传|名|reputation
+一路平安|一|whole, entire
+不远千里|远|consider too far
+锦上添花|上|on, upon
+学以致用|以|in order to
+实事求是|实|actual, real
+实事求是|是|truth, what is correct
+见多识广|识|knowledge
+不耻下问|下|someone of lower standing
+同甘共苦|同|share together
+同甘共苦|共|share together
+码头|码|part of 码头, pier
+下水|下|enter, go into
+害怕|害|experience, feel
+电影|影|image
+宝贝|贝|part of 宝贝, darling
+不用|用|need to
+客气|客|part of 客气, politeness
+客气|气|part of 客气, politeness
+关系|关|part of 关系, connection
+不好意思|意|part of 不好意思, excuse me
+不好意思|思|part of 不好意思, excuse me
+晚安|晚|night
+麻烦|麻|part of 麻烦, trouble
+没事|事|matter, problem
+当然|当|part of 当然, of course
+真的|的|marks emphasis
+太谢谢你了|太|so, extremely
+太谢谢你了|了|adds emphasis
+问题|问|part of 问题, problem
+加面|面|noodles
+微辣|微|slightly
+酱油|油|part of 酱油, soy sauce
+不要放|要|part of 不要, do not
+一双|双|pair
+别的|的|turns 别 into “another one”
+炸酱面|炸|fry in oil
+炸酱面|面|noodles
+炒面|面|noodles
+拉面|面|noodles
+汤面|面|noodles
+麻辣|麻|numbing
+来两串|来|bring, serve
+什么馅的|的|stands for the filled item
+往返|往|travel outward
+到了路口|了|marks completion
+走路要多久|要|take, require
+多久|多|how
+成都|成|part of 成都, Chengdu
+成都|都|part of 成都, Chengdu
+发车|发|depart
+候机|机|aircraft
+对号|对|match
+本次|本|this
+本次|次|count of scheduled services
+列车|列|row, series
+保管|管|look after, manage
+保管好|好|properly, securely
+物品|品|item, article
+已经|经|part of 已经, already
+父亲|亲|family relationship
+母亲|亲|family relationship
+老师|老|respectful prefix
+同事|事|work, affairs
+怎么样|样|state, condition
+身体|体|body
+好好|好|well, properly
+一起|起|part of 一起, together
+一起|一|as one
+大家|大|part of 大家, everyone
+大家|家|part of 大家, everyone
+有人|有|there is
+一样|样|kind, type
+以前|以|part of 以前, before
+以前|前|before
+以后|以|part of 以后, after
+所以|所|part of 所以, so
+所以|以|part of 所以, so
+但是|是|part of 但是, but
+没见|没|have not
+美国|美|part of 美国, America
+汉语|语|language
+外语|外|foreign
+外语|语|language
+记住|住|firmly, in place
+在学|在|marks an ongoing action
+认识你|认|part of 认识, get to know
+认识你|识|part of 认识, get to know
+巴士|士|sound in 巴士, bus
+行李寄存|寄|leave for safekeeping
+即将|将|will, be about to
+市区|市|city
+到机场|到|to, as far as
+靠近|靠|move toward
+有大一点的吗|的|a bigger one
+听懂|听|listen
+煎饼果子|子|noun ending
+上车|上|get on
+土豆|土|earth
+土豆|豆|bean
+小米|小|part of 小米, millet
+门口|口|entrance
+同学|同|fellow
+牛奶|奶|milk
+奶茶|奶|milk
+中国|中|central
+多少钱|钱|money
+关门时间|关|close
+饭店|店|restaurant
+关门|门|door

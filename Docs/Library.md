@@ -1,0 +1,92 @@
+# Editing the library
+
+The first edition runs from checked-in files. Normal app builds, tests and reading never invoke a model. A content release is a reviewed data change to this repository. A new iOS build is only needed to change app behavior, support a new schema or bundle a newer starting point.
+
+## Reading sources
+
+| File under `Readings/` | Contents |
+| --- | --- |
+| `places.txt` | Ordered scenes, one anchor character and a mix of words and spoken phrases |
+| `sayings.txt` | Four themed collections of common four-character expressions |
+| `characters.tsv`, `words.tsv` | Written form, pinyin, concise English gloss, usage or memory cue |
+| `parts.txt`, `components.txt` | Character-specific roles and cues, component pronunciations, glosses and full forms |
+| `context.txt` | Sense overrides within an expression or under a particular pronunciation |
+| `examples.tsv` | An example in conversation and translation for every saying |
+| `history.tsv` | Written form, lookup key and an original English historical note |
+
+Each written form has one stable key. Every character in a term needs a character entry. A multi-character expression has one home scene or collection. Other connections are computed across all scenes. Use dictionary tones for 一, 不 and third-tone sequences and leave neutral syllables unmarked. Keep one syllable per written character for alignment. The packer starts with a syllable override, then applies matching subwords at the tapped index from shortest to longest. An exact term therefore takes priority. Use a separate final `r` for 儿化 as in `nǎ r`. The line display joins this as *nǎr*.
+
+Use a concrete clue someone can try on a sign or in conversation. If a visual trick is invented, present it as a memory aid. For a historical claim, check the corresponding scholarly entry and supply a reference. Character keys point to [CUHK’s Multi-function Chinese Character Database](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/) using the appropriate older form. A key like `moe380` identifies a numbered entry in the [Ministry of Education Dictionary of Chinese Idioms](https://dict.idioms.moe.edu.tw/idiomView.jsp?ID=380&la=0&webMd=2). Distinguish a traditional explanation from a secure reading. A radical used to index a character can have a different role in its history.
+
+## Prepare a change
+
+For a wording, pronunciation or history correction use Python 3. Check the largest edition already published in `Library/current.json`, then choose the next number.
+
+```sh
+python3 Tools/pack.py --edition 2
+bash Scripts/preflight.sh
+swift test --disable-automatic-resolution -j 4
+```
+
+For a new chapter, first add the scene and review new terms, context clues and character entries. For a new component hint, label or form rebuild the dictionary too. Rebuild the Atlas when the list of expressions or their grouping changes. Run the final pack command only after rebuilding all affected resources.
+
+The full preparation environment used Python 3.12. Set `SOURCES` to an empty directory outside the checkout and use a virtual environment.
+
+```sh
+python3.12 -m venv "$SOURCES/venv"
+source "$SOURCES/venv/bin/activate"
+python -m pip install -r Tools/requirements.txt
+git clone https://github.com/skishore/makemeahanzi "$SOURCES/makemeahanzi"
+git -C "$SOURCES/makemeahanzi" checkout --detach bddc96d41bef78427ed0e034e9f7e31d71fd1b92
+model=https://huggingface.co/Xenova/bge-small-zh-v1.5/resolve/75c43b069aac4d136ba6bc1122f995fedcfd2781
+curl -fL --max-time 600 "$model/onnx/model_quantized.onnx" -o "$SOURCES/bge.onnx"
+curl -fL --max-time 120 "$model/tokenizer.json" -o "$SOURCES/tokenizer.json"
+
+python Tools/review.py Readings
+python Tools/forms.py "$SOURCES/makemeahanzi"
+python Tools/map.py "$SOURCES"
+python Tools/pack.py --edition 2
+bash Scripts/preflight.sh
+```
+
+`review.py` lists differences with pypinyin for a reader to resolve. It never changes a reading by itself. Spoken neutral tones, context-dependent readings and erhua can differ from automatic suggestions. `forms.py` checks the two source digests and maps source stroke matches to component indices. Interleaved strokes in enclosing forms such as 国 stay with the correct part. Some forms stay whole where geometric cuts would imply a misleading origin. Each path belongs to exactly one selectable group.
+
+## Optional assisted drafting
+
+The initial set used headless Devin with Astra and DeepSeek for drafts and language checks. Model output needs a separate editorial pass. No model is a source of historical evidence. Keep your own normal Devin login, permissions and budget. The tools print a request unless an explicit execution directory is supplied.
+
+```sh
+python3 Tools/draft.py menu
+python3 Tools/senses.py 0
+python3 Tools/character_drafts.py --missing 0
+```
+
+The middle command prepares a check of contextual glyph meanings. Each group covers up to 96 expressions. The last command takes zero-based groups of up to 36 new characters. Run it only when you have added characters. For a bounded pass, set `DRAFTS` to a fresh, trusted directory outside the checkout with mode 700. Never include notebook data, credentials or private examples. To generate draft rows with an existing subscription, use the chapter IDs from your change.
+
+```sh
+export HANZI_DEVIN_RESERVE=90
+python3 Tools/draft.py --execute "$DRAFTS" menu metro
+python3 Tools/draft.py --execute "$DRAFTS" --model deepseek-v4-1-flash-1214-low shops
+```
+
+Each command takes up to six groups. The default model is `gpt-6-3-astra-low`. Before each request the tool checks the visible Devin Max remaining percentage and stops if it is missing or at or below the reserve. The default reserve is 80%. The displayed number can be delayed or rounded. The tool checks between requests. A single request can consume more than the remaining margin. Each attempt leaves a receipt with model, time, prompt hash and starting percentage. Existing receipts prevent accidental reruns in that directory. Timeouts, malformed rows or a CLI trust prompt require review. There is no scheduled job, automatic retry or automatic publication. Move only reviewed rows into the source tables.
+
+## Semantic grid
+
+`Tools/map.py` computes Chinese phrase embeddings with the [quantized ONNX export](https://huggingface.co/Xenova/bge-small-zh-v1.5) of [BGE small Chinese v1.5](https://huggingface.co/BAAI/bge-small-zh-v1.5). It centers and normalizes the vectors. A scene centroid helps disambiguate short terms such as 换乘. Scene membership and shared characters add small additional weights. A seeded t-SNE projection is placed on a rectangular grid with [Kyle McDonald’s ShuffleSnap](https://arxiv.org/abs/2612.06808). Each separate 3 × 5 neighborhood uses the nearest fourteen neighbors, a local projection and a reserved middle cell. The code compares adjacent semantic similarity to a seeded shuffle. Exact placement can vary across linear algebra runtimes.
+
+Only the cell keys ship. There is no embedding model, vector service or query history on the phone. Nearby terms are suggestions. A student can move from rice to a bowl size or a noodle order, even if the terms are grammatically different.
+
+## Offline edition protocol
+
+`Library/current.json` contains a schema, a monotonically increasing edition and SHA-256 plus byte length for four public JSON resources. `reader` contains the entries and places, `dictionary` maps parts to strokes, `ink` holds vector paths, and `atlas` holds grid keys. The file layout is deliberately independent of iOS. Keep other applications’ manifests and schema numbers separate.
+
+On request, the reader fetches the manifest over HTTPS from the public main branch. It reuses local blobs with matching hashes, checks individual sizes and hashes, validates cross-references and paths, and rejects an edition missing an installed term. Only then does an atomic manifest write switch the cache to the new files. Mixed CDN revisions fail safely. A damaged cache falls back to the bundle. GitHub and repository review are the trust boundary. The hashes provide integrity against inconsistent downloads. They do not constitute an independent publisher signature.
+
+The notebook lives outside the edition. Replaying its small line-delimited JSON events reconstructs practice and bookmarks. Unknown action names survive a backup round trip. Opening a term is recorded separately from grading it. Only an explicit rating calls [SwiftFSRS 6.0.0](https://github.com/open-spaced-repetition/swift-fsrs/tree/74cb02977ba94dd505aa2a13149238b5f5d48a1b), with the FSRS-6 weights, a 90% retention target, learning steps of 1 and 10 minutes and a 10-minute relearning step. There is no personalized weight training in this release.
+
+## Sources and rights
+
+- The application code, original English explanations, editorial files and artwork use [FSL-1.1-ALv2](../LICENSE). The mark is drawn by `node Design/mark.mjs` using parameterized Euler spirals and six pressure profiles. Regenerating the raster assets requires `rsvg-convert`.
+- [Make Me a Hanzi at the pinned revision](https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92) supplies the data subset. Its dictionary derives from Unihan and CJKlib. The selected and rearranged dictionary remains under LGPL-3.0-or-later. The stroke outlines derived from Arphic PL KaitiM GB and UKai remain under the Arphic Public License. This repository provides the modified output and the preparation tools. See [upstream notices](../Library/Notices/MakeMeAHanzi.txt), [LGPL](../Library/Notices/LGPL.txt), [GPL](../Library/Notices/GPL.txt) and [Arphic terms](../Library/Notices/ARPHICPL.TXT).
+- SwiftFSRS is included under its [own license](../Library/Notices/FSRS.txt). All applicable notices are bundled and viewable in Notebook → Settings.

@@ -1,0 +1,117 @@
+import SwiftUI
+import HanziKit
+
+struct NotebookScreen: View {
+    @Environment(ReaderModel.self) private var model
+    @AppStorage("pace") private var pace = 8
+    @State private var showPace = false
+    @State private var allSaved = false
+    @State private var allRecent = false
+
+    var body: some View {
+        let book = model.notebook
+        let library = model.library
+        let encountered = library.characters.filter(book.seen.contains).count
+        let saved = library.order.filter(book.saved.contains)
+        let recent = book.recent(limit: allRecent ? library.order.count : 7, in: library)
+        Page {
+            TopBar("Notebook", root: true) {
+                SearchTool()
+                Tool("gearshape", "Settings and account", "settings") { model.route.append(.settings) }
+            }
+        } content: {
+            TimelineView(.periodic(from: .now, by: 60)) { clock in
+                let due = book.due(at: clock.date, in: library)
+                let today = book.today(at: clock.date)
+                VStack(alignment: .leading, spacing: 19) {
+                    progress(count: encountered, today: today)
+                    if !due.isEmpty {
+                        LabelLine("\(due.count) ready to revisit", tint: .vermilion)
+                        WordList(terms: Array(due.prefix(6)), concealed: true, practice: true)
+                    } else if let next = library.characters.first(where: { !book.seen.contains($0) }) {
+                        VStack(alignment: .leading, spacing: 6) {
+                            LabelLine("Next on the walk", tint: .jade)
+                            Button {
+                                model.open(next, within: library.uses[next]?.first)
+                            } label: {
+                                HStack(spacing: 14) {
+                                    Text(next).font(.chinese(42))
+                                    if let place = library.placeFor[next] {
+                                        Text(library.places[place].title).font(.book(20))
+                                    } else { Text("Four-character expressions").font(.book(20)) }
+                                    Spacer()
+                                    Image(systemName: "arrow.right")
+                                }.contentShape(Rectangle())
+                            }.buttonStyle(.plain).accessibilityIdentifier("notebook.continue")
+                        }
+                    }
+                    if book.reviewed == 0 {
+                        Text("Choose “Practice this later” on a reading. You’ll see it again while exploring.")
+                            .font(.subheadline).foregroundStyle(Color.secondaryInk)
+                    } else if due.isEmpty {
+                        Text("Nothing due yet. \(book.reviewed) in practice.").font(.subheadline).foregroundStyle(Color.secondaryInk)
+                    }
+                }
+            }
+            Rule()
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Saved", systemImage: "bookmark.fill").font(.book(21))
+                if saved.isEmpty {
+                    Text("Tap the bookmark on a dish, a sign or a character to keep it here.")
+                        .font(.subheadline).foregroundStyle(Color.secondaryInk)
+                } else {
+                    WordList(terms: allSaved ? saved : Array(saved.prefix(6)))
+                    if saved.count > 6 {
+                        Button(allSaved ? "Show fewer" : "All \(saved.count) saved") { allSaved.toggle() }
+                            .frame(minHeight: 44)
+                    }
+                }
+            }
+            if !recent.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Recently read").font(.book(21))
+                    WordList(terms: Array(recent.prefix(allRecent ? recent.count : 6)))
+                    if recent.count > 6 {
+                        Button(allRecent ? "Show fewer" : "See all recent") { allRecent.toggle() }.frame(minHeight: 44)
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private func progress(count: Int, today: Int) -> some View {
+        let total = model.library.characters.count
+        let daily = max(1, min(100, pace))
+        let remaining = (max(total - count, 0) + daily - 1) / daily
+        VStack(alignment: .leading, spacing: 13) {
+            Button { showPace.toggle() } label: {
+                HStack {
+                    LabelLine("Today", tint: .jade)
+                    Spacer()
+                    Text("\(daily) a day").font(.subheadline.weight(.medium))
+                    Image(systemName: showPace ? "chevron.up" : "chevron.down").font(.caption)
+                }.frame(minHeight: 32).foregroundStyle(Color.jade).contentShape(Rectangle())
+            }.buttonStyle(.plain).accessibilityIdentifier("pace")
+            Text("\(today) new \(today == 1 ? "character" : "characters")").font(.book(26))
+            ProgressView(value: Double(count), total: Double(total)).tint(.jade)
+            Text("\(count) of \(total) characters explored").font(.subheadline).foregroundStyle(Color.secondaryInk)
+            if showPace {
+                HStack {
+                    ForEach([5, 8, 12], id: \.self) { amount in
+                        Button {
+                            pace = amount
+                        } label: {
+                            Text("\(amount)").font(.headline).frame(maxWidth: .infinity, minHeight: 44)
+                                .foregroundStyle(amount == daily ? Color.paper : Color.jade)
+                                .background(amount == daily ? Color.jade : Color.wash, in: Capsule())
+                        }.buttonStyle(.plain).accessibilityLabel("\(amount) characters a day")
+                            .accessibilityAddTraits(amount == daily ? .isSelected : [])
+                    }
+                }
+                Text(remaining == 0 ? "You’ve explored every character in this edition." :
+                        "At this pace, about \(remaining) days to see each character once. Come back to any of them whenever you like.")
+                    .font(.footnote).foregroundStyle(Color.secondaryInk)
+            }
+        }.padding(17).background(Color.slip, in: RoundedRectangle(cornerRadius: 16))
+    }
+}

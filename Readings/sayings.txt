@@ -1,0 +1,5 @@
+# groups run from easy visual scenes to less literal stories
+pictures|Everyday pictures|一心一意 三心二意 七上八下 一目了然 一模一样 五颜六色 人山人海 大惊小怪 东张西望 乱七八糟 自言自语 不知不觉 半信半疑 一干二净 千方百计
+journeys|On the way|一路顺风 车水马龙 川流不息 风雨无阻 水到渠成 日新月异 近在眼前 四面八方 大街小巷 名不虚传 入乡随俗 一路平安 不远千里 走马观花 山清水秀
+stories|Stories in four beats|画蛇添足 守株待兔 井底之蛙 刻舟求剑 亡羊补牢 狐假虎威 盲人摸象 掩耳盗铃 画龙点睛 对牛弹琴 杯弓蛇影 自相矛盾 雪中送炭 锦上添花 塞翁失马
+home|Words to keep|饮水思源 温故知新 学以致用 熟能生巧 半途而废 坚持不懈 脚踏实地 实事求是 见多识广 以身作则 不耻下问 同甘共苦 将心比心 心想事成 一举两得

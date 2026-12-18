@@ -1,0 +1,525 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0E626E284C5A49E9E8DF027E /* Type.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6CA96965490C535F08B2C03 /* Type.swift */; };
+		19E4E934FD98368EFF444DE5 /* HanziKit in Frameworks */ = {isa = PBXBuildFile; productRef = 59C2C8DDCDE3D57BED7FB317 /* HanziKit */; };
+		2135BF6149B562917E3E4117 /* Atlas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 819D56E179CAEBBA2FCF0782 /* Atlas.swift */; };
+		2CC20A6AE902946DF1112084 /* Listen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5C24A52CEE1F6855DAE87D9 /* Listen.swift */; };
+		2E2E00F2A3C444DEA8C5E84B /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 289E6361E8BDE429DD76E1FF /* SettingsScreen.swift */; };
+		618C71144984F9BF9C6EDA1E /* Library in Resources */ = {isa = PBXBuildFile; fileRef = F115D40FAED608D1FB32EF36 /* Library */; };
+		61F65BD677FE2363B8D20529 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 85B99FFBCEA75577FE5FD962 /* Assets.xcassets */; };
+		6452DC8F53E3354163F535A7 /* HanziUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A96CC5B4B1953F54B276243 /* HanziUITests.swift */; };
+		6D32841D9DE2CB9470D67FBA /* SignScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A998644837421CAFDA2BC020 /* SignScreen.swift */; };
+		7DA2F3B6B0DD5D8C717314E0 /* NotebookScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5208E6E6E923645532BEB783 /* NotebookScreen.swift */; };
+		88071EF94B46A34928E282C2 /* VaporProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B947C0197CD1F3E3D828FD8 /* VaporProfile.swift */; };
+		A151B84A8994CCDDA734C792 /* HanziApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D31B84F41C07122EF5F2F7 /* HanziApp.swift */; };
+		C40FDD72F4621885C0A3AAC1 /* Walk.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D1E19219FBA1CA7514FC256 /* Walk.swift */; };
+		CA130503B0F0564354C9116F /* Browse.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2A46FE5AD198ADEA4185B89 /* Browse.swift */; };
+		E3137AA8A297812A1ABF1647 /* ReaderScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = D05F9CFA463A782CE4C9A08E /* ReaderScreen.swift */; };
+		E9C4CAC489966B1EE6E3BA2C /* Ink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75AD151BAB633F5141DAA981 /* Ink.swift */; };
+		F11FFA211CD8C11DF48DC276 /* Street.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A91237D6B40DE91DC1097CE /* Street.swift */; };
+		F78EB9424C1ADCB0CE6F3C60 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = ABD1B7154364E63125B6DE34 /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		38496FE8086D57917C0AC9DE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 04149AE5242BA5558947F047 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9F931CEB6FAD5FC1DB7A4248;
+			remoteInfo = Hanzi;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		289E6361E8BDE429DD76E1FF /* SettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreen.swift; sourceTree = "<group>"; };
+		3A91237D6B40DE91DC1097CE /* Street.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Street.swift; sourceTree = "<group>"; };
+		5208E6E6E923645532BEB783 /* NotebookScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookScreen.swift; sourceTree = "<group>"; };
+		5FA4A8647F7012977428B94F /* HanziUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HanziUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6B947C0197CD1F3E3D828FD8 /* VaporProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaporProfile.swift; sourceTree = "<group>"; };
+		6D6D31233BC351B09E3E70A6 /* Hanzi.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Hanzi.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		75AD151BAB633F5141DAA981 /* Ink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ink.swift; sourceTree = "<group>"; };
+		819D56E179CAEBBA2FCF0782 /* Atlas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Atlas.swift; sourceTree = "<group>"; };
+		85B99FFBCEA75577FE5FD962 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8A96CC5B4B1953F54B276243 /* HanziUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HanziUITests.swift; sourceTree = "<group>"; };
+		9D1E19219FBA1CA7514FC256 /* Walk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Walk.swift; sourceTree = "<group>"; };
+		A2A46FE5AD198ADEA4185B89 /* Browse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Browse.swift; sourceTree = "<group>"; };
+		A6CA96965490C535F08B2C03 /* Type.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Type.swift; sourceTree = "<group>"; };
+		A998644837421CAFDA2BC020 /* SignScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignScreen.swift; sourceTree = "<group>"; };
+		ABD1B7154364E63125B6DE34 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B5C24A52CEE1F6855DAE87D9 /* Listen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Listen.swift; sourceTree = "<group>"; };
+		B743E1FE08AFCD32496D3983 /* hanzi-reader */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "hanzi-reader"; path = .; sourceTree = SOURCE_ROOT; };
+		C5D31B84F41C07122EF5F2F7 /* HanziApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HanziApp.swift; sourceTree = "<group>"; };
+		D05F9CFA463A782CE4C9A08E /* ReaderScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReaderScreen.swift; sourceTree = "<group>"; };
+		F115D40FAED608D1FB32EF36 /* Library */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Library; sourceTree = SOURCE_ROOT; };
+		F547A9B6444E5FF31097DC88 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DDDA93CE94D33301D8FDE580 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				19E4E934FD98368EFF444DE5 /* HanziKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0D184ADD34172F4794A74668 = {
+			isa = PBXGroup;
+			children = (
+				F115D40FAED608D1FB32EF36 /* Library */,
+				35CB5906EF3B4C02B2AA6620 /* App */,
+				4EEBEE08962514C154C23EC1 /* Packages */,
+				B9C50F7AA19C151D11F0F65C /* UITests */,
+				A73A9CA58D6F308414223C33 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		35CB5906EF3B4C02B2AA6620 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				85B99FFBCEA75577FE5FD962 /* Assets.xcassets */,
+				819D56E179CAEBBA2FCF0782 /* Atlas.swift */,
+				A2A46FE5AD198ADEA4185B89 /* Browse.swift */,
+				C5D31B84F41C07122EF5F2F7 /* HanziApp.swift */,
+				F547A9B6444E5FF31097DC88 /* Info.plist */,
+				75AD151BAB633F5141DAA981 /* Ink.swift */,
+				B5C24A52CEE1F6855DAE87D9 /* Listen.swift */,
+				5208E6E6E923645532BEB783 /* NotebookScreen.swift */,
+				ABD1B7154364E63125B6DE34 /* PrivacyInfo.xcprivacy */,
+				D05F9CFA463A782CE4C9A08E /* ReaderScreen.swift */,
+				289E6361E8BDE429DD76E1FF /* SettingsScreen.swift */,
+				A998644837421CAFDA2BC020 /* SignScreen.swift */,
+				3A91237D6B40DE91DC1097CE /* Street.swift */,
+				A6CA96965490C535F08B2C03 /* Type.swift */,
+				6B947C0197CD1F3E3D828FD8 /* VaporProfile.swift */,
+				9D1E19219FBA1CA7514FC256 /* Walk.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		4EEBEE08962514C154C23EC1 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				B743E1FE08AFCD32496D3983 /* hanzi-reader */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		A73A9CA58D6F308414223C33 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6D6D31233BC351B09E3E70A6 /* Hanzi.app */,
+				5FA4A8647F7012977428B94F /* HanziUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B9C50F7AA19C151D11F0F65C /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				8A96CC5B4B1953F54B276243 /* HanziUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		56DCBDD5C1A514AEC2A004C3 /* HanziUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 626A2FD91FF3C7272067A66D /* Build configuration list for PBXNativeTarget "HanziUITests" */;
+			buildPhases = (
+				655F2A19AC33E9F41E9B794D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4E7F3D5ADFD154C521E76405 /* PBXTargetDependency */,
+			);
+			name = HanziUITests;
+			packageProductDependencies = (
+			);
+			productName = HanziUITests;
+			productReference = 5FA4A8647F7012977428B94F /* HanziUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		9F931CEB6FAD5FC1DB7A4248 /* Hanzi */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E4F074C3BBFAB5AFDE5424BF /* Build configuration list for PBXNativeTarget "Hanzi" */;
+			buildPhases = (
+				3B324397869E6FBD242290C2 /* Sources */,
+				413D1A3EDDEB5D142AF8FD23 /* Resources */,
+				DDDA93CE94D33301D8FDE580 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Hanzi;
+			packageProductDependencies = (
+				59C2C8DDCDE3D57BED7FB317 /* HanziKit */,
+			);
+			productName = Hanzi;
+			productReference = 6D6D31233BC351B09E3E70A6 /* Hanzi.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		04149AE5242BA5558947F047 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					56DCBDD5C1A514AEC2A004C3 = {
+						TestTargetID = 9F931CEB6FAD5FC1DB7A4248;
+					};
+					9F931CEB6FAD5FC1DB7A4248 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = A925B4E0576CD3D8D02C3AF7 /* Build configuration list for PBXProject "Hanzi" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 0D184ADD34172F4794A74668;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7C4528CBD92AE075EA8791EE /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A73A9CA58D6F308414223C33 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9F931CEB6FAD5FC1DB7A4248 /* Hanzi */,
+				56DCBDD5C1A514AEC2A004C3 /* HanziUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		413D1A3EDDEB5D142AF8FD23 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				61F65BD677FE2363B8D20529 /* Assets.xcassets in Resources */,
+				618C71144984F9BF9C6EDA1E /* Library in Resources */,
+				F78EB9424C1ADCB0CE6F3C60 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3B324397869E6FBD242290C2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2135BF6149B562917E3E4117 /* Atlas.swift in Sources */,
+				CA130503B0F0564354C9116F /* Browse.swift in Sources */,
+				A151B84A8994CCDDA734C792 /* HanziApp.swift in Sources */,
+				E9C4CAC489966B1EE6E3BA2C /* Ink.swift in Sources */,
+				2CC20A6AE902946DF1112084 /* Listen.swift in Sources */,
+				7DA2F3B6B0DD5D8C717314E0 /* NotebookScreen.swift in Sources */,
+				E3137AA8A297812A1ABF1647 /* ReaderScreen.swift in Sources */,
+				2E2E00F2A3C444DEA8C5E84B /* SettingsScreen.swift in Sources */,
+				6D32841D9DE2CB9470D67FBA /* SignScreen.swift in Sources */,
+				F11FFA211CD8C11DF48DC276 /* Street.swift in Sources */,
+				0E626E284C5A49E9E8DF027E /* Type.swift in Sources */,
+				88071EF94B46A34928E282C2 /* VaporProfile.swift in Sources */,
+				C40FDD72F4621885C0A3AAC1 /* Walk.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		655F2A19AC33E9F41E9B794D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6452DC8F53E3354163F535A7 /* HanziUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4E7F3D5ADFD154C521E76405 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9F931CEB6FAD5FC1DB7A4248 /* Hanzi */;
+			targetProxy = 38496FE8086D57917C0AC9DE /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		413A89AB68EC2C88D9DC6E91 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		73B730BEDFEAC2D9BD682AB0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = town.vapor.hanzi.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Hanzi;
+			};
+			name = Release;
+		};
+		A01076D8A4676D628537FE2E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = town.vapor.hanzi.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Hanzi;
+			};
+			name = Debug;
+		};
+		B05C5F57E4C9390CD82F25CC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = town.vapor.hanzi;
+				PRODUCT_NAME = Hanzi;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D64C368465B111D9144F4A03 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = town.vapor.hanzi;
+				PRODUCT_NAME = Hanzi;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		F74AA05F61426A907BC2D32E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		626A2FD91FF3C7272067A66D /* Build configuration list for PBXNativeTarget "HanziUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A01076D8A4676D628537FE2E /* Debug */,
+				73B730BEDFEAC2D9BD682AB0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A925B4E0576CD3D8D02C3AF7 /* Build configuration list for PBXProject "Hanzi" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				413A89AB68EC2C88D9DC6E91 /* Debug */,
+				F74AA05F61426A907BC2D32E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E4F074C3BBFAB5AFDE5424BF /* Build configuration list for PBXNativeTarget "Hanzi" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B05C5F57E4C9390CD82F25CC /* Debug */,
+				D64C368465B111D9144F4A03 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		7C4528CBD92AE075EA8791EE /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		59C2C8DDCDE3D57BED7FB317 /* HanziKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = HanziKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 04149AE5242BA5558947F047 /* Project object */;
+}
