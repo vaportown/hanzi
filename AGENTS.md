@@ -17,6 +17,7 @@ Keep the desktop undisturbed. Never launch Simulator.app for agent tests. Run XC
 
 - Use XcodeGen 2.46+ to run `bash Scripts/generate.sh` after changing target membership, assets or project settings. Check in the generated project and keep its Swift package pins aligned.
 - Run `bash Scripts/preflight.sh` before pushing and `swift test --disable-automatic-resolution -j 4` after scheduler or core changes. For library changes use `python3 Scripts/test.py origin/main` to include the offline upgrade check against the published edition. Source `Scripts/env.sh` when the default developer directory only contains Command Line Tools.
+- For the optional practice pictures, run `xcrun swift Design/practice.swift Docs/Practice` on macOS with PingFang SC and Songti SC. Read the two PDF pages, compare each image with the transcript in `Docs/Practice/README.md` and run the Swift tests. The reader only uses these pictures when the user chooses one. Keep all fixture text fictional.
 - Keep raw drafts, prompts, downloaded sources, signing material, local profiles and build directories outside the repository. See [library editing](Docs/Library.md) before changing the edition.
 - Use an independently reviewed pull request for main. Confirm the CI pull request run targets the pushed head. Wait for every gate and verify the remote main commit after a squash merge.
 
