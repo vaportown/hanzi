@@ -20,7 +20,7 @@ Find 想 in three messages. First you want something to eat. Then you miss home.
 <summary>Copy the conversation</summary>
 
 ```text
-妈妈
+妈妈 19:36
 你吃了吗
 还没吃
 我想吃你做的菜

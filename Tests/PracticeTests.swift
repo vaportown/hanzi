@@ -12,6 +12,9 @@ import Testing
     let transcripts = markdown.components(separatedBy: "```text\n").dropFirst()
         .compactMap { $0.components(separatedBy: "```").first }
     #expect(transcripts.count == 6)
+    let rail = try #require(transcripts.first { $0.contains("检票口变更了") })
+    #expect(rail.contains("D213 重庆西 10:32 3B"))
+    #expect(rail.contains("D213 2B → 3B"))
     var phrases = Set<String>()
     var prices = [String: String]()
     for text in transcripts {
