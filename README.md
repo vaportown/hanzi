@@ -5,7 +5,7 @@
 An iPhone reader for people who can hear more Mandarin than they can read. Start with a real task, like ordering noodles, then follow a sound, a shape or a story as far as you like.
 
 <p>
-  <img src="Docs/menu.png" width="30%" alt="A large 饭 above three dishes on a small handwritten menu">
+  <img src="Docs/menu.png" width="30%" alt="A large 饭 above three dishes and their prices">
   <img src="Docs/sound.png" width="30%" alt="The 反 in 饭 lights up and explains the sound change">
   <img src="Docs/family.png" width="30%" alt="Five related characters with the 青 strokes highlighted">
 </p>
@@ -40,7 +40,7 @@ Open **Notebook → Ink stamps**. Start with 饭. Which dish has an egg in it? W
 
 There are **36 stamps and 108 scenes**. In one, the same 还 appears twice in 我还没还书. A picture of an hourglass hints at the first 还. A return arrow helps with the second. In another, the eye that completes a dragon and the feet that spoil a snake tell you when an extra detail helps.
 
-Pictures are optional. Edition 7 has clues for 240 standalone characters, 1,258 expressions and 122 specific character positions. Each one is chosen for its meaning in context. A hint for the whole word is labeled. Some meanings are better left without a picture.
+Pictures are optional. Edition 7 has clues for 347 standalone characters, 1,266 expressions and 251 specific character positions. Each one is chosen for its meaning in context. A hint for the whole word is labeled. Some meanings are better left without a picture.
 
 **On TestFlight build 1**, open Notebook → Settings → Check for updates. Build 1 already works offline. One update adds 72 characters, 48 walks and a collection of sayings. That’s 1,413 more expressions. Your bookmarks and review dates stay in place. Install build 2 or later for the picture controls and stamps.
 

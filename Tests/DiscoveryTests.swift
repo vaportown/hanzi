@@ -20,6 +20,10 @@ private let when = Date(timeIntervalSince1970: 1_790_000_000)
     #expect(library.picture(for: "奶", within: "奶奶", at: 1)?.glyphs == ["👨", "👵"])
     #expect(library.picture(for: "奶", within: "牛奶", at: 1)?.glyphs == ["🥛"])
     #expect(library.picture(for: "酒", within: "酒店")?.glyphs == ["🏨"])
+    #expect(library.picture(for: "小", within: "小碗")?.subject == "小")
+    #expect(library.picture(for: "小", within: "小时")?.subject == "小时")
+    #expect(library.picture(for: "小", within: "小时")?.glyphs == ["@clock"])
+    #expect(library.picture(for: "小", within: "小时候")?.glyphs == ["👧"])
     #expect(library.picture(for: "行", within: "行走")?.glyphs == ["🚶"])
     #expect(library.picture(for: "行", within: "银行")?.glyphs == ["🏦"])
     #expect(library.picture(for: "行", within: "一行字")?.glyphs == ["@text.alignleft"])
@@ -40,13 +44,14 @@ private let when = Date(timeIntervalSince1970: 1_790_000_000)
                  ["入境", "出境"], ["停车场", "请在这里停车"], ["登机时间", "航班延误"],
                  ["出口", "入口"], ["听不见", "听不懂"], ["看得懂", "看不懂"],
                  ["退票", "改签"], ["阴天", "晴天"], ["爷爷", "外公"], ["前面", "后面"],
+                 ["小时", "小时候", "分钟"], ["男", "女"], ["母亲", "父亲"],
                  ["上午好", "下午好"], ["睡着", "睡不着"], ["左转", "右转"]] {
         let drawings = pair.compactMap { library.picture(for: $0)?.glyphs }
         #expect(Set(drawings).count == pair.count, "Give each of \(pair) a distinct hint.")
     }
     #expect(library.picture(for: "画蛇添足")?.glyphs == ["🖌️", "🐍", "🦶"])
-    #expect(library.pictures.count >= 1_500)
-    #expect(library.characters.filter { library.picture(for: $0) != nil }.count >= 230)
+    #expect(library.pictures.count >= 1_850)
+    #expect(library.characters.filter { library.picture(for: $0) != nil }.count >= 340)
     for (key, drawing) in library.pictures {
         let parts = key.components(separatedBy: "#")
         let term = try #require(library.items[parts[0]])
