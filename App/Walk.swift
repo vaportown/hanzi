@@ -204,6 +204,28 @@ enum Walk {
             model.route.removeLast()
             try await settle()
             try await capture("26-earned", in: output)
+            func peek(_ key: String) async throws {
+                guard let collection = model.library.stamp(for: key),
+                      collection.progress(in: model.notebook).read == 0 else {
+                    throw Failure.wrongState("missing or already credited " + key)
+                }
+                model.route = [.stamps, .stamp(key)]
+                try await settle()
+                perform("stamp.peek")
+            }
+            try await peek("铁")
+            try await capture("27-trains", in: output)
+            try await peek("梯")
+            try await capture("28-stairs", in: output)
+            try await peek("门")
+            try await capture("29-doors", in: output)
+            try await peek("票")
+            try await capture("30-receipts", in: output)
+            try await peek("国")
+            try await capture("31-arrivals", in: output)
+            try await peek("说")
+            try await capture("32-again", in: output)
+            guard model.notebook.marks == after.marks else { throw Failure.wrongState("peeking changed progress") }
             if ProcessInfo.processInfo.arguments.contains("-check-photo") { try await checkPhoto(model.library) }
             try "ok".write(to: output.appendingPathComponent("done"), atomically: true, encoding: .utf8)
         } catch {

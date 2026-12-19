@@ -152,7 +152,9 @@ def record(device, app, target, *, fresh_device=False):
         shutil.copy(path, target / path.name)
     for before, after in [("01-menu", "01a-hint"), ("02-food", "03-sound"),
                           ("05-atlas", "05a-readings"), ("22-spot", "23-retry"),
-                          ("23-retry", "24-rice"), ("21-stamp", "26-earned")]:
+                          ("23-retry", "24-rice"), ("21-stamp", "26-earned"),
+                          ("27-trains", "28-stairs"), ("29-doors", "30-receipts"),
+                          ("31-arrivals", "32-again")]:
         if (target / (before + ".png")).read_bytes() == (target / (after + ".png")).read_bytes():
             raise SystemExit(f"Reading view did not change from {before} to {after}")
     if photo:
