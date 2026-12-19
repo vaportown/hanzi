@@ -68,6 +68,36 @@ def report(message):
     print(f"[{time.strftime('%H:%M:%S')}] {message}", flush=True)
 
 
+def wait_for_phone(device, derived):
+    # simctl lists the phone as Booted before first-boot data migrations.
+    # Waiting here applies to both new and reused private devices. A slow
+    # migration must not burn the separate timeout for installing the app.
+    start = time.monotonic()
+    deadline = start + 900
+    log = derived / "bootstatus.log"
+    with log.open("w") as out:
+        cmd = ["xcrun", "simctl", "bootstatus", device, "-b"]
+        child = subprocess.Popen(cmd, stdout=out, stderr=subprocess.STDOUT)
+        try:
+            while time.monotonic() < deadline:
+                try:
+                    status = child.wait(timeout=min(90, max(1, deadline - time.monotonic())))
+                except subprocess.TimeoutExpired:
+                    report(f"Waiting for the iPhone after {int(time.monotonic() - start)} seconds. See {log}.")
+                    continue
+                # simctl can exit zero after a terminal migration error.
+                if "data migration failed" in log.read_text(errors="replace").lower():
+                    raise SystemExit(f"iPhone data migration failed before installation. Use a fresh device. See {log}.")
+                if status:
+                    raise SystemExit(f"iPhone boot failed with status {status}. See {log}.")
+                return
+            raise SystemExit(f"iPhone startup timed out. Check migrations in {log}.")
+        finally:
+            if child.poll() is None:
+                child.kill()
+                child.wait(timeout=10)
+
+
 def record(device, app, target, *, fresh_device=False):
     report("Installing Hanzi")
     sim("install", device, app, timeout=240)
@@ -120,8 +150,11 @@ def record(device, app, target, *, fresh_device=False):
         if data[:8] != b"\x89PNG\r\n\x1a\n" or len(data) < 16000:
             raise SystemExit("Invalid screenshot " + path.name)
         shutil.copy(path, target / path.name)
-    if (target / "02-food.png").read_bytes() == (target / "03-sound.png").read_bytes():
-        raise SystemExit("Tapping another component did not change the reading")
+    for before, after in [("01-menu", "01a-hint"), ("02-food", "03-sound"),
+                          ("05-atlas", "05a-readings"), ("22-spot", "23-retry"),
+                          ("23-retry", "24-rice"), ("21-stamp", "26-earned")]:
+        if (target / (before + ".png")).read_bytes() == (target / (after + ".png")).read_bytes():
+            raise SystemExit(f"Reading view did not change from {before} to {after}")
     if photo:
         print("Vision recognized the generated menu and paired both prices.")
     print(f"Checked {len(steps)} screenshots in {target}")
@@ -137,7 +170,9 @@ def main():
         if not any(d["udid"] == device and d["state"] == "Booted" and d["name"].startswith("Hanzi ")
                    for group in devices.values() for d in group):
             raise SystemExit("HANZI_WALK_DEVICE must identify a booted, dedicated Hanzi simulator.")
-        record(device, build(derived), target)
+        app = build(derived)
+        wait_for_phone(device, derived)
+        record(device, app, target)
         return
     model, system = runtime()
     device = sim("create", "Hanzi " + uuid.uuid4().hex[:10], model, system)
@@ -146,9 +181,7 @@ def main():
         sim("boot", device, timeout=150)
         app = build(derived)
         report("Compiled. Waiting for initial migrations and SpringBoard")
-        # Wait for first boot migrations as well as SpringBoard. A device can be
-        # listed as Booted by simctl long before it is ready to install an app.
-        sim("bootstatus", device, "-b", timeout=540)
+        wait_for_phone(device, derived)
         record(device, app, target, fresh_device=True)
         if os.environ.get("HANZI_CI_CONTROLS") == "1":
             report("Running the gesture suite on the same dedicated hosted device")

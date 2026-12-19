@@ -100,6 +100,11 @@
 @bai|白|clear
 不好意思|好|easy, comfortable
 中辣|中|medium
+眼镜|镜|lens
+吃饭|饭|meal
+早饭|饭|meal
+午饭|饭|meal
+晚饭|饭|meal
 一起吃饭吧|饭|meal
 有空常回来|回|return
 时间|时|time

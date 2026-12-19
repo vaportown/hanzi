@@ -202,7 +202,12 @@ public actor Shelf {
             if parts[name] == nil { parts[name] = try await fetch(name, stamp.size) }
         }
         let library = try next.library(using: parts)
-        guard installed.items.keys.allSatisfy({ library.items[$0] != nil }) else { throw PackError.incomplete }
+        guard installed.items.keys.allSatisfy({ library.items[$0] != nil }),
+              installed.stamps.allSatisfy({ old in
+                  library.stamp(for: old.seal)?.id == old.id &&
+                  old.stops.allSatisfy { library.stamp(for: $0.text)?.id == old.id }
+              }), installed.pictures.isEmpty || !library.pictures.isEmpty
+        else { throw PackError.incomplete }
         for lines in library.strokes.values {
             try Task.checkCancellation()
             for path in lines { _ = try Brush.path(path) }

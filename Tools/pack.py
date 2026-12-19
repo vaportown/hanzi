@@ -22,6 +22,63 @@ def rows(name, fields, sep="|"):
             yield values
 
 
+def picture_hints(terms):
+    pictures = []
+    assigned, patterns = set(), set()
+    for drawing, label, targets in rows("pictures.txt", 3):
+        glyphs = drawing.split()
+        if (not 1 <= len(glyphs) <= 3 or drawing in patterns or len(label) > 90 or
+                re.search(r"[\u3400-\u9fff]", label)):
+            sys.exit(f"Review picture and spoken description for {drawing}")
+        for token in glyphs:
+            symbol = re.fullmatch(r"@[a-z0-9.]{1,64}", token)
+            # The native check also requires a single emoji grapheme or a
+            # working UIImage(systemName:). No free-form text in the hint.
+            if not symbol and not (ord(token[0]) >= 0x2100 and len(token) <= 12):
+                sys.exit(f"Check picture token {token}")
+        patterns.add(drawing)
+        for key in targets.split():
+            word, sep, index = key.partition("#")
+            if key in assigned or word not in terms or (sep and
+                    (not re.fullmatch("[1-9][0-9]?", index) or len(word) < 2 or int(index) > len(word))):
+                sys.exit(f"Missing, duplicate or out-of-range picture target {key}")
+            assigned.add(key)
+        pictures.append(dict(glyphs=glyphs, label=label, targets=targets.split()))
+    print(f"{len(pictures)} pictures for {len(assigned)} exact targets")
+    return pictures
+
+
+def stamp_trails(terms):
+    stamps, ids, assigned, prompts = [], set(), set(), set()
+    for number, line in enumerate((READINGS / "stamps.txt").read_text().splitlines(), 1):
+        if not line or line.startswith("#"):
+            continue
+        fields = line.split("|")
+        if line.startswith("@") and len(fields) == 4:
+            key, seal, title, story = fields
+            if (not re.fullmatch("@[a-z]{1,30}", key) or key in ids or len(seal) != 1 or
+                    seal not in terms or seal in assigned or not 1 <= len(title) <= 60 or
+                    not 1 <= len(story) <= 240):
+                sys.exit(f"Review stamp {key}")
+            ids.add(key)
+            assigned.add(seal)
+            stamps.append(dict(id=key[1:], seal=seal, title=title, story=story, stops=[]))
+        elif len(fields) == 2 and stamps:
+            text, prompt = fields
+            if (text not in terms or len(text) < 2 or text in assigned or prompt in prompts or
+                    not 1 <= len(prompt) <= 140 or re.search(r"[\u3400-\u9fff]", prompt)):
+                sys.exit(f"Review stamp answer and question for {text}")
+            assigned.add(text)
+            prompts.add(prompt)
+            stamps[-1]["stops"].append(dict(text=text, prompt=prompt))
+        else:
+            sys.exit(f"Check stamps.txt line {number}")
+    if not stamps or any(len(x["stops"]) != 3 for x in stamps):
+        sys.exit("Each stamp needs three expressions")
+    print(f"{len(stamps)} stamps with {len(prompts)} scenes")
+    return stamps
+
+
 def compile_reader():
     places, collections, roles = [], [], {}
     for slug, title, name, symbol, focus, tip, words, phrases in rows("places.txt", 8):
@@ -113,7 +170,8 @@ def compile_reader():
     if set(json.loads((OUTPUT / "atlas.json").read_bytes())["neighborhoods"]) != set(roles):
         sys.exit("Run Tools/map.py for the new set of expressions")
     print(f"{len(places)} places, {len(characters)} characters, {len(roles)} expressions, {len(notes)} source notes")
-    return dict(places=places, collections=collections, entries=entries)
+    return dict(places=places, collections=collections, entries=entries,
+                pictures=picture_hints(terms), stamps=stamp_trails(terms))
 
 
 def encode(value):

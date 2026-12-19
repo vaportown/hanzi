@@ -14,6 +14,8 @@ Each edition runs from checked-in files. Normal app builds, tests and reading ne
 | `context.txt` | Sense overrides within an expression or under a particular pronunciation |
 | `examples.tsv` | An example in conversation and translation for every saying |
 | `history.tsv` | Written form, lookup key and an original English historical note |
+| `pictures.txt` | Ordered emoji or SF Symbol names, spoken descriptions and exact targets |
+| `stamps.txt` | Seal, title and story with three expressions and a cue for each |
 
 Each written form has one stable key. Keep expressions within 16 characters. Every character needs its own entry and at least two different expressions you can reach from it. A multi-character expression has one home scene or collection. Other connections are computed across all scenes. Use the underlying tones for 一, 不 and third-tone sequences before tone sandhi. Leave neutral syllables unmarked, including 不 in 看不懂 and 睡不着. Keep one syllable per written character for alignment. The packer starts with a syllable override, then applies matching subwords at the tapped index from shortest to longest. An exact term therefore takes priority. When two equally long matches disagree, add a longer context that disambiguates the occurrence. Remove any clue made redundant by more specific matches. Use a separate final `r` for 儿化 as in `nǎ r`. The line display joins this as *nǎr*.
 
@@ -44,7 +46,7 @@ Run the preflight after repacking. It checks the edited ownership, exact coverag
 For a wording, pronunciation or history correction use Python 3. Check the largest edition already published in `Library/current.json`, then choose the next number.
 
 ```sh
-python3 Tools/pack.py --edition 7
+python3 Tools/pack.py --edition 8
 bash Scripts/preflight.sh
 python3 Scripts/test.py origin/main
 ```
@@ -68,7 +70,7 @@ curl -fL --max-time 120 "$model/tokenizer.json" -o "$SOURCES/tokenizer.json"
 python Tools/forms.py "$SOURCES/makemeahanzi"
 python Tools/review.py Readings
 python Tools/map.py "$SOURCES"
-python Tools/pack.py --edition 7
+python Tools/pack.py --edition 8
 bash Scripts/preflight.sh
 ```
 
@@ -94,6 +96,24 @@ python3 Tools/draft.py --missing --execute "$DRAFTS" --model deepseek-v4-1-flash
 
 Each command takes up to six groups. The default model is `gpt-6-3-astra-low`. Before each request the tool checks the visible Devin Max remaining percentage and stops if it is missing or at or below the reserve. The default reserve is 90%. The displayed number can be delayed or rounded. The tool checks between requests. A single request can consume more than the remaining margin. Each attempt leaves a receipt with model, time, prompt hash and starting percentage. Existing receipts prevent accidental reruns in that directory. Timeouts, malformed rows or a CLI trust prompt require review. There is no scheduled job, automatic retry or automatic publication. Move only reviewed rows into the source tables.
 
+## Picture hints
+
+Use the map preparation environment to propose hints offline. After downloading the pinned tokenizer and model, run the following from the checkout.
+
+```sh
+python Tools/suggest.py "$SOURCES" --limit 120
+```
+
+The command ranks unseen terms against existing illustrations with centered Chinese embeddings. It prints up to three different neighboring pictures and their glosses. It cannot write to the source tables. Use a model as judge for each proposed match. Compare the pronunciation, local meaning, negation, quantity and direction to the picture and to its closest alternative. A reviewer can accept, redraw or leave the word blank. The first pass paired 奶奶 (paternal grandmother) with 奶 (milk) and 下午好 (good afternoon) with 上午好 (good morning). Both had high similarity. Both needed different illustrations.
+
+Use one to three space-separated emoji or system symbol names prefixed with `@`. Describe what a listener would perceive in the picture. Keep the pinyin and any explanation of the word for the reveal. Specify a complete entry or use a one-based position, as in `我还没还书#4`. That position gets a return arrow while the earlier 还 gets an hourglass. Without an explicit local choice, the reader can offer a labeled hint for the whole expression. It never guesses a character meaning from its standalone drawing. The simulator checks the SF Symbols. A missing symbol on a device suppresses the entire hint, since dropping a slash or minus could reverse its meaning.
+
+## Ink stamps
+
+Give each stamp a stable lowercase identifier, a unique character for its seal and three distinct expressions. Give each expression a short scene that only one of those choices can answer. A stamp can connect a sound, a shape, an ambiguity or a cultural association. Keep anecdotes separate from source-backed form history. All three expressions can be read in any order. An existing reading counts. Readers can peek at the story or play before finishing any of the readings.
+
+The notebook saves the first successful match for each term as `spot`. It also counts as reading the word because the answer opens. A shuffled set of three scenes starts with due items, then unrecognized words. A hint and an incorrect guess leave no notebook record. Only a deliberate rating changes a review date. Keeping the seal and three term keys stable across updates preserves the stamp without additional storage.
+
 ## Semantic grid
 
 `Tools/map.py` computes Chinese phrase embeddings with the [quantized ONNX export](https://huggingface.co/Xenova/bge-small-zh-v1.5) of [BGE small Chinese v1.5](https://huggingface.co/BAAI/bge-small-zh-v1.5). It centers and normalizes the vectors. A scene centroid helps disambiguate short terms such as 换乘. Scene membership and shared characters add small additional weights. A seeded t-SNE projection is placed on a rectangular grid with [Kyle McDonald’s ShuffleSnap](https://arxiv.org/abs/2612.06808). Each 3 × 5 neighborhood reserves the middle cell for the current expression. The other fourteen are chosen for meaning and projected locally. A minimum spanning tree on the nearest candidates keeps a path in both directions between every pair of expressions. This gives even a rare phrase a way to appear in someone else’s grid.
@@ -104,7 +124,7 @@ Only the cell keys ship. There is no embedding model, vector service or query hi
 
 ## Offline edition protocol
 
-`Library/current.json` contains a schema, a monotonically increasing edition and SHA-256 plus byte length for four public JSON resources. `reader` contains the entries and places, `dictionary` maps parts to strokes, `ink` holds vector paths, and `atlas` holds grid keys. The file layout is deliberately independent of iOS. Keep other applications’ manifests and schema numbers separate.
+`Library/current.json` contains a schema, a monotonically increasing edition and SHA-256 plus byte length for four public JSON resources. `reader` contains the entries, places and optional pictures and stamps, `dictionary` maps parts to strokes, `ink` holds vector paths, and `atlas` holds grid keys. The file layout is deliberately independent of iOS. Keep other applications’ manifests and schema numbers separate.
 
 On request, the reader fetches the manifest over HTTPS from the public main branch. It reuses local blobs with matching hashes, checks individual sizes and hashes, validates cross-references and paths, and rejects an edition missing an installed term. Only then does an atomic manifest write switch the cache to the new files. Mixed CDN revisions fail safely. A damaged cache falls back to the bundle. GitHub and repository review are the trust boundary. The hashes provide integrity against inconsistent downloads. They do not constitute an independent publisher signature.
 

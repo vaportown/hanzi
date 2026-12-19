@@ -133,7 +133,7 @@ struct SettingsScreen: View {
     private var backup: some View {
         VStack(alignment: .leading, spacing: 9) {
             LabelLine("Move your notes", tint: .jade)
-            Text("The file contains bookmarks, reading history and review dates. Keep it somewhere private.")
+            Text("The file contains bookmarks, reading history, stamp progress and review ratings. Keep it somewhere private.")
                 .font(.subheadline).foregroundStyle(Color.secondaryInk)
             row("Export to Files", "square.and.arrow.up", "export") {
                 do {

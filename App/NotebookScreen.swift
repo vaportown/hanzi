@@ -27,7 +27,7 @@ struct NotebookScreen: View {
                     progress(count: encountered, today: today)
                     if !due.isEmpty {
                         LabelLine("\(due.count) ready to revisit", tint: .vermilion)
-                        WordList(terms: Array(due.prefix(6)), concealed: true, practice: true)
+                        WordList(terms: Array(due.prefix(6)), mode: .hanzi, practice: true)
                     } else if let next = library.characters.first(where: { !book.seen.contains($0) }) {
                         VStack(alignment: .leading, spacing: 6) {
                             LabelLine("Next on the walk", tint: .jade)
@@ -52,6 +52,10 @@ struct NotebookScreen: View {
                         Text("Nothing due yet. \(book.reviewed) in practice.").font(.subheadline).foregroundStyle(Color.secondaryInk)
                     }
                 }
+            }
+            if !library.stamps.isEmpty {
+                Rule()
+                AlbumLink()
             }
             Rule()
             VStack(alignment: .leading, spacing: 10) {

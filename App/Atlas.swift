@@ -8,7 +8,7 @@ struct AtlasScreen: View {
     @State private var history = [String]()
     @State private var picking = false
     @State private var size = 1.0
-    @State private var showLabels = false
+    @State private var mode: CueMode = .pictures
 
     var body: some View {
         let center = model.mapCenter
@@ -23,19 +23,16 @@ struct AtlasScreen: View {
                 Tool("arrow.uturn.backward", "Previous word", "map.back") {
                     if let past = history.popLast() { model.mapCenter = past }
                 }.disabled(history.isEmpty).opacity(history.isEmpty ? 0.34 : 1)
-                Text(overview ? "Pan across every expression" : "Tap a word to move there")
-                    .font(.footnote).foregroundStyle(Color.secondaryInk)
-                Spacer()
                 if overview {
+                    Text("Pan across every expression").font(.footnote).foregroundStyle(Color.secondaryInk)
+                    Spacer()
                     Tool(size == 1 ? "plus.magnifyingglass" : "minus.magnifyingglass", "Zoom map", "map.zoom") {
                         size = size == 1 ? 1.44 : 1
                     }
                 } else {
-                    Button(showLabels ? "Hide hints" : "Hints") { showLabels.toggle() }
-                        .font(.subheadline.weight(.medium)).foregroundStyle(Color.jade).frame(minHeight: 44)
-                        .padding(.trailing, 12)
+                    CuePicker(selection: $mode).padding(.trailing, 8)
                 }
-            }.padding(.horizontal, 10)
+            }.padding(.horizontal, 10).padding(.bottom, 7)
             if overview {
                 overviewGrid(center)
             } else {
@@ -54,8 +51,12 @@ struct AtlasScreen: View {
                 HStack(spacing: 10) {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(center).font(.chinese(24)).lineLimit(1).minimumScaleFactor(0.7)
-                        Text(item.displayReading).font(.subheadline).foregroundStyle(Color.jade).lineLimit(1).minimumScaleFactor(0.7)
-                        Text(item.meaning).font(.subheadline).lineLimit(2)
+                        if mode == .readings || overview {
+                            Text(item.displayReading).font(.subheadline).foregroundStyle(Color.jade).lineLimit(1).minimumScaleFactor(0.7)
+                            Text(item.meaning).font(.subheadline).lineLimit(2)
+                        } else {
+                            Text("Tap the center to read it").font(.footnote).foregroundStyle(Color.secondaryInk)
+                        }
                     }
                     Spacer()
                     Tool("speaker.wave.2", "Hear word", "map.hear") { model.say(center) }
@@ -83,7 +84,9 @@ struct AtlasScreen: View {
             VStack(spacing: 4) {
                 Text(key).font(.chinese(key.count < 4 ? 26 : 19)).lineLimit(2)
                     .minimumScaleFactor(0.65).multilineTextAlignment(.center)
-                if showLabels && !overview {
+                if !overview, mode == .pictures, let picture = model.library.picture(for: key), picture.drawable {
+                    PictureStrip(picture: picture, size: height < 84 ? 16 : 20, tint: isCenter ? .paper : .jade)
+                } else if mode == .readings && !overview {
                     Text(model.library.items[key]?.meaning ?? "").font(.caption2)
                         .lineLimit(2).minimumScaleFactor(0.7)
                 }

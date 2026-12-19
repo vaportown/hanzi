@@ -18,6 +18,9 @@ enum Destination: Hashable {
     case settings
     case camera
     case listen(String)
+    case stamps
+    case stamp(String)
+    case spot(String)
 }
 
 enum SectionTab: String, CaseIterable {
@@ -252,6 +255,11 @@ struct Home: View {
                 case .sayings(let key): SayingScreen(key: key)
                 case .settings: SettingsScreen()
                 case .camera: SignScreen()
+                case .stamps: StampAlbum()
+                case .stamp(let key):
+                    if let stamp = model.library.stamp(for: key) { StampPage(stamp: stamp) }
+                case .spot(let key):
+                    if let stamp = model.library.stamp(for: key) { SpotScreen(stamp: stamp) }
                 case .listen(let key):
                     if let place = model.library.places.first(where: { $0.id == key }) { ListenScreen(place: place) }
                 }

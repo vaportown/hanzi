@@ -110,6 +110,8 @@ struct ReaderFile: Decodable, Sendable {
     let places: [Place]
     let collections: [CollectionGuide]
     let entries: [Reading]
+    let pictures: [PictureGroup]?
+    let stamps: [InkStamp]?
 }
 
 struct AtlasFile: Decodable, Sendable {
@@ -135,6 +137,9 @@ public struct Library: Sendable {
     public let uses: [String: [String]]
     public let placeFor: [String: Int]
     private let searchKeys: [String: String]
+    public let stamps: [InkStamp]
+    let stampLinks: [String: InkStamp]
+    let pictures: [String: Picture]
 
     init(edition: Int, reader: ReaderFile, dictionary: DictionaryFile, ink: StrokeFile, atlas: AtlasFile) throws {
         try Self.validate(reader, dictionary, ink, atlas)
@@ -142,6 +147,9 @@ public struct Library: Sendable {
         places = reader.places
         collections = reader.collections
         items = Dictionary(uniqueKeysWithValues: reader.entries.map { ($0.text, $0) })
+        pictures = try Self.indexPictures(reader.pictures ?? [], items: items)
+        stamps = reader.stamps ?? []
+        stampLinks = try Self.indexStamps(stamps, items: items)
         forms = dictionary.forms
         labels = dictionary.labels
         strokes = ink.strokes

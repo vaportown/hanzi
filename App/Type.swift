@@ -142,7 +142,7 @@ struct RowLink: View {
     @Environment(ReaderModel.self) private var model
     let text: String
     var annotation: String?
-    var hideAnswer = false
+    var mode: CueMode = .readings
     var practice = false
     var action: (() -> Void)?
     var body: some View {
@@ -158,7 +158,9 @@ struct RowLink: View {
                         Text(annotation).font(.footnote.monospacedDigit()).foregroundStyle(Color.vermilion)
                             .lineLimit(1).minimumScaleFactor(0.7)
                     }
-                    if !hideAnswer {
+                    if mode == .pictures, let picture = model.library.picture(for: text), picture.drawable {
+                        PictureStrip(picture: picture)
+                    } else if mode == .readings {
                         VStack(alignment: .trailing, spacing: 3) {
                             Text(item.displayReading).font(.subheadline).foregroundStyle(Color.jade)
                             Text(item.meaning).font(.footnote).foregroundStyle(Color.secondaryInk)
@@ -173,12 +175,12 @@ struct RowLink: View {
 
 struct WordList: View {
     let terms: [String]
-    var concealed = false
+    var mode: CueMode = .readings
     var practice = false
     var body: some View {
         LazyVStack(alignment: .leading, spacing: 0) {
             ForEach(terms, id: \.self) { text in
-                RowLink(text: text, hideAnswer: concealed, practice: practice)
+                RowLink(text: text, mode: mode, practice: practice)
                 Rule()
             }
         }

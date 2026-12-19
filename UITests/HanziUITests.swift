@@ -20,6 +20,10 @@ final class HanziUITests: XCTestCase {
 
         XCTAssertTrue(element("ink.饭").waitForExistence(timeout: 25))
         XCTAssertFalse(element("meaning").exists)
+        tap("picture.hint")
+        XCTAssertTrue((element("picture.hint").value as? String)?.lowercased().contains("rice") == true)
+        XCTAssertFalse(element("meaning").exists)
+        XCTAssertFalse(element("practice").exists)
         element("ink.饭").coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.42)).tap()
         XCTAssertTrue(element("meaning").waitForExistence(timeout: 5))
         XCTAssertTrue(element("part.0").isSelected)
@@ -30,6 +34,12 @@ final class HanziUITests: XCTestCase {
         tap("rate.Good")
         XCTAssertTrue(element("review.saved").waitForExistence(timeout: 5))
         tap("tab.Atlas")
+        XCTAssertTrue(element("cues.Pictures").waitForExistence(timeout: 6))
+        XCTAssertTrue(element("cues.Pictures").isSelected)
+        tap("cues.Readings")
+        XCTAssertTrue(element("cues.Readings").isSelected)
+        tap("cues.Hanzi")
+        XCTAssertTrue(element("cues.Hanzi").isSelected)
         tap("cell.米饭")
         XCTAssertTrue(element("meaning").waitForExistence(timeout: 5))
         tap("back")
@@ -55,5 +65,19 @@ final class HanziUITests: XCTestCase {
         XCTAssertTrue(element("tab.Notebook").waitForExistence(timeout: 25))
         tap("tab.Notebook")
         XCTAssertTrue(element("term.饭").waitForExistence(timeout: 5))
+        tap("notebook.stamps")
+        tap("stamp.rice")
+        tap("stamp.play")
+        tap("picture.hint")
+        XCTAssertFalse(element("spot.answer").exists)
+        tap("spot.蛋炒饭")
+        XCTAssertTrue(element("spot.retry").waitForExistence(timeout: 6))
+        XCTAssertFalse(element("spot.next").exists)
+        for key in ["米饭", "蛋炒饭", "吃饭了吗"] {
+            tap("spot." + key)
+            XCTAssertTrue(element("spot.answer").waitForExistence(timeout: 5))
+            tap("spot.next")
+        }
+        XCTAssertTrue(element("spot.complete").waitForExistence(timeout: 6))
     }
 }

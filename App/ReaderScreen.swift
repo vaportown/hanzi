@@ -19,8 +19,9 @@ struct ReaderScreen: View {
         let location = context.flatMap { library.placeFor[$0] } ?? library.placeFor[text]
         let place = location.map { library.places[$0] }
         let item = library.items[text]
-        Page(gap: 14) {
+        Page(gap: revealed ? 14 : 10) {
             TopBar(home ? "Hanzi" : item?.kind.title ?? "Explore", root: home) {
+                if home && !library.stamps.isEmpty { StampTool() }
                 SearchTool()
                 SaveTool(text: text)
             }
@@ -37,6 +38,9 @@ struct ReaderScreen: View {
                     if let example = item.example { InConversation(item: item, example: example) }
                     Origin(item: item)
                     RecallPanel(text: text, grade: $grade)
+                    if let stamp = library.stamp(for: text) {
+                        StampLink(stamp: stamp)
+                    }
                     if item.kind == .character {
                         usesAndFamilies(item, place: place)
                     } else {
@@ -44,13 +48,16 @@ struct ReaderScreen: View {
                     }
                 } else {
                     if let place {
-                        SceneSlip(place: place, text: text, context: context)
+                        SceneSlip(place: place, text: text, context: context, position: position)
                     } else if item.kind == .idiom {
                         LabelLine("Try reading the four beats aloud")
                         Text("Open the expression for a picture to remember and a moment to use it.")
                             .foregroundStyle(Color.secondaryInk)
                     }
-                    Ambient(excluding: text)
+                    if model.notebook.reviewed > 0 { Ambient(excluding: text) }
+                    if !practice, let stamp = library.stamp(for: text) {
+                        StampLink(stamp: stamp, concealed: true)
+                    }
                 }
                 next(text, place: place)
             } else {
@@ -109,17 +116,24 @@ struct ReaderScreen: View {
                 WordStudy(item: entry, revealed: revealed, reveal: reveal)
             }
             if !revealed {
+                let picture = model.library.picture(for: text, within: context, at: position)
+                let hint = picture.flatMap { $0.drawable ? $0 : nil }
                 HStack(spacing: 13) {
                     Button(action: reveal) {
-                        Label(entry.kind == .character ? "Tap a stroke to explore" : "Tap to read", systemImage: "hand.tap")
+                        Label(entry.kind == .character ? "Tap a stroke" : "Read", systemImage: "hand.tap")
                             .foregroundStyle(Color.secondaryInk).frame(minHeight: 44)
                     }.accessibilityIdentifier("reveal")
-                    Rectangle().fill(Color.rule).frame(width: 1, height: 16)
+                    if let hint {
+                        PictureButton(picture: hint, forWord: hint.subject != text)
+                            .id(hint.subject)
+                    } else {
+                        Rectangle().fill(Color.rule).frame(width: 1, height: 16)
+                    }
                     Button { model.say(context ?? text) } label: {
                         Label("Listen", systemImage: "ear").foregroundStyle(Color.jade)
                             .frame(minHeight: 44)
                     }.accessibilityIdentifier("listen")
-                }.font(.subheadline.weight(.medium))
+                }.font(.subheadline.weight(.medium)).lineLimit(2).minimumScaleFactor(0.76)
             }
         }
         .frame(maxWidth: .infinity)
@@ -166,7 +180,7 @@ struct ReaderScreen: View {
         let related = model.library.uses[text] ?? []
         let sayings = related.filter { model.library.items[$0]?.kind == .idiom }
         let common = related.filter { model.library.items[$0]?.kind != .idiom }
-        if let place { SceneSlip(place: place, text: text, context: context) }
+        if let place { SceneSlip(place: place, text: text, context: context, position: position) }
         if !common.isEmpty {
             LabelLine("Read it in context")
             WordList(terms: common)
@@ -362,7 +376,7 @@ struct Ambient: View {
             if let key = model.notebook.due(at: timeline.date, in: model.library).first(where: { $0 != excluding }) {
                 VStack(alignment: .leading, spacing: 1) {
                     LabelLine("You’ve met this one")
-                    RowLink(text: key, hideAnswer: true, practice: true)
+                    RowLink(text: key, mode: .hanzi, practice: true)
                 }
             }
         }
