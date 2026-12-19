@@ -20,13 +20,17 @@ An iPhone and iPad reader for people who can hear more Mandarin than they can re
 
 <p>
   <img src="Docs/voice.png" width="30%" alt="The familiar 牛肉面 remains visible with three spaces before it">
-  <img src="Docs/atlas.png" width="30%" alt="A grid of related foods around 米饭">
+  <img src="Docs/cards.png" width="30%" alt="A flashcard for 米 turned over: mǐ, rice, the brush character and four rating buttons">
   <img src="Docs/story.png" width="30%" alt="The story of drawing feet on a snake and when to say 画蛇添足">
 </p>
 
 ## Flashcards, three ways
 
 **Read** cards show a character or word and ask for its sound and meaning. New characters follow the walk, starting with 米 and 饭, and new words join once you know their characters. **Listen** cards play the sound first and hide the Hanzi. **Write** cards give the meaning, the pinyin and a word with the character left out. Draw it on the practice grid with a finger or Apple Pencil, then check. Your attempt sits beside the model with any missing strokes in red, along with a shape score, the stroke count and whether the order looks right. A suggested rating is outlined, but you choose.
+
+<p>
+  <img src="Docs/writing.png" width="30%" alt="A handwritten 木 beside the model, with a 98% shape score, four strokes in order and Good suggested">
+</p>
 
 A character joins listening and writing practice once it settles in reading. Writing stays out of the daily cards unless you turn it on in card settings. Use **Write from memory** whenever you feel like writing, or **Try writing it** on the back of any card. Each way of knowing has its own FSRS-6 schedule. **Saved cards** studies only your bookmarks. **Learn 5 more** adds new cards when you finish early. On an iPad the question and the full answer sit side by side, and a keyboard works too: space shows the answer and 1–4 rate it.
 
