@@ -75,7 +75,13 @@ private let when = Date(timeIntervalSince1970: 1_790_000_000)
         let pictures = stamp.stops.compactMap { library.picture(for: $0.text)?.glyphs }
         #expect(pictures.count == Set(pictures).count, "\(stamp.title) reuses a clue")
     }
-    for set in [["电梯", "楼梯", "扶梯"], ["车票", "小票", "发票", "账单"],
+    for set in [["软卧", "硬卧"], ["硬卧车厢", "软卧车厢"], ["到达站", "站台"],
+                ["检票口", "开始检票"], ["接驳车", "免费接驳车"], ["图书馆", "书架"],
+                ["出发层", "出发大厅", "起飞"], ["到达层", "到达大厅", "降落"],
+                ["下载", "下载中", "免费下载"], ["报警", "派出所", "警察"],
+                ["住院", "门诊", "门诊楼", "医院"], ["欢迎", "再见", "你好"],
+                ["你吃了吗", "还没吃", "我想吃你做的菜", "想家了", "我也想你", "早点休息"],
+                ["电梯", "楼梯", "扶梯"], ["车票", "小票", "发票", "账单"],
                 ["国内到达", "国际到达", "国内出发", "国际出发"],
                 ["推开", "拉开", "自动门"], ["单人间", "双人间", "双床房", "大床房"],
                 ["检票口变更了", "改签", "检票口"], ["一千", "一万"], ["请出示付款码", "请扫码付款"],
@@ -83,6 +89,11 @@ private let when = Date(timeIntervalSince1970: 1_790_000_000)
         let clues = Set(set.compactMap { library.picture(for: $0)?.glyphs })
         #expect(clues.count == set.count, "The point of difference is missing in \(set)")
     }
+    #expect(library.picture(for: "硬", within: "硬卧")?.glyphs == ["🪨"])
+    #expect(library.picture(for: "软", within: "软卧")?.glyphs == ["🪶"])
+    #expect(library.picture(for: "想", within: "想家了")?.glyphs == ["💭"])
+    #expect(library.picture(for: "鱼", within: "水煮鱼")?.glyphs == ["🐟"])
+    #expect(library.picture(for: "鱼", within: "鱼香茄子")?.subject == "鱼香茄子")
     #expect(library.picture(for: "电扶梯")?.glyphs == library.picture(for: "扶梯")?.glyphs)
     #expect(library.picture(for: "铁", within: "地铁")?.glyphs == ["🛤️"])
     #expect(library.picture(for: "铁", within: "拿铁")?.subject == "拿铁")

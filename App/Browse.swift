@@ -81,6 +81,7 @@ struct Lookup: View {
 
 struct PlacesScreen: View {
     @Environment(ReaderModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var filter = 0
 
     var body: some View {
@@ -90,18 +91,24 @@ struct PlacesScreen: View {
                 SearchTool()
             }
         } content: {
-            HStack(spacing: 22) {
-                ForEach(["City walks", "Components", "Chengyu"].indices, id: \.self) { i in
-                    let name = ["City walks", "Components", "Chengyu"][i]
+            let sections = ["City walks", "Components", "Chengyu"]
+            let stacked = typeSize >= .xxLarge
+            let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                : AnyLayout(HStackLayout(spacing: 22))
+            layout {
+                ForEach(sections.indices, id: \.self) { i in
+                    let name = sections[i]
                     Button { filter = i } label: {
                         Text(name).font(.subheadline.weight(filter == i ? .semibold : .regular))
                             .lineLimit(1).minimumScaleFactor(0.8)
                             .foregroundStyle(filter == i ? Color.vermilion : .secondaryInk)
-                            .padding(.vertical, 13)
+                            .padding(.vertical, stacked ? 5 : 13)
+                            .frame(minHeight: 44)
                             .overlay(alignment: .bottom) {
                                 if i == filter { Rectangle().fill(Color.vermilion).frame(height: 2) }
                             }
                     }.buttonStyle(.plain).accessibilityIdentifier("browse.\(i)")
+                        .accessibilityAddTraits(filter == i ? .isSelected : [])
                 }
             }.frame(maxWidth: .infinity, alignment: .leading)
             if filter == 0 {

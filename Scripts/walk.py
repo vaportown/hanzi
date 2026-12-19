@@ -12,6 +12,8 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
+# Match the journey that started this build, even if another edit adds a checkpoint.
+STEPS = json.loads((ROOT / "ra.journeys.json").read_text())["journeys"]["follow-the-rice"]["steps"]
 os.environ.setdefault("NotificationTimeoutSeconds", "1200")
 xcode = Path("/Applications/Xcode.app/Contents/Developer")
 if xcode.exists():
@@ -99,6 +101,9 @@ def wait_for_phone(device, derived):
 
 
 def record(device, app, target, *, fresh_device=False):
+    if os.environ.get("HANZI_LARGE_TEXT") == "1":
+        report("Checking the reader at accessibility-large")
+        sim("ui", device, "content_size", "accessibility-large")
     report("Installing Hanzi")
     sim("install", device, app, timeout=240)
     container = Path(sim("get_app_container", device, "town.vapor.hanzi", "data"))
@@ -113,8 +118,11 @@ def record(device, app, target, *, fresh_device=False):
     command = ["xcrun", "simctl", "launch", *flags, device, "town.vapor.hanzi",
                "-hanzi-walk", "-clear-example", "-render-walk", *photo]
     start = time.monotonic()
-    deadline = start + 380
-    last_progress = start
+    # A larger printed page and accessibility text can take longer on
+    # shared runners. Allow time per checkpoint while still catching stalls.
+    deadline = start + min(680, 160 + 9 * len(STEPS))
+    last_report = last_progress = start
+    completed = 0
     launcher = subprocess.Popen(command, stdout=subprocess.DEVNULL)
     try:
         while time.monotonic() < deadline:
@@ -124,11 +132,15 @@ def record(device, app, target, *, fresh_device=False):
                 break
             if launcher.poll() not in (None, 0):
                 raise SystemExit(f"Simulator launch failed with status {launcher.returncode}")
-            if time.monotonic() - last_progress > 75:
-                last_progress = time.monotonic()
+            if time.monotonic() - last_report > 75:
+                last_report = time.monotonic()
                 count = sum(fresh(path, started) for path in proof.glob("*.png"))
-                report(f"Waiting for the app after {int(last_progress - start)} seconds. "
-                       f"Launch status {launcher.poll()}, fresh screens {count}.")
+                if count > completed:
+                    last_progress, completed = last_report, count
+                elif last_report - last_progress > 210:
+                    raise SystemExit(f"No new screenshots after {count} of {len(STEPS)} checkpoints.")
+                report(f"Waiting for the app after {int(last_report - start)} seconds. "
+                       f"Launch status {launcher.poll()}, fresh screens {count} of {len(STEPS)}.")
             time.sleep(1)
         else:
             raise SystemExit("Timed out waiting for new simulator checkpoints. Check the last progress report.")
@@ -141,8 +153,7 @@ def record(device, app, target, *, fresh_device=False):
                 launcher.kill()
                 launcher.wait(timeout=8)
     target.mkdir(parents=True, exist_ok=True)
-    steps = json.loads((ROOT / "ra.journeys.json").read_text())["journeys"]["follow-the-rice"]["steps"]
-    for step in steps:
+    for step in STEPS:
         path = proof / step["image"]
         if not fresh(path, started):
             raise SystemExit("Stale screenshot " + path.name)
@@ -154,12 +165,24 @@ def record(device, app, target, *, fresh_device=False):
                           ("05-atlas", "05a-readings"), ("22-spot", "23-retry"),
                           ("23-retry", "24-rice"), ("21-stamp", "26-earned"),
                           ("27-trains", "28-stairs"), ("29-doors", "30-receipts"),
-                          ("31-arrivals", "32-again")]:
+                          ("31-arrivals", "32-again"), ("33-photo", "34-other"),
+                          ("34-other", "35-type"), ("35-type", "36-heard"),
+                          ("36-heard", "37-show"), ("33-photo", "38-edited"),
+                          ("38-edited", "39-shared"), ("39-shared", "39a-names"),
+                          ("39a-names", "39b-pronunciation"), ("39b-pronunciation", "39c-gate"),
+                          ("39c-gate", "40-gallery"),
+                          ("40-gallery", "41-message"),
+                          ("41-message", "42-bubbles"), ("42-bubbles", "43-lunch"),
+                          ("43-lunch", "44-shops"), ("44-shops", "45-subway"),
+                          ("45-subway", "46-air"), ("46-air", "47-rail")]:
         if (target / (before + ".png")).read_bytes() == (target / (after + ".png")).read_bytes():
             raise SystemExit(f"Reading view did not change from {before} to {after}")
     if photo:
-        print("Vision recognized the generated menu and paired both prices.")
-    print(f"Checked {len(steps)} screenshots in {target}")
+        if not fresh(proof / "prints.txt", started):
+            raise SystemExit("Missing Vision checks for the sample gallery")
+        print((proof / "prints.txt").read_text().strip())
+        print("Vision recognized the menu and both prices, then reread each cropped line.")
+    print(f"Checked {len(STEPS)} screenshots in {target}")
 
 
 def main():

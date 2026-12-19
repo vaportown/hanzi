@@ -57,6 +57,41 @@ def project():
             compile(path.read_bytes(), path.name, "exec")
 
 
+def practice_pictures():
+    folder = ROOT / "Docs/Practice"
+    printed = read("Docs/Practice/Signs.json")
+    entries = {entry["text"] for entry in read("Library/reader.json")["entries"]}
+    transcripts = re.findall(r"```text\n(.*?)```", (folder / "README.md").read_text(), re.S)
+    names = ("family", "menu", "shops", "metro", "airport", "rail")
+    require(len(transcripts) == len(names) and tuple(s["id"] for s in printed) == names, "Review the gallery order")
+    pbx = (ROOT / "Hanzi.xcodeproj/project.pbxproj").read_text()
+    require("Signs.json in Resources" in pbx, "Add the sign labels to the iPhone target")
+    total = 0
+    for sample, original in zip(printed, transcripts):
+        name = sample["id"]
+        image = (folder / f"{name}.png").read_bytes()
+        require(struct.unpack(">II", image[16:24]) == (1080, 1350) and f"{name}.png in Resources" in pbx,
+                f"Check the dimensions and target of {name}")
+        boxes = []
+        texts = []
+        for region in sample["regions"]:
+            text = region["label"]
+            spoken = region.get("spoken", text)
+            require(text in spoken and len(spoken) <= 110, f"Check the spoken context for {text} in {name}")
+            x, y, w, h = (region[key] for key in ("x", "y", "width", "height"))
+            require(0 <= x < x+w <= 1080 and 0 <= y < y+h <= 1350, f"Clipped area in {name} for {text}")
+            require(all(x+w <= l or x >= r or y+h <= t or y >= b for l, t, r, b in boxes),
+                    f"Overlapping tap targets in {name} at {text}")
+            require(text in original and text.split()[0] in entries, f"Check the transcription of {text} in {name}")
+            boxes.append((x, y, x+w, y+h))
+            texts.append(text)
+        def chinese(value):
+            return re.findall(r"[\u3400-\u9fff]", value)
+        require(chinese("".join(texts)) == chinese(original), f"Check the reading order and words in {name}")
+        total += len(boxes)
+    print(f"Checked {total} tap targets on {len(names)} printed signs.")
+
+
 def check_paths(boards):
     # A forward walk and a reverse walk from the same term prove that any
     # center can reach any other one. Checking only incoming counts misses cycles.
@@ -126,5 +161,6 @@ def library():
 
 if __name__ == "__main__":
     project()
+    practice_pictures()
     library()
     print("Project, sources, licenses, stroke ownership, atlas and journey checked.")

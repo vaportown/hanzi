@@ -107,7 +107,8 @@ struct SpotScreen: View {
                     else { choose(key) }
                 } label: {
                     HStack(spacing: 10) {
-                        Text(key).font(.chinese(key.count > 6 ? 23 : 28)).lineLimit(2).minimumScaleFactor(0.8)
+                        Text(key).font(.chinese(key.count > 6 ? 23 : 28))
+                            .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 0)
                         if selected {
                             Image(systemName: round.solved ? "checkmark.circle.fill" : "arrow.counterclockwise")

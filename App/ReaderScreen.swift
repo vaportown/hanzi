@@ -8,6 +8,7 @@ struct ReaderScreen: View {
     var home = false
     var practice = false
     @Environment(ReaderModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var selected: Int?
     @State private var step: Int?
     @State private var revealed = false
@@ -79,7 +80,10 @@ struct ReaderScreen: View {
     }
 
     @ViewBuilder private func locationLine(item: Reading, place: Place?) -> some View {
-        HStack {
+        let stacked = typeSize >= .xxxLarge
+        let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+            : AnyLayout(HStackLayout())
+        layout {
             if let place {
                 Button { model.route.append(.place(place.id)) } label: {
                     HStack(spacing: 7) {
@@ -91,10 +95,11 @@ struct ReaderScreen: View {
             } else {
                 LabelLine(item.kind == .idiom ? "成语   ·   Chéngyǔ" : "Follow the strokes", tint: .jade)
             }
-            Spacer(minLength: 6)
+            if !stacked { Spacer(minLength: 6) }
             if let context, context.contains(text), context != text {
                 Button { model.open(context) } label: {
-                    Highlight(context, match: text, at: position).font(.chinese(19)).lineLimit(1).minimumScaleFactor(0.72)
+                    Highlight(context, match: text, at: position).font(.chinese(19))
+                        .lineLimit(stacked ? nil : 1).minimumScaleFactor(0.72)
                         .frame(minHeight: 40)
                 }.buttonStyle(.plain)
             } else if let place {
@@ -118,15 +123,18 @@ struct ReaderScreen: View {
             if !revealed {
                 let picture = model.library.picture(for: text, within: context, at: position)
                 let hint = picture.flatMap { $0.drawable ? $0 : nil }
+                let tap = Button(action: reveal) {
+                    Label(entry.kind == .character ? "Tap a stroke" : "Read", systemImage: "hand.tap")
+                        .foregroundStyle(Color.secondaryInk).frame(minHeight: 44)
+                }.accessibilityIdentifier("reveal")
+                let separate = typeSize.isAccessibilitySize
+                if separate { tap.font(.subheadline.weight(.medium)) }
                 HStack(spacing: 13) {
-                    Button(action: reveal) {
-                        Label(entry.kind == .character ? "Tap a stroke" : "Read", systemImage: "hand.tap")
-                            .foregroundStyle(Color.secondaryInk).frame(minHeight: 44)
-                    }.accessibilityIdentifier("reveal")
+                    if !separate { tap }
                     if let hint {
                         PictureButton(picture: hint, forWord: hint.subject != text)
                             .id(hint.subject)
-                    } else {
+                    } else if !separate {
                         Rectangle().fill(Color.rule).frame(width: 1, height: 16)
                     }
                     Button { model.say(context ?? text) } label: {

@@ -7,7 +7,42 @@ import HanziKit
 enum SignReader {
     enum Failure: Error { case image, blank }
 
-    static func recognize(_ data: Data) async throws -> String {
+    struct Scan: Sendable {
+        let text: String
+        let clippings: [String: CGImage]
+    }
+
+    /// Only keep a crop when a whole line contains exactly one reading
+    /// and its optional price. A partial line can show a neighboring answer.
+    static func read(_ lines: [(text: String, bounds: CGRect, confidence: Float)],
+                     image: CGImage, library: Library) -> Scan {
+        var clippings = [String: CGImage]()
+        var used = Set<String>()
+        let full = CGRect(x: 0, y: 0, width: image.width, height: image.height)
+        for line in lines {
+            // Accurate Chinese recognition can report 0.5 even on clear
+            // print. Also require a complete row, a known term and usable ink.
+            guard line.confidence >= 0.5, line.text.count <= 48 else { continue }
+            let matches = library.signMatches(library.segments(in: line.text))
+            guard matches.count == 1, let match = matches.first, match.key.count > 1,
+                  line.text.filter({ !$0.isWhitespace }) == (match.key + (match.price ?? "")).filter({ !$0.isWhitespace })
+            else { continue }
+            guard used.insert(match.key).inserted else {
+                clippings[match.key] = nil
+                continue
+            }
+            // Vision starts at the lower left. CGImage crops start at the top.
+            var rect = VNImageRectForNormalizedRect(line.bounds, image.width, image.height)
+            rect.origin.y = full.height - rect.maxY
+            guard rect.height >= 16, (1.1...13).contains(rect.width / rect.height) else { continue }
+            let crop = rect.insetBy(dx: -rect.height * 0.22, dy: -rect.height * 0.13).integral.intersection(full)
+            guard !crop.isEmpty else { continue }
+            clippings[match.key] = image.cropping(to: crop)
+        }
+        return Scan(text: lines.map(\.text).joined(separator: "\n"), clippings: clippings)
+    }
+
+    static func recognize(_ data: Data, in library: Library) async throws -> Scan {
         try Task.checkCancellation()
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
@@ -25,23 +60,51 @@ enum SignReader {
         let handler = VNImageRequestHandler(cgImage: image)
         try handler.perform([request])
         try Task.checkCancellation()
-        let lines = (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }
+        let lines = (request.results ?? []).compactMap { observation in
+            observation.topCandidates(1).first.map { ($0.string, observation.boundingBox, $0.confidence) }
+        }
         guard !lines.isEmpty else { throw Failure.blank }
-        return lines.joined(separator: "\n")
+        return read(lines, image: image, library: library)
     }
 }
 
 struct SignScreen: View {
     @Environment(ReaderModel.self) private var model
+    @State private var sample: PrintedSign?
     @State private var source: PhotosPickerItem?
     @State private var input = ""
+    @State private var clippings = [String: CGImage]()
+    @State private var mode: CueMode = .pictures
+    @State private var listening: SignListening?
     @State private var message: String?
     @State private var busy = false
     @FocusState private var editing: Bool
     private let limit = 1_200
 
     var body: some View {
-        Page {
+        // The stop handler belongs to the whole screen. Moving between the
+        // editor, a picture and a listening round must not cancel the voice.
+        VStack(spacing: 0) {
+            if let sample {
+                PrintedSignScreen(sample: sample) { self.sample = nil }
+            } else if let listening {
+                FindByEar(round: listening, clippings: clippings) { self.listening = nil }
+            } else {
+                reader
+            }
+        }
+        .onDisappear { model.stopSpeaking() }
+    }
+
+    private func replace(_ text: String, clippings: [String: CGImage] = [:]) {
+        model.stopSpeaking()
+        self.clippings = text.count <= limit ? clippings : [:]
+        input = String(text.prefix(limit))
+        message = text.count <= limit ? nil : "Showing the first \(limit) characters. Paste a shorter section to see more."
+    }
+
+    private var reader: some View {
+        Page(gap: 16) {
             TopBar("Read a sign") {
                 if editing {
                     Button("Done") { editing = false }.padding(.trailing, 8)
@@ -60,31 +123,31 @@ struct SignScreen: View {
                     Spacer()
                     if !input.isEmpty {
                         Tool("speaker.wave.2", "Read aloud", "sign.hear") { model.say(input) }
-                        Tool("xmark.circle", "Clear", "sign.clear") { input = ""; message = nil }
+                        Tool("xmark.circle", "Clear", "sign.clear") { replace("") }.disabled(busy)
                     }
                 }
-                TextField("Type or paste here", text: $input, axis: .vertical)
+                TextField("Type or paste here", text: Binding(get: { input }, set: { replace($0) }), axis: .vertical)
                     .lineLimit(2...7).font(.body).focused($editing).autocorrectionDisabled()
                     .textInputAutocapitalization(.never).disabled(busy)
                     .padding(14).background(Color.slip, in: RoundedRectangle(cornerRadius: 12))
                     .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.rule))
                     .accessibilityIdentifier("sign.input")
-                    .onChange(of: input) { _, text in
-                        if text.count > limit {
-                            input = String(text.prefix(limit))
-                            message = "Showing the first \(limit) characters. Paste a shorter section to see more."
-                        }
-                    }
                 if let message { Text(message).font(.footnote).foregroundStyle(Color.vermilion) }
             }
             if !input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 matches
             } else {
-                LabelLine("Try a sign")
-                ForEach(["牛肉面 28元   蛋炒饭 18元", "下一站 人民路\n换乘二号线", "营业中  欢迎光临"], id: \.self) { text in
+                SignGallery { picked in
+                    editing = false
+                    model.stopSpeaking()
+                    sample = picked
+                }.disabled(busy)
+                LabelLine("Try a line")
+                ForEach(["牛肉面 28元   蛋炒饭 18元", "下一站 人民路\n换乘二号线", "营业中  欢迎光临",
+                         "国内出发   国际出发\n国内到达   国际到达", "地铁   高铁   拿铁", "想家了\n我也想你",
+                         "还没吃   还书", "张老师   章老师", "闸机   炸鸡", "木字旁   目字旁"], id: \.self) { text in
                     Button {
-                        message = nil
-                        input = text
+                        replace(text)
                         editing = false
                     } label: {
                         HStack {
@@ -92,13 +155,24 @@ struct SignScreen: View {
                             Spacer()
                             Image(systemName: "arrow.down.left").font(.footnote)
                         }.frame(minHeight: 44).foregroundStyle(Color.jade).contentShape(Rectangle())
-                    }.buttonStyle(.plain).accessibilityIdentifier("sign.example." + String(text.prefix(3)))
+                    }.buttonStyle(.plain).disabled(busy).accessibilityIdentifier("sign.example." + String(text.prefix(3)))
                 }
             }
         }
         .scrollDismissesKeyboard(.interactively)
-        .walk("unknown") { input = "XYZ 28.00" }
-        .walk("menu") { input = "牛肉面 28元   蛋炒饭 18元" }
+        .walk("sign.clear") { replace("") }
+        .walk("unknown") { replace("XYZ 28.00") }
+        .walk("menu") { replace("牛肉面 28元   蛋炒饭 18元") }
+        .walk("iron") { replace("地铁   高铁   拿铁") }
+        .walk("names") { replace("张老师   章老师") }
+        .walk("gate") { replace("闸机   炸鸡") }
+        .walk("two.sounds") { replace("还没吃   还书") }
+        .walk("edit") { replace(input + " ") }
+        #if DEBUG && targetEnvironment(simulator)
+        .walk("menu.photo") {
+            if let scan = Walk.scan { replace(scan.text, clippings: scan.clippings) }
+        }
+        #endif
         .task(id: source) {
             guard let item = source else { return }
             busy = true
@@ -107,9 +181,9 @@ struct SignScreen: View {
             defer { busy = false; source = nil }
             do {
                 guard let data = try await item.loadTransferable(type: Data.self) else { throw SignReader.Failure.image }
-                let text = try await SignReader.recognize(data)
+                let scan = try await SignReader.recognize(data, in: model.library)
                 try Task.checkCancellation()
-                input = text
+                replace(scan.text, clippings: scan.clippings)
             } catch SignReader.Failure.blank {
                 message = "No text found. Try a closer crop or type a few characters."
             } catch {
@@ -130,16 +204,45 @@ struct SignScreen: View {
                 Text("Try a shorter phrase in simplified Chinese or choose another photo.")
             } actions: {
                 Button("Try a sample menu") {
-                    message = nil
-                    input = "牛肉面 28元   蛋炒饭 18元"
+                    replace("牛肉面 28元   蛋炒饭 18元")
                     editing = false
                 }.accessibilityIdentifier("sign.try")
             }.accessibilityIdentifier("sign.empty")
         } else {
-            LabelLine("Found in the library", tint: .jade)
-            VStack(spacing: 0) {
+            VStack(spacing: 9) {
+                HStack {
+                    LabelLine("\(keys.count) found", tint: .jade)
+                    Spacer()
+                    if let exercise = SignListening(keys, library: model.library, notebook: model.notebook,
+                                                    shuffle: !ReaderModel.rehearsal) {
+                        Button { begin(exercise) } label: {
+                            Label("Find by ear", systemImage: "waveform")
+                                .font(.subheadline.weight(.semibold)).foregroundStyle(Color.jade)
+                                .padding(.horizontal, 14).frame(minHeight: 44)
+                                .background(Color.wash, in: Capsule())
+                        }.buttonStyle(.plain).disabled(busy)
+                            .accessibilityIdentifier("sign.find").walk("sign.find") { begin(exercise) }
+                    }
+                }
+                CuePicker(selection: $mode)
+            }
+            if let pair = model.library.sameSound(in: keys) {
+                Button { model.say(pair.recording) } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "ear")
+                        VStack(alignment: .leading, spacing: 5) {
+                            Text("Two spellings, one sound").font(.book(18))
+                            Text("Tap to hear \(pair.first) and \(pair.second). \(pair.question)")
+                                .font(.subheadline).fixedSize(horizontal: false, vertical: true)
+                        }
+                    }.padding(14).frame(maxWidth: .infinity, alignment: .leading)
+                        .foregroundStyle(Color.jade).background(Color.wash, in: RoundedRectangle(cornerRadius: 12))
+                }.buttonStyle(.plain).multilineTextAlignment(.leading).accessibilityIdentifier("sign.same")
+                    .walk("sign.same") { model.say(pair.recording) }
+            }
+            LazyVStack(spacing: 0) {
                 ForEach(keys.indices, id: \.self) { i in
-                    RowLink(text: keys[i].key, annotation: keys[i].price)
+                    RowLink(text: keys[i].key, annotation: keys[i].price, mode: mode)
                     Rule()
                 }
             }
@@ -148,5 +251,11 @@ struct SignScreen: View {
             Text("Outside this edition  \(String(misses))")
                 .foregroundStyle(Color.secondaryInk).font(.footnote).textSelection(.enabled)
         }
+    }
+
+    private func begin(_ exercise: SignListening) {
+        guard !busy else { return }
+        editing = false
+        listening = exercise
     }
 }
