@@ -39,6 +39,7 @@ private let atlasLibrary = Result {
     #expect(library.picture(for: "药店")?.glyphs == ["💊", "@storefront.fill"])
     #expect(library.picture(for: "读书")?.glyphs == ["@books.vertical"])
     #expect(library.picture(for: "车票")?.glyphs == ["🚆", "@ticket"])
+    #expect(library.picture(for: "音乐")?.glyphs == ["@music.note"])
     #expect(library.picture(for: "门票")?.glyphs == ["🎫"])
     #expect(library.picture(for: "楼上")?.label == "An upward arrow")
     #expect(Set(stops.compactMap { library.picture(for: $0)?.glyphs }).count == stops.count)

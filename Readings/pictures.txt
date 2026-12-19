@@ -352,7 +352,7 @@
 👗|A dress|裙 裙子
 📒|A notebook|本子
 🎬|A clapperboard|电影 看电影 电影院
-🎵|A musical note|音乐 音 歌 曲 歌曲 唱歌#2 曲子 这首歌 音乐课
+@music.note|A musical note|音乐 音 歌 曲 歌曲 唱歌#2 曲子 这首歌 音乐课
 🦵|A leg|腿 大腿
 🧸|A teddy bear|玩具
 😊|A smiling face|笑 笑脸 开心 高兴 笑一笑
@@ -552,12 +552,12 @@
 📷 @person.2|A camera and two people|合照 合影
 @photo @arrow.up|A photo being sent|我给你发张照片
 @ruler|A measuring ruler|长短 很长 长短#1 很长#2
-🎵 🎤|Notes and a microphone|音乐会 音乐家 乐队
+@music.note 🎤|A note and a microphone|音乐会 音乐家 乐队
 🎡|Ferris wheel|游乐园 乐园
 🎻|A violin|乐器
-🎂 🎵|Birthday cake and music|生日歌
-🎵 📄|Music and a sheet of paper|歌词
-🎧 🎵|Headphones and music|我喜欢听音乐
+🎂 @music.note|Birthday cake and music|生日歌
+@music.note 📄|Music and a sheet of paper|歌词
+🎧 @music.note|Headphones and music|我喜欢听音乐
 🌅 🍵|Sunrise and tea|早茶 喝早茶 一起去喝早茶吧
 🍵 🥟|Tea and a dumpling|点心 茶点
 🐔 🍚|Chicken and rice|糯米鸡
@@ -634,7 +634,7 @@
 ✋ 🐘|A hand and an elephant|盲人摸象
 🙉 🔔|Covered ears and a bell|掩耳盗铃
 🐉 🖌️ 👁️|Dragon, brush and eye|画龙点睛
-🐂 🎵|An ox listening to music|对牛弹琴
+🐂 @music.note|An ox listening to music|对牛弹琴
 ❄️ 🔥|Snow and fire|雪中送炭
 🌺|A flower|锦上添花
 👴 🐎|An old man and a horse|塞翁失马
@@ -920,7 +920,7 @@
 @clock.arrow.circlepath @house|Clock with a return arrow and a house|有空常回来
 @clock.arrow.circlepath 👋|A clock with a return arrow and a wave|好久不见 好久没见了
 🚇 🚪|Subway train and a doorway|地铁口
-👧 🔁 🎵|A child, a repeat sign and a musical note|我小时候常听这首歌
+👧 🔁 @music.note|A child, a repeat sign and a musical note|我小时候常听这首歌
 @calendar @arrow.uturn.backward 💬|Calendar, a backward arrow and a speech bubble|我以前会说中文
 💬 🤏|A speech bubble and two fingers slightly apart|我会说一点中文
 📖 💬|An open book and a speech bubble|我在学中文
