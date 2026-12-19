@@ -70,10 +70,12 @@ struct TopBar<Actions: View>: View {
     @Environment(\.dismiss) private var dismiss
     let title: String
     let root: Bool
+    let back: (() -> Void)?
     let actions: Actions
-    init(_ title: String, root: Bool = false, @ViewBuilder actions: () -> Actions) {
+    init(_ title: String, root: Bool = false, back: (() -> Void)? = nil, @ViewBuilder actions: () -> Actions) {
         self.title = title
         self.root = root
+        self.back = back
         self.actions = actions()
     }
     var body: some View {
@@ -81,7 +83,9 @@ struct TopBar<Actions: View>: View {
             if root {
                 Seal(size: 30).padding(.leading, 9).padding(.trailing, 10)
             } else {
-                Tool("chevron.left", "Back", "back") { dismiss() }
+                Tool("chevron.left", "Back", "back") {
+                    if let back { back() } else { dismiss() }
+                }
             }
             Text(title).font(.book(root ? 28 : 21)).lineLimit(1).minimumScaleFactor(0.72)
                 .accessibilityAddTraits(.isHeader)

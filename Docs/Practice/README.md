@@ -4,7 +4,9 @@ Each picture is an invented scene with simplified Chinese you can explore in Han
 
 [Open the two-page guide with pinyin and translations](Hanzi.pdf?raw=1)
 
-On TestFlight build 1, open **Notebook → Settings → Check for updates** to get edition 4 or later. You can stay signed out. Open one of the pictures below on your iPhone. Touch and hold it to save it to Photos. In Hanzi, tap the viewfinder in **Places**, then **Choose a photo**. You can also open a transcript below and paste any line into **Check the text**.
+On **TestFlight build 3**, tap the viewfinder in **Places**. Swipe through the six pictures, then open one. Tap the original printing to hear a word. Tap the same line again for the reading and explanation. Try **Find by ear** to start with the sound and find its place on the page. Open a translation to add a term to your reading history. You can stay signed out.
+
+For an earlier build or to try photo recognition, open one of the pictures below on your iPhone. On build 1, use **Notebook → Settings → Check for updates** first. Touch and hold it to save it to Photos. In Hanzi, tap the viewfinder in **Places**, then **Choose a photo**. You can also open a transcript below and paste any line into **Check the text**.
 
 Try listening before you tap a word. A phrase that’s hard to recognize in print might be something you’ve heard a hundred times. For a word you want to meet again, choose a rating under **Practice this later**. A bookmark by itself just keeps your place.
 

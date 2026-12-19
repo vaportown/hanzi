@@ -15,6 +15,26 @@ import Testing
     let rail = try #require(transcripts.first { $0.contains("检票口变更了") })
     #expect(rail.contains("D213 重庆西 10:32 3B"))
     #expect(rail.contains("D213 2B → 3B"))
+    struct Sample: Decodable {
+        struct Region: Decodable { let label: String }
+        let id: String
+        let regions: [Region]
+    }
+    let scenes = try JSONDecoder().decode([Sample].self,
+        from: Data(contentsOf: root.appendingPathComponent("Docs/Practice/Signs.json")))
+    #expect(scenes.count == transcripts.count)
+    for (scene, text) in zip(scenes, transcripts) {
+        let matches = lib.signMatches(lib.segments(in: text))
+        let pieces = try scene.regions.map { row in
+            let parts = lib.signMatches(lib.segments(in: row.label))
+            let match = try #require(parts.first)
+            #expect(parts.count == 1 && matches.contains(match), "Unknown label \(row.label) on \(scene.id)")
+            #expect([match.key, match.price].compactMap { $0 }.joined(separator: " ") == row.label)
+            return match
+        }
+        let lesson = try #require(SignListening(pieces, library: lib, notebook: Notebook()))
+        #expect(Set(lesson.lines.map(\.key)) == Set(pieces.map(\.key).filter { $0.count > 1 }))
+    }
     var phrases = Set<String>()
     var prices = [String: String]()
     for text in transcripts {

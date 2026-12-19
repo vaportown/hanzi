@@ -52,7 +52,7 @@
         },
         {
           "action": "Replace that text with a short Chinese menu with prices.",
-          "expect": "牛肉面 and 蛋炒饭 appear as separate tappable words with the prices on the same rows. Open the first dish.",
+          "expect": "牛肉面 and 蛋炒饭 have pictures and prices on their own rows. A reader can open either dish, choose a cue mode or try listening.",
           "image": "08-recovered.png"
         },
         {
@@ -174,6 +174,86 @@
           "action": "Compare three ways to talk about your Chinese in 说.",
           "expect": "The story is visible. None of the previews awarded readings, discoveries or ratings.",
           "image": "32-again.png"
+        },
+        {
+          "action": "Return to Read a sign. Find a line by ear in the sample menu photo. Request a hint, then slow it down.",
+          "expect": "Two clippings show the original printing and prices. A noodle picture appears without the answer. The muted player receives 牛肉面 at normal and slow speeds.",
+          "image": "33-photo.png"
+        },
+        {
+          "action": "Try 蛋炒饭 while listening for 牛肉面.",
+          "expect": "The voice switches to 蛋炒饭. Hear again returns to 牛肉面. No grade or notebook entry is recorded.",
+          "image": "34-other.png"
+        },
+        {
+          "action": "Switch to typed lines to check the recognition.",
+          "expect": "Both prices stay with the same dishes. The current hint and retry stay in place.",
+          "image": "35-type.png"
+        },
+        {
+          "action": "Tap 牛肉面.",
+          "expect": "The noodles are selected, with pinyin, English and a way into the word.",
+          "image": "36-heard.png"
+        },
+        {
+          "action": "Choose Hear another and then Show me.",
+          "expect": "The other dish is revealed without having to make a guess. The button returns to the sign.",
+          "image": "37-show.png"
+        },
+        {
+          "action": "Go back to the menu, edit the transcription and find a line by ear again.",
+          "expect": "Only type is available after editing. No stale photo or solution is shown.",
+          "image": "38-edited.png"
+        },
+        {
+          "action": "Go back. Read the three lines 地铁, 高铁 and 拿铁. Try 高铁 when the voice asks for 地铁.",
+          "expect": "A hint points out the common ending 铁 and suggests listening to the beginning. The journal on disk has not changed.",
+          "image": "39-shared.png"
+        },
+        {
+          "action": "Paste 张老师 and 章老师 together.",
+          "expect": "The two spellings can be heard side by side. There is no impossible listening question and no pinyin before choosing Readings.",
+          "image": "39a-names.png"
+        },
+        {
+          "action": "Return to the sign and clear its text.",
+          "expect": "The empty sign offers six offline pictures as well as typing and Photos.",
+          "image": "40-gallery.png"
+        },
+        {
+          "action": "Open From home. Tap 想家了 in the conversation.",
+          "expect": "A ring marks that bubble. A picture appears with the selected line below the message. No pinyin or grade is added.",
+          "image": "41-message.png"
+        },
+        {
+          "action": "Start Find by ear from the conversation.",
+          "expect": "The first listening request changes from 想家了 to 妈妈. The choices use the original lettering. Switching back stops speech and keeps the selected bubble.",
+          "image": "42-bubbles.png"
+        },
+        {
+          "action": "Return to the gallery, open Lunch in Sichuan and tap 鱼香茄子.",
+          "expect": "The row with 22元 is selected. 鱼 also appears in a different dish.",
+          "image": "43-lunch.png"
+        },
+        {
+          "action": "Open Along the block and tap 暂停营业.",
+          "expect": "Only the closed notice beside the barbershop lights up.",
+          "image": "44-shops.png"
+        },
+        {
+          "action": "Open On the subway and tap 一号线.",
+          "expect": "The transfer line at the bottom is selected, distinct from the current 二号线.",
+          "image": "45-subway.png"
+        },
+        {
+          "action": "Open At the airport and tap 行李提取.",
+          "expect": "A border identifies the row with a suitcase and a left arrow.",
+          "image": "46-air.png"
+        },
+        {
+          "action": "Read A gate change and tap 检票口变更了.",
+          "expect": "The change notice appears above 2B and 3B. The synthetic notebook still has exactly one deliberate review.",
+          "image": "47-rail.png"
         }
       ],
       "run": [
@@ -206,7 +286,13 @@
         "Readings/stamps.txt",
         "Readings/pictures.txt",
         "Tests/DiscoveryTests.swift",
-        "Tests/UpgradeTests.swift"
+        "Tests/UpgradeTests.swift",
+        "App/FindByEar.swift",
+        "Core/SignListening.swift",
+        "Tests/SignListeningTests.swift",
+        "App/PrintedSign.swift",
+        "Docs/Practice/Signs.json",
+        "Tests/PracticeTests.swift"
       ]
     }
   }

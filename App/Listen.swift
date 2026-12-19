@@ -4,7 +4,6 @@ import HanziKit
 /// Hear the line first. Familiar words stay visible even if the whole phrase is new.
 struct ListenScreen: View {
     @Environment(ReaderModel.self) private var model
-    @Environment(\.dynamicTypeSize) private var typeSize
     let place: Place
     @State private var position = 0
     @State private var uncovered = Set<Int>()
@@ -38,22 +37,7 @@ struct ListenScreen: View {
                     Spacer()
                     Text("\(position + 1) of \(phrases.count)").font(.footnote).foregroundStyle(Color.secondaryInk)
                 }
-                let playback = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 8))
-                    : AnyLayout(HStackLayout(spacing: 12))
-                playback {
-                    Button { model.say(item.text) } label: {
-                        Label("Hear again", systemImage: "waveform")
-                            .frame(maxWidth: .infinity, minHeight: 52)
-                            .foregroundStyle(Color.paper).background(Color.jade, in: Capsule())
-                    }.accessibilityIdentifier("listen.replay")
-                    Button { model.say(item.text, slowly: true) } label: {
-                        Label("Slower", systemImage: "tortoise")
-                            .fixedSize(horizontal: true, vertical: false)
-                            .padding(.horizontal, 16)
-                            .frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil, minHeight: 52)
-                            .foregroundStyle(Color.jade).background(Color.wash, in: Capsule())
-                    }.accessibilityIdentifier("listen.slow")
-                }.buttonStyle(.plain).font(.subheadline.weight(.semibold))
+                Playback(text: item.text, prefix: "listen")
                 tiles(item, familiar: familiar)
                 if !showAll, let picture = model.library.picture(for: item.text), picture.drawable {
                     PictureButton(picture: picture).id(item.text).frame(maxWidth: .infinity)
@@ -130,5 +114,31 @@ struct ListenScreen: View {
                 .sensoryFeedback(.selection, trigger: uncovered.contains(index))
             }
         }.padding(.vertical, 16)
+    }
+}
+
+struct Playback: View {
+    @Environment(ReaderModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+    let text: String
+    let prefix: String
+
+    var body: some View {
+        let playback = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 8))
+            : AnyLayout(HStackLayout(spacing: 12))
+        playback {
+            Button { model.say(text) } label: {
+                Label("Hear again", systemImage: "waveform")
+                    .frame(maxWidth: .infinity, minHeight: 52)
+                    .foregroundStyle(Color.paper).background(Color.jade, in: Capsule())
+            }.accessibilityIdentifier(prefix + ".replay").walk(prefix + ".replay") { model.say(text) }
+            Button { model.say(text, slowly: true) } label: {
+                Label("Slower", systemImage: "tortoise")
+                    .fixedSize(horizontal: true, vertical: false)
+                    .padding(.horizontal, 16)
+                    .frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil, minHeight: 52)
+                    .foregroundStyle(Color.jade).background(Color.wash, in: Capsule())
+            }.accessibilityIdentifier(prefix + ".slow").walk(prefix + ".slow") { model.say(text, slowly: true) }
+        }.buttonStyle(.plain).font(.subheadline.weight(.semibold))
     }
 }

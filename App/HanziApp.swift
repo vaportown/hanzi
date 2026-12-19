@@ -213,9 +213,17 @@ private struct Opening: View {
         tab = .atlas
     }
 
-    func stopSpeaking() { voice.stopSpeaking(at: .immediate) }
+    func stopSpeaking() {
+        #if DEBUG && targetEnvironment(simulator)
+        if Walk.running { Walk.playback = nil }
+        #endif
+        voice.stopSpeaking(at: .immediate)
+    }
 
     func say(_ text: String, slowly: Bool = false) {
+        #if DEBUG && targetEnvironment(simulator)
+        if Walk.running { Walk.playback = (text, slowly) }
+        #endif
         guard !Self.rehearsal else { return }
         guard let speaker = AVSpeechSynthesisVoice(language: "zh-CN") else {
             issue = "Mandarin audio needs a Chinese voice. Download one in iPhone Settings under Accessibility and Read & Speak."

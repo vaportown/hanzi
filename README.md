@@ -26,7 +26,7 @@ An iPhone reader for people who can hear more Mandarin than they can read. Start
 
 ## What you can read
 
-Edition 8 includes **913 simplified characters, 1,884 words, 477 practical phrases and 75 four-character expressions**. Each character appears in at least two distinct expressions. Try 井 in 水井 (a well), reverse it to get 井水 (well water), then look up 井底之蛙, the frog at the bottom of a well.
+Edition 9 includes **913 simplified characters, 1,884 words, 477 practical phrases and 75 four-character expressions**. Each character appears in at least two distinct expressions. Try 井 in 水井 (a well), reverse it to get 井水 (well water), then look up 井底之蛙, the frog at the bottom of a well.
 
 ## Follow the ink
 
@@ -40,9 +40,9 @@ Open **Notebook → Ink stamps**. Start with 饭. Which dish has an egg in it? W
 
 There are **72 stamps and 216 scenes**. In one, the same 还 appears twice in 我还没还书. A picture of an hourglass hints at the first 还. A return arrow helps with the second. In another, the eye that completes a dragon and the feet that spoil a snake tell you when an extra detail helps.
 
-Pictures are optional. Edition 8 has clues for 360 standalone characters, 1,344 expressions and 300 specific character positions. Each one is chosen for its meaning in context. A hint for the whole word is labeled. Some meanings are better left without a picture.
+Pictures are optional. Edition 9 has clues for 362 standalone characters, 1,357 expressions and 323 specific character positions. Each one is chosen for its meaning in context. A hint for the whole word is labeled. Some meanings are better left without a picture.
 
-**In TestFlight, install build 2 or later.** Open Notebook → Settings → Check for updates to get edition 8. Build 2 works offline with the first 36 stamps. The update doubles the collection. It recognizes words you’ve already read and keeps your bookmarks, filled stamps and review dates. Build 1 can read the new words. The picture controls and stamps need build 2.
+**TestFlight build 3 includes edition 9.** You can use the whole library offline. On build 2, use Notebook → Settings → Check for updates for the latest pictures and all 72 stamps. Your earlier readings, bookmarks, filled stamps and review dates carry over. Build 1 can read the words. The stamps need build 2 or later and the interactive pictures need build 3.
 
 Try **铁** at the station. Two expressions will get you somewhere. The third will get you a latte. On the way up to the café, look for **梯**. Can you pick out the stairs that move?
 
@@ -53,6 +53,22 @@ For something closer to home, open **说**. Start with 我以前会说中文, �
   <img src="Docs/doors.png" width="30%" alt="Push, pull and automatic doors. Look for 扌 on the first two.">
   <img src="Docs/again.png" width="30%" alt="Three ways to tell someone about learning Chinese">
 </p>
+
+## Read a line from home
+
+Open **Places → Read a sign** with the viewfinder button. Tap **From home**. Read the conversation with your ears first. Tap 想家了, then 我也想你. Now find 想 again in 我想吃你做的菜. You’ve gone from missing home to missing a person to wanting their cooking.
+
+<p>
+  <img src="Docs/from-home.png" width="30%" alt="A family message with 想家了 selected">
+  <img src="Docs/find.png" width="30%" alt="A Mandarin voice asks for one of two lines printed on a noodle menu">
+  <img src="Docs/airport.png" width="30%" alt="An airport sign with the baggage claim line selected">
+</p>
+
+Try the **Find by ear** button. Hanzi says one line from the picture. Tap the line you heard. If you try another line, you’ll hear how it sounds. Ask for a picture or choose **Show me** at any time. Tap a translation to explore its characters. No grades or new review dates come from this game.
+
+The six pictures work offline. You can also choose your own photo or paste two or more words. When a picture has clearly separated lines, try switching between the original lettering and type. Editing the text switches to type. The reader will keep a price next to the dish when it follows on the same line.
+
+For a surprise, paste **张老师 章老师**. Those two names sound alike. Hanzi lets you listen to them side by side. Look for 弓 in one surname and 早 in the other.
 
 ## Where to go next
 

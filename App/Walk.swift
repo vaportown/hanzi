@@ -34,38 +34,131 @@ enum Walk {
         try await settle()
         guard let window = UIApplication.shared.connectedScenes
             .compactMap({ ($0 as? UIWindowScene)?.keyWindow }).first else { throw Failure.noWindow }
-        let renderer = UIGraphicsImageRenderer(bounds: window.bounds)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 2
+        format.opaque = true
+        let renderer = UIGraphicsImageRenderer(bounds: window.bounds, format: format)
         let image = renderer.image { _ in window.drawHierarchy(in: window.bounds, afterScreenUpdates: true) }
+        // A tappable overlay can exist over a missing image. Check for the
+        // printed page's own colored area in the final composited screen.
+        let swatches: [String: Int] = [
+            "40-gallery": 0x174e45, "41-message": 0x174e45, "42-bubbles": 0x174e45,
+            "43-lunch": 0xbb3423, "44-shops": 0x195545, "45-subway": 0x006499,
+            "46-air": 0x101e32, "47-rail": 0x111e2b
+        ]
+        if let swatch = swatches[name] {
+            guard let cg = image.cgImage, containsInk(cg, swatch, minimum: name == "40-gallery" ? 5 : 12)
+            else { throw Failure.wrongState("Art missing in " + name) }
+        }
         guard let bytes = image.pngData() else { throw Failure.missingImage }
         try bytes.write(to: output.appendingPathComponent(name + ".png"), options: .atomic)
+    }
+
+    private static func containsInk(_ image: CGImage, _ rgb: Int, minimum: Int) -> Bool {
+        let width = 60, height = 120
+        var bytes = [UInt8](repeating: 0, count: width * height * 4)
+        return bytes.withUnsafeMutableBytes { buffer in
+            guard let canvas = CGContext(data: buffer.baseAddress, width: width, height: height,
+                                         bitsPerComponent: 8, bytesPerRow: width * 4,
+                                         space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                         bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+            canvas.interpolationQuality = .none
+            canvas.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+            var count = 0
+            for index in stride(from: 0, to: buffer.count, by: 4) {
+                if abs(Int(buffer[index]) - (rgb >> 16)) <= 4,
+                   abs(Int(buffer[index + 1]) - ((rgb >> 8) & 255)) <= 4,
+                   abs(Int(buffer[index + 2]) - (rgb & 255)) <= 4 {
+                    count += 1
+                }
+            }
+            return count >= minimum
+        }
     }
 
     private static func perform(_ key: String) {
         NotificationCenter.default.post(name: event, object: key)
     }
 
-    /// Optional qualification on a runtime that includes Chinese Vision assets.
-    private static func checkPhoto(_ library: Library) async throws {
+    static var scan: SignReader.Scan?
+    static var playback: (text: String, slowly: Bool)?
+
+    /// The walk keeps the device muted. Check what the real controls
+    /// requested, including a stop that might interrupt the first line.
+    private static func heard(_ expected: String, slowly: Bool = false) throws {
+        guard playback?.text == expected, playback?.slowly == slowly else {
+            throw Failure.wrongState("unexpected playback for " + expected)
+        }
+    }
+
+    /// The default walk supplies boxes for the two printed lines. With
+    /// Chinese Vision installed the app has to find them independently.
+    private static func menu(_ library: Library) async throws -> SignReader.Scan {
         let rect = CGRect(x: 0, y: 0, width: 780, height: 340)
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
         format.opaque = true
         let image = UIGraphicsImageRenderer(bounds: rect, format: format).image { context in
-            UIColor.white.setFill()
+            UIColor(red: 0.08, green: 0.23, blue: 0.19, alpha: 1).setFill()
             context.fill(rect)
             for (index, row) in ["牛肉面 28元", "蛋炒饭 18元"].enumerated() {
                 (row as NSString).draw(at: CGPoint(x: 50, y: 34 + index * 126), withAttributes: [
-                    .font: UIFont.systemFont(ofSize: 84, weight: .medium), .foregroundColor: UIColor.black
+                    .font: UIFont(name: "PingFangSC-Medium", size: 84) ?? .systemFont(ofSize: 84, weight: .medium),
+                    .foregroundColor: UIColor.white
                 ])
             }
         }
-        guard let png = image.pngData() else { throw Failure.missingImage }
-        let recognized = try await SignReader.recognize(png)
-        let matches = library.signMatches(library.segments(in: recognized))
-        guard matches.map(\.key) == ["牛肉面", "蛋炒饭"],
-              matches.compactMap(\.price) == ["28元", "18元"] else {
-            throw Failure.wrongState("Generated menu OCR: " + String(recognized.prefix(72)))
+        guard let png = image.pngData(), let pixels = image.cgImage else { throw Failure.missingImage }
+        let scan: SignReader.Scan
+        if ProcessInfo.processInfo.arguments.contains("-check-photo") {
+            scan = try await SignReader.recognize(png, in: library)
+        } else {
+            scan = SignReader.read([
+                ("牛肉面 28元", CGRect(x: 0.061, y: 0.607, width: 0.6, height: 0.259), 0.5),
+                ("蛋炒饭 18元", CGRect(x: 0.061, y: 0.236, width: 0.6, height: 0.259), 1)
+            ], image: pixels, library: library)
         }
+        let matches = library.signMatches(library.segments(in: scan.text))
+        guard matches.map(\.key) == ["牛肉面", "蛋炒饭"],
+              matches.compactMap(\.price) == ["28元", "18元"], scan.clippings.count == 2 else {
+            let keys = matches.map { $0.key + ($0.price ?? "?") }.joined(separator: " / ")
+            throw Failure.wrongState("Generated menu \(keys) \(scan.clippings.count) crops")
+        }
+        let box = CGRect(x: 0.061, y: 0.607, width: 0.6, height: 0.259)
+        let uncertain = SignReader.read([
+            ("牛肉面 28元", box, 1), ("牛肉面 30元", box, 1),
+            ("蛋炒饭 18元", box, 0.2), ("米饭 手写", box, 1),
+            ("地铁 高铁", box, 1), ("拿铁", .zero, 1)
+        ], image: pixels, library: library)
+        guard uncertain.clippings.isEmpty else { throw Failure.wrongState("ambiguous photo cutout") }
+        for (key, clip) in scan.clippings where ProcessInfo.processInfo.arguments.contains("-check-photo") {
+            guard let data = UIImage(cgImage: clip).pngData() else { throw Failure.missingImage }
+            let readBack = try await SignReader.recognize(data, in: library)
+            guard readBack.text.contains(key) else { throw Failure.wrongState("wrong line of print for " + key) }
+        }
+        return scan
+    }
+
+    private static func verifySamples(_ model: ReaderModel, in output: URL) async throws {
+        let check = ProcessInfo.processInfo.arguments.contains("-check-photo")
+        guard PrintedSign.all.count == 6 else { throw Failure.wrongState("missing gallery") }
+        var report = ""
+        for sample in PrintedSign.all {
+            guard let image = UIImage(named: sample.id), let pixels = image.cgImage,
+                  pixels.width == 1080, pixels.height == 1350, let round = sample.exercise(model),
+                  Set(round.lines.map(\.key)).isSubset(of: Set(sample.clips().keys)) else {
+                throw Failure.wrongState("missing image or audio choices in " + sample.id)
+            }
+            if check, let data = image.pngData() {
+                let recognized = try await SignReader.recognize(data, in: model.library)
+                let matches = model.library.signMatches(model.library.segments(in: recognized.text))
+                let expected = Set(round.lines.map(\.key))
+                let known = expected.intersection(matches.map(\.key))
+                guard known.count >= 2 else { throw Failure.wrongState("Vision recognition in " + sample.id) }
+                report += "\(sample.id) recognized \(known.count)/\(expected.count) expressions, \(recognized.clippings.count) isolated lines, \(matches.compactMap(\.price).count) prices.\n"
+            }
+        }
+        if check { try report.write(to: output.appendingPathComponent("prints.txt"), atomically: true, encoding: .utf8) }
     }
 
     static func run(_ model: ReaderModel) async {
@@ -75,6 +168,9 @@ enum Walk {
         let output = model.root.appendingPathComponent("Checkpoints")
         do {
             try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
+            scan = try await menu(model.library)
+            try await verifySamples(model, in: output)
+            defer { scan = nil }
             try await settle()
             guard model.homeText == "饭", model.notebook.marks.isEmpty else { throw Failure.wrongState("start") }
             try await capture("01-menu", in: output)
@@ -226,7 +322,83 @@ enum Walk {
             try await peek("说")
             try await capture("32-again", in: output)
             guard model.notebook.marks == after.marks else { throw Failure.wrongState("peeking changed progress") }
-            if ProcessInfo.processInfo.arguments.contains("-check-photo") { try await checkPhoto(model.library) }
+            model.route = [.camera]
+            try await settle()
+            perform("menu.photo")
+            try await settle()
+            perform("sign.find")
+            try await settle()
+            perform("picture.hint")
+            try await capture("33-photo", in: output)
+            try heard("牛肉面")
+            perform("find.slow")
+            try heard("牛肉面", slowly: true)
+            perform("find.line.蛋炒饭")
+            try await capture("34-other", in: output)
+            try heard("蛋炒饭")
+            perform("find.replay")
+            try heard("牛肉面")
+            perform("find.format")
+            try await capture("35-type", in: output)
+            perform("find.line.牛肉面")
+            try await capture("36-heard", in: output)
+            perform("find.next")
+            try await settle()
+            perform("find.show")
+            try await capture("37-show", in: output)
+            try heard("蛋炒饭")
+            perform("find.next")
+            try await settle()
+            perform("edit")
+            try await settle()
+            perform("sign.find")
+            try await capture("38-edited", in: output)
+            try heard("牛肉面")
+            perform("find.back")
+            try await settle()
+            perform("iron")
+            try await settle()
+            perform("sign.find")
+            try await settle()
+            perform("find.line.高铁")
+            try await capture("39-shared", in: output)
+            perform("find.back")
+            try await settle()
+            perform("names")
+            try await capture("39a-names", in: output)
+            perform("sign.clear")
+            try await capture("40-gallery", in: output)
+            perform("sample.family")
+            try await settle()
+            perform("ink.family.4")
+            try await capture("41-message", in: output)
+            try heard("想家了")
+            perform("sample.play")
+            try await capture("42-bubbles", in: output)
+            try heard("妈妈")
+            perform("find.back")
+            try await settle()
+            guard playback == nil else { throw Failure.wrongState("voice continued after leaving") }
+            func visit(_ name: String, _ index: Int) async throws {
+                perform("sample.back")
+                try await settle()
+                perform("sample." + name)
+                try await settle()
+                perform("ink." + name + "." + String(index))
+            }
+            try await visit("menu", 5)
+            try await capture("43-lunch", in: output)
+            try await visit("shops", 4)
+            try await capture("44-shops", in: output)
+            try await visit("metro", 9)
+            try await capture("45-subway", in: output)
+            try await visit("airport", 2)
+            try await capture("46-air", in: output)
+            try await visit("rail", 9)
+            try await capture("47-rail", in: output)
+            guard try Notebook(directory: model.directory).marks == after.marks else {
+                throw Failure.wrongState("sign listening changed the notebook")
+            }
             try "ok".write(to: output.appendingPathComponent("done"), atomically: true, encoding: .utf8)
         } catch {
             try? String(describing: error).write(to: output.appendingPathComponent("failed"), atomically: true, encoding: .utf8)

@@ -37,6 +37,11 @@ def verify(package, team, project):
         check(signed.get("beta-reports-active"), "An App Store Connect distribution profile is required")
         check(not plistlib.loads((app / "PrivacyInfo.xcprivacy").read_bytes())["NSPrivacyTracking"],
               "Review tracking declaration")
+        sheets = (project / "Docs/Practice/Signs.json").read_bytes()
+        check((app / "Signs.json").read_bytes() == sheets, "Gallery metadata mismatch")
+        for sign in json.loads(sheets):
+            printed = app / (sign["id"] + ".png")
+            check(printed.is_file() and printed.stat().st_size > 16000, "Missing practice sheet " + sign["id"])
         source = project / "Library"
         for expected in source.rglob("*"):
             if expected.is_file() and not expected.name.startswith("."):

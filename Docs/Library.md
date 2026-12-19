@@ -1,6 +1,6 @@
 # Editing the library
 
-Each edition runs from checked-in files. Normal app builds, tests and reading never invoke a model. A content release is a reviewed data change to this repository. A new iOS build is only needed to change app behavior, support a new schema or bundle a newer starting point.
+Each edition runs from checked-in files. Normal app builds, tests and reading never invoke a model. A content release is a reviewed data change to this repository. A new iOS build is needed for changes to app behavior, schema, the six bundled signs or the initial offline edition.
 
 ## Reading sources
 
@@ -84,7 +84,7 @@ bash Scripts/preflight.sh
 
 ## Optional assisted drafting
 
-The initial set used headless Devin with Astra and DeepSeek for drafts and language checks. Model output needs a separate editorial pass. No model is a source of historical evidence. Keep your own normal Devin login, permissions and budget. The tools print a request unless an explicit execution directory is supplied.
+The initial set used headless Devin with Astra and DeepSeek for drafts and language checks. Use an independent model to judge the drafts for spoken meaning, picture fit and context before publishing. No model is a source of historical evidence. Keep your own normal Devin login, permissions and budget. The tools print a request unless an explicit execution directory is supplied.
 
 ```sh
 python3 Tools/draft.py menu
@@ -115,6 +115,12 @@ The command ranks unseen terms against existing illustrations with centered Chin
 Check all three possible answers in each stamp as a set. A run also suggested an elevator for 电扶梯. In this scene it’s an escalator. 扶梯 and 电扶梯 share moving steps, 电梯 has a lift and 楼梯 has steps alone. Keep the model’s candidate out of the library until both readings and pictures agree. The test suite rejects identical images within a stamp and checks contrasts such as the four arrival and departure signs.
 
 Use one to three space-separated emoji or system symbol names prefixed with `@`. Describe what a listener would perceive in the picture. Keep the pinyin and any explanation of the word for the reveal. Specify a complete entry or use a one-based position, as in `我还没还书#4`. That position gets a return arrow while the earlier 还 gets an hourglass. Without an explicit local choice, the reader can offer a labeled hint for the whole expression. It never guesses a character meaning from its standalone drawing. The simulator checks the SF Symbols. A missing symbol on a device suppresses the entire hint, since dropping a slash or minus could reverse its meaning.
+
+## Printed signs and listening
+
+The six signs under `Docs/Practice` also ship in the app. `Signs.json` lists tap regions in reading order. Each uses the 1080 × 1350 original image, with x and y measured from the upper left. A line is a single reading with an optional price. Keep each label in the transcript and check every rectangle when regenerating the images. Preflight checks for overlap, clipped regions, missing characters and transcription order. The simulator looks for the actual artwork in its screenshots. TestFlight export checks the manifest and all six pictures.
+
+Find by ear takes words of at least two characters from a sign. It leaves out repeated labels with conflicting prices. Matching pinyin after removing tone marks and spaces takes both spellings out of the listening choices. When the readings match even with the tones, the sign offers the pair to hear together. A shared picture is hidden for that question. A due word gets priority, then an unseen one. The exercise has no write access to the notebook. You can open any answer as a normal entry.
 
 ## Ink stamps
 
