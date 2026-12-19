@@ -57,7 +57,6 @@
 拿铁|铁|sound of latte
 乌龙茶|乌|black
 美式|美|American
-冰的还是热的|还|part of 还是, or
 三分糖|分|one tenth
 半糖|半|half
 一斤|斤|500 grams
@@ -1012,7 +1011,6 @@
 首都|首|head, foremost
 到底是哪个机场|到|part of 到底, exactly
 到底是哪个机场|底|part of 到底, exactly
-是浦东还是虹桥|还|part of 还是, or
 信息|信|message
 信息|息|news, information
 航空公司|公|part of 公司, company
@@ -1059,3 +1057,130 @@
 去接你|去|go
 出口等你|等|wait for
 接到妈妈|接|pick up
+# Listening for what changes in the middle
+听不懂|不|can’t, unable to
+听不见|不|can’t, unable to
+看不见|不|can’t, unable to
+听得见|得|can, able to
+看得见|得|can, able to
+听不见|见|perceive
+听得见|见|perceive
+唱得|得|links a verb to a description
+没听懂|没|didn’t
+没看懂|没|didn’t
+认字|认|recognize
+打字|打|type, tap keys
+听写|听|listen
+口语|口|spoken, by mouth
+口语|语|language
+书面语|书|written
+书面语|面|part of 书面, in writing
+书面语|语|language
+读出来|出|out, aloud
+读出来|来|part of 出来, out
+写下来|下|down, onto the page
+听一听|一|a little, briefly
+看一看|一|a little, briefly
+读一读|一|a little, briefly
+写一写|一|a little, briefly
+读给我|给|to, for
+会说|会|know how to
+会写|会|know how to
+饿不饿|不|or not
+要不要|不|or not
+累不累|不|or not
+行不行|不|or not
+还是|还|part of 还是, or
+# Names you can spell by ear
+姓名|姓|family name
+姓名|名|given name
+木子李|木|tree shape on top
+木子李|子|child shape underneath
+木子李|李|surname Li
+弓长张|长|the long shape, cháng
+弓长张|张|surname Zhang
+立早章|立|stand, the top shape
+立早章|早|early, the bottom shape
+立早章|章|surname Zhang
+古月胡|月|moon shape on the right
+口天吴|天|sky shape underneath
+言午许|言|speech sign, written 讠
+言午许|午|noon shape on the right
+言午许|许|surname Xu
+双木林|林|surname Lin
+耳东陈|耳|the shape 阝 on the left
+耳东陈|东|east, the right side
+耳东陈|陈|surname Chen
+三横一竖王|王|surname Wang
+王先生|王|surname Wang
+李先生|李|surname Li
+先生|先|part of 先生, Mr.
+先生|生|part of 先生, Mr.
+张老师|张|surname Zhang
+章老师|章|surname Zhang
+陈老师|陈|surname Chen
+许老师|许|surname Xu
+文章|文|written text
+文章|章|piece of writing
+第一章|章|chapter
+签名|签|sign
+姓李|李|surname Li
+姓张|张|surname Zhang
+你的|你|your
+你的|的|possession marker
+# How a speaker names a written shape
+偏旁|偏|part of a character
+偏旁|旁|part of a character
+部首|部|dictionary section
+部首|首|heading
+部分|分|part, share
+三点水|点|dot stroke
+两点水|点|dot stroke
+言字旁|言|speech, written 讠
+竖心旁|心|heart, written 忄
+木字旁|木|tree, wood
+单人旁|单|single
+提手旁|提|lift, rising stroke
+草字头|头|top of a character
+竹字头|头|top of a character
+心字底|心|heart
+右边是青|青|the shape 青
+晴天的晴|天|day, sky
+心情的情|心|heart
+# Tracing a character in order
+笔画|画|stroke
+笔顺|顺|order, sequence
+毛笔|笔|writing brush
+一笔|笔|stroke
+二笔|笔|stroke
+三笔|笔|stroke
+四笔|笔|stroke
+一横|横|horizontal stroke
+三横|横|horizontal stroke
+一竖|竖|vertical stroke
+中间|间|space, between
+正中间|正|exactly
+一笔一画|画|stroke
+站立|站|stand
+立春|立|start, beginning
+立交桥|立|at different heights
+立交桥|交|cross
+再写|再|then
+几画|画|strokes
+四画|画|strokes
+改签|签|booking endorsement
+东张西望|张|look around
+听一听|听|listen
+一站|站|stop on a route
+上面|上|above
+下面|下|below
+中间|中|middle
+古月胡|古|the shape 古 on the left
+口天吴|口|mouth shape on top
+弓长张|弓|bow on the left
+字旁|旁|component at the side
+单人旁|旁|component at the side
+提手旁|旁|component at the side
+竖心旁|旁|component at the side
+笔画|笔|pen stroke
+笔顺|笔|pen stroke

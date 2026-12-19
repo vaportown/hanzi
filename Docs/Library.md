@@ -25,6 +25,12 @@ Compare the vocabulary with public signs, menus and dictionaries. Write fresh ex
 
 For an older writing, the lookup key can differ substantially from the modern form. The bronze inscription behind 糯 is discussed under [需](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E9%9C%80). The four dots under 蘸 are a useful way to picture dripping sauce. [The entry for 蘸](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E8%98%B8) leaves the original construction uncertain, so the four dots are labeled as a visual cue.
 
+### When a relative spells a name aloud
+
+Names for visible pieces can differ from the history in the character entry. Compare the ways people identify surnames in [People’s Education Press’s 姓氏歌](https://www.pep.com.cn/xw/zt/hd/ywsd/sfsd/1x/201901/t20190103_1934991.shtml) with the historical discussion of [胡](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E8%83%A1). A speaker can call the right side 月. The ink group retains its flesh label ⺼. For [章](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E7%AB%A0), identify 立 and 早 as modern shapes. The interpretation of the early bronze form is uncertain.
+
+For the short middle syllable in 听不懂, 行不行 and 等一等, follow the relaxed reading described in [Inner Mongolia Normal University’s phonetics guide](https://pc.imnu.edu.cn/info/1063/1097.htm). This edition uses *bu* and *yi* in those positions. People may stress the syllable in careful speech. 一 in 第一笔 and 不 in 不要辣 keep their lexical tones in the transcription. Check both occurrences in 眼睛的睛. The second syllable of 眼睛 is light. The final character carries its own tone.
+
 ## Read a character from the ink
 
 Start with the outlines and matches in the pinned Make Me a Hanzi files. A group needs a readable label, a role and a short hint for this character. Use `meaning` or `sound` for a supported clue. Use `shape` for a visual resemblance, including modern shortcuts that only happen to sound alike. Use `whole` for a character learned as one unit. Each `character|symbol` pair gets one entry in `parts.txt`. The three 口 in 品 share a single cue and can still be tapped separately. The code takes every role and cue from these entries.
@@ -38,7 +44,7 @@ Run the preflight after repacking. It checks the edited ownership, exact coverag
 For a wording, pronunciation or history correction use Python 3. Check the largest edition already published in `Library/current.json`, then choose the next number.
 
 ```sh
-python3 Tools/pack.py --edition 6
+python3 Tools/pack.py --edition 7
 bash Scripts/preflight.sh
 python3 Scripts/test.py origin/main
 ```
@@ -62,7 +68,7 @@ curl -fL --max-time 120 "$model/tokenizer.json" -o "$SOURCES/tokenizer.json"
 python Tools/forms.py "$SOURCES/makemeahanzi"
 python Tools/review.py Readings
 python Tools/map.py "$SOURCES"
-python Tools/pack.py --edition 6
+python Tools/pack.py --edition 7
 bash Scripts/preflight.sh
 ```
 

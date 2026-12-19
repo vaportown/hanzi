@@ -127,6 +127,24 @@ enum Walk {
             guard model.notebook.seen.contains("来一碗牛肉面"), model.notebook.reviewed == 1 else {
                 throw Failure.wrongState("line")
             }
+            model.route = []
+            try await settle()
+            model.route = [.listen("hearing")]
+            try await settle()
+            perform("listen.show")
+            try await capture("14-hearing", in: output)
+            guard model.notebook.seen.contains("我听得懂但是看不懂") else { throw Failure.wrongState("hearing") }
+            let names = "弓长张还是立早章"
+            model.route = [.read(names, nil, false)]
+            try await settle()
+            try await capture("15-which-zhang", in: output)
+            model.open("张", within: names, at: 2)
+            try await settle()
+            perform("meaning")
+            try await capture("16-bow", in: output)
+            guard model.notebook.seen.isSuperset(of: [names, "张"]), model.notebook.reviewed == 1 else {
+                throw Failure.wrongState("surname")
+            }
             if ProcessInfo.processInfo.arguments.contains("-check-photo") { try await checkPhoto(model.library) }
             try "ok".write(to: output.appendingPathComponent("done"), atomically: true, encoding: .utf8)
         } catch {

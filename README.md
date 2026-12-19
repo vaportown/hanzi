@@ -26,11 +26,11 @@ An iPhone reader for people who can hear more Mandarin than they can read. Start
 
 ## What you can read
 
-Edition 5 includes **900 simplified characters, 1,790 words, 449 practical phrases and 75 four-character expressions**. Each character appears in at least two distinct expressions. Try 井 in 水井 (a well), reverse it to get 井水 (well water), then look up 井底之蛙, the frog at the bottom of a well.
+Edition 6 includes **913 simplified characters, 1,884 words, 477 practical phrases and 75 four-character expressions**. Each character appears in at least two distinct expressions. Try 井 in 水井 (a well), reverse it to get 井水 (well water), then look up 井底之蛙, the frog at the bottom of a well.
 
-**On TestFlight build 1**, open Notebook → Settings → Check for updates. Build 1 already works offline. One update adds 59 characters, 44 walks and a collection of sayings. That’s 1,291 more expressions. Your bookmarks and review dates stay in place.
+**On TestFlight build 1**, open Notebook → Settings → Check for updates. Build 1 already works offline. One update adds 72 characters, 48 walks and a collection of sayings. That’s 1,413 more expressions. Your bookmarks and review dates stay in place.
 
-Each of the 900 characters has a linked history note. Tap any part for a short clue about that particular shape. The same three strokes appear beside water in 汤 (soup), earth in 场 (a place) and flesh in 肠 (intestine). The note shows where the longer 昜 went. You can trace 818 characters in parts. The other 82 stay whole, with individual strokes available in both views.
+Each of the 913 characters has a linked history note. Tap any part for a short clue about that particular shape. The same three strokes appear beside water in 汤 (soup), earth in 场 (a place) and flesh in 肠 (intestine). The note shows where the longer 昜 went. You can trace 830 characters in parts. The other 83 stay whole, with individual strokes available in both views.
 
 Every saying has an example and translation. The five collections include chengyu and everyday four-character expressions. Open 画蛇添足 to read why giving a snake legs can ruin a good thing. There are 72 source links for the sayings. Common wishes like 心想事成 have a usage note without an origin story.
 
@@ -46,11 +46,16 @@ Every saying has an example and translation. The five collections include chengy
 | 65–72 · Sichuan menus, library returns, station boards, family photos and songs | 861 |
 | 73–76 · Guangzhou morning tea, sharing dishes and ordering hot pot | 885 |
 | 77–80 · airport names, flight displays, self-service screens and pickups | 896 |
-| Add the five collections of sayings | 900 |
+| 81–84 · hearing and reading, family names, components and writing by hand | 910 |
+| Add the five collections of sayings | 913 |
 
-Everything is open on day one. A first pass takes about 75, 113 or 180 days at 12, 8 or 5 new characters a day. The notebook counts characters you’ve explored. Remembering them takes further encounters.
+Everything is open on day one. A first pass takes about 77, 115 or 183 days at 12, 8 or 5 new characters a day. The notebook counts characters you’ve explored. Remembering them takes further encounters.
 
-For an ear-first route, try **Borrowing and returning**. Listen for 还 twice in 我还没还书, “I still haven’t returned the book.” Reveal one 还 at a time. The first is *hái* in 还没, “still haven’t.” The second is *huán* in 还书, “return a book.” Then open **Looking through family photos** and try 长 in 长发, long hair, and 长大, grow up.
+**I know it by ear** starts with 我听得懂但是看不懂, “I can follow it by ear, but I can’t read it.” Find the two 懂 characters. Tap the syllable before each one. Switch to the Atlas and follow 听得懂 to 听得见, “can hear.” Try saying both when you imagine a noisy phone call.
+
+In **Which Zhang?**, imagine getting a voice message from a teacher. 张老师 and 章老师 sound exactly alike. Try asking 弓长张还是立早章. Trace the bow 弓 on the left of 张 or find 早 under 立 in 章. Then try 古月胡. The word 月 names a shape you can see. The older character used the sign for flesh.
+
+For another listening route, try **Borrowing and returning**. Listen for 还 twice in 我还没还书, “I still haven’t returned the book.” Reveal one 还 at a time. The first is *hái* in 还没, “still haven’t.” The second is *huán* in 还书, “return a book.” Then open **Looking through family photos** and try 长 in 长发, long hair, and 长大, grow up.
 
 If you remember hearing “yum cha” at home, search for 饮茶. Open **Morning tea in Guangzhou** and try 叉烧包. In 叉烧肠粉 the same filling has moved from a bun into a rice roll. Find 肠 again in 鸭肠, where it names a cut of meat.
 

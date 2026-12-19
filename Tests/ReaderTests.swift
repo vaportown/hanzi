@@ -406,3 +406,44 @@ private func remoteFiles(edition: Int, corrupt: Bool = false) throws -> [String:
     #expect(lib.forms["载"]?.parts.last?.strokes == [2, 7, 8, 9])
     #expect(lib.forms["截"]?.parts.last?.strokes == [2, 11, 12, 13])
 }
+
+@Test func hearTheDifferenceInTheMiddle() throws {
+    let lib = try sample.get()
+    let text = "我听得懂但是看不懂"
+    let phrase = try #require(lib.items[text])
+    #expect(phrase.syllables == ["wǒ", "tīng", "de", "dǒng", "dàn", "shì", "kàn", "bu", "dǒng"])
+    #expect(lib.meaning(of: phrase, at: 2) == "can, able to")
+    #expect(lib.meaning(of: phrase, at: 7) == "can’t, unable to")
+    #expect(lib.familiarPositions(in: text, seen: ["听得懂", "看不懂"]) == [1, 2, 3, 6, 7, 8])
+    #expect(Set(lib.inside(text)).isSuperset(of: ["听得懂", "看不懂"]))
+    #expect(lib.near(text).contains("听得懂") && lib.near(text).contains("看不懂"))
+    for (key, index, syllable) in [
+        ("我听不懂", 2, "bu"), ("我看不懂", 2, "bu"), ("听不见", 1, "bu"),
+        ("你累不累", 2, "bu"), ("行不行", 1, "bu"), ("不要辣", 0, "bù"),
+        ("读一读", 1, "yi"), ("等一等", 1, "yi"), ("第一笔", 1, "yī"),
+        ("眼睛的睛", 1, "jing"), ("眼睛的睛", 3, "jīng"),
+        ("李先生", 0, "lǐ"), ("行李", 1, "li")
+    ] {
+        let item = try #require(lib.items[key])
+        #expect(item.syllables[index] == syllable, "Sound in \(key)")
+    }
+}
+
+@Test func spellingANameAloud() throws {
+    let lib = try sample.get()
+    let question = try #require(lib.items["弓长张还是立早章"])
+    #expect(question.syllables == ["gōng", "cháng", "zhāng", "hái", "shi", "lì", "zǎo", "zhāng"])
+    #expect(lib.meaning(of: question, at: 2) == "surname Zhang")
+    #expect(lib.meaning(of: question, at: 7) == "surname Zhang")
+    #expect(lib.meaning(of: question, at: 3) == "part of 还是, or")
+    #expect(Set(lib.inside(question.text)) == ["弓长张", "立早章"])
+    #expect(lib.near("弓长张").contains("立早章"))
+    #expect(lib.forms["张"]?.parts.map(\.symbol) == ["弓", "长"])
+    #expect(lib.forms["章"]?.parts.map(\.symbol) == ["立", "早"])
+    #expect(lib.forms["章"]?.parts.map(\.role) == [.shape, .shape])
+    #expect(lib.forms["胡"]?.parts.last?.symbol == "⺼")
+    #expect(lib.forms["王"]?.parts.map(\.strokes) == [[0, 1, 3], [2]])
+    #expect(lib.forms["许"]?.parts.first?.symbol == "讠")
+    #expect(lib.items["陈"]?.source == "陳")
+    #expect(lib.items["吴"]?.source == "吳")
+}
