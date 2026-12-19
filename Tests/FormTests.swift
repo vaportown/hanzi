@@ -74,7 +74,7 @@ private func canTap(_ partIndex: Int, of brush: Brush) -> Bool {
     let library = try Library.bundled(at: folder)
     let covered = library.characters.filter { library.items[$0]?.source != nil && library.items[$0]?.history != nil }
     #expect(covered.count == library.characters.count)
-    #expect(covered.count >= 865)
+    #expect(covered.count >= 900)
     #expect(library.collections.flatMap(\.terms).filter { library.items[$0]?.history != nil }.count >= 72)
     #expect(library.items["饭"]?.source == "飯")
     #expect(library.items["画蛇添足"]?.source?.hasPrefix("moe") == true)

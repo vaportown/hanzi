@@ -368,3 +368,41 @@ private func remoteFiles(edition: Int, corrupt: Bool = false) throws -> [String:
     #expect(lib.items["一见如故"]?.example?.sentence.contains("一见如故") == true)
     #expect(lib.items["一见如故"]?.source == "moe261")
 }
+
+@Test func teaAndHotPotOrders() throws {
+    let lib = try sample.get()
+    let menu = "鲜虾肠粉 16元\n皮蛋瘦肉粥 ¥21\n鸳鸯锅 42元\n毛肚 32元\n肥牛卷 28元"
+    let orders = lib.signMatches(lib.segments(in: menu))
+    #expect(orders.map(\.key) == ["鲜虾肠粉", "皮蛋瘦肉粥", "鸳鸯锅", "毛肚", "肥牛卷"])
+    #expect(orders.map(\.price) == ["16元", "¥21", "42元", "32元", "28元"])
+    #expect(Set(lib.inside("皮蛋瘦肉粥")).isSuperset(of: ["皮蛋", "瘦肉"]))
+    let rolls = try #require(lib.items["鲜虾肠粉"])
+    let offal = try #require(lib.items["鸭肠"])
+    #expect(lib.meaning(of: rolls, at: 2) == "tube shape of the rice roll")
+    #expect(lib.meaning(of: offal, at: 1) == "intestine")
+    #expect(lib.familiarPositions(in: "来两笼虾饺", seen: ["虾饺"]) == [3, 4])
+    #expect(Set(lib.families["昜"] ?? []).isSuperset(of: ["汤", "肠", "场"]))
+    #expect(lib.forms["蘸"]?.parts.allSatisfy { $0.role == .shape } == true)
+}
+
+@Test func aNewReadingOrAShiftInMeaning() throws {
+    let lib = try sample.get()
+    for (text, index, sound, sense) in [
+        ("毛肚", 1, "dǔ", "animal stomach, tripe"), ("肚子好饿", 0, "dù", "belly"),
+        ("我们在北京转机", 5, "zhuǎn", "change, transfer"), ("行李转盘", 2, "zhuàn", "spin"),
+        ("你来接我吗", 2, "jiē", "pick up"), ("怎么没接电话", 3, "jiē", "answer"),
+        ("接驳车", 0, "jiē", "connect"), ("请选择目的地", 4, "dì", "target")
+    ] {
+        let entry = try #require(lib.items[text])
+        #expect(entry.syllables[index] == sound, "\(text) pronunciation")
+        #expect(lib.meaning(of: entry, at: index) == sense, "\(text) context")
+    }
+    let line = "上海虹桥 → 浦东机场\n行李转盘 6\n免费接驳车"
+    let signs = lib.signMatches(lib.segments(in: line))
+    #expect(signs.map(\.key) == ["上海虹桥", "浦东机场", "行李转盘", "免费接驳车"])
+    #expect(signs.allSatisfy { $0.price == nil })
+    #expect(lib.forms["载"]?.parts.map(\.symbol) == ["十", "车", "戈"])
+    #expect(lib.forms["截"]?.parts.map(\.symbol) == ["十", "隹", "戈"])
+    #expect(lib.forms["载"]?.parts.last?.strokes == [2, 7, 8, 9])
+    #expect(lib.forms["截"]?.parts.last?.strokes == [2, 11, 12, 13])
+}

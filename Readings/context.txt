@@ -956,3 +956,106 @@
 知足|足|enough
 有没有清淡一点的|的|a lighter option
 太咸了|了|marks an exclamation
+广式|广|Cantonese here
+粤菜|菜|cuisine
+点心|点|part of 点心, dim sum or snack
+点心|心|part of 点心, dim sum or snack
+叉烧|烧|roast
+叉烧包|包|bun
+肠粉|肠|tube shape of the rice roll
+肠粉|粉|rice noodles
+糯米|米|rice
+请客|请|invite, treat
+茶点|点|snack
+茶位|位|seat, person
+凤梨|凤|part of 凤梨, pineapple
+凤梨|梨|part of 凤梨, pineapple
+皮蛋|皮|part of 皮蛋, preserved egg
+瘦肉|瘦|lean
+鸭皮|皮|skin
+饺子皮|皮|wrapper
+来两笼|来|bring, I’ll have
+我给你点了粥|给|for
+点了粥|点|order
+点了粥|了|marks a completed action
+锅底|底|base
+番茄|番|part of 番茄, tomato
+番茄|茄|part of 番茄, tomato
+牛油|油|fat, tallow in hot pot
+鸳鸯锅|鸳|one of a pair of broths
+鸳鸯锅|鸯|the other broth of the pair
+汤底|底|base
+底料|底|base
+小料|料|condiments
+调料|调|blend, season
+调料|料|seasoning
+蘸料|料|sauce
+菜品|菜|dish
+蔬菜类|菜|vegetable
+豆制品|制|make from
+肥牛|肥|fatty, marbled
+肥牛|牛|beef
+羊肉卷|卷|roll
+毛肚|毛|rough, hairy texture
+@dǔ|肚|animal stomach, tripe
+虾滑|滑|smooth paste
+金针|金|golden
+金针菜|菜|edible plant
+我来涮肉|来|take on a task
+肚子好饿|好|so, very
+捞出来|出|out
+捞出来|来|toward the speaker
+上海|上|part of 上海, Shanghai
+上海|海|part of 上海, Shanghai
+大兴|大|part of 大兴, Daxing
+大兴|兴|prosper, here in Daxing
+首都|首|head, foremost
+到底是哪个机场|到|part of 到底, exactly
+到底是哪个机场|底|part of 到底, exactly
+是浦东还是虹桥|还|part of 还是, or
+信息|信|message
+信息|息|news, information
+航空公司|公|part of 公司, company
+航空公司|司|part of 公司, company
+乘机|机|aircraft
+旅客|客|passenger
+截载|载|take on passengers
+转盘|转|spin
+转盘|盘|carousel, rotating platform
+问讯|讯|inquire
+指示|指|point out
+指南|指|point
+选好|好|finish, get done
+下一步|下|next
+上一步|上|previous
+首页|首|first
+返回首页|回|back
+下载|下|down
+下载中|中|in progress
+限时|时|time
+限制|制|restrict
+超过|超|exceed
+超过|过|go beyond
+接机|接|meet, pick up
+接机|机|flight
+接人|接|pick up
+送机|送|see off
+送机|机|flight
+接站|接|meet, pick up
+接驳|接|connect
+接驳|驳|transfer
+上客点|上|get in
+上客点|客|passenger
+上客点|点|spot
+首末班车|首|first
+接电话|接|answer
+没接|没|didn’t
+没接|接|answer a call
+接听|接|answer
+接到|接|receive, meet
+接到|到|marks success
+来接我|接|pick up
+去接你|接|pick up
+去接你|去|go
+出口等你|等|wait for
+接到妈妈|接|pick up

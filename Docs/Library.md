@@ -19,6 +19,12 @@ Each written form has one stable key. Keep expressions within 16 characters. Eve
 
 Use a concrete clue someone can try on a sign or in conversation. If a visual trick is invented, present it as a memory aid. For a historical claim, check the corresponding scholarly entry and supply a reference. Character keys point to [CUHK’s Multi-function Chinese Character Database](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/) using the appropriate older form. A key like `moe380` identifies a numbered entry in the [Ministry of Education Dictionary of Chinese Idioms](https://dict.idioms.moe.edu.tw/idiomView.jsp?ID=380&la=0&webMd=2). Distinguish a traditional explanation from a secure reading. A radical used to index a character can have a different role in its history.
 
+### Checking an everyday scene
+
+Compare the vocabulary with public signs, menus and dictionaries. Write fresh explanations and examples. For the morning tea walk, check [Guangzhou’s account of dim sum](https://wglj.gz.gov.cn/gzdt/zwxx/content/post_11040948.html). Compare the cuts on [a hot pot menu](https://www.haidilao.com/cate/dish/specialty) with the dictionary reading [肚 dǔ for tripe](https://dict.concised.moe.edu.tw/dictView.jsp?ID=9297&la=0&powerMode=0). A table of departures has several different times. [Shanghai airport’s 截载时间](https://www.shanghaiairport.com/jzsj/) is a check-in cutoff. Keep schedules and operating rules out of the examples.
+
+For an older writing, the lookup key can differ substantially from the modern form. The bronze inscription behind 糯 is discussed under [需](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E9%9C%80). The four dots under 蘸 are a useful way to picture dripping sauce. [The entry for 蘸](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E8%98%B8) leaves the original construction uncertain, so the four dots are labeled as a visual cue.
+
 ## Read a character from the ink
 
 Start with the outlines and matches in the pinned Make Me a Hanzi files. A group needs a readable label, a role and a short hint for this character. Use `meaning` or `sound` for a supported clue. Use `shape` for a visual resemblance, including modern shortcuts that only happen to sound alike. Use `whole` for a character learned as one unit. Each `character|symbol` pair gets one entry in `parts.txt`. The three 口 in 品 share a single cue and can still be tapped separately. The code takes every role and cue from these entries.
@@ -32,7 +38,7 @@ Run the preflight after repacking. It checks the edited ownership, exact coverag
 For a wording, pronunciation or history correction use Python 3. Check the largest edition already published in `Library/current.json`, then choose the next number.
 
 ```sh
-python3 Tools/pack.py --edition 5
+python3 Tools/pack.py --edition 6
 bash Scripts/preflight.sh
 python3 Scripts/test.py origin/main
 ```
@@ -56,7 +62,7 @@ curl -fL --max-time 120 "$model/tokenizer.json" -o "$SOURCES/tokenizer.json"
 python Tools/forms.py "$SOURCES/makemeahanzi"
 python Tools/review.py Readings
 python Tools/map.py "$SOURCES"
-python Tools/pack.py --edition 5
+python Tools/pack.py --edition 6
 bash Scripts/preflight.sh
 ```
 
@@ -84,7 +90,9 @@ Each command takes up to six groups. The default model is `gpt-6-3-astra-low`. B
 
 ## Semantic grid
 
-`Tools/map.py` computes Chinese phrase embeddings with the [quantized ONNX export](https://huggingface.co/Xenova/bge-small-zh-v1.5) of [BGE small Chinese v1.5](https://huggingface.co/BAAI/bge-small-zh-v1.5). It centers and normalizes the vectors. A scene centroid helps disambiguate short terms such as 换乘. Scene membership and shared characters add small additional weights. A seeded t-SNE projection is placed on a rectangular grid with [Kyle McDonald’s ShuffleSnap](https://arxiv.org/abs/2612.06808). Each separate 3 × 5 neighborhood uses the nearest fourteen neighbors, a local projection and a reserved middle cell. The code compares adjacent semantic similarity to a seeded shuffle. Exact placement can vary across linear algebra runtimes.
+`Tools/map.py` computes Chinese phrase embeddings with the [quantized ONNX export](https://huggingface.co/Xenova/bge-small-zh-v1.5) of [BGE small Chinese v1.5](https://huggingface.co/BAAI/bge-small-zh-v1.5). It centers and normalizes the vectors. A scene centroid helps disambiguate short terms such as 换乘. Scene membership and shared characters add small additional weights. A seeded t-SNE projection is placed on a rectangular grid with [Kyle McDonald’s ShuffleSnap](https://arxiv.org/abs/2612.06808). Each 3 × 5 neighborhood reserves the middle cell for the current expression. The other fourteen are chosen for meaning and projected locally. A minimum spanning tree on the nearest candidates keeps a path in both directions between every pair of expressions. This gives even a rare phrase a way to appear in someone else’s grid.
+
+When the closest 42 candidates allow, the grid also keeps the scene heading or a close example from the walk, a term in that scene with different characters, and a link to a different scene. Try going from 换乘 to 地铁 or 接机 to 接电话. The map builder compares adjacent semantic similarity to a seeded shuffle. Preflight checks that you can reach the full set going both forward and backward from a single starting word. Exact placement can vary across linear algebra runtimes.
 
 Only the cell keys ship. There is no embedding model, vector service or query history on the phone. Nearby terms are suggestions. A student can move from rice to a bowl size or a noodle order, even if the terms are grammatically different.
 
