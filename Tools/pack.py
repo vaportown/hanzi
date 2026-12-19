@@ -158,6 +158,13 @@ def compile_reader():
                 term["source"], term["history"] = notes[text]
             terms[text] = term
             entries.append(term)
+    for (row,) in rows("atlas-lines.txt", 1):
+        lines = row.split()
+        text = "".join(lines)
+        if (text not in roles or text not in terms or "atlasLines" in terms[text] or not 2 <= len(lines) <= 3 or
+                any(len(line) > 4 for line in lines)):
+            sys.exit(f"Check Atlas line breaks for {row}")
+        terms[text]["atlasLines"] = lines
     if used != set(contexts):
         sys.exit(f"Orphaned context clues {set(contexts) - used}")
     expected = set(characters).union(roles)

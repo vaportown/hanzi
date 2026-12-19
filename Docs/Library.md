@@ -9,6 +9,7 @@ Each edition runs from checked-in files. Normal app builds, tests and reading ne
 | `places.txt` | Ordered scenes, one anchor character and a mix of words and spoken phrases |
 | `sayings.txt` | Five themed collections of common four-character expressions |
 | `characters.tsv`, `words.tsv` | Written form, pinyin, concise English gloss, usage or memory cue |
+| `atlas-lines.txt` | Optional line breaks for longer expressions on small Atlas tiles |
 | `groups.txt` | Stroke assignments for whole characters and hand-edited groups |
 | `parts.txt`, `components.txt` | Character-specific roles and cues, component pronunciations, glosses and full forms |
 | `context.txt` | Sense overrides within an expression or under a particular pronunciation |
@@ -52,7 +53,7 @@ Run the preflight after repacking. It checks the edited ownership, exact coverag
 For a wording, pronunciation or history correction use Python 3. Check the largest edition already published in `Library/current.json`, then choose the next number.
 
 ```sh
-python3 Tools/pack.py --edition 9
+python3 Tools/pack.py --edition 10
 bash Scripts/preflight.sh
 python3 Scripts/test.py origin/main
 ```
@@ -76,7 +77,7 @@ curl -fL --max-time 120 "$model/tokenizer.json" -o "$SOURCES/tokenizer.json"
 python Tools/forms.py "$SOURCES/makemeahanzi"
 python Tools/review.py Readings
 python Tools/map.py "$SOURCES"
-python Tools/pack.py --edition 9
+python Tools/pack.py --edition 10
 bash Scripts/preflight.sh
 ```
 
@@ -135,6 +136,16 @@ The notebook saves the first successful match for each term as `spot`. It also c
 When the closest 42 candidates allow, the grid also keeps the scene heading or a close example from the walk, a term in that scene with different characters, and a link to a different scene. Try going from 换乘 to 地铁 or 接机 to 接电话. The map builder compares adjacent semantic similarity to a seeded shuffle. Preflight checks that you can reach the full set going both forward and backward from a single starting word. Exact placement can vary across linear algebra runtimes.
 
 Only the cell keys ship. There is no embedding model, vector service or query history on the phone. Nearby terms are suggestions. A student can move from rice to a bowl size or a noodle order, even if the terms are grammatically different.
+
+### Atlas landmarks
+
+The fitted chart and the full map share the same cells. `Core/AtlasLandmarks.swift` locates 24 familiar expressions by their written form. Each uses the existing picture for the whole expression. Two trees belong together in 双木林, and the pill and storefront stay together in 药店. Use the neutral system ticket for travel. The yellow concert ticket belongs with 门票. A train beside a ticket marks 车票. Check the chart in both appearances. The music note uses the system tint so that it stays visible on dark paper. Check these with a model when changing a clue. If two stops become too close in a new layout, only the first eligible one gets a button. Recheck the chart when publishing a new grid.
+
+For a long label, write two or three groups in `atlas-lines.txt`, separated by spaces. Each group can contain up to four characters. Keep a unit like 听得懂 together. The tile can show 我听得懂 / 但是 / 看不懂 and the footer can fit 但是看不懂 on one line. The grouped text must match the underlying expression exactly. Lookup, speech and the notebook use the original uninterrupted text. Older editions without this field use automatic wrapping.
+
+At the normal map scale the reader adds local markers. It prefers short labels, keeps space between pictures and avoids repeating an identical clue nearby. The selection depends on the edition. Opening a word, changing notebooks and panning leave these positions alone. Zooming in can show additional pictures. The larger map and the chart use only local data. Notebook history colors the dots without creating new reading events.
+
+My words projects the notebook's saved and opened expressions onto the same coordinates. Saved expressions have priority. Within a group the latest opening wins, with a stable text ordering for ties. Only the pins need clearance. Every opened expression contributes a green dot even where several expressions share the space under a pin. A personal pin may show just the Chinese text. Never infer a picture from a neighboring expression or from a single character in the word.
 
 ## Offline edition protocol
 

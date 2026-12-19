@@ -41,6 +41,46 @@
           "image": "05a-readings.png"
         },
         {
+          "action": "Open Pictures, then Landmarks.",
+          "expect": "米饭 stands out in red. There are 24 illustrated stops. Only the opened expression 蛋炒饭 counts toward progress.",
+          "image": "05b-landmarks.png"
+        },
+        {
+          "action": "Choose My words.",
+          "expect": "Only 蛋炒饭, the expression opened earlier, has a pin. 米饭 still marks the current location in the footer.",
+          "image": "05b1-personal.png"
+        },
+        {
+          "action": "Return to Landmarks and choose 地铁.",
+          "expect": "The full map opens at the subway. A train and 地铁 appear together on the jade selection. Pictures are sparse and pinyin stays hidden.",
+          "image": "05c-metro.png"
+        },
+        {
+          "action": "Zoom in on 地铁.",
+          "expect": "The selected tile stays in sight. Larger tiles have room for more pictures without changing their neighbors.",
+          "image": "05d-zoom.png"
+        },
+        {
+          "action": "Switch the whole map to Hanzi.",
+          "expect": "The same selection stays in sight without picture captions, English or pinyin.",
+          "image": "05e-hanzi.png"
+        },
+        {
+          "action": "Go back to the previous word.",
+          "expect": "The original 15 words around 米饭 return. Hanzi mode is still selected.",
+          "image": "05f-return.png"
+        },
+        {
+          "action": "Return to Pictures and jump to 双木林 from Landmarks.",
+          "expect": "At the right edge of the map the three characters and both trees are fully visible together.",
+          "image": "05g-trees.png"
+        },
+        {
+          "action": "Open Nearby meanings. Go back to 米饭.",
+          "expect": "双木林 has two trees at the center of the neighborhood. Returning to 米饭 leaves the journal and its one rating unchanged.",
+          "image": "05h-lin.png"
+        },
+        {
           "action": "Return to Places.",
           "expect": "Explore city walks in practical order and see the first character reflected in progress. The City walks, Components and Chengyu options are legible at larger sizes.",
           "image": "06-places.png"
@@ -264,6 +304,16 @@
           "action": "Read A gate change and tap 检票口变更了.",
           "expect": "The change notice appears above 2B and 3B. The synthetic notebook still has exactly one deliberate review.",
           "image": "47-rail.png"
+        },
+        {
+          "action": "Save 我听得懂但是看不懂 from the listening exercise. Open Landmarks at 地铁, then My words.",
+          "expect": "The pin shows 我听得懂, 但是 and 看不懂 on separate lines with the bookmark clear of the text. The current location is still 地铁.",
+          "image": "48-my-words.png"
+        },
+        {
+          "action": "Tap the saved phrase.",
+          "expect": "The whole map opens at 我听得懂但是看不懂. All nine characters are visible with 听得懂 and 看不懂 intact. Visiting the pin leaves the notebook and the due date of 饭 unchanged.",
+          "image": "49-return-to-voice.png"
         }
       ],
       "run": [
@@ -278,6 +328,13 @@
         "App/Walk.swift",
         "App/Browse.swift",
         "App/Atlas.swift",
+        "App/AtlasChart.swift",
+        "App/AtlasGrid.swift",
+        "Core/AtlasLandmarks.swift",
+        "Core/Reading.swift",
+        "Core/Edition.swift",
+        "Readings/atlas-lines.txt",
+        "Tests/AtlasTests.swift",
         "App/SignScreen.swift",
         "App/NotebookScreen.swift",
         "Core/Brush.swift",

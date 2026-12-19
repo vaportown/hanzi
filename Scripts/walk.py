@@ -113,7 +113,9 @@ def record(device, app, target, *, fresh_device=False):
     # Cold, virtualized devices can take longer to launch than a warm local
     # phone. Watch the app's fresh proof directly, independently of simctl's
     # stdout. A simulator child may keep a captured file descriptor open.
-    flags = [] if fresh_device else ["--terminate-running-process"]
+    # A booted, caller-supplied phone can also be brand new. Terminating a
+    # nonexistent deployment can stall the first launch after data migration.
+    flags = [] if fresh_device or not proof.parent.exists() else ["--terminate-running-process"]
     report("Launching the reader and checking for fresh evidence")
     command = ["xcrun", "simctl", "launch", *flags, device, "town.vapor.hanzi",
                "-hanzi-walk", "-clear-example", "-render-walk", *photo]
@@ -162,7 +164,12 @@ def record(device, app, target, *, fresh_device=False):
             raise SystemExit("Invalid screenshot " + path.name)
         shutil.copy(path, target / path.name)
     for before, after in [("01-menu", "01a-hint"), ("02-food", "03-sound"),
-                          ("05-atlas", "05a-readings"), ("22-spot", "23-retry"),
+                          ("05-atlas", "05a-readings"), ("05a-readings", "05b-landmarks"),
+                          ("05b-landmarks", "05b1-personal"), ("05b1-personal", "05c-metro"),
+                          ("05c-metro", "05d-zoom"),
+                          ("05d-zoom", "05e-hanzi"), ("05e-hanzi", "05f-return"),
+                          ("05f-return", "05g-trees"), ("05g-trees", "05h-lin"),
+                          ("22-spot", "23-retry"),
                           ("23-retry", "24-rice"), ("21-stamp", "26-earned"),
                           ("27-trains", "28-stairs"), ("29-doors", "30-receipts"),
                           ("31-arrivals", "32-again"), ("33-photo", "34-other"),
@@ -174,7 +181,8 @@ def record(device, app, target, *, fresh_device=False):
                           ("40-gallery", "41-message"),
                           ("41-message", "42-bubbles"), ("42-bubbles", "43-lunch"),
                           ("43-lunch", "44-shops"), ("44-shops", "45-subway"),
-                          ("45-subway", "46-air"), ("46-air", "47-rail")]:
+                          ("45-subway", "46-air"), ("46-air", "47-rail"),
+                          ("47-rail", "48-my-words"), ("48-my-words", "49-return-to-voice")]:
         if (target / (before + ".png")).read_bytes() == (target / (after + ".png")).read_bytes():
             raise SystemExit(f"Reading view did not change from {before} to {after}")
     if photo:

@@ -53,7 +53,7 @@ private func listening(_ text: String, book: Notebook = Notebook()) throws -> Si
     #expect(checked.isSuperset(of: ["闸机 炸鸡", "章老师 张老师", "目字旁 木字旁", "街道 接到", "他们 她们"]))
     let gate = try #require(library.sameSound(in: library.signMatches(library.segments(in: "炸鸡 闸机"))))
     #expect(gate.question.contains("fire") && gate.question.contains("door"))
-    #expect(library.picture(for: "闸机")?.glyphs == ["🎫", "@arrow.right.to.line"])
+    #expect(library.picture(for: "闸机")?.glyphs == ["@ticket", "@arrow.right.to.line"])
     #expect(library.picture(for: "炸鸡")?.glyphs == ["🍗"])
 }
 
