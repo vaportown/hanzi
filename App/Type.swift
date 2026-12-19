@@ -144,6 +144,7 @@ struct Page<Header: View, Content: View>: View {
 
 struct RowLink: View {
     @Environment(ReaderModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     let text: String
     var annotation: String?
     var mode: CueMode = .readings
@@ -155,21 +156,27 @@ struct RowLink: View {
                 if let action { action() } else { model.open(text, practice: practice) }
             } label: {
                 HStack(spacing: 12) {
-                    Text(text).font(.chinese(text.count > 4 ? 21 : 25)).lineLimit(2)
-                        .layoutPriority(1).environment(\.locale, Locale(identifier: "zh-Hans"))
-                    Spacer(minLength: 0)
-                    if let annotation {
-                        Text(annotation).font(.footnote.monospacedDigit()).foregroundStyle(Color.vermilion)
-                            .lineLimit(1).minimumScaleFactor(0.7)
-                    }
-                    if mode == .pictures, let picture = model.library.picture(for: text), picture.drawable {
-                        PictureStrip(picture: picture)
-                    } else if mode == .readings {
-                        VStack(alignment: .trailing, spacing: 3) {
-                            Text(item.displayReading).font(.subheadline).foregroundStyle(Color.jade)
-                            Text(item.meaning).font(.footnote).foregroundStyle(Color.secondaryInk)
-                        }.multilineTextAlignment(.trailing)
-                    }
+                    let stacked = typeSize.isAccessibilitySize && (text.count > 4 || mode == .readings)
+                    let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+                        : AnyLayout(HStackLayout(spacing: 12))
+                    layout {
+                        Text(text).font(.chinese(text.count > 4 ? 21 : 25))
+                            .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                            .layoutPriority(1).environment(\.locale, Locale(identifier: "zh-Hans"))
+                        if !stacked { Spacer(minLength: 0) }
+                        if let annotation {
+                            Text(annotation).font(.footnote.monospacedDigit()).foregroundStyle(Color.vermilion)
+                                .lineLimit(1).minimumScaleFactor(0.7)
+                        }
+                        if mode == .pictures, let picture = model.library.picture(for: text), picture.drawable {
+                            PictureStrip(picture: picture)
+                        } else if mode == .readings {
+                            VStack(alignment: stacked ? .leading : .trailing, spacing: 3) {
+                                Text(item.displayReading).font(.subheadline).foregroundStyle(Color.jade)
+                                Text(item.meaning).font(.footnote).foregroundStyle(Color.secondaryInk)
+                            }.multilineTextAlignment(stacked ? .leading : .trailing)
+                        }
+                    }.frame(maxWidth: .infinity, alignment: .leading)
                     Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(Color.secondaryInk)
                 }.padding(.vertical, 10).frame(minHeight: 55).contentShape(Rectangle())
             }.buttonStyle(.plain).accessibilityIdentifier("term." + text)

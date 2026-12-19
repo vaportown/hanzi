@@ -172,7 +172,7 @@
         },
         {
           "action": "Compare three ways to talk about your Chinese in 说.",
-          "expect": "The story is visible. None of the previews awarded readings, discoveries or ratings.",
+          "expect": "The 说 stamp includes the full line 我以前会说中文 above its hint at accessibility sizes. The story can be read by scrolling. None of the previews awarded readings, discoveries or ratings.",
           "image": "32-again.png"
         },
         {
