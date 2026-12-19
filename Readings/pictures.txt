@@ -817,7 +817,7 @@
 💯|The number one hundred|百 一百
 @arrow.down.right.and.arrow.up.left|Two arrows drawing closer|小 小碗#1
 @arrow.up.left.and.arrow.down.right|Two arrows spreading apart|大 大碗#1 大杯#1
-❓|A question mark|吗 请问#2 吃饭了吗#4 可以打包吗#5
+❓|A red question symbol|吗 请问#2 吃饭了吗#4 可以打包吗#5
 @list.bullet|A list of items|单 菜单#2 账单#2 请给我菜单#5
 @circle.fill|A solid dot|点
 @person.text.rectangle|A badge with a person on it|员 服务员#3
