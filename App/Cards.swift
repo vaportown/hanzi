@@ -232,10 +232,17 @@ struct StudyScreen: View {
     @State private var lines = [[CGPoint]]()
     @State private var pad = CGRect.zero
     @State private var extra = 0
+    @State private var tick = 0
     private let preferences = CardPreferences.current
 
     private var options: DeckOptions {
-        var options = preferences.options(source: kind == .saved ? .saved : .walk, writingOnly: kind == .writing)
+        preferences.options(source: kind == .saved ? .saved : .walk, writingOnly: kind == .writing)
+    }
+
+    /// Five more in total: new reading cards, or new writing cards when writing.
+    private var more: DeckOptions {
+        var options = options
+        options.skills = kind == .writing ? [.write] : [.read]
         options.newPerDay += extra
         return options
     }
@@ -249,7 +256,7 @@ struct StudyScreen: View {
                         .padding(.trailing, 8).accessibilityIdentifier("study.progress")
                 }
             }
-            if index < queue.count, let item = model.library.items[queue[index].text] {
+            if tick >= 0, index < queue.count, !waiting(queue[index]), let item = model.library.items[queue[index].text] {
                 let card = queue[index]
                 ScrollView {
                     let regular = width == .regular
@@ -320,8 +327,7 @@ struct StudyScreen: View {
         // Learning steps return within the session, a few cards later.
         if let due = model.notebook.nextReview(of: card.text, skill: card.skill),
            due < Date.now.addingTimeInterval(20 * 60) {
-            let again = Flashcard(card.text, card.skill)
-            queue.insert(again, at: min(queue.count, index + 1 + 3))
+            queue.append(Flashcard(card.text, card.skill))
         }
         model.stopSpeaking()
         finished += 1
@@ -329,8 +335,26 @@ struct StudyScreen: View {
         flipped = false
         attempt = nil
         lines = []
+        advance()
+    }
+
+    /// A card back from a learning step waits until it is due, so the
+    /// 1 and 10 minute steps keep their spacing.
+    private func waiting(_ card: Flashcard, at now: Date = .now) -> Bool {
+        guard !card.isNew, let due = model.notebook.nextReview(of: card.text, skill: card.skill) else { return false }
+        return due > now
+    }
+
+    private func advance() {
+        let now = Date.now
+        if index < queue.count, waiting(queue[index], at: now),
+           let ready = queue[index...].firstIndex(where: { !waiting($0, at: now) }) {
+            queue.insert(queue.remove(at: ready), at: index)
+        }
         prompt()
     }
+
+    private var resting: [Flashcard] { index < queue.count ? Array(queue[index...]) : [] }
 
     @ViewBuilder private func controls(_ card: Flashcard) -> some View {
         VStack(spacing: 8) {
@@ -396,16 +420,28 @@ struct StudyScreen: View {
         VStack(spacing: 16) {
             Spacer()
             Seal(size: 54)
-            Text(finished == 0 ? "Nothing to study here yet" : "Done for now").font(.book(30))
+            Text(finished == 0 && resting.isEmpty ? "Nothing to study here yet" : "Done for now").font(.book(30))
+            if !resting.isEmpty {
+                TimelineView(.periodic(from: .now, by: 5)) { clock in
+                    let due = resting.compactMap { model.notebook.nextReview(of: $0.text, skill: $0.skill) }.min()
+                    if let due, due > clock.date {
+                        Text("\(resting.count) learning \(resting.count == 1 ? "card returns" : "cards return") in \(Self.interval(until: due, from: clock.date)).")
+                            .font(.subheadline).foregroundStyle(Color.jade)
+                    } else {
+                        Button { tick += 1; advance() } label: { Label("Continue", systemImage: "arrow.right") }
+                            .buttonStyle(ReadingAction()).frame(maxWidth: 320)
+                    }
+                }
+            }
             Text(finished == 0 ? "Read a few characters in Explore, or add more new cards in settings."
                  : "\(finished) \(finished == 1 ? "card" : "cards") studied. Each one comes back when it’s due.")
                 .multilineTextAlignment(.center).foregroundStyle(Color.secondaryInk)
             if kind != .saved {
                 Button {
                     extra += 5
-                    let more = Deck.fresh(model.notebook, in: model.library, options: options)
-                    queue += more.filter { card in !queue[index...].contains { $0.id == card.id } }
-                    prompt()
+                    let fresh = Deck.fresh(model.notebook, in: model.library, options: more)
+                    queue += fresh.filter { card in !queue[index...].contains { $0.id == card.id } }
+                    advance()
                 } label: { Label("Learn 5 more", systemImage: "plus") }
                     .buttonStyle(ReadingAction()).frame(maxWidth: 320)
                     .accessibilityIdentifier("study.more")

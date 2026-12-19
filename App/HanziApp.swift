@@ -147,6 +147,13 @@ private struct Opening: View {
     }
 
     @discardableResult func record(_ mark: Mark) -> Bool {
+        var mark = mark
+        // Another device's clock can run ahead. Keep the rating just after
+        // its last one instead of refusing it.
+        if let skill = Skill(action: mark.action), let last = notebook.lastReview(of: mark.text, skill: skill),
+           last >= mark.date {
+            mark = Mark(mark.text, mark.action, value: mark.value, at: last.addingTimeInterval(1), id: mark.id)
+        }
         guard progressIntact else {
             if mark.action != "reveal" { issue = "Restore a backup from Notebook settings to resume saving." }
             return false

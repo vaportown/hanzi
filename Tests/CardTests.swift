@@ -110,3 +110,14 @@ private func trace(_ glyph: Brush, in rect: CGRect) -> [[CGPoint]] { glyph.sketc
     #expect(fresh.contains(Flashcard("米饭", .read, isNew: true)))
     #expect(!fresh.contains { $0.skill == .write && $0.text.count > 1 })
 }
+
+@Test func syncSkipsCopiesWithNothingNew() throws {
+    var mine = Notebook()
+    try mine.apply(Mark("饭", "rate", value: Recall.good.rawValue, at: start))
+    var other = try Notebook().merging(mine.backup())
+    #expect(try !mine.adds(other.backup()))
+    try other.apply(Mark("米", "rate.listen", value: Recall.hard.rawValue, at: start.addingTimeInterval(60)))
+    #expect(try mine.adds(other.backup()))
+    #expect(mine.lastReview(of: "饭") == start)
+    #expect(throws: (any Error).self) { try mine.adds(Data("{}".utf8)) }
+}

@@ -14,7 +14,8 @@ import HanziKit
     nonisolated static let container = "iCloud.town.vapor.hanzi"
     private(set) var status = Status.off
     private(set) var devices = 0
-    @ObservationIgnored private var lastWritten: Data?
+    @ObservationIgnored private var lastWritten = [String: Data]()
+    @ObservationIgnored private var again = false
     @ObservationIgnored private var pending: Task<Void, Never>?
     @ObservationIgnored private var running = false
 
@@ -26,10 +27,17 @@ import HanziKit
         }
     }
 
-    private static var device: String {
-        if let id = UserDefaults.standard.string(forKey: "sync.device") { return id }
+    /// A per-install id that is not part of device backups, so a phone
+    /// restored from another keeps a copy of its own.
+    private static func device(in root: URL) -> String {
+        var file = root.appendingPathComponent("sync-device")
+        if let text = try? String(contentsOf: file, encoding: .utf8), UUID(uuidString: text) != nil { return text }
         let id = UUID().uuidString
-        UserDefaults.standard.set(id, forKey: "sync.device")
+        try? FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        try? id.write(to: file, atomically: true, encoding: .utf8)
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try? file.setResourceValues(values)
         return id
     }
 
@@ -44,34 +52,49 @@ import HanziKit
     }
 
     func sync(_ model: ReaderModel) async {
-        guard enabled, !ReaderModel.rehearsal, model.progressIntact, !running else {
+        guard enabled, !ReaderModel.rehearsal, model.progressIntact else {
             if !enabled { status = .off }
             return
         }
+        // A change during a running sync is picked up right after it.
+        guard !running else { again = true; return }
         running = true
         defer { running = false }
+        repeat {
+            again = false
+            await pass(model)
+        } while again && enabled
+    }
+
+    private func pass(_ model: ReaderModel) async {
         status = .syncing
-        let name = model.directory.lastPathComponent
-        let device = Self.device
+        // A profile switch while iCloud is busy must not mix two notebooks.
+        let directory = model.directory
+        let name = directory.lastPathComponent
+        let device = Self.device(in: model.root)
         guard let folder = await Self.folder(for: name) else {
             status = .unavailable
             return
         }
         do {
             let copies = try await Self.read(folder, except: device)
+            guard model.directory == directory, model.progressIntact else { again = true; return }
             devices = copies.count + 1
             var merged = model.notebook
+            var unreadable = false
             for copy in copies {
                 // Skip one unreadable copy instead of stopping every device.
-                if let next = try? merged.merging(copy) { merged = next }
+                guard let adds = try? merged.adds(copy) else { unreadable = true; continue }
+                guard adds else { continue }
+                if let next = try? merged.merging(copy) { merged = next } else { unreadable = true }
             }
             if merged.marks.count > model.notebook.marks.count { try model.adopt(merged) }
             let data = try model.notebook.backup()
-            if data != lastWritten {
+            if data != lastWritten[name] {
                 try await Self.write(data, to: folder.appendingPathComponent(device + ".json"))
-                lastWritten = data
+                lastWritten[name] = data
             }
-            status = .synced(.now)
+            status = unreadable ? .failed : .synced(.now)
         } catch {
             status = .failed
         }
@@ -168,7 +191,7 @@ struct SyncSection: View {
             "Shared with every device on your iCloud account" + (devices > 1 ? " (\(devices) so far)" : "") +
                 ". Last synced " + date.formatted(date: .omitted, time: .shortened) + "."
         case .failed:
-            "Couldn’t reach iCloud this time. Your notebook on this device is safe and will sync later."
+            "Couldn’t finish syncing with iCloud this time. Your notebook on this device is safe and will sync later."
         }
     }
 }

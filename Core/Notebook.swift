@@ -94,6 +94,9 @@ public struct Notebook: Sendable {
 
     public func nextReview(of text: String, skill: Skill = .read) -> Date? { schedules[skill]?[text]?.due }
 
+    /// The latest rating in this skill, possibly from another device's clock.
+    public func lastReview(of text: String, skill: Skill = .read) -> Date? { schedules[skill]?[text]?.lastReview }
+
     public func practicing(_ skill: Skill) -> [String: Date] { schedules[skill]?.mapValues(\.due) ?? [:] }
 
     /// A card has graduated from its first learning steps.
@@ -163,6 +166,14 @@ public struct Notebook: Sendable {
 
     public func backup() throws -> Data {
         try JSONEncoder().encode(Backup(version: 1, marks: marks))
+    }
+
+    /// Whether a backup holds any mark this notebook lacks, without replaying it.
+    public func adds(_ data: Data) throws -> Bool {
+        guard data.count < 24 * 1024 * 1024 else { throw NotebookError.invalidBackup }
+        let other = try JSONDecoder().decode(Backup.self, from: data)
+        guard other.version == 1 else { throw NotebookError.invalidBackup }
+        return other.marks.contains { !ids.contains($0.id) }
     }
 
     public func merging(_ data: Data) throws -> Notebook {
