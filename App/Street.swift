@@ -4,6 +4,7 @@ import HanziKit
 /// A few lines of print in their usual setting. Every label uses a real library entry.
 struct SceneSlip: View {
     @Environment(ReaderModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     let place: Place
     let text: String
     let context: String?
@@ -34,15 +35,20 @@ struct SceneSlip: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(alignment: .center, spacing: 10) {
-                if meal {
-                    Bowl().stroke(Color.vermilion, style: StrokeStyle(lineWidth: 1.7, lineCap: .round, lineJoin: .round))
-                        .frame(width: 39, height: 33).accessibilityHidden(true)
-                } else {
-                    Image(systemName: place.symbol).font(.title3)
+            let stacked = typeSize.isAccessibilitySize
+            let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+                : AnyLayout(HStackLayout(spacing: 10))
+            layout {
+                HStack(spacing: 10) {
+                    if meal {
+                        Bowl().stroke(Color.vermilion, style: StrokeStyle(lineWidth: 1.7, lineCap: .round, lineJoin: .round))
+                            .frame(width: 39, height: 33).accessibilityHidden(true)
+                    } else {
+                        Image(systemName: place.symbol).font(.title3)
+                    }
+                    Text(place.id == "menu" ? "今日菜单" : place.name).font(.chinese(20).weight(.semibold))
                 }
-                Text(place.id == "menu" ? "今日菜单" : place.name).font(.chinese(20).weight(.semibold))
-                Spacer()
+                if !stacked { Spacer() }
                 Button { model.route.append(.place(place.id)) } label: {
                     HStack(spacing: 6) {
                         Text(meal ? "Full menu" : "Explore").font(.footnote.weight(.semibold))
@@ -50,6 +56,7 @@ struct SceneSlip: View {
                     }.frame(minHeight: 44).foregroundStyle(transit ? Color.white : .vermilion)
                 }.buttonStyle(.plain).accessibilityIdentifier("scene.all")
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.bottom, 3)
             Rectangle().frame(height: 1.2)
             Rectangle().frame(height: 0.7).padding(.top, 2)

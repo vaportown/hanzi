@@ -297,6 +297,7 @@ struct NavigationStrip: View {
                             .symbolVariant(selected ? .fill : .none)
                             .font(.system(size: 20, weight: selected ? .semibold : .regular))
                         Text(tab.rawValue).font(.caption2.weight(selected ? .bold : .medium))
+                            .lineLimit(1).minimumScaleFactor(0.45).padding(.horizontal, 2)
                     }
                     .padding(.vertical, 9)
                     .frame(maxWidth: .infinity, minHeight: 52)

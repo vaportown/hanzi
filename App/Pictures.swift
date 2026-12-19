@@ -16,7 +16,7 @@ struct CuePicker: View {
                 let current = mode == selection
                 Button { selection = mode } label: {
                     Text(mode.rawValue).font(.subheadline.weight(current ? .semibold : .regular))
-                        .lineLimit(1).minimumScaleFactor(0.7)
+                        .lineLimit(1).minimumScaleFactor(0.45).padding(.horizontal, 5)
                         .frame(maxWidth: .infinity, minHeight: 44)
                         .foregroundStyle(current ? Color.jade : Color.secondaryInk)
                         .background(current ? Color.slip : Color.clear, in: Capsule())

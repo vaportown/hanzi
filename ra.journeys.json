@@ -7,7 +7,7 @@
       "steps": [
         {
           "action": "Open the bundled reader for the first time.",
-          "expect": "A large handwritten 饭 appears over today's menu. It is picked out in 蛋炒饭 and 米饭. Pinyin and meaning are hidden.",
+          "expect": "A large handwritten 饭 appears over today's menu. It is picked out in 蛋炒饭 and 米饭. Pinyin and meaning are hidden. In larger text the stroke action sits above the picture and audio buttons.",
           "image": "01-menu.png"
         },
         {
@@ -42,7 +42,7 @@
         },
         {
           "action": "Return to Places.",
-          "expect": "Explore city walks in practical order and see the first character reflected in progress.",
+          "expect": "Explore city walks in practical order and see the first character reflected in progress. The City walks, Components and Chengyu options are legible at larger sizes.",
           "image": "06-places.png"
         },
         {
@@ -107,7 +107,7 @@
         },
         {
           "action": "Try the picture for the second 还 in 我还没还书 before reading it.",
-          "expect": "The fourth position is highlighted. A return arrow hints at giving back the book. No review or reveal is recorded.",
+          "expect": "The fourth position is highlighted. At accessibility sizes the place name sits above 我还没还书. A return arrow hints at giving back the book. No review or reveal is recorded.",
           "image": "19-return.png"
         },
         {

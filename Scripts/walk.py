@@ -101,6 +101,9 @@ def wait_for_phone(device, derived):
 
 
 def record(device, app, target, *, fresh_device=False):
+    if os.environ.get("HANZI_LARGE_TEXT") == "1":
+        report("Checking the reader at accessibility-large")
+        sim("ui", device, "content_size", "accessibility-large")
     report("Installing Hanzi")
     sim("install", device, app, timeout=240)
     container = Path(sim("get_app_container", device, "town.vapor.hanzi", "data"))
