@@ -26,11 +26,11 @@ An iPhone reader for people who can hear more Mandarin than they can read. Start
 
 ## What you can read
 
-Edition 4 includes **865 simplified characters, 1,630 words, 409 practical phrases and 75 four-character expressions**. Each character appears in at least two distinct expressions. Try 井 in 水井 (a well), reverse it to get 井水 (well water), then look up 井底之蛙, the frog at the bottom of a well.
+Edition 5 includes **900 simplified characters, 1,790 words, 449 practical phrases and 75 four-character expressions**. Each character appears in at least two distinct expressions. Try 井 in 水井 (a well), reverse it to get 井水 (well water), then look up 井底之蛙, the frog at the bottom of a well.
 
-**On TestFlight build 1**, open Notebook → Settings → Check for updates. Build 1 already works offline. One update adds 24 characters, 36 walks and a collection of sayings. That’s 1,091 more expressions. Your bookmarks and review dates stay in place.
+**On TestFlight build 1**, open Notebook → Settings → Check for updates. Build 1 already works offline. One update adds 59 characters, 44 walks and a collection of sayings. That’s 1,291 more expressions. Your bookmarks and review dates stay in place.
 
-Each of the 865 characters has a linked history note. Tap any part for a short clue about that particular shape. For example, the same three strokes appear beside water in 汤, soup, and earth in 场, a place. The note shows where the longer 昜 went. You can trace 785 characters in parts. The other 80 stay whole, with individual strokes available in both views.
+Each of the 900 characters has a linked history note. Tap any part for a short clue about that particular shape. The same three strokes appear beside water in 汤 (soup), earth in 场 (a place) and flesh in 肠 (intestine). The note shows where the longer 昜 went. You can trace 818 characters in parts. The other 82 stay whole, with individual strokes available in both views.
 
 Every saying has an example and translation. The five collections include chengyu and everyday four-character expressions. Open 画蛇添足 to read why giving a snake legs can ruin a good thing. There are 72 source links for the sayings. Common wishes like 心想事成 have a usage note without an origin story.
 
@@ -44,11 +44,17 @@ Every saying has an example and translation. The five collections include chengy
 | 49–56 · family messages, weather, studying together and appointments | 778 |
 | 57–64 · repairs, street food, old towns, stories and everyday warnings | 837 |
 | 65–72 · Sichuan menus, library returns, station boards, family photos and songs | 861 |
-| Add the five collections of sayings | 865 |
+| 73–76 · Guangzhou morning tea, sharing dishes and ordering hot pot | 885 |
+| 77–80 · airport names, flight displays, self-service screens and pickups | 896 |
+| Add the five collections of sayings | 900 |
 
-Everything is open on day one. A first pass takes about 73, 109 or 173 days at 12, 8 or 5 new characters a day. The notebook counts characters you’ve explored. Remembering them takes further encounters.
+Everything is open on day one. A first pass takes about 75, 113 or 180 days at 12, 8 or 5 new characters a day. The notebook counts characters you’ve explored. Remembering them takes further encounters.
 
 For an ear-first route, try **Borrowing and returning**. Listen for 还 twice in 我还没还书, “I still haven’t returned the book.” Reveal one 还 at a time. The first is *hái* in 还没, “still haven’t.” The second is *huán* in 还书, “return a book.” Then open **Looking through family photos** and try 长 in 长发, long hair, and 长大, grow up.
+
+If you remember hearing “yum cha” at home, search for 饮茶. Open **Morning tea in Guangzhou** and try 叉烧包. In 叉烧肠粉 the same filling has moved from a bun into a rice roll. Find 肠 again in 鸭肠, where it names a cut of meat.
+
+For the trip home, follow 接 from 接驳车 (a shuttle) to 接机 (meet someone at the airport) and 接电话 (answer a call). Try **Who’s picking you up? → Listen first**. See how much of 我接到妈妈了 you can recognize by ear.
 
 Try the [six practice pictures and printable guide](Docs/Practice/README.md). Start with a message from home, a Sichuan menu or a row of shops. You can save any image to Photos or paste its Chinese text into Hanzi.
 

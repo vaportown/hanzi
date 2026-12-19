@@ -57,6 +57,27 @@ def project():
             compile(path.read_bytes(), path.name, "exec")
 
 
+def check_paths(boards):
+    # A forward walk and a reverse walk from the same term prove that any
+    # center can reach any other one. Checking only incoming counts misses cycles.
+    require(boards, "Missing Atlas neighborhoods")
+    start = next(iter(boards))
+    incoming = {term: [] for term in boards}
+    for center, board in boards.items():
+        for neighbor in board:
+            incoming[neighbor].append(center)
+    for phrase, graph in (("unreachable from", boards), ("without a path to", incoming)):
+        visited = {start}
+        pending = [start]
+        while pending:
+            for term in graph[pending.pop()]:
+                if term not in visited:
+                    visited.add(term)
+                    pending.append(term)
+        missing = sorted(boards.keys() - visited)
+        require(not missing, f"Atlas terms {phrase} {start}: {missing[:5]}")
+
+
 def library():
     pack = read("Library/current.json")
     require(pack["schema"] == 1 and pack["edition"] >= 1, "Unknown schema or edition")
@@ -100,6 +121,7 @@ def library():
     for term, group in atlas["neighborhoods"].items():
         require(len(set(group)) == len(group) == 15 and group[7] == term and set(group) <= terms,
                 f"Check the neighborhood around {term}")
+    check_paths(atlas["neighborhoods"])
 
 
 if __name__ == "__main__":

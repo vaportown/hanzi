@@ -12,10 +12,13 @@ os.environ["TOKENIZERS_PARALLELISM"] = "false"
 import numpy as np
 import onnxruntime as ort
 import shufflesnap
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import minimum_spanning_tree
 from sklearn.manifold import TSNE
 from tokenizers import Padding, Tokenizer
 
 from draft import ROOT, chapters
+from pack import rows
 
 
 def checked(path, digest):
@@ -56,10 +59,61 @@ def layout(points, mask):
     return np.flatnonzero(mask)[result.cell]
 
 
+def neighborhood_indices(words, scene, headings, scores):
+    """Keep the local Atlas traversable in both directions as chapters grow."""
+    n, slots = len(words), 14
+    if n <= slots:
+        raise ValueError("The Atlas needs at least 15 expressions")
+    np.fill_diagonal(scores, -np.inf)
+    ranking = np.argsort(-scores, axis=1, kind="stable")
+
+    # The 14 nearest neighbors alone can make a term impossible to discover.
+    # A sparse minimum spanning tree keeps strong links and gives every word
+    # a path back. Only widen the candidate pool if there are separate islands.
+    width = min(2 * slots, n - 1)
+    while True:
+        targets = ranking[:, :width].ravel()
+        origins = np.repeat(np.arange(n), width)
+        costs = 2.0 - scores[origins, targets]
+        graph = csr_matrix((costs, (origins, targets)), shape=(n, n))
+        tree = minimum_spanning_tree(graph)
+        if tree.nnz == n - 1:
+            break
+        if width == n - 1:
+            raise ValueError("No path between Atlas neighborhoods")
+        width = min(2 * width, n - 1)
+    tree = (tree + tree.T).tocsr()
+
+    result = []
+    for i, word in enumerate(words):
+        keep = set(tree.indices[tree.indptr[i]:tree.indptr[i + 1]])
+        if len(keep) > slots:
+            raise ValueError(f"Too many essential connections at {word}")
+        # Make space for familiar context, a related word with different
+        # writing, and a way into another scene. Stay close in meaning.
+        nearby = ranking[i, :min(3 * slots, n - 1)]
+        same = [j for j in nearby if scene[j] == scene[i]]
+        heading = headings[scene[i]]
+        letters = set(word)
+        anchor = next((j for j in same if words[j] == heading), same[0] if same else None)
+        contrast = next((j for j in same if letters.isdisjoint(words[j])), None)
+        outside = next((j for j in nearby if scene[j] != scene[i]), None)
+        for j in [anchor, contrast, outside, *nearby]:
+            if len(keep) == slots:
+                break
+            if j is not None:
+                keep.add(j)
+        result.append(sorted(keep, key=lambda j: (-scores[i, j], j)))
+    return np.array(result)
+
+
 def build(src):
     words = []
     scene = []
-    for i, (_, terms, _) in enumerate(chapters()):
+    names = {row[0]: row[2] for row in rows("places.txt", 8)}
+    headings = []
+    for i, (slug, terms, _) in enumerate(chapters()):
+        headings.append(names.get(slug))
         words.extend(terms)
         scene.extend([i] * len(terms))
     if len(words) != len(set(words)):
@@ -75,8 +129,7 @@ def build(src):
     contextual = normalize(centered + 0.40 * prototypes[scene])
     features = normalize(np.hstack((contextual, 0.32 * same, 0.1 * shared)))
     scores = features @ features.T
-    np.fill_diagonal(scores, -np.inf)
-    neighbors = np.argsort(-scores, axis=1, kind="stable")[:, :14]
+    neighbors = neighborhood_indices(words, scene, headings, scores)
     points = TSNE(n_components=2, random_state=31, init="random", perplexity=18, max_iter=1200,
                   n_jobs=1).fit_transform(features).astype(np.float64)
     width = int(np.sqrt(len(words)))
