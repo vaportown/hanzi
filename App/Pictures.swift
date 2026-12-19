@@ -77,7 +77,7 @@ struct PictureButton: View {
             HStack(spacing: 6) {
                 if shown {
                     VStack(spacing: 1) {
-                        PictureStrip(picture: picture, size: forWord ? 20 : 24)
+                        PictureStrip(picture: picture, size: forWord ? 20 : 26, tint: .paper)
                         if forWord { Text("Whole word").font(.caption2.weight(.medium)) }
                     }
                 } else {
@@ -85,9 +85,10 @@ struct PictureButton: View {
                     Text(forWord ? "Word hint" : "Hint").lineLimit(1).minimumScaleFactor(0.75)
                 }
             }
-            .foregroundStyle(Color.jade).font(.subheadline.weight(.semibold))
+            .foregroundStyle(shown ? Color.paper : Color.jade).font(.subheadline.weight(.semibold))
             .padding(.horizontal, shown ? 9 : 12)
-            .frame(minHeight: 36).background(Color.jade.opacity(0.08), in: Capsule())
+            .frame(minWidth: 74, minHeight: 38)
+            .background(shown ? Color.jade : Color.jade.opacity(0.08), in: Capsule())
             .frame(minHeight: 44).contentShape(Rectangle())
         }
         .buttonStyle(.plain)

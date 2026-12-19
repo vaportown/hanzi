@@ -34,9 +34,8 @@ struct SpotScreen: View {
 
     private func choose(_ key: String) {
         guard var next = match else { return }
-        let mark = next.choose(key, in: model.notebook)
+        next.choose(key, in: model.notebook, record: model.record)
         match = next
-        if let mark { model.record(mark) }
     }
 
     var body: some View {
@@ -57,7 +56,7 @@ struct SpotScreen: View {
                         VStack(alignment: .leading, spacing: 6) {
                             Text("You found \(selected)").font(.book(20))
                             Text(item.meaning).font(.body)
-                            Text("Can you find the other one?").font(.subheadline).foregroundStyle(Color.secondaryInk)
+                            Text("Try another expression.").font(.subheadline).foregroundStyle(Color.secondaryInk)
                         }
                         .accessibilityElement(children: .combine).accessibilityIdentifier("spot.retry")
                     }
@@ -103,7 +102,10 @@ struct SpotScreen: View {
             ForEach(round.choices, id: \.self) { key in
                 let selected = round.selection == key
                 let tint = round.solved ? Color.jade : Color.secondaryInk
-                Button { choose(key) } label: {
+                Button {
+                    if round.solved { model.open(key) }
+                    else { choose(key) }
+                } label: {
                     HStack(spacing: 10) {
                         Text(key).font(.chinese(key.count > 6 ? 23 : 28)).lineLimit(2).minimumScaleFactor(0.8)
                         Spacer(minLength: 0)
@@ -117,7 +119,7 @@ struct SpotScreen: View {
                     .overlay { RoundedRectangle(cornerRadius: 12).stroke(selected ? tint : Color.rule, lineWidth: 1) }
                     .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain).disabled(round.solved)
+                .buttonStyle(.plain).disabled(round.solved && !selected)
                 .accessibilityIdentifier("spot." + key)
                 .accessibilityAddTraits(selected ? .isSelected : [])
                 .walk("spot." + key) { choose(key) }

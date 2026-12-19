@@ -30,6 +30,8 @@ private struct StampEdge: Shape {
 }
 
 struct Impression: View {
+    @Environment(ReaderModel.self) private var model
+    @State private var brush: Brush?
     let stamp: InkStamp
     let progress: StampProgress
     var size: CGFloat = 58
@@ -45,12 +47,25 @@ struct Impression: View {
             if progress.earned {
                 style.stroke(solid ? Color.paper : tint, lineWidth: size * 0.018).padding(size * 0.061)
             }
-            Text(stamp.seal).font(.custom("Songti SC", fixedSize: size * (n % 3 == 1 ? 0.61 : 0.67)).bold())
-                .foregroundStyle(solid ? .paper : tint)
-                .environment(\.locale, Locale(identifier: "zh-Hans"))
+            if let brush {
+                Canvas { context, canvas in
+                    let margin = canvas.width * (n % 3 == 1 ? 0.19 : 0.155)
+                    let map = brush.transform(in: CGRect(origin: .zero, size: canvas).insetBy(dx: margin, dy: margin))
+                    let color = GraphicsContext.Shading.color(solid ? .paper : tint)
+                    for path in brush.paths {
+                        let ink = Path(path).applying(map)
+                        context.fill(ink, with: color)
+                        context.stroke(ink, with: color, style: StrokeStyle(lineWidth: size * 0.009, lineJoin: .round))
+                    }
+                }
+            } else {
+                Text(stamp.seal).font(.custom("Songti SC", fixedSize: size * 0.64).bold())
+                    .foregroundStyle(solid ? .paper : tint)
+            }
         }
         .frame(width: size, height: size)
         .rotationEffect(.degrees(Double(n % 9) - 4))
+        .onChange(of: stamp.seal, initial: true) { _, seal in brush = model.library.brush(for: seal) }
         .accessibilityHidden(true)
     }
 }
@@ -201,7 +216,10 @@ struct StampPage: View {
             }
         } content: {
             HStack(spacing: 20) {
-                Impression(stamp: stamp, progress: state, size: 74)
+                Button { model.open(stamp.seal) } label: {
+                    Impression(stamp: stamp, progress: state, size: 74)
+                }.buttonStyle(.plain).accessibilityLabel("Explore " + stamp.seal)
+                    .accessibilityIdentifier("stamp.seal")
                 VStack(alignment: .leading, spacing: 6) {
                     Text(stamp.title).font(.book(25)).accessibilityAddTraits(.isHeader)
                     Text(state.caption).font(.footnote.weight(.medium))
@@ -235,7 +253,7 @@ struct StampPage: View {
             Button { model.route.append(.spot(stamp.seal)) } label: {
                 Label(state.filled ? "Spot them again" : "Spot it", systemImage: "viewfinder")
             }.buttonStyle(ReadingAction()).accessibilityIdentifier("stamp.play")
-            Text("Try three everyday scenes. Listen or take a hint whenever you like.")
+            Text("Listen to any of the three scenes. Some also have picture hints.")
                 .font(.footnote).foregroundStyle(Color.secondaryInk)
         }
         .sensoryFeedback(.success, trigger: state.earned)

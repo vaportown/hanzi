@@ -19,7 +19,7 @@ struct ReaderScreen: View {
         let location = context.flatMap { library.placeFor[$0] } ?? library.placeFor[text]
         let place = location.map { library.places[$0] }
         let item = library.items[text]
-        Page(gap: 14) {
+        Page(gap: revealed ? 14 : 10) {
             TopBar(home ? "Hanzi" : item?.kind.title ?? "Explore", root: home) {
                 if home && !library.stamps.isEmpty { StampTool() }
                 SearchTool()
@@ -48,13 +48,13 @@ struct ReaderScreen: View {
                     }
                 } else {
                     if let place {
-                        SceneSlip(place: place, text: text, context: context)
+                        SceneSlip(place: place, text: text, context: context, position: position)
                     } else if item.kind == .idiom {
                         LabelLine("Try reading the four beats aloud")
                         Text("Open the expression for a picture to remember and a moment to use it.")
                             .foregroundStyle(Color.secondaryInk)
                     }
-                    Ambient(excluding: text)
+                    if model.notebook.reviewed > 0 { Ambient(excluding: text) }
                     if !practice, let stamp = library.stamp(for: text) {
                         StampLink(stamp: stamp, concealed: true)
                     }
@@ -180,7 +180,7 @@ struct ReaderScreen: View {
         let related = model.library.uses[text] ?? []
         let sayings = related.filter { model.library.items[$0]?.kind == .idiom }
         let common = related.filter { model.library.items[$0]?.kind != .idiom }
-        if let place { SceneSlip(place: place, text: text, context: context) }
+        if let place { SceneSlip(place: place, text: text, context: context, position: position) }
         if !common.isEmpty {
             LabelLine("Read it in context")
             WordList(terms: common)

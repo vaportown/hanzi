@@ -782,7 +782,6 @@
 👀 🎒|Eyes on a bag|请保管好随身物品
 🧳 @arrow.up|A suitcase and an upward arrow|行李架
 🧳 @magnifyingglass|A suitcase and magnifying glass|请检查随身物品
-@clock|A clock face|到达时间 开车时间
 📞 ❓|A phone and a question mark|怎么没接电话
 🧳 👋|Suitcase and wave|祝您旅途愉快
 @figure.walk @arrow.up|A walking figure and a forward arrow|通行
@@ -804,3 +803,5 @@
 🧭 @arrow.down 🚪|Compass, south arrow and a door|南门
 🧭 @arrow.left 🚪|Compass, west arrow and a door|西门
 🧭 @arrow.right 🚪|Compass, east arrow and a door|东门
+@arrow.up.forward @clock|Departure arrow and a clock|开车时间
+@arrow.down.to.line @clock|Arrival arrow and a clock|到达时间

@@ -7,6 +7,7 @@ struct SceneSlip: View {
     let place: Place
     let text: String
     let context: String?
+    let position: Int?
 
     private var transit: Bool { ["metro", "rail", "air", "street", "bus"].contains(place.id) }
     private var meal: Bool { ["menu", "kitchen", "breakfast", "tea", "market"].contains(place.id) }
@@ -61,7 +62,8 @@ struct SceneSlip: View {
                         if transit {
                             Text(term).font(.chinese(22))
                         } else {
-                            Highlight(term, match: text).font(.chinese(22)).lineLimit(1).minimumScaleFactor(0.7)
+                            Highlight(term, match: text, at: term == context ? position : nil)
+                                .font(.chinese(22)).lineLimit(1).minimumScaleFactor(0.7)
                         }
                         if place.id == "menu", let price = ["蛋炒饭": "16", "牛肉面": "26", "米饭": "3"][term] {
                             Rectangle().fill(.clear).frame(maxWidth: .infinity, maxHeight: 1).overlay {

@@ -32,9 +32,15 @@ Edition 7 includes **913 simplified characters, 1,884 words, 477 practical phras
 
 Open **Notebook → Ink stamps**. Start with 饭. Which dish has an egg in it? Which line could someone ask you on the phone? Read all three to earn the red seal. Choose **Spot it** to try the scenes, listen or ask for a picture and choose again if you miss. Finding all three fills the stamp with ink. You can read the connection at any time.
 
+<p>
+  <img src="Docs/album.png" width="30%" alt="Ink stamps show words already explored and connections to discover">
+  <img src="Docs/spot.png" width="30%" alt="Find plain rice among three expressions with the help of a picture">
+  <img src="Docs/earned.png" width="30%" alt="A red 饭 stamp and an explanation of how rice becomes a meal">
+</p>
+
 There are **36 stamps and 108 scenes**. In one, the same 还 appears twice in 我还没还书. A picture of an hourglass hints at the first 还. A return arrow helps with the second. In another, the eye that completes a dragon and the feet that spoil a snake tell you when an extra detail helps.
 
-Pictures are optional. Each one is chosen for a particular word, phrase or character in context. A hint for the whole word is labeled. Some meanings are better left without a picture.
+Pictures are optional. Edition 7 has clues for 240 standalone characters, 1,258 expressions and 122 specific character positions. Each one is chosen for its meaning in context. A hint for the whole word is labeled. Some meanings are better left without a picture.
 
 **On TestFlight build 1**, open Notebook → Settings → Check for updates. Build 1 already works offline. One update adds 72 characters, 48 walks and a collection of sayings. That’s 1,413 more expressions. Your bookmarks and review dates stay in place. Install build 2 or later for the picture controls and stamps.
 

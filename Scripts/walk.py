@@ -85,6 +85,9 @@ def wait_for_phone(device, derived):
                 except subprocess.TimeoutExpired:
                     report(f"Waiting for the iPhone after {int(time.monotonic() - start)} seconds. See {log}.")
                     continue
+                # simctl can exit zero after a terminal migration error.
+                if "data migration failed" in log.read_text(errors="replace").lower():
+                    raise SystemExit(f"iPhone data migration failed before installation. Use a fresh device. See {log}.")
                 if status:
                     raise SystemExit(f"iPhone boot failed with status {status}. See {log}.")
                 return
@@ -147,8 +150,11 @@ def record(device, app, target, *, fresh_device=False):
         if data[:8] != b"\x89PNG\r\n\x1a\n" or len(data) < 16000:
             raise SystemExit("Invalid screenshot " + path.name)
         shutil.copy(path, target / path.name)
-    if (target / "02-food.png").read_bytes() == (target / "03-sound.png").read_bytes():
-        raise SystemExit("Tapping another component did not change the reading")
+    for before, after in [("01-menu", "01a-hint"), ("02-food", "03-sound"),
+                          ("05-atlas", "05a-readings"), ("22-spot", "23-retry"),
+                          ("23-retry", "24-rice"), ("21-stamp", "26-earned")]:
+        if (target / (before + ".png")).read_bytes() == (target / (after + ".png")).read_bytes():
+            raise SystemExit(f"Reading view did not change from {before} to {after}")
     if photo:
         print("Vision recognized the generated menu and paired both prices.")
     print(f"Checked {len(steps)} screenshots in {target}")

@@ -53,8 +53,17 @@ func updateFromPreviousLibrary() async throws {
     #expect(reopened.stamps.map(\.id) == next.stamps.map(\.id))
     // After installing an app update, a cached earlier edition must not
     // take priority over newer bundled activities while offline.
-    let upgraded = Shelf(bundled: candidate, cache: cache) { _, _ in throw PackError.download }
+    let priorCache = cache.appendingPathComponent("prior")
+    try FileManager.default.createDirectory(at: priorCache, withIntermediateDirectories: true)
+    for (name, resource) in before.files {
+        try FileManager.default.copyItem(at: source.appendingPathComponent(name + ".json"),
+                                         to: priorCache.appendingPathComponent(resource.sha256 + ".json"))
+    }
+    try FileManager.default.copyItem(at: source.appendingPathComponent("current.json"),
+                                     to: priorCache.appendingPathComponent("current.json"))
+    let upgraded = Shelf(bundled: candidate, cache: priorCache) { _, _ in throw PackError.download }
     let builtIn = try await upgraded.open()
+    #expect(builtIn.edition == after.edition)
     #expect(builtIn.picture(for: "饭", within: "蛋炒饭")?.glyphs == ["🍚"])
     #expect(builtIn.stamp(for: "饭")?.id == "rice")
     #expect(reopened.forms.mapValues(\.parts) == next.forms.mapValues(\.parts))

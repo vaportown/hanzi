@@ -127,9 +127,13 @@ public struct SceneMatch: Sendable {
         self.choices = stamp.stops.map(\.text).shuffled()
     }
 
-    public mutating func choose(_ key: String, in notebook: Notebook) -> Mark? {
-        guard !solved, choices.contains(key) else { return nil }
+    public mutating func choose(_ key: String, in notebook: Notebook, record: (Mark) -> Bool) {
+        guard !solved, choices.contains(key) else { return }
+        if key == target.text && !notebook.spotted.contains(key) {
+            // Keep every choice available after a failed append. A completed
+            // stamp must agree with the progress in the saved notebook.
+            guard record(Mark(key, "spot")) else { return }
+        }
         selection = key
-        return solved && !notebook.spotted.contains(key) ? Mark(key, "spot") : nil
     }
 }

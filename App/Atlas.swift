@@ -32,7 +32,7 @@ struct AtlasScreen: View {
                 } else {
                     CuePicker(selection: $mode).padding(.trailing, 8)
                 }
-            }.padding(.horizontal, 10)
+            }.padding(.horizontal, 10).padding(.bottom, 7)
             if overview {
                 overviewGrid(center)
             } else {
