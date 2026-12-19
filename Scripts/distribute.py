@@ -61,7 +61,8 @@ def main():
     if plistlib.loads((app / "Info.plist").read_bytes()).get("CFBundleIdentifier") != BUNDLE:
         sys.exit("Check the archive bundle identifier.")
     # Xcode replaces this local signature and embeds its distribution profile on export.
-    run("codesign", "--force", "--sign", "-", app)
+    # Keep the iCloud entitlements so the export requests a profile with them.
+    run("codesign", "--force", "--sign", "-", "--entitlements", source / "App/Hanzi.entitlements", app)
     run("codesign", "--verify", "--deep", "--strict", app)
 
     def export(destination):

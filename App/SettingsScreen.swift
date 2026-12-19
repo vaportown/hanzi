@@ -31,6 +31,8 @@ struct SettingsScreen: View {
         Page {
             TopBar("Settings") {}
         } content: {
+            SyncSection()
+            Rule()
             account
             Rule()
             library
@@ -86,7 +88,7 @@ struct SettingsScreen: View {
         VStack(alignment: .leading, spacing: 11) {
             LabelLine("Notebook", tint: .jade)
             if model.profile == nil {
-                Text("Guest on this iPhone").font(.book(23))
+                Text("Guest notebook").font(.book(23))
                 Text("Everything works offline. Sign in with your Vapor email for a separate local notebook.")
                     .font(.subheadline).foregroundStyle(Color.secondaryInk)
                 row("Sign in with Vapor", "person.crop.circle", "profile") { signingIn = true }

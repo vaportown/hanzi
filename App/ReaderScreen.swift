@@ -9,6 +9,7 @@ struct ReaderScreen: View {
     var practice = false
     @Environment(ReaderModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.horizontalSizeClass) private var width
     @State private var selected: Int?
     @State private var step: Int?
     @State private var revealed = false
@@ -20,7 +21,7 @@ struct ReaderScreen: View {
         let location = context.flatMap { library.placeFor[$0] } ?? library.placeFor[text]
         let place = location.map { library.places[$0] }
         let item = library.items[text]
-        Page(gap: revealed ? 14 : 10) {
+        Page(gap: revealed ? 14 : 10, wide: revealed && width == .regular) {
             TopBar(home ? "Hanzi" : item?.kind.title ?? "Explore", root: home) {
                 if home && !library.stamps.isEmpty { StampTool() }
                 SearchTool()
@@ -28,26 +29,32 @@ struct ReaderScreen: View {
             }
         } content: {
             if let item {
-                locationLine(item: item, place: place)
-                study(item)
-                if revealed {
+                if revealed && width == .regular {
+                    // iPad: the character and its parts beside everything else.
+                    HStack(alignment: .top, spacing: 36) {
+                        VStack(alignment: .leading, spacing: 14) {
+                            locationLine(item: item, place: place)
+                            study(item)
+                            meaning(item)
+                            parts
+                            RecallPanel(text: text, grade: $grade)
+                        }.frame(maxWidth: 480)
+                        VStack(alignment: .leading, spacing: 14) {
+                            story(item)
+                            connections(item, place: place)
+                        }.frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                } else if revealed {
+                    locationLine(item: item, place: place)
+                    study(item)
                     meaning(item)
-                    if let brush {
-                        PartsPanel(text: text, brush: brush, selected: $selected, step: $step,
-                                   contextualReading: contextualReading)
-                    }
-                    if let example = item.example { InConversation(item: item, example: example) }
-                    Origin(item: item)
+                    parts
+                    story(item)
                     RecallPanel(text: text, grade: $grade)
-                    if let stamp = library.stamp(for: text) {
-                        StampLink(stamp: stamp)
-                    }
-                    if item.kind == .character {
-                        usesAndFamilies(item, place: place)
-                    } else {
-                        wordConnections(item)
-                    }
+                    connections(item, place: place)
                 } else {
+                    locationLine(item: item, place: place)
+                    study(item)
                     if let place {
                         SceneSlip(place: place, text: text, context: context, position: position)
                     } else if item.kind == .idiom {
@@ -67,8 +74,32 @@ struct ReaderScreen: View {
             }
         }
         .onAppear {
+            // Every page starts as a flashcard. Pinyin, meaning and parts
+            // appear only after a tap.
             if brush == nil { brush = library.brush(for: text) }
-            if text.count > 1 && !practice { reveal() }
+        }
+    }
+
+    @ViewBuilder private var parts: some View {
+        if let brush {
+            PartsPanel(text: text, brush: brush, selected: $selected, step: $step,
+                       contextualReading: contextualReading)
+        }
+    }
+
+    @ViewBuilder private func story(_ item: Reading) -> some View {
+        if let example = item.example { InConversation(item: item, example: example) }
+        Origin(item: item)
+    }
+
+    @ViewBuilder private func connections(_ item: Reading, place: Place?) -> some View {
+        if let stamp = model.library.stamp(for: text) {
+            StampLink(stamp: stamp)
+        }
+        if item.kind == .character {
+            usesAndFamilies(item, place: place)
+        } else {
+            wordConnections(item)
         }
     }
 
@@ -113,7 +144,7 @@ struct ReaderScreen: View {
             if entry.kind == .character {
                 if let brush {
                     InkStudy(text: text, brush: brush, selected: $selected, step: $step, reveal: reveal)
-                        .frame(maxWidth: 240)
+                        .frame(maxWidth: width == .regular ? 330 : 240)
                 } else {
                     Button(action: reveal) { Text(text).font(.chinese(150)) }.frame(height: 248)
                 }
@@ -127,6 +158,7 @@ struct ReaderScreen: View {
                     Label(entry.kind == .character ? "Tap a stroke" : "Read", systemImage: "hand.tap")
                         .foregroundStyle(Color.secondaryInk).frame(minHeight: 44)
                 }.accessibilityIdentifier("reveal")
+                    .walk("reveal") { reveal() }
                 let separate = typeSize.isAccessibilitySize
                 if separate { tap.font(.subheadline.weight(.medium)) }
                 HStack(spacing: 13) {
@@ -225,11 +257,11 @@ struct ReaderScreen: View {
                 Rule()
             }
         }
-        Button { model.showAtlas(text) } label: {
-            Label("Find nearby meanings", systemImage: "square.grid.3x3")
-        }.buttonStyle(ReadingAction())
         let relatives = model.library.near(text).filter { $0 != text }
-        WordList(terms: Array(relatives.prefix(4)))
+        if !relatives.isEmpty {
+            LabelLine("Nearby meanings")
+            WordList(terms: Array(relatives.prefix(6)))
+        }
     }
 
     @ViewBuilder private func next(_ key: String, place: Place?) -> some View {

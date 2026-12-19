@@ -10,6 +10,7 @@ enum Walk {
     private enum Failure: Error { case noWindow, missingImage, wrongState(String) }
     private static let event = Notification.Name("HanziWalk")
     static let running = ReaderModel.rehearsal && ProcessInfo.processInfo.arguments.contains("-render-walk")
+    static let listening = running || (ReaderModel.rehearsal && ProcessInfo.processInfo.arguments.contains("-show-card"))
 
     static func receive(_ key: String, action: @escaping () -> Void) -> some ViewModifier {
         Action(key: key, action: action)
@@ -20,7 +21,7 @@ enum Walk {
         let action: () -> Void
         func body(content: Content) -> some View {
             content.onReceive(NotificationCenter.default.publisher(for: event)) { note in
-                if running, note.object as? String == key { action() }
+                if listening, note.object as? String == key { action() }
             }
         }
     }
@@ -54,27 +55,6 @@ enum Walk {
         try bytes.write(to: output.appendingPathComponent(name + ".png"), options: .atomic)
     }
 
-    /// The footer can name a word even if the grid scrolled to another
-    /// column. Check the rendered cell in the viewport, including edges.
-    private static func visibleWord(_ model: ReaderModel, zoomed: Bool = false) throws {
-        func viewport(_ view: UIView) -> AtlasViewport? {
-            if let map = view as? AtlasViewport { return map }
-            for subview in view.subviews {
-                if let map = viewport(subview) { return map }
-            }
-            return nil
-        }
-        guard let window = UIApplication.shared.connectedScenes
-            .compactMap({ ($0 as? UIWindowScene)?.keyWindow }).first,
-              let map = viewport(window),
-              let index = model.library.landmarks.index(of: model.mapCenter),
-              let tile = map.cellForItem(at: IndexPath(item: index, section: 0)),
-              map.bounds.insetBy(dx: -1, dy: -1).contains(tile.frame),
-              tile.frame.width == (zoomed ? 116 : 80),
-              window.bounds.contains(tile.convert(tile.bounds, to: window))
-        else { throw Failure.wrongState("map tile outside viewport at " + model.mapCenter) }
-    }
-
     private static func containsInk(_ image: CGImage, _ rgb: Int, minimum: Int) -> Bool {
         let width = 60, height = 120
         var bytes = [UInt8](repeating: 0, count: width * height * 4)
@@ -102,6 +82,9 @@ enum Walk {
     }
 
     static var scan: SignReader.Scan?
+    /// The study queue and the last handwriting check, for the walk's assertions.
+    static var study = [Flashcard]()
+    static var written: Handwriting?
     static var playback: (text: String, slowly: Bool)?
 
     /// The walk keeps the device muted. Check what the real controls
@@ -182,7 +165,20 @@ enum Walk {
         if check { try report.write(to: output.appendingPathComponent("prints.txt"), atomically: true, encoding: .utf8) }
     }
 
+    /// `-show-card` opens today's cards in a rehearsal notebook for layout
+    /// checks on other screen sizes; `-flip` also shows the answer.
+    static func preview(_ model: ReaderModel) async {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard ReaderModel.rehearsal, !running, arguments.contains("-show-card") else { return }
+        model.tab = .cards
+        model.route = [.study(.daily)]
+        guard arguments.contains("-flip") else { return }
+        try? await Task.sleep(for: .seconds(1))
+        perform("card.flip")
+    }
+
     static func run(_ model: ReaderModel) async {
+        await preview(model)
         guard running else { return }
         UIView.setAnimationsEnabled(false)
         defer { UIView.setAnimationsEnabled(true) }
@@ -222,55 +218,36 @@ enum Walk {
             model.open("蛋炒饭")
             try await settle()
             try await capture("04-dish", in: output)
+            guard !model.notebook.seen.contains("蛋炒饭") else { throw Failure.wrongState("dish opened revealed") }
+            perform("reveal")
+            try await capture("04a-dish-read", in: output)
             guard model.notebook.seen.contains("蛋炒饭") else { throw Failure.wrongState("dish") }
-            model.showAtlas("米饭")
+            model.route = []
+            model.tab = .cards
             try await settle()
-            try await capture("05-atlas", in: output)
-            perform("cues.Readings")
-            try await capture("05a-readings", in: output)
-            let beforeAtlas = model.notebook.marks
-            perform("cues.Pictures")
-            perform("map.landmarks")
-            try await capture("05b-landmarks", in: output)
-            perform("chart.words")
-            try await capture("05b1-personal", in: output)
-            guard model.library.landmarks.personalStops(in: model.notebook) == ["蛋炒饭"] else {
-                throw Failure.wrongState("personal word list")
+            try await capture("05-cards", in: output)
+            let beforeCards = model.notebook
+            model.route = [.study(.daily)]
+            try await settle()
+            try await capture("05a-front", in: output)
+            guard let first = study.first, first == Flashcard("米", .read, isNew: true),
+                  model.notebook.marks == beforeCards.marks else {
+                throw Failure.wrongState("card front changed the notebook")
             }
-            perform("chart.words")
-            try await settle()
-            perform("landmark.地铁")
-            try await settle(840)
-            guard model.mapCenter == "地铁" else { throw Failure.wrongState("metro") }
-            try await capture("05c-metro", in: output)
-            try visibleWord(model)
-            perform("map.zoom")
-            try await settle(780)
-            try await capture("05d-zoom", in: output)
-            try visibleWord(model, zoomed: true)
-            perform("cues.Hanzi")
-            try await capture("05e-hanzi", in: output)
-            try visibleWord(model, zoomed: true)
-            perform("map.back")
-            try await settle()
-            guard model.mapCenter == "米饭" else { throw Failure.wrongState("previous word") }
-            try await capture("05f-return", in: output)
-            perform("cues.Pictures")
-            perform("map.landmarks")
-            try await settle()
-            perform("landmark.双木林")
-            try await settle(850)
-            guard model.mapCenter == "双木林" else { throw Failure.wrongState("map edge") }
-            try await capture("05g-trees", in: output)
-            try visibleWord(model)
-            perform("map.overview")
-            try await capture("05h-lin", in: output)
-            perform("map.back")
-            try await settle()
-            guard model.mapCenter == "米饭", model.notebook.marks == beforeAtlas,
-                  try Notebook(directory: model.directory).marks == beforeAtlas else {
-                throw Failure.wrongState("browsing the map changed the journal")
+            perform("card.context")
+            try await capture("05b-hint", in: output)
+            guard model.notebook.marks == beforeCards.marks else { throw Failure.wrongState("card hint") }
+            perform("card.flip")
+            try await capture("05c-back", in: output)
+            guard model.notebook.seen.contains(first.text) else { throw Failure.wrongState("card flip") }
+            perform("card.good")
+            try await capture("05d-next", in: output)
+            guard model.notebook.nextReview(of: first.text, skill: first.skill) != nil,
+                  try Notebook(directory: model.directory).nextReview(of: first.text, skill: first.skill) != nil,
+                  model.notebook.nextReview(of: "饭") == beforeCards.nextReview(of: "饭") else {
+                throw Failure.wrongState("card rating")
             }
+            model.route = []
             model.tab = .places
             try await capture("06-places", in: output)
             model.route.append(.camera)
@@ -281,9 +258,12 @@ enum Walk {
             try await capture("08-recovered", in: output)
             model.open("牛肉面")
             try await settle()
+            perform("reveal")
+            try await settle()
             guard model.notebook.seen.contains("牛肉面") else { throw Failure.wrongState("recovered") }
             model.route = [.read("画蛇添足", nil, false)]
             try await settle()
+            perform("reveal")
             try await capture("09-story", in: output)
             model.route = []
             model.tab = .notebook
@@ -298,7 +278,7 @@ enum Walk {
             guard !model.notebook.seen.contains("来一碗牛肉面") else { throw Failure.wrongState("listening") }
             perform("listen.show")
             try await capture("13-line", in: output)
-            guard model.notebook.seen.contains("来一碗牛肉面"), model.notebook.reviewed == 1 else {
+            guard model.notebook.seen.contains("来一碗牛肉面"), model.notebook.reviewed == 2 else {
                 throw Failure.wrongState("line")
             }
             model.route = []
@@ -311,12 +291,13 @@ enum Walk {
             let names = "弓长张还是立早章"
             model.route = [.read(names, nil, false)]
             try await settle()
+            perform("reveal")
             try await capture("15-which-zhang", in: output)
             model.open("张", within: names, at: 2)
             try await settle()
             perform("meaning")
             try await capture("16-bow", in: output)
-            guard model.notebook.seen.isSuperset(of: [names, "张"]), model.notebook.reviewed == 1 else {
+            guard model.notebook.seen.isSuperset(of: [names, "张"]), model.notebook.reviewed == 2 else {
                 throw Failure.wrongState("surname")
             }
             model.route = [.place("menu")]
@@ -358,7 +339,7 @@ enum Walk {
             perform("spot.next")
             try await capture("25-seal", in: output)
             let after = try Notebook(directory: model.directory)
-            guard stamp.progress(in: after).filled, after.reviewed == 1,
+            guard stamp.progress(in: after).filled, after.reviewed == 2,
                   after.nextReview(of: "饭") == stored.nextReview(of: "饭"),
                   after.marks.count == before.count + 3 else { throw Failure.wrongState("stamp or FSRS") }
             model.route.removeLast()
@@ -483,24 +464,30 @@ enum Walk {
             guard try Notebook(directory: model.directory).marks == after.marks else {
                 throw Failure.wrongState("sign listening changed the notebook")
             }
-            let phrase = "我听得懂但是看不懂"
-            model.save(phrase)
-            let pinned = model.notebook.marks
-            model.showAtlas("地铁")
-            try await settle(900)
-            perform("map.landmarks")
-            try await settle()
-            perform("chart.words")
-            try await capture("48-my-words", in: output)
-            perform("landmark." + phrase)
-            try await settle(900)
-            try await capture("49-return-to-voice", in: output)
-            try visibleWord(model)
-            guard model.mapCenter == phrase, model.notebook.saved.contains(phrase),
-                  model.notebook.marks == pinned, try Notebook(directory: model.directory).marks == pinned,
-                  model.notebook.nextReview(of: "饭") == stored.nextReview(of: "饭") else {
-                throw Failure.wrongState("return to a saved phrase")
+            // A character that settled in reading weeks ago becomes a writing card.
+            let practiced = model.notebook.marks
+            var date = Date.now.addingTimeInterval(-40 * 86_400)
+            for _ in 0..<3 {
+                guard model.record(Mark("木", "rate", value: Recall.easy.rawValue, at: date)),
+                      let due = model.notebook.nextReview(of: "木") else { throw Failure.wrongState("past rating") }
+                date = min(due, Date.now.addingTimeInterval(-86_400))
             }
+            guard model.notebook.settled("木") else { throw Failure.wrongState("settled reading") }
+            model.route = [.study(.writing)]
+            try await settle()
+            guard study.first == Flashcard("木", .write, isNew: true) else { throw Failure.wrongState("writing card") }
+            try await capture("48-write", in: output)
+            perform("card.sample")
+            try await capture("48a-drawn", in: output)
+            perform("card.flip")
+            try await capture("49-compare", in: output)
+            guard written?.suggestion == .good else { throw Failure.wrongState("handwriting check") }
+            perform("card.good")
+            try await settle()
+            // Three past readings, the reveal on checking, and the writing rating.
+            guard model.notebook.nextReview(of: "木", skill: .write) != nil,
+                  model.notebook.marks.last?.action == "rate.write", model.notebook.marks.last?.text == "木",
+                  model.notebook.marks.count == practiced.count + 5 else { throw Failure.wrongState("writing rating") }
             try "ok".write(to: output.appendingPathComponent("done"), atomically: true, encoding: .utf8)
         } catch {
             try? String(describing: error).write(to: output.appendingPathComponent("failed"), atomically: true, encoding: .utf8)
@@ -510,7 +497,7 @@ enum Walk {
 
 extension View {
     @ViewBuilder func walk(_ key: String, _ action: @escaping () -> Void) -> some View {
-        if Walk.running { modifier(Walk.receive(key, action: action)) }
+        if Walk.listening { modifier(Walk.receive(key, action: action)) }
         else { self }
     }
 }

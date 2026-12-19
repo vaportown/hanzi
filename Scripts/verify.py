@@ -26,7 +26,7 @@ def verify(package, team, project):
         app = Path(root) / "Payload/Hanzi.app"
         info = plistlib.loads((app / "Info.plist").read_bytes())
         check(info["CFBundleIdentifier"] == BUNDLE, "Unexpected bundle")
-        check(info["UIDeviceFamily"] == [1], "Unexpected device")
+        check(info["UIDeviceFamily"] == [1, 2], "Expected an iPhone and iPad app")
         check(info.get("ITSAppUsesNonExemptEncryption") is False, "Check encryption compliance")
         check("CFBundleIcons" in info and (app / "Assets.car").is_file(), "Missing icon")
         check(not list(app.glob("*.debug.dylib")), "Unexpected debug support")
@@ -34,6 +34,10 @@ def verify(package, team, project):
         signed = plistlib.loads(capture("codesign", "-d", "--entitlements", "-", "--xml", app))
         check(signed.get("application-identifier") == team + "." + BUNDLE, "Check signing team")
         check(not signed.get("get-task-allow"), "Development profile in release")
+        container = "iCloud." + BUNDLE
+        check(signed.get("com.apple.developer.ubiquity-container-identifiers") == [container]
+              and "CloudDocuments" in signed.get("com.apple.developer.icloud-services", []),
+              "Notebook sync needs the iCloud Documents container")
         check(signed.get("beta-reports-active"), "An App Store Connect distribution profile is required")
         check(not plistlib.loads((app / "PrivacyInfo.xcprivacy").read_bytes())["NSPrivacyTracking"],
               "Review tracking declaration")
