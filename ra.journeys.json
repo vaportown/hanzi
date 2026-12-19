@@ -2,13 +2,18 @@
   "version": 1,
   "journeys": {
     "follow-the-rice": {
-      "title": "Recognize a dish, follow its sounds and recover from an unfamiliar sign",
+      "title": "Follow 饭 through a menu, a picture hint and a set of three everyday scenes",
       "start": "Use a Mac with Xcode and an available iOS 17+ iPhone Simulator runtime. This walk creates an isolated headless simulator. It never opens Simulator.app. The synthetic notebook never signs in or contacts a server.",
       "steps": [
         {
           "action": "Open the bundled reader for the first time.",
           "expect": "A large handwritten 饭 appears over today's menu. It is picked out in 蛋炒饭 and 米饭. Pinyin and meaning are hidden.",
           "image": "01-menu.png"
+        },
+        {
+          "action": "Ask for a picture before touching the character.",
+          "expect": "A bowl of rice replaces the hint label. Meaning and pinyin stay hidden and the notebook is empty.",
+          "image": "01a-hint.png"
         },
         {
           "action": "Tap the left-hand strokes of 饭.",
@@ -27,8 +32,13 @@
         },
         {
           "action": "Explore nearby meanings around 米饭.",
-          "expect": "Rice is centered among fourteen neighboring entries. The selection has pinyin, English and audio.",
+          "expect": "Rice is centered among fourteen nearby expressions. Picture clues and audio are available without pinyin.",
           "image": "05-atlas.png"
+        },
+        {
+          "action": "Switch the Atlas to Readings.",
+          "expect": "The same grid now includes English, with pronunciation for the selected word.",
+          "image": "05a-readings.png"
         },
         {
           "action": "Return to Places.",
@@ -84,6 +94,56 @@
           "action": "Open 张 at the third position and tap the bow on its left.",
           "expect": "弓 turns red. The reading uses the surname sense for 张. The notebook still has only the one earlier grade.",
           "image": "16-bow.png"
+        },
+        {
+          "action": "Choose At a noodle shop in Places.",
+          "expect": "In Pictures mode a chili and a prohibition mark sit together beside 不要辣. Unmatched expressions stay in Chinese.",
+          "image": "17-pictures.png"
+        },
+        {
+          "action": "Open Stories in four beats in Chengyu.",
+          "expect": "The pictorial clues include a brush, snake and foot for 画蛇添足. No pinyin is given away.",
+          "image": "18-rebus.png"
+        },
+        {
+          "action": "Try the picture for the second 还 in 我还没还书 before reading it.",
+          "expect": "The fourth position is highlighted. A return arrow hints at giving back the book. No review or reveal is recorded.",
+          "image": "19-return.png"
+        },
+        {
+          "action": "Open Ink stamps from the notebook.",
+          "expect": "Each impression names a connection to explore. Previously read words already count.",
+          "image": "20-album.png"
+        },
+        {
+          "action": "Open the 饭 stamp.",
+          "expect": "The previously seen 蛋炒饭 is marked, with two readings left. The connection can be peeked at.",
+          "image": "21-stamp.png"
+        },
+        {
+          "action": "Play Spot it and ask for a picture.",
+          "expect": "A real-world scene and a rice bowl appear above three Chinese choices. No solution or score is shown.",
+          "image": "22-spot.png"
+        },
+        {
+          "action": "Try 蛋炒饭 when the scene calls for plain rice.",
+          "expect": "Feedback identifies the dish and invites another try. The marks on disk are unchanged.",
+          "image": "23-retry.png"
+        },
+        {
+          "action": "Choose 米饭.",
+          "expect": "The correct word’s pronunciation and meaning appear. A separate control offers optional practice.",
+          "image": "24-rice.png"
+        },
+        {
+          "action": "Spot 蛋炒饭 and 吃饭了吗 in the next two scenes. See the stamp.",
+          "expect": "A filled red 饭 impression appears with a connection between rice and meals. The reopened notebook has just three new matches. The original review date is unchanged.",
+          "image": "25-seal.png"
+        },
+        {
+          "action": "Return to the expressions.",
+          "expect": "All three are spotted. The connection and replay are available.",
+          "image": "26-earned.png"
         }
       ],
       "run": [
@@ -108,7 +168,14 @@
         "Scripts/walk.py",
         "App/Listen.swift",
         "Readings/places.txt",
-        "Readings/context.txt"
+        "Readings/context.txt",
+        "App/Pictures.swift",
+        "App/Stamps.swift",
+        "App/Spot.swift",
+        "Core/Discoveries.swift",
+        "Readings/stamps.txt",
+        "Readings/pictures.txt",
+        "Tests/DiscoveryTests.swift"
       ]
     }
   }

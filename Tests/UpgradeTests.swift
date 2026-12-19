@@ -49,6 +49,14 @@ func updateFromPreviousLibrary() async throws {
     let reopened = try await offline.open()
     #expect(reopened.edition == after.edition)
     #expect(reopened.items == next.items)
+    #expect(reopened.pictures == next.pictures)
+    #expect(reopened.stamps.map(\.id) == next.stamps.map(\.id))
+    // After installing an app update, a cached earlier edition must not
+    // take priority over newer bundled activities while offline.
+    let upgraded = Shelf(bundled: candidate, cache: cache) { _, _ in throw PackError.download }
+    let builtIn = try await upgraded.open()
+    #expect(builtIn.picture(for: "饭", within: "蛋炒饭")?.glyphs == ["🍚"])
+    #expect(builtIn.stamp(for: "饭")?.id == "rice")
     #expect(reopened.forms.mapValues(\.parts) == next.forms.mapValues(\.parts))
     print("Library \(before.edition) → \(after.edition), \(received.values.reduce(0, +)) bytes including manifest")
 }

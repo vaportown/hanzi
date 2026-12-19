@@ -1,0 +1,806 @@
+# Picture hints. A token starting with @ is an SF Symbol. A trailing #N means only the Nth character in this expression.
+# Picture sequence | VoiceOver description | Exact entries or positions, separated by spaces
+🍚|A bowl of white rice|饭 米饭 白米饭 米饭#2 蛋炒饭#3 炒饭#2 糯米饭#3 叉烧饭#3 糯米饭 糯米 米饭#1 白米饭#2
+🌾|Stalks of rice|米 稻田#1 稻田 农田 稻米 稻 米粉#1 稻米#2
+🍳|An egg in a frying pan|煎 煎蛋
+@frying.pan|A frying pan|炒 炒饭#1 蛋炒饭#2
+🥚|An egg|蛋 鸡蛋 鸡蛋#2 蛋炒饭#1 煮鸡蛋 水煮蛋 茶叶蛋#3 蛋花汤#1
+🐂|An ox|牛 牛肉#1 牛奶#1 牛肉面#1 来一碗牛肉面#4
+🥩|A cut of meat|肉 牛肉 牛肉#2 牛肉面#2 瘦肉 肉类 肉片 肥牛 肥牛卷 来一碗牛肉面#5
+🍜|A bowl of noodles|面 牛肉面#3 拉面 汤面 炸酱面 米粉 来一碗牛肉面#6
+🥩 🍜|Meat and a bowl of noodles|牛肉面 来一碗牛肉面
+🥬|Leafy greens|菜 青菜 白菜 蔬菜 大白菜 生菜 蔬菜类 蔬
+@menucard|A menu card|菜单 请给我菜单 点餐 现在可以点菜吗
+@hand.point.up.left @menucard|A hand choosing from a menu|点菜
+@person.fill @fork.knife|A person and a place setting|服务员
+🥣|A bowl and spoon|碗 来一碗牛肉面#3 一碗 粥
+@arrow.down.right.and.arrow.up.left 🥣|Inward arrows beside a bowl|小碗
+@arrow.up.left.and.arrow.down.right 🥣|Outward arrows beside a bowl|大碗
+🌶️|A red chili pepper|辣 辣椒 辣椒#1 红椒 加辣#2 不辣#2 少辣#2
+@plus 🌶️|A plus sign and a chili|加辣
+🚫 🌶️|No chili|不辣 不要辣 不要放辣椒 不加辣 免辣
+🥡|A takeout box|打包 带走 打包盒
+🍽️|A place setting|堂食 餐 餐厅 这里吃 一盘 早饭#2 午饭#2 晚饭#2 吃饭#2 吃饭了吗#2 吃饭
+🛵 🥡|A scooter and a takeout box|外卖
+🧾 💳|A receipt and a card|买单 结账 一起结账
+💵|Cash|现金
+@qrcode.viewfinder|A QR code in a viewfinder|扫码 扫码#1 二维码
+@person.3.fill|Three people in a row|排队 队 排队#2
+🪧|A small signboard|牌
+🚇|An underground train|地铁
+🚉|A train at a station|车站 站 站台 车站#2 火车站#3 出发站
+🚉 @arrow.right|An arrow away from a station|出站
+@rectangle.portrait.and.arrow.right|A door with an outward arrow|出 出口 出口#1 出站口 出口处 出境#1
+@rectangle.portrait.and.arrow.forward|An exit sign|安全出口 紧急出口
+@arrow.left.arrow.right 🚇|Arrows switching trains|换乘 站内换乘 换乘站 换乘口 同站换乘 换乘通道 哪里换乘
+🧭|Compass|方向 四面八方
+@arrow.right 🚉|A station up ahead|下一站 下一站到了
+🏁 🚉|A finish flag and a station|终点站
+🛗|An elevator|电梯 电梯口
+🎫|A ticket|票 车票 门票 车票#2 一张票
+@shield.checkered|A checked shield|安检 安全检查
+@door.left.hand.closed|A closed door|门 大门 关门 关门#2
+🚪|A doorway|门口 门口#1
+@storefront.fill|A storefront|店 商店 便利店#3 商店#2
+🏪|A convenience store|便利店
+🛒|A shopping cart|超市
+💊|A capsule|药 药品 药店#1 取药处 请问药房在哪儿
+💊 @storefront.fill|Medicine and a storefront|药店
+📚 @storefront.fill|Books and a storefront|书店 书局
+🍚 @storefront.fill|A meal and a storefront|饭店
+🏨|A hotel|酒店 旅馆 宾馆 旅店
+🏦|A bank|银行 银行#2 银行卡#2
+📖|An open book|书 书店#1 中文书 读书#2 看书#2 读 阅读 课本 看书 小说 读一读 阅 读一遍
+🍷|A glass of wine|酒
+💧|A drop of water|水 开水#2 清水#2 饮用水 泉水 清水 清水的清 泉 矿泉水
+🍎 🍐|An apple and a pear|水果 果 水果#2
+💐|A bouquet|花 花店#1
+👕|A shirt|衣 衣服 上衣 衣服#1
+🍞|A loaf of bread|面包
+🍞 @storefront.fill|Bread and a shop|面包店
+🍎 @storefront.fill|An apple and a shop|水果店
+💐 @storefront.fill|Flowers and a shop|花店
+🧺 @storefront.fill|Laundry and a shop|洗衣店
+💈|A barber pole|理发店
+✂️|A pair of scissors|理发
+👓|A pair of glasses|眼镜 眼镜#2
+👓 @storefront.fill|Glasses and a shop|眼镜店
+👕 @storefront.fill|A shirt and a shop|服装店
+☕|A cup of coffee|咖啡 美式 咖 啡 咖啡#1 咖啡#2
+☕ @storefront.fill|Coffee and a storefront|咖啡馆
+🩺|A stethoscope|诊所 医生
+📷|A camera|照相 照相机 相机 拍照 照相馆
+📦|A parcel|快递 包裹 快递包裹 一盒 取件
+🕛 ☀️ 🌙|A clock by day and night|二十四小时营业
+🐎|A horse|马
+@road.lanes|Lanes on a road|路 公路 街道 街
+🚦|A traffic light|红绿灯
+@arrow.triangle.branch|A road splitting|路口
+@plus|A cross|十字路口 加
+🚶|Someone on foot|人 走 行人 步行 人行道 人行道#2 行走#1 步行#2 行人#1 请靠右行走#4 人行天桥#2
+🌉|A bridge|桥 天桥 过街天桥
+🟥|A red square|红 红色
+🟩|A green square|绿 绿色
+💡|A lightbulb|灯
+@arrow.up|An arrow ahead|前面 一直往前走 前方 直走 直行 上 上面 楼上 前 前面#1 前方#1 直 直行#1
+@arrow.uturn.backward|An arrow turning back|后面 掉头 返回 回 还书#1 我还没还书#4 还车#1 还钱#1 还给 退还 还给你 返 退还#2 今天要还书#4 还给你#1
+@arrow.left|An arrow to the left|左 左边 偏左 往左走 左侧
+@arrow.right|An arrow to the right|右 右边 偏右 右侧 靠右
+@arrow.turn.up.left|An arrow turning left|左转 左拐
+@arrow.turn.up.right|An arrow turning right|右转 右拐 到了路口右转
+🗺️|A map|地图 地图#2 图
+⛰️|A mountain|山 山峰 山坡 峰 爬山#2 山峰#1
+🚧|A striped barrier|前方施工 施工中
+🔥|A flame|着火 火
+🚂|A locomotive|火车
+🚄|A fast train|高铁 动车
+🚃|A passenger carriage|车厢 厢
+💺|A seat|座 座位
+🛏️ 🚃|A bed and a train carriage|硬卧 软卧 软卧车厢 硬卧车厢 卧
+🎟️ @checkmark|A ticket and a check mark|检票口 开始检票
+🎫 @arrow.uturn.backward|A ticket and a return arrow|退票
+🎫 @arrow.left.arrow.right|A ticket and switching arrows|改签 可以改签吗 改签处
+@clock.badge.exclamationmark|A clock beside an alert|晚点 延误
+🪟 💺|A window and a seat|靠窗的座位
+✈️|An airplane|飞 飞机 航班 飞机#1 航
+✈️ @building.2.fill|An airplane and buildings|机场 航站楼
+🌏 ✈️|A globe and an airplane|国际 国际机场 国际出发
+🧳|Suitcase|箱 行李 行李箱 箱子
+🧳 ✈️|Luggage and an airplane|行李托运 托运
+🎫 ✈️|A ticket and an airplane|登机牌
+🚪 ✈️|A gate and an airplane|登机口
+🛫|An airplane taking off|起飞 出发大厅 国内出发 出发层
+🛬|An airplane landing|降落 飞机降落了 到达大厅 国际到达 国内到达 到达层
+❌|A cross mark|取消
+🛬 🛫|Landing and taking off again|中转 转机 我们在北京转机 国内中转
+🛄|Baggage claim sign|行李提取 行李提取处 行李转盘
+🛃|Customs sign|海关
+🛂|Passport control sign|护照 请出示护照 这是我的护照
+🚶 ✈️|Someone approaching an airplane|正在登机
+📣 ✈️|A loudspeaker and a plane|最后召集
+@yensign.circle|Yuan symbol|元
+@circle.lefthalf.filled|A half-filled circle|半 半份
+@tag|A price tag|价 价格
+@tag @percent|A tag with a percentage|打折
+💸|Money leaving|付款 付 付款方式
+🪙|A coin|零钱
+🪙 @arrow.uturn.backward|A coin and a return arrow|找零
+💰|A bag of money|钱
+💰 ❓|Money and a question mark|多少钱 一共多少钱
+💳|A card|卡 银行卡 信用卡 可以刷卡吗
+@qrcode.viewfinder @yensign.circle|A QR code and a yuan sign|请扫码付款
+@door.left.hand.open|An open door|开门
+🚻|Restrooms sign|卫生间 洗手间 洗手间在哪里 公共厕所
+🚽|Toilet|厕所 厕
+🚹|Men’s room sign|男厕 男卫生间
+🚺|Women’s room sign|女厕 女卫生间
+♿|Wheelchair access sign|无障碍
+🚼|Baby facilities sign|母婴室 母婴区
+👶|An infant|婴
+ℹ️|An information sign|服务台 咨询 咨询台 问讯 问讯处 咨
+@stairs|A flight of stairs|楼梯 台阶 请走楼梯 梯
+⛔|No entry sign|请勿进入 禁止入内 禁止通行
+⚠️ 💧|Warning sign and a water drop|小心地滑 小心路滑
+🚭|No smoking sign|禁止吸烟 禁烟区 无烟 请勿吸烟
+🚬|A cigarette|烟 吸烟区
+✋|An open hand|手 提手旁
+🚫|A prohibition sign|禁 禁止
+🌅|Sunrise|早 日出
+🌅 🥣|A bowl at sunrise|早餐 早饭 早点
+🥟|A dumpling|饺子 饺 水饺
+🍵 🥚|A tea cup and an egg|茶叶蛋
+🥛|A glass of milk|奶 牛奶 牛奶#2 鲜奶
+🫘 🥛|Beans and a milky drink|豆浆
+🫘|Beans|豆
+🐔|A chicken|鸡 鸡肉#1 鸡汤#1 鸡蛋#1
+🍵|A cup of tea|茶 绿茶 茶叶 饮茶 茶水 一杯茶 茶杯 茶叶蛋#1
+🧋|Milk tea in a cup|奶茶
+🍵 🌸|Tea and a flower|茉莉花茶
+🐉|A dragon|龙
+🐉 🍵|A dragon and tea|乌龙茶
+☕ 🥛|Coffee and milk|拿铁
+🧃|A juice box|果汁 汁
+💦|Water splashing|洗
+🌡️|A thermometer|气温 摄氏度 体温
+🔥 💧|Heat and water|热水
+🧊|An ice cube|冰 冰水#1
+🧊 💧|Ice and water|冰水
+🚫 🧊|Ice crossed out|去冰 不加冰
+🍬|Candy|糖 甜 甜味
+🚫 🍬|Sugar crossed out|无糖 不加糖
+🥤|A lidded cup with a straw|杯 吸管 一杯 饮品 喝 饮
+🐑|A sheep|羊 羊肉#1
+🐖|A pig|猪 猪肉#1
+🦆|A duck|鸭 鸭肉#1 鸭肠#1
+🐟|A fish|鱼 清蒸鱼 鱼肉#1 清蒸鱼#3 一条鱼 鱼肉
+🦐|A shrimp|虾 虾仁 鲜虾
+🐟 🦐|Fish and shrimp|海鲜
+🐑 🥩|Sheep and meat|羊肉
+🐖 🥩|Pig and meat|猪肉
+🍗|A chicken leg|鸡肉 鸡腿 炸鸡
+🦆 🍗|Duck and poultry|鸭肉
+🥔|A potato|土豆
+🍅|A tomato|西红柿 番茄
+🥜|Peanuts|花生
+🍲|A pot of soup|汤 蛋花汤#3 鸡汤#2
+🐔 🍲|A chicken and a bowl of soup|鸡汤
+🌶️ 🍲|Chili and hot soup|酸辣汤 麻辣烫
+🔥 🥘|A bubbling pot over heat|火锅 火锅店 涮火锅
+🥘|A cooking pan|锅
+🍅 🍳|A tomato and an egg in a pan|西红柿炒鸡蛋 番茄炒蛋
+🥬 🥕|Leaves and a carrot|我吃素
+🍎|An apple|苹果 苹 苹果#1
+🍌|A banana|香蕉 蕉
+🍊|A round orange fruit|橙 橙子
+🍓|A strawberry|草莓 草莓#2
+🍉|A slice of watermelon|西瓜
+🍇|A bunch of grapes|葡萄 葡 萄 葡萄#1 葡萄#2
+🍐|A pear|梨 梨子
+🍑|A peach|桃 桃子
+🥒|A cucumber|黄瓜 拍黄瓜
+🥕|A carrot|胡萝卜
+🫚|Ginger root|姜 生姜
+🧄|Garlic|蒜 大蒜 蒜头
+⚖️|Scales|斤 公斤 一斤 半斤 重量
+🛍️|Shopping bags|袋 一袋
+🚌|A city bus|公交车 公共汽车
+🚏|A bus stop|公交站 汽车站
+🚕|Taxi|出租车 出租汽车
+🚗|A car|车 小汽车
+🚌 @arrow.down|A bus and a down arrow|下车 到站请下车
+🚌 @arrow.up|A bus and an up arrow|上车
+🅿️|A parking sign|停车场 地下停车场 车位
+🚗 🚙 🚕|A line of cars|堵车 交通堵塞 前面堵车了 拥堵 堵
+@location.north.line.fill|An arrow marking a route|导航 路线 线路
+🏁|A finish flag|终点 目的地
+🚌 💳|A bus and a card|上车请刷卡
+🛎️|A service bell|前台
+@bed.double.fill|A bed|床 房间 大床房 大床
+🔑|A key|钥匙 钥 匙
+🛏️ 💳|A bed and a key card|房卡
+❄️ @fan|A snowflake and a fan|空调
+🪥|A toothbrush|牙刷
+🦷|A tooth|牙
+@wifi|Wi-Fi waves|无线网络 网络 无线网
+@lock.fill|A closed padlock|密码
+🚫 🔔|A bell crossed out|请勿打扰
+⏰|Alarm clock|钟 时间
+⌛|An hourglass|等 等一下 等一等 请稍等一下
+☀️|Sun|晴 晴天 晴天#1 日光 日字旁 晴天的晴 晴天的晴#1 晴天的晴#4
+@sun.max|A high sun|中午
+🌙|A crescent moon|月 晚 夜 晚上
+☀️ @clock|Sun and clock|上午
+💳 💸|A card and money going out|付钱
+@banknote @arrow.uturn.backward|A banknote and a return arrow|退款
+🧾|A receipt|账单 小票 发票 需要发票吗 电子发票 需要小票吗 可以开发票吗
+@ticket @percent|A ticket with a percentage|优惠券
+@creditcard @checkmark|A card and a check mark|支付成功 付款成功
+📱|A smartphone|手机
+☎️|A telephone|电话 打个电话
+💬|A speech bubble|话 说 说话 短信 消息 说说
+@person.crop.rectangle.stack|A stack of contact cards|联系人 联系方式
+@photo|A framed photo|照片 老照片
+📍|A location pin|定位 地址 附近 定位服务
+🔋|A battery|电量
+🔌|An electric plug|充电 充电器 可以充电吗
+⚙️|A gear|设置
+🏠|A house|家
+@house|Home icon|首页 返回首页
+🔍|A magnifying glass|搜索 搜
+✅|A check mark|确认 同意
+@wifi.slash|Wi-Fi crossed out|暂无网络
+🏤|A post office|邮局
+📦 🚚|A package and a delivery truck|配送 送达
+🏢|An office building|楼 大楼
+📦 @door.left.hand.closed|Parcel and door|请放在门口
+🥡 @checkmark|A takeaway box and check mark|您的外卖到了
+🧒|A child|孩 孩子 小朋友 童
+@person.3|A family group|家庭 一家三口
+@house @arrow.uturn.backward|A house and return arrow|回家 回老家
+🥢 🍚|Chopsticks and a bowl of rice|吃
+🌥️|An overcast sky|阴 阴天
+☁️|Cloud|云 多云 白云
+🌧️|Rain|雨 下雨 雨天 雨水 雨天#1
+⛈️|A thunderstorm|雷雨
+⚡|Lightning|电
+❄️|A snowflake|雪 下雪
+💨|Wind blowing|风 刮风 大风 刮大风
+☂️|An umbrella|伞 雨伞 请带上雨伞
+🌧️ ☂️|Rain and umbrella|记得带伞
+🌦️ ❓|A rain cloud and a question|今天会下雨吗
+🏞️|A park|公园 景区 景点
+🌷 🌻|Garden flowers|花园
+🌊|Sea waves|海 海边
+🌇|Sunset|日落
+🏛️|A museum building|博物馆 博物院
+🖼️|Framed art|美术馆 画
+🚫 📷|Camera crossed out|禁止拍照 请勿拍照
+🧒 🎫|A child and a ticket|儿童票
+🎓 🎫|A graduation cap and a ticket|学生票
+👖|Trousers|裤子 裤
+👟|A shoe|鞋 鞋子 运动鞋
+🧢|A cap|帽 帽子
+📏|A ruler|尺 尺子
+🎨|Artist’s palette|颜色
+⬜|A white square|白色 白
+⬛|A black square|黑 黑色
+🟦|A blue square|蓝 蓝色
+🟨|A yellow square|黄
+🛠️|Tools|修 维修 修理 维修服务
+✉️|An envelope|邮寄
+🚓|A police car|警察 派出所 报警 警
+🏥|A hospital|医院 门诊楼 住院 人民医院
+🚑|An ambulance|急诊 急诊室
+💊 @cross.case|Medication and a pharmacy case|药房
+🤒|Face with thermometer|发烧
+😷|Face with mask|口罩 医用口罩
+🪪|An ID card|身份证 证件 身份证明
+✍️|Writing hand|写 写字 请写下来 写下来 写一写 签名 签
+🧧|A red envelope|红包 发红包
+🏮|A lantern|灯笼
+🏮 🧧|Lantern and red packet|春节 过年 新年快乐 春节快乐 新年好 新年
+🏮 🌕|A lantern and a full moon|元宵节
+🛶 🐉|A boat and a dragon|龙舟 端午 我们去看龙舟吧 端午节
+🌕 🥮|Moon and mooncake|中秋节 中秋快乐 中秋
+🥮|Mooncake|月饼
+🎂|Birthday cake|生日 生日蛋糕
+🎁|Wrapped present|礼 礼物
+💍|Wedding ring|婚礼 结婚 婚
+🎂 🎉|Cake and celebration|生日快乐 祝你生日快乐 过生日
+🐍|A snake|蛇
+🐇|A rabbit|兔 小兔子 小白兔
+🐸|A frog|蛙 青蛙
+🗡️|A sword|剑 宝剑
+🦊|A fox|狐
+🐅|A tiger|虎 老虎 小老虎
+🐘|An elephant|象 大象
+👂|An ear|耳 听 听见 听一听 听着
+🔔|A bell|铃 铃声 门铃
+🏹|A bow and arrow|弓 拉弓 弓长张 弓长张#1
+❤️|A heart|爱 喜欢 爱好 心
+👁️|An eye|眼 睛 目 眼睛 眼睛的睛 眼睛的睛#2 眼睛的睛#4 目字旁
+👄|A mouth|口 口字旁
+🦶|A foot|脚 足
+🪞|A mirror|镜
+🌳|A tree|木 树 树木 一株树 木字旁
+🌳 🌳|Two trees|林 树林 双木林
+🌳 🌲 🌳|A forest|森林
+🦐 🥟|A shrimp and a dumpling|虾饺 鲜虾饺
+🪟|A window|窗 靠窗
+🧊 🧊|Two ice cubes|加冰
+🔈|A speaker|声音 声
+🤫|A quiet gesture|安静 静 保持安静 请保持安静
+🧑‍🏫|A teacher by a board|老师 教师
+🧑‍🎓|A student|学生
+💭|A thought bubble|想 思
+🪵|A log|木头
+⛰️ 🌲|A mountain with trees|山林
+⛵|A small boat|船 舟 小船 乘船 我们坐船吧 乘船#2
+🚢|A ship|轮船
+🥾 ⛰️|Boot and mountain|爬山 爬山#1 一起去爬山吧
+🥾|A hiking boot|徒步 徒步旅行 远足
+🏃|A runner|跑 跑步
+⚠️ @stairs|Steps and a warning|小心台阶
+🫂|An embrace|抱 拥抱 抱抱 抱一下吧
+🎤|A microphone|唱 唱歌 我喜欢唱歌 歌手 歌声
+😨|A frightened face|害怕 怕
+👀|A pair of eyes|看 看见 盯着 盯着看 看看 看一看 盯
+🏀|Basketball|篮球 打篮球 球 球场
+🐱|Cat|猫 小猫 花猫
+🐶|Dog|狗 小狗
+👗|A dress|裙 裙子
+📒|A notebook|本子
+🎬|A clapperboard|电影 看电影 电影院
+🎵|A musical note|音乐 音 歌 曲 歌曲 唱歌#2 曲子 这首歌 音乐课
+🦵|A leg|腿 大腿
+🧸|A teddy bear|玩具
+😊|A smiling face|笑 笑脸 开心 高兴 笑一笑
+🥤 ❓|Drink and a question mark|你想喝什么
+👋|Someone waving|你好 你们好 再见 下次再见
+🙏|Hands together in thanks|谢谢 多谢 太谢谢你了 谢
+🌅 👋|Sunrise and a wave|早安 上午好
+🌙 🛏️|A moon and a bed|晚安
+@plus 🍚|Adding cooked rice|加饭
+@plus 🍜|Adding noodles|加面
+@plus 🥚|Adding an egg|加蛋
+🌶️ 🌶️|Two chilies|中辣
+🌶️ 🌶️ 🌶️|Three chilies|特辣
+🧂|A shaker of salt|盐 食盐 咸味 咸
+🥢|Chopsticks|筷 筷子 请给我一双筷子 还要一双筷子 筷子#1 吃饭#1 我还想吃#4
+🥄|A spoon|勺 勺子 汤勺
+🧻|A roll of paper|纸巾 餐巾纸 请给我一张纸巾
+🍢|A skewer|串 来两串 烤串 肉串
+🔥 🥩|Meat over heat|烤肉 烧烤
+🔥 🐟|Fish over heat|烤鱼
+🔥 🦆|Duck over heat|烤鸭
+🔥 🍗|Poultry over heat|烤鸡
+🍠|A baked sweet potato|红薯 烤红薯
+@arrow.backward|Backward arrow|后方 后 后面#1
+@arrow.left.arrow.right|Arrows in both directions|往返
+🚇 ❓|Subway and a question mark|请问地铁站在哪儿
+🚄 🚉|A fast train and a station|高铁站
+🚆|A train|列车
+🚆 ✈️|Train and plane|机场快线 机场联络线
+💺 🚫|Seat crossed out|无座
+✈️ @number|Airplane and a number sign|航班号
+👧|A child|小孩
+🛌|A person in bed|好好休息 睡觉 早睡
+🕰️ ❓|A clock and a question mark|现在几点 几点开始
+🏠 ❓|A house and a question mark|你到家了吗
+📍 ❓|A location pin and a question|你在哪儿 哪儿 哪里
+🏠 💭|A house and a thought bubble|我想回家 想家了
+🏠 👋|A house and someone waving|欢迎回家
+🎧|Headphones|耳机 听歌
+🗣️|A speaking profile|讲话 读出来 口语 讲 发音
+🗣️ 🔁|Speech and a repeat arrow|请再说一遍 能再说一遍吗 请再读一遍
+🚌 ✈️|Bus and airplane|机场大巴 机场巴士 这是去机场的吗
+🧳 🔐|Suitcase and lock|行李寄存
+🚪 ⚠️|Door and warning sign|小心车门
+🦐 🍚|Shrimp and rice|虾仁炒饭
+🥩 🍲|Meat and soup|牛肉汤
+🍗 🍜|Chicken and noodles|鸡丝面
+🥬 🍜|Vegetables and noodles|素面
+🥡 🍚|A takeout box and rice|盒饭
+🍽️ 🍽️|Two place settings|双人套餐
+🐖 ❓|A pig and a question|有猪肉吗
+🚫 🧄|Garlic crossed out|可以不放蒜吗
+🍎 🧃|Apple and juice box|苹果汁
+🍉 🧃|Watermelon and juice box|西瓜汁
+🍊 🧃|Orange and juice box|橙汁 我要一杯橙汁
+🍇 🧃|Grapes and juice box|葡萄汁
+🍐 🧃|Pear and juice box|梨汁
+🍑 🧃|Peach and juice box|桃汁
+🍌 🥛|Banana and milk|香蕉牛奶
+🍓 🥛|Strawberry and milk|草莓牛奶
+🍓 🍰|Strawberry and cake|草莓蛋糕
+🍰|A slice of cake|蛋糕 奶油蛋糕 糕 甜点 甜品
+🍎 🍵|Fruit and tea|水果茶
+🍟|Fries|薯条
+🧊 ☕|Ice and coffee|冰拿铁
+🍞 🍞|Two loaves of bread|我要两个面包
+🫑|Green pepper|青椒
+🥬 🍲|Vegetables and soup|蔬菜汤
+🥚 📦|Egg and a box|一盒鸡蛋
+@plus 🥣|Bowl and a plus sign|加汤
+@plus 🍬|A plus sign and candy|加糖
+🐖 🥟|Pig and dumpling|猪肉饺子
+🚇 🚉|Subway and station|地铁站 地铁口
+🚇 🗺️|Subway and map|地铁图 线路图
+♿ 🛗|A wheelchair and elevator|无障碍电梯
+🎫 💰|A ticket and money|买票 车票价格 票价
+🕰️ 🚆|Clock and train|列车时刻表 发车时间
+✈️ ❌|Airplane crossed out|航班取消
+🎫 ❓|A ticket and a question|还有票吗
+🅿️ 💰|Parking and money|停车费
+🛏️ 🛏️|Two beds|双床 双床房 我要一间双床房
+@wifi 🔒|Network signal and padlock|上网密码 无线网密码
+👟 @storefront.fill|Shoe and a store|鞋店
+🩳|Shorts|短裤
+🟦 👗|Blue and a dress|蓝色的裙子
+👟 💰|Shoe and money|这双鞋多少钱
+♨️|Steam rising|热 烫 热饮 这个很烫
+@printer|Printer symbol|打印机 打印店 复印店 这里可以复印吗 打印
+@printer @doc.on.doc|Printer and two sheets|复印件
+💸 @arrow.uturn.backward|Money and a return arrow|我想退款
+📦 @number|A parcel with a number|快递单号 取件码 凭码取件 请凭取件码取件
+📄|A page|纸 页 文件
+🗂️|A stack of folders|文件夹
+📎|A paper clip|附件
+📧|A message in an envelope|邮件 邮
+📞|A telephone receiver|联系电话 语音电话 接电话 接电话#1 接听
+📱 @number|A smartphone and a number|手机号码 手机号 请确认手机号码
+📦 @checkmark|A package with a check mark|您的包裹到了
+🔐|A lock with a key|登录密码
+⌨️|Keyboard|输入 打字 请重新输入
+📸|A camera flash|拍照片 拍张照 我们一起拍张照吧 纪念照 这里可以拍照吗 照
+@mic.fill @waveform|A microphone and a waveform|录音
+@waveform 💬|A waveform in a message|语音 语音消息
+🔒 ❌|A lock and a cross|这个密码不对
+👩|An adult woman|妈妈 妈
+👨|An adult man|爸爸 爸
+🍽️ @person.3|A table and a family|团圆饭
+💍 🎉|A ring and a celebration|新婚快乐
+🎂 🎁|A cake and a present|生日礼物
+📸 @person.3|A group posing for a photo|全家照 全家福
+☁️ @arrow.right ☀️|A cloud giving way to sun|多云转晴
+☀️ @arrow.right ☁️|Sun turning cloudy|晴转多云
+☁️ @arrow.right 🌧️|Cloud turning into rain|阴转小雨
+🌩️|A lightning storm|雷电
+🌡️ @arrow.up|Thermometer with upward arrow|最高气温
+🌡️ @arrow.down|Thermometer with downward arrow|最低气温
+🏔️|Snowy peak|雪山
+🥵|An overheated face|今天真热
+☀️ ❓|Sun and question mark|明天是晴天吗
+⛴️|A ferry|渡船 轮渡 游船
+⛴️ 🎫|A ferry and a ticket|船票
+🧑‍🌾|A farmer|农民 农
+@books.vertical|Books lined up|读书 故事书
+🏫|A school building|小学 中学
+🎓|Graduation cap|大学
+🙋|An arm raised|举手
+📝|Writing on paper|请写给我看 这个字怎么写
+⛹️|A person with a basketball|打球 篮球场
+🧸 @storefront.fill|Toy and storefront|玩具店
+👏|Hands clapping|拍手
+@figure.walk|Walking sign|人行通道 步 行走 步行街 请走人行道
+🚨 ☎️|Siren and a phone|紧急电话 报警电话
+🚫 🅿️|Parking crossed out|禁止停车 请勿乱停车
+♨️ ✋|Steam and a hand|小心烫手 烫手
+🦷 🩺|A tooth and a stethoscope|牙医
+🦷 ⚡|Tooth with a sharp flash|牙疼
+🤕|Head wrapped in a bandage|头痛 头疼 我有点头疼
+🥜 ⚠️|Peanuts with an alert|我对花生过敏
+📱 🔧|Phone and wrench|手机维修
+👟 🔧|Shoe and wrench|修鞋
+🚗 🔧|Car and wrench|修车
+🚲|Bicycle|自行车
+⛽|Gas pump|加油站
+🔑 🔑|Two keys|配钥匙
+💈 ✂️|Barber pole and scissors|理发师
+🧴|A bottle of shampoo|洗发水
+🏛️ 🎟️|A museum and admission ticket|博物馆门票
+🖌️|Paintbrush|美术 毛笔 笔 美术课
+🏙️|City skyline|城市 城
+🏙️ 🗺️|Skyline and map|市区地图
+🐑 🍢|Sheep and skewers|羊肉串 烤羊肉串
+🔥 🥔|Flame and a potato|烤土豆
+🌃|City at night|夜景
+🎉|Celebration|派对
+🧊 🥤|Ice and a drink|有冰的饮品吗 冰可乐
+🍢 🍢 💰|Two skewers and money|两串多少钱
+💼|Briefcase|工作
+@questionmark.bubble|Question in a bubble|问题 疑问 我有个问题
+💭 ❓|Thought bubble and question|你在想什么
+🌲 🏞️|A tree and a park|森林公园
+👴|An older man|老翁 爷 翁
+🛡️|Shield|盾 盾牌
+🎆|Fireworks|烟花
+🎬 🎟️|Film and ticket|电影票
+@speaker.wave.1|A speaker at low volume|声音小一点 小声
+🚨|Siren|警报
+🔥 🚨|Fire and an alarm|火警
+⚠️|An alert sign|小心
+🚫 @arrow.uturn.backward|No U-turn|禁止掉头
+⏳|Hourglass with sand running|等待 请在这里等待 我还没还书#2
+🧠|A brain|脑 脑子 头脑
+🌶️ 🐟|Chili and fish|水煮鱼
+🍆|An eggplant|茄 茄子
+🔥 🍆|Heat and eggplant|烤茄子
+🥩 ❓|Meat and a question mark|这道菜有肉吗
+@frying.pan 🍚|Pan and rice|做饭 炒饭
+@frying.pan 🥬|Pan and vegetables|做菜 炒青菜
+☀️ 🍚|Sun and a meal|午饭
+🌙 🍚|Moon and a meal|晚饭 夜宵
+🥣 @plus|Bowl with a plus|要不要再来一碗
+🧂 @exclamationmark|Salt beside a warning|这道菜太咸了
+@books.vertical.fill|Shelved books|图书馆 书架
+📖 @arrow.uturn.backward|A book and a return arrow|还书 还书处 今天要还书
+🚗 @arrow.uturn.backward|Car and return arrow|还车 什么时候还车
+💰 @arrow.uturn.backward|Money and return arrow|还钱 还款 退还押金
+@plus 📖|Plus sign and a book|还有一本书
+@text.alignleft|Rows of writing|一行字 上一行#3 下一行#3 这一行怎么读#3 一行字#2
+@arrow.up @text.alignleft|Arrow up one line|上一行
+@arrow.down @text.alignleft|Arrow down one line|下一行
+@figure.walk @arrow.right|A walking figure and a right arrow|请靠右行走
+@arrow.clockwise|Go around again|重来 重新 重新开始 再次 重复 再
+🧳 ⚠️|Suitcase and alert|行李超重 我的行李超重了
+@scalemass|Weighing scale|体重
+💤|Sleep marks|睡 睡着 我睡着了 我先睡了
+☀️ 💤|Daylight and sleep|午觉 睡午觉
+🛏️ 👀|Open eyes in bed|睡不着 我睡不着
+🥱|Yawning face|累 我觉得有点累 你累不累
+🌙 @questionmark|A moon and question mark|你睡了吗
+📷 @person.2|A camera and two people|合照 合影
+@photo @arrow.up|A photo being sent|我给你发张照片
+@ruler|A measuring ruler|长短 很长 长短#1 很长#2
+🎵 🎤|Notes and a microphone|音乐会 音乐家 乐队
+🎡|Ferris wheel|游乐园 乐园
+🎻|A violin|乐器
+🎂 🎵|Birthday cake and music|生日歌
+🎵 📄|Music and a sheet of paper|歌词
+🎧 🎵|Headphones and music|我喜欢听音乐
+🌅 🍵|Sunrise and tea|早茶 喝早茶 一起去喝早茶吧
+🍵 🥟|Tea and a dumpling|点心 茶点
+🐔 🍚|Chicken and rice|糯米鸡
+🍍|A pineapple|凤梨
+🦐 🥟 ❓|Shrimp, dumpling and a question|还有虾饺吗
+🥢 @plus|Chopsticks with a plus|再加一双筷子
+🍅 🥘|Tomato and a hot pot|番茄锅
+🍅 🍲|Tomato and soup|番茄汤
+🌶️ @circle.lefthalf.filled|A chili and a half-filled circle|一边辣一边不辣
+✈️ @list.bullet|Airplane and a list|航班信息
+✈️ 🕰️|Plane and clock|登机时间 请注意登机时间
+@airplane.departure|Plane taking off|航空 乘机
+🧳 🔍|Suitcase and magnifying glass|行李查询
+✈️ 🗺️|Airplane and map|机场地图
+@signpost.right|A signpost|指示牌 请看指示牌
+🛄 ❓|Baggage claim and a question mark|行李在哪个转盘
+@checkmark.circle|Tick in a circle|选好 选择 选 择 请选择
+💺 @checkmark|Seat and check mark|选座 可以选座吗 自动选座
+💺 @number|Seat and number|座位号
+@arrow.right.circle|An arrow to the next step|下一步
+@arrow.left.circle|An arrow back a step|上一步
+@arrow.down.circle|A download arrow|下载 下载中 免费下载
+@qrcode|A QR code|乘车码
+@qrcode 🚉|QR code at a station|扫码进站
+@arrow.down.circle 🎫|Download sign and a ticket|请下载电子票
+🛬 🚗|A landing plane and a car|接机
+🚗 🛫|A car and a plane taking off|送机
+🚉 🚗|Station and car|接站
+🚐|A shuttle|接驳车 免费接驳车
+🚕 📍|Taxi and location pin|出租车上客点
+@phone.down.fill|A lowered telephone|没接
+@eye|An eye|看得见
+@eye.slash|Eye crossed out|看不见
+📖 ❓|A book with a question mark|看不懂 我看不懂 没看懂
+📖 ✅|An open book and a tick|看得懂 我看得懂 看懂
+👂 💡|A listening ear and a lightbulb|听得懂 我听得懂 听懂 我能听懂一点
+👂 ✍️|Ear and writing hand|听写 你说我写
+✍️ 👀|Writing hand and eyes|你写给我看看 你写我看
+🌳 🧒|A tree and a child|木子李
+💧 💧 💧|Three drops|三点水 左边是三点水
+💧 💧|Two drops|两点水
+@bubble.left|Speech bubble|言字旁
+@person|One person|单人旁
+🌱|A green shoot|草 草字头 春
+💗|A heart|心字底 竖心旁 心情的情 心情
+@textformat.abc|Letter forms|英文
+@pencil|Pencil|笔画 一笔
+@minus|A horizontal stroke|横 一横 横线 先写一横
+@arrow.down|Arrow going down|下 下面 楼下 再写一竖 一竖 竖 竖线
+@figure.stand|A standing person|立 站立
+☝️ ❤️|One finger and a heart|一心一意
+⬆️ ⬇️|Up and down arrows|七上八下
+👁️ 💡|An eye and a light coming on|一目了然
+@rectangle.on.rectangle|Two matching rectangles|一模一样 一样
+🎨 🌈|Paint and a rainbow|五颜六色
+@person.3 ⛰️ 🌊|People, a mountain and a sea|人山人海
+👀 @arrow.left.arrow.right|Eyes and arrows in two directions|东张西望
+🗣️ 💬|A person talking|自言自语
+@circle.lefthalf.filled ❓|Half a circle with a question mark|半信半疑
+🧹 ✨|Broom and sparkle|一干二净
+🛣️ 💨|A road and wind|一路顺风
+🚗 🐎 🐉|Car, horse and dragon|车水马龙
+🌊 @infinity|Waves and no end|川流不息
+💨 🌧️ 🥾|Wind, rain and a walking boot|风雨无阻
+☀️ 🌙|Sun and moon|日新月异
+🐎 🌸|Horse and a blossom|走马观花
+⛰️ 💧|Mountain and water|山清水秀
+🖌️ 🐍 🦶|A brush, a snake and a foot|画蛇添足
+🪵 🐇|A stump and a rabbit|守株待兔
+🐸 🕳️|A frog and a deep hole|井底之蛙
+🛶 🗡️|Boat and sword|刻舟求剑
+🐑 🔨|A sheep and a hammer|亡羊补牢
+🦊 🐅|A fox and a tiger|狐假虎威
+✋ 🐘|A hand and an elephant|盲人摸象
+🙉 🔔|Covered ears and a bell|掩耳盗铃
+🐉 🖌️ 👁️|Dragon, brush and eye|画龙点睛
+🐂 🎵|An ox listening to music|对牛弹琴
+❄️ 🔥|Snow and fire|雪中送炭
+🌺|A flower|锦上添花
+👴 🐎|An old man and a horse|塞翁失马
+💧 ⛰️|Water and a mountain|饮水思源
+📖 💡|Book and a new idea|温故知新
+@repeat 🎯|Repeat and a target|熟能生巧
+@circle.lefthalf.filled 🛑|A half-filled circle and a stop|半途而废
+👣 🌏|Footprints and the earth|脚踏实地
+❤️ @equal ❤️|Two hearts and an equal sign|将心比心
+❤️ ✨|Heart and sparkle|心想事成
+❤️ 🗣️|Heart and speech|心直口快
+❤️ ❌ 👄|A heart, a red cross and a mouth|心口不一
+💬 😄|Speech and laughter|有说有笑
+🤝|A handshake|一言为定
+💞|Two hearts|心心相印
+🍽️ 🥤|Plate and drink|套餐
+🥚 🍲|An egg beside a pot of soup|蛋花汤
+🫖|A teapot|红茶
+🐉 🧋|A dragon and milk tea|乌龙奶茶
+😋 🥤|A smile next to a drink|好喝
+@minus 🌶️|A minus sign and a chili|少辣 不要太辣
+🌶️ 🥘|A chili and a hot pot|重庆火锅
+🔥 🥩 @storefront|A flame, meat and a shopfront|烧烤店 烤肉店
+@figure.2.and.child.holdinghands|Two adults holding a child's hands|家长 一家人
+🌱 🌳|A seedling and a tree|成长 长大 你长大了 长大#1
+🌙 👋|Moon and waving hand|晚上好
+🕒 👋|Three o'clock and a wave|下午好
+☀️ 🕒|Sun and a clock showing three|下午
+🕰️|Clock face|时
+🛎️ @clock|A desk bell and a clock|几点退房
+@cloud.drizzle|A cloud and light rain|小雨
+@cloud.heavyrain|A cloud and heavy rain|下大雨 大雨
+@water.waves|Ripples on water|河流 河 河水 江河 江 湖水 湖
+🦁 🐘|A lion and an elephant|动物园
+@target|A bullseye|目的
+@doc.on.doc|Two overlapping pages|复印
+@door.left.hand.closed @clock|A closed door and a clock|关门时间
+🚨 @person|An alarm and a person|紧急联系人
+🛣️|A road|马路
+@arrow.right.to.line|Arrow towards a line|进 入境#1
+🚇 @arrow.right|Subway and arrow|开往
+@arrow.right 🚪|An arrow leading to a door|入口 入口处
+🛒 🚪|A cart and a doorway|超市入口
+🚆 🚉|A train and a station|火车站
+🌅 @tram.fill|Sunrise and a train|首班车
+🌙 @tram.fill|Moon and a train|末班车 末班
+🌅 🚆 🌙|Sunrise, a train and the moon|首末班车
+🎫 @arrow.uturn.backward 💰|A ticket, return arrow and money|退票费
+🎫 @arrow.left.arrow.right 💰|A ticket, two-way arrows and money|改签费
+🚗 🚪|A car and a door|车门
+✈️ ❓|An airplane and a question mark|到底是哪个机场
+🧳 🛒|A suitcase and a trolley|行李车
+🧳 ⚖️|Suitcase and scales|这件行李有多重
+@number|A number sign|号
+👂 ❓|An ear and a question mark|听见了吗
+@ear @checkmark|An ear and a check mark|听得见
+@ear @xmark|An ear and a cross|听不见
+🗣️ ❓|A speaking face and question mark|这一行怎么读 这个字怎么读
+🏹 ❓|Bow and question mark|是弓长张吗
+👂 @arrow.right|An ear and an arrow pointing east|耳东陈
+📖 @arrow.uturn.backward ❓|Book, return arrow and question mark|还书处在哪儿
+☝️ 🎁 🎁|One finger and two gifts|一举两得
+🍷 🏹 🐍|A glass of wine, a bow and a snake|杯弓蛇影
+❤️ @arrow.left.arrow.right 💭|Heart, arrows and a thought bubble|三心二意
+🚇 @arrow.right.to.line|A metro and an arrow moving in|进站 进站口 进站通道
+🕰️ 🚉 ❓|Clock, station and question mark|还有多久到站
+@scalemass ⚠️|A weight and a warning|超重
+😋|A smile with tongue out|好吃 真好吃
+🌼|A flower|茉莉花
+🧄 🌶️ 🍆|Garlic, chili and eggplant|鱼香茄子
+👨 👵|A man and an older woman|奶奶
+👨 👴|A man and an older man|爷爷
+👩 👵|A woman and an older woman|外婆 姥姥
+👩 👴|A woman and an older man|外公 姥爷
+👂 💭 ❓|An ear and a puzzled thought|听不懂 我听不懂 没听懂
+🫘 🥛 ❓|Beans, a milky drink and a question mark|还有豆浆吗
+🥡 ❓|A takeout box and a question mark|可以打包吗
+🧑‍🏫 📖|A teacher and an open book|上课
+@circle.lefthalf.filled 🍬|A half circle and a sweet|半糖
+@minus 🧊|Minus and an ice cube|少冰
+@hand.raised|A raised palm|停
+@road.lanes @arrow.right|A road with a one-way arrow|单行道
+🚶 🌉|A pedestrian and a bridge|人行天桥
+📞 🛎️|Receiver and desk bell|前台电话
+@clock.badge.checkmark|A clock with a check mark|正点
+👩 📍 ✅|A woman, a pin and a check mark|我接到妈妈了
+🥘 @circle.lefthalf.filled|A pan and a divided circle|鸳鸯锅 我们要鸳鸯锅
+🐟 ⚪|A fish and a white ball|鱼丸
+🍵 @building.2|A cup of tea and a building|茶楼
+@tag @circle.lefthalf.filled|A price tag and a half circle|半价
+@house 💭|A house and a thought bubble|老家
+🐟 🧧|A fish and a red envelope|年年有余
+@figure.stand 🌅|A standing figure and sunrise|立早章
+📖 @1.circle|An open book and a circled one|第一章
+@arrow.clockwise 🎫|A circular arrow beside a ticket|重新买票
+🕰️ 💨|A clock and a puff of wind|不知不觉
+🛣️ @shield|A road and a shield|一路平安
+🛣️ ⚠️|A road and a warning|路上小心
+🍽️ ❓|A place setting and a question mark|吃饭了吗 你吃了吗
+⚡ 🌶️|A tingle and a chili|麻辣
+🚗 ✋|A car and a raised palm|停车 请在这里停车
+✈️ @clock.badge.exclamationmark|A plane and a clock with an alert|航班延误
+@arrow.left.arrow.right 🛡️|Opposing arrows and a shield|自相矛盾
+📱 @arrow.up|A phone and an arrow going out|发短信 重新发送
+@door.left.hand.open ⛰️|An open door and a mountain|开门见山
+🥚 @frying.pan 🍚|An egg, a frying pan and rice|蛋炒饭
+🌩️ @speaker.wave.3|A storm cloud and a loud sound|雷
+@arrow.right.to.line 🛂|An arrow in towards passport control|入境
+🛂 @arrow.right|An arrow out from passport control|出境
+⭐ 🍽️|A star beside a place setting|招牌
+🚇 @1.circle|A subway and a circled one|一号线
+🚇 @2.circle|A subway and a circled two|二号线
+@figure.seated.side 🚆|A seated figure and a train|乘客
+🎫 @arrow.right.to.line|Ticket and a barrier|闸机
+🚇 @arrow.right ✈️|Subway and arrow to an airplane|开往机场方向
+@bag @building.2|A shopping bag and buildings|商场
+👋 @door.left.hand.open|A wave at an open door|欢迎光临
+@storefront.fill @door.left.hand.open|A shop with an open door|营业中
+@storefront.fill @pause.circle|A storefront with a pause sign|暂停营业
+🗺️ ❓|A map and question mark|请问怎么走
+🚆 @number|A train and a number sign|车次
+@2.circle 💺|A circled two and a seat|二等座
+@1.circle 💺|A circled one and a seat|一等座
+@clock 💺|A clock and a seat|候车室
+🎫 @yensign|Ticket and a currency sign|售票处
+🎫 @square.and.arrow.down|A ticket and an arrow into a tray|取票
+@arrow.up.forward|An arrow leaving the corner|出发
+@arrow.down.to.line|An arrow reaching a line|到达
+🎟️ 🛑|A ticket and a stop sign|停止检票 已经停止检票
+@hand.point.right 🎫|A hand pointing at a ticket|请出示车票
+🧳 @checkmark ✈️|Luggage, check mark and plane|值机
+@tag 💰|A price tag and money bag|原价
+💰 @arrow.down.to.line|Money arriving|收款
+@building.2 @arrow.down|Buildings and a downward arrow|地下室
+@door.left.hand.closed ✋|A door and a hand|请随手关门
+🌅 🥣 @storefront.fill|Sunrise, a bowl and a shop|早餐店
+🍚 🥣|Rice and a bowl|白粥
+🌾 🥣|Grain and a bowl|小米粥
+@arrow.up.left.and.arrow.down.right 🥤|Expanding arrows and a drink|大杯
+@3.circle 🍬|A circled three and a sweet|三分糖
+🥤 💧|A cup and water|请给我一杯水
+🧊 ❓ ♨️|Ice, a question mark and steam|冰的还是热的
+🐔 🌶️ 🥜|Chicken, chili and peanuts|宫保鸡丁
+👀 🎒|Eyes on a bag|请保管好随身物品
+🧳 @arrow.up|A suitcase and an upward arrow|行李架
+🧳 @magnifyingglass|A suitcase and magnifying glass|请检查随身物品
+@clock|A clock face|到达时间 开车时间
+📞 ❓|A phone and a question mark|怎么没接电话
+🧳 👋|Suitcase and wave|祝您旅途愉快
+@figure.walk @arrow.up|A walking figure and a forward arrow|通行
+@yensign @1.circle|Yuan sign and a circled 1|一元
+@yensign @2.circle|Yuan sign and a circled 2|两元
+@yensign @3.circle|Yuan sign and a circled 3|三元
+@yensign @4.circle|Yuan sign and a circled 4|四元
+@yensign @5.circle|Yuan sign and a circled 5|五元
+@yensign @6.circle|Yuan sign and a circled 6|六元
+@yensign @7.circle|Yuan sign and a circled 7|七元
+@yensign @8.circle|Yuan sign and a circled 8|八元
+@yensign @9.circle|Yuan sign and a circled 9|九元
+@yensign @10.circle|Yuan sign and a circled 10|十元
+@yensign @15.circle|Yuan sign and a circled 15|十五块
+@yensign @20.circle|Yuan sign and a circled 20|二十块
+@yensign @50.circle|Yuan sign and a circled 50|五十元
+@yensign @38.circle|Yuan sign and a circled 38|一共三十八元
+🧭 @arrow.up 🚪|Compass, north arrow and a door|北门
+🧭 @arrow.down 🚪|Compass, south arrow and a door|南门
+🧭 @arrow.left 🚪|Compass, west arrow and a door|西门
+🧭 @arrow.right 🚪|Compass, east arrow and a door|东门

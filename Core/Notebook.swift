@@ -53,6 +53,7 @@ public struct Notebook: Sendable {
     public private(set) var recoveredTail = false
     public private(set) var saved = Set<String>()
     public private(set) var seen = Set<String>()
+    public private(set) var spotted = Set<String>()
     public private(set) var opened = [String: Date]()
     public private(set) var firstRead = [String: Date]()
     private var cards = [String: Card]()
@@ -90,7 +91,10 @@ public struct Notebook: Sendable {
               (0...32_503_680_000).contains(mark.date.timeIntervalSince1970)
         else { throw NotebookError.invalidBackup }
         switch mark.action {
-        case "reveal":
+        case "reveal", "spot":
+            // A successful match opens the word and its meaning. Only an
+            // explicit rating below is allowed to change the FSRS card.
+            if mark.action == "spot" { spotted.insert(mark.text) }
             opened[mark.text] = mark.date
             if seen.insert(mark.text).inserted { firstRead[mark.text] = mark.date }
         case "save": saved.insert(mark.text)

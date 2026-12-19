@@ -177,7 +177,7 @@ struct PlacesScreen: View {
 struct PlaceScreen: View {
     @Environment(ReaderModel.self) private var model
     let place: Place
-    @State private var showEnglish = false
+    @State private var mode: CueMode = .pictures
 
     var body: some View {
         let chars = place.terms.joined().reduce(into: [String]()) { result, ch in
@@ -203,16 +203,11 @@ struct PlaceScreen: View {
             } label: {
                 Label("Explore a character", systemImage: "hand.tap")
             }.buttonStyle(ReadingAction())
-            HStack {
-                LabelLine("Read a phrase")
-                Spacer()
-                Button(showEnglish ? "Hide hints" : "Show hints") { showEnglish.toggle() }
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(Color.jade).frame(minHeight: 44)
-                    .accessibilityIdentifier("hints")
-            }
-            WordList(terms: place.phrases, concealed: !showEnglish)
+            CuePicker(selection: $mode)
+            LabelLine("Read a phrase")
+            WordList(terms: place.phrases, mode: mode)
             LabelLine("On the signs")
-            WordList(terms: place.words, concealed: !showEnglish)
+            WordList(terms: place.words, mode: mode)
             LabelLine("\(chars.count) characters")
             GlyphStrip(keys: chars)
         }
@@ -220,6 +215,7 @@ struct PlaceScreen: View {
 }
 
 struct SayingScreen: View {
+    @State private var mode: CueMode = .pictures
     @Environment(ReaderModel.self) private var model
     let key: String
     var body: some View {
@@ -238,7 +234,8 @@ struct SayingScreen: View {
                         }.foregroundStyle(Color.vermilion).contentShape(Rectangle())
                     }.accessibilityIdentifier("next.idiom")
                 }
-                WordList(terms: guide.terms)
+                CuePicker(selection: $mode)
+                WordList(terms: guide.terms, mode: mode)
             }
         }
     }

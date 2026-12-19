@@ -1,0 +1,182 @@
+# @id | seal | title | connection
+# Three distinct expressions, each with a scene to recognize.
+
+@rice|饭|Did you eat rice?|Imagine answering 吃饭了吗 with “Yes, dumplings.” That works. 米 pins 饭 down to rice. After 吃, 饭 can cover a whole meal.
+米饭|The dishes have arrived. You still need a bowl of plain rice.
+蛋炒饭|Look for the wok and an egg in a single dish.
+吃饭了吗|Someone calls at dinnertime to ask if you’ve eaten.
+
+@ear|懂|Clear sound, blank page|There are two ways for a sentence to get lost. 见 is about whether it reaches your ears. 懂 is about whether it makes sense once it gets there. Replace 听 with 看 to try it with your eyes.
+听不见|The train is too loud to hear the announcement.
+听不懂|You hear every syllable but can’t make sense of it.
+我听得懂但是看不懂|You understand Grandma’s voice message. Her text is a mystery.
+
+@mouth|口|How big is a mouth?|Try using 口 as a little opening on a map. At a station it can be a way in or out. At the airport it can be the opening between a terminal and a plane.
+入口|You’re outside. Find the way in.
+出口|You’ve arrived. Find the way out to the street.
+登机口|Your flight is boarding. Find the gate.
+
+@shop|店|Would you sleep here?|Look just before 店. 药 points to medicine, 饭 often to food. 酒店 is a familiar word for a hotel. Look for rooms, even if you never order a drink.
+药店|You need a pharmacy.
+饭店|Your friend suggests going here for dinner.
+酒店|Your booking includes a room for the night.
+
+@face|面|Noodles or the way ahead?|Read the neighbor first. After 牛肉, 面 can fill a bowl. In 前面 it points ahead. In 面包 it goes with 包 to name bread. Try swapping the pictures in your head.
+牛肉面|You want noodles with beef.
+前面|A friend points to something up ahead.
+面包|You’re looking for a loaf at the bakery.
+
+@line|行|A bank that walks|Try saying these while tracing exactly the same 行. It sounds like háng in 银行 and a line of print. On a sign for people on foot, listen for xíng.
+银行|You’re looking for a bank.
+行人|A sign is addressed to pedestrians.
+一行字|Your relative points to a single row of writing.
+
+@connect|接|Catch a call or a person?|Picture an outstretched hand. The narrow 扌 at the left of 接 is a hand clue. What reaches you could be a phone call, a passenger or the person you came to meet.
+接电话|The phone is ringing. Answer it.
+接站|You’re meeting someone at the train station.
+我接到妈妈了|Send the family a message that you’ve picked up Mom.
+
+@platform|站|On your feet|Look inside 站 for 立, standing upright. On a train map, count stops with 站. Add 台 for the place where you stand and wait.
+站立|A teacher asks everyone to stand up.
+站台|Where do you wait beside the tracks?
+终点站|Everyone gets off here. It’s the end of the line.
+
+@late|点|A dot on a clock|The same 点 that names a point can mark an hour. 正点 lands on the dot. 晚点 misses it. A menu gives 点 another job entirely.
+正点|The display shows your train running on time.
+晚点|The train is running late.
+点菜|The server is ready to take your order.
+
+@water|水|What the menu leaves out|水煮蛋 can be a simple boiled egg. On a Sichuan menu, 水煮鱼 often arrives under a layer of chili oil. The last character changes what you expect from the first two.
+水煮蛋|Find a boiled egg for breakfast.
+水煮鱼|Find fish in a Sichuan chili broth.
+清水|You need plain, clear water.
+
+@broth|锅|A table divided in two|鸳鸯 means mandarin ducks, often pictured in pairs. Think of two broths sharing one pot. The divider is a good place to start reading a menu with friends.
+鸳鸯锅|Two friends want different broths in the same pot.
+番茄锅|Look for the tomato broth.
+干锅|This dish comes from a dry pot with little broth.
+
+@fish|鱼|Find the missing fish|In 鱼香茄子, 鱼香 names a seasoning style. The vegetable is at the other end of the name. A dish name alone can’t tell you every ingredient.
+鱼香茄子|Which dish features eggplant in garlic chili sauce?
+烤鱼|You spot a whole fish on the grill.
+鱼丸|You’re looking for round fish balls for hot pot.
+
+@tea|茶|A meal in a teacup|In Guangzhou, an invitation to 喝早茶 can stretch across a table full of bamboo steamers. Try spotting the drink, the occasion and the place in these names.
+奶茶|Look for a drink with milk.
+早茶|A relative suggests morning tea and dim sum.
+茶楼|Find the restaurant where everyone is meeting for tea.
+
+@sugar|糖|A fraction you can drink|半 splits something in two. In a drink order, 半糖 asks for half the usual sweetness. In a shop window, 半价 cuts a price in half. Try pointing at the thing being halved.
+半糖|You ask for half the usual sugar.
+无糖|You want the sugar-free option.
+半价|A sign promises you’ll pay half the price.
+
+@money|元|How much stays?|Try a 100元 jacket. At 八折 you pay 80元. The 八 counts tenths of the original price you still pay. Say the price aloud and 元 often turns into 块.
+八折|A 100 yuan jacket is now 80 yuan. Find the discount sign.
+五十元|The tag says fifty yuan.
+二十块|A friend says it cost twenty yuan.
+
+@people|家|A photo full of good luck|Turn a family album into a map. 老家 gives you the place, 一家人 gathers the people and 全家福 puts everyone in the frame with 福, good fortune.
+老家|Someone asks where your family comes from.
+一家人|You’re talking about members of one family.
+全家福|Everyone squeezes into the family portrait.
+
+@milk|奶|Milk, then a person|In 牛奶, 奶 is milk. Double 奶 and you’re calling Dad’s mother. Listen for how the second syllable goes light. Mom’s mother can be 外婆.
+牛奶|You’re looking in the fridge for cow’s milk.
+奶奶|You’re calling your dad’s mother.
+外婆|You’re visiting your mom’s mother.
+
+@cousin|姐|Draw a family tree|Try tracing the route through the parents first. 堂 connects you through your father and his brother. A path through Dad’s sister or Mom’s siblings gives you 表. Then compare ages with your own.
+堂姐|Dad’s brother has a daughter older than you.
+表姐|Mom’s sister has a daughter older than you.
+表妹|Dad’s sister has a daughter younger than you.
+
+@newyear|余|Why a fish at New Year?|Say 鱼 and 余 aloud. Both are yú. A fish can turn 年年有余 into a picture of having more than enough, year after year.
+年年有余|You wish the family a surplus every year.
+团圆饭|Everyone has come home to share this meal.
+红包|A relative hands you a red envelope.
+
+@green|青|Find the hidden color|Cover the right half of the last character in each phrase. Water, sun and heart are left. Uncover 青 and listen for qīng or qíng. A shared sound clue can survive a change in tone.
+清水的清|Spell out the character for clear, as in clear water.
+晴天的晴|Pick the sunny one with the sun on the left.
+心情的情|Which one has a heart on the left, for feelings?
+
+@wood|林|How many trees?|Start with 木. Put two side by side for 林, then one above the pair for 森. The second step doubles as a way to tell someone how to write a surname.
+木头|You need a piece of wood.
+双木林|Spell out the surname Lin to someone on the phone.
+森林|Find the forest. Count the trees in the first character.
+
+@name|张|Two teachers, one sound|Imagine calling for Teacher Zhāng and two people turning around. 弓长 and 立早 let you spell their surnames out loud. Look for the first pair side by side and the second stacked.
+弓长张|You mean the Zhang with a bow on the left.
+立早章|You mean the Zhang with “stand” above “early.”
+第一章|This time you’re looking for chapter one of a book.
+
+@palm|王|A name on your palm|Try writing 王 on your palm. Trace two short bars, go down the middle, then close with the long base. 三横一竖 describes the shapes. It leaves you to remember the order.
+三横一竖王|Give the spoken spelling of the surname Wang.
+先写一横|Start with a horizontal stroke.
+再写一竖|You’ve written both short bars. Now add the vertical stroke.
+
+@return|还|Read the same mark twice|In 我还没还书 the first 还 means “still” and sounds like hái. The second gives the book back and sounds like huán. Read the line aloud and point to each 还.
+还书|You’re taking a library book back.
+还有一本书|There’s one more book.
+我还没还书|You still haven’t returned the book.
+
+@bags|重|One trip, two readings|Say the destination, check the scale, then start over. 重 in 重庆 and 重新 is chóng. A suitcase that’s too heavy gives you zhòng.
+重庆北|You’re catching a train to Chongqing North.
+行李超重|The check-in scale says your bag is over the limit.
+重新买票|You need to buy a ticket all over again.
+
+@grow|长|What grew in the photo?|Hold two family photos side by side. Your hair was long, cháng. Then you grew up, zhǎng. An older relative might add 长得像 and point to a parent.
+长发|Find the description of long hair.
+你长大了|A relative exclaims that you’ve grown up.
+你长得真像爸爸|Someone says you look just like Dad.
+
+@sleep|觉|Before you notice|You can lose track of time in 不知不觉 and still catch the jué you hear in 觉得. When you finally go to sleep, the same mark ends 睡觉 with jiào.
+睡觉|You’re going to bed.
+我觉得有点累|You think you’re getting a little tired.
+不知不觉|Hours pass without you even noticing.
+
+@catch|着|When sleep catches you|Picture a match catching fire and a tired child falling asleep. In 着火 and 睡着, zháo can mark a change that took hold. In 听着, the light zhe lets the listening go on.
+睡着|You’ve actually fallen asleep.
+着火|Something has caught fire.
+听着|Someone asks you to keep listening.
+
+@tune|乐|The song in a greeting|Follow 乐 from a concert to a playground to a birthday. In music it sounds like yuè. When it’s about fun or happiness, listen for lè.
+音乐会|You have tickets for a concert.
+游乐园|There’s a Ferris wheel at this place.
+生日快乐|Write a wish on a birthday card.
+
+@rain|转|Read a moving sky|Use 转 as an arrow. The weather on its left changes into the weather on its right. The same idea of turning helps you follow directions at a corner.
+多云转晴|The clouds will clear and the sun will come out.
+晴转多云|The sun will give way to clouds.
+左转|You’re at a crossing. Turn left.
+
+@arrival|机|Meet me at the airport|Stand in the same terminal twice. 接机 brings a traveler into your arms. 送机 sees them off. 转机 keeps them traveling without a trip into town.
+送机|You’re seeing a friend off at the airport.
+转机|You’re changing planes between flights.
+接机|You’re picking up someone arriving by plane.
+
+@brush|画|One stroke too many|Imagine two painters. One adds feet to a finished snake. One gives a dragon eyes. The trick is deciding whether an extra detail spoils a thing or brings it to life.
+画蛇添足|The joke landed. An explanation ruined it.
+画龙点睛|One final sentence brings the whole essay to life.
+锦上添花|A little gift makes an already lovely day even better.
+
+@help|心|What would help today?|A friend out in the cold might need the charcoal in 雪中送炭. A friend making a choice might need you to put yourself in their shoes. 心 can even carry a wish into the future.
+雪中送炭|A neighbor brings just what you need in a crisis.
+将心比心|Imagine how you’d feel in the other person’s place.
+心想事成|Wish someone the fulfillment of their dreams.
+
+@view|井|How much can you see?|Look up from the bottom of a well, feel just the trunk of an elephant or glimpse flowers from a moving horse. Each gives you only part of the picture.
+井底之蛙|Someone thinks their little world is the whole world.
+盲人摸象|Each person knows one part and mistakes it for the whole.
+走马观花|You rush through the sights and barely take them in.
+
+@trade|马|A changing piece of luck|Try finding the horse in three places. In a road name it shares the street. In traffic, a line of horses winds like a dragon. In an old border tale it disappears.
+马路|You’re looking for the ordinary word for a road.
+车水马龙|The street is packed with moving traffic.
+塞翁失马|A setback may turn out to be a blessing.
+
+@way|路|Two wishes for one trip|Two people waving goodbye can start with exactly the same 一路. One sends you a favorable wind. The other hopes you’ll be safe all the way. A third reminds you to take care.
+一路顺风|Choose the farewell with a following wind.
+一路平安|Wish someone peace and safety for the whole journey.
+路上小心|Remind a friend to be careful on the way.

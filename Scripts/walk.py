@@ -68,6 +68,33 @@ def report(message):
     print(f"[{time.strftime('%H:%M:%S')}] {message}", flush=True)
 
 
+def wait_for_phone(device, derived):
+    # simctl lists the phone as Booted before first-boot data migrations.
+    # Waiting here applies to both new and reused private devices. A slow
+    # migration must not burn the separate timeout for installing the app.
+    start = time.monotonic()
+    deadline = start + 900
+    log = derived / "bootstatus.log"
+    with log.open("w") as out:
+        cmd = ["xcrun", "simctl", "bootstatus", device, "-b"]
+        child = subprocess.Popen(cmd, stdout=out, stderr=subprocess.STDOUT)
+        try:
+            while time.monotonic() < deadline:
+                try:
+                    status = child.wait(timeout=min(90, max(1, deadline - time.monotonic())))
+                except subprocess.TimeoutExpired:
+                    report(f"Waiting for the iPhone after {int(time.monotonic() - start)} seconds. See {log}.")
+                    continue
+                if status:
+                    raise SystemExit(f"iPhone boot failed with status {status}. See {log}.")
+                return
+            raise SystemExit(f"iPhone startup timed out. Check migrations in {log}.")
+        finally:
+            if child.poll() is None:
+                child.kill()
+                child.wait(timeout=10)
+
+
 def record(device, app, target, *, fresh_device=False):
     report("Installing Hanzi")
     sim("install", device, app, timeout=240)
@@ -137,7 +164,9 @@ def main():
         if not any(d["udid"] == device and d["state"] == "Booted" and d["name"].startswith("Hanzi ")
                    for group in devices.values() for d in group):
             raise SystemExit("HANZI_WALK_DEVICE must identify a booted, dedicated Hanzi simulator.")
-        record(device, build(derived), target)
+        app = build(derived)
+        wait_for_phone(device, derived)
+        record(device, app, target)
         return
     model, system = runtime()
     device = sim("create", "Hanzi " + uuid.uuid4().hex[:10], model, system)
@@ -146,9 +175,7 @@ def main():
         sim("boot", device, timeout=150)
         app = build(derived)
         report("Compiled. Waiting for initial migrations and SpringBoard")
-        # Wait for first boot migrations as well as SpringBoard. A device can be
-        # listed as Booted by simctl long before it is ready to install an app.
-        sim("bootstatus", device, "-b", timeout=540)
+        wait_for_phone(device, derived)
         record(device, app, target, fresh_device=True)
         if os.environ.get("HANZI_CI_CONTROLS") == "1":
             report("Running the gesture suite on the same dedicated hosted device")

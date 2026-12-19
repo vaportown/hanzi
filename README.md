@@ -12,10 +12,10 @@ An iPhone reader for people who can hear more Mandarin than they can read. Start
 
 ## Your first five minutes
 
-1. **Tap the left of 饭.** The three red strokes are 饣, the short form of 食. Tap the right. Say 反 *fǎn* with a falling tone to get 饭 *fàn*. Open the linked history or step through the strokes.
+1. **Try a hint.** Tap Hint for a picture before any pinyin appears. Tap the left of 饭. The three red strokes are 饣, the short form of 食. Tap the right. Say 反 *fǎn* with a falling tone to get 饭 *fàn*. Open the linked history or step through the strokes.
 2. **Follow the menu.** Try 蛋炒饭. Find 炒饭 inside the dish, then follow 火 into other ways to cook. Open 牛肉面 to remember the noodles.
 3. **Start from a sound.** In Places, open At a noodle shop and choose Listen first. With 牛肉面 already in your notebook, you’ll see three spaces followed by 牛肉面. Listen at normal speed or slow it down. Tap one space or show the whole line.
-4. **Wander.** The Atlas places similar expressions near one another. Tap a neighbor to move the center, then tap the center to read. The grid button opens the larger map.
+4. **Wander.** The Atlas places similar expressions near one another. Tap a neighbor to move the center, then tap the center to read. Switch between Hanzi, Pictures and Readings. The grid button opens the larger map.
 5. **Keep a thread.** Bookmark what you like. If you want to practice, choose a recall rating. FSRS-6 brings the item back alongside your reading. Looking around never creates a score.
 
 <p>
@@ -26,9 +26,19 @@ An iPhone reader for people who can hear more Mandarin than they can read. Start
 
 ## What you can read
 
-Edition 6 includes **913 simplified characters, 1,884 words, 477 practical phrases and 75 four-character expressions**. Each character appears in at least two distinct expressions. Try 井 in 水井 (a well), reverse it to get 井水 (well water), then look up 井底之蛙, the frog at the bottom of a well.
+Edition 7 includes **913 simplified characters, 1,884 words, 477 practical phrases and 75 four-character expressions**. Each character appears in at least two distinct expressions. Try 井 in 水井 (a well), reverse it to get 井水 (well water), then look up 井底之蛙, the frog at the bottom of a well.
 
-**On TestFlight build 1**, open Notebook → Settings → Check for updates. Build 1 already works offline. One update adds 72 characters, 48 walks and a collection of sayings. That’s 1,413 more expressions. Your bookmarks and review dates stay in place.
+## Follow the ink
+
+Open **Notebook → Ink stamps**. Start with 饭. Which dish has an egg in it? Which line could someone ask you on the phone? Read all three to earn the red seal. Choose **Spot it** to try the scenes, listen or ask for a picture and choose again if you miss. Finding all three fills the stamp with ink. You can read the connection at any time.
+
+There are **36 stamps and 108 scenes**. In one, the same 还 appears twice in 我还没还书. A picture of an hourglass hints at the first 还. A return arrow helps with the second. In another, the eye that completes a dragon and the feet that spoil a snake tell you when an extra detail helps.
+
+Pictures are optional. Each one is chosen for a particular word, phrase or character in context. A hint for the whole word is labeled. Some meanings are better left without a picture.
+
+**On TestFlight build 1**, open Notebook → Settings → Check for updates. Build 1 already works offline. One update adds 72 characters, 48 walks and a collection of sayings. That’s 1,413 more expressions. Your bookmarks and review dates stay in place. Install build 2 or later for the picture controls and stamps.
+
+## Where to go next
 
 Each of the 913 characters has a linked history note. Tap any part for a short clue about that particular shape. The same three strokes appear beside water in 汤 (soup), earth in 场 (a place) and flesh in 肠 (intestine). The note shows where the longer 昜 went. You can trace 830 characters in parts. The other 83 stay whole, with individual strokes available in both views.
 

@@ -49,6 +49,9 @@ struct ListenScreen: View {
                     }.accessibilityIdentifier("listen.slow")
                 }.buttonStyle(.plain).font(.subheadline.weight(.semibold))
                 tiles(item, familiar: familiar)
+                if !showAll, let picture = model.library.picture(for: item.text), picture.drawable {
+                    PictureButton(picture: picture).id(item.text).frame(maxWidth: .infinity)
+                }
                 if showAll {
                     VStack(alignment: .leading, spacing: 10) {
                         Text(item.displayReading).font(.headline).foregroundStyle(Color.jade)

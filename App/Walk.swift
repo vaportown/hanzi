@@ -78,6 +78,18 @@ enum Walk {
             try await settle()
             guard model.homeText == "饭", model.notebook.marks.isEmpty else { throw Failure.wrongState("start") }
             try await capture("01-menu", in: output)
+            perform("picture.hint")
+            try await capture("01a-hint", in: output)
+            guard model.notebook.marks.isEmpty else { throw Failure.wrongState("hint recorded a review") }
+            for text in model.library.order {
+                if let picture = model.library.picture(for: text), !picture.drawable {
+                    throw Failure.wrongState("missing symbol for " + text)
+                }
+                for (position, letter) in text.enumerated() where text.count > 1 {
+                    if let picture = model.library.picture(for: String(letter), within: text, at: position),
+                       !picture.drawable { throw Failure.wrongState("missing symbol in " + text) }
+                }
+            }
             perform("meaning")
             try await capture("02-food", in: output)
             guard model.notebook.seen == ["饭"], model.notebook.reviewed == 0 else { throw Failure.wrongState("tap") }
@@ -97,6 +109,8 @@ enum Walk {
             model.showAtlas("米饭")
             try await settle()
             try await capture("05-atlas", in: output)
+            perform("cues.Readings")
+            try await capture("05a-readings", in: output)
             model.tab = .places
             try await capture("06-places", in: output)
             model.route.append(.camera)
@@ -145,6 +159,51 @@ enum Walk {
             guard model.notebook.seen.isSuperset(of: [names, "张"]), model.notebook.reviewed == 1 else {
                 throw Failure.wrongState("surname")
             }
+            model.route = [.place("menu")]
+            try await settle()
+            try await capture("17-pictures", in: output)
+            model.route = [.sayings("stories")]
+            try await settle()
+            try await capture("18-rebus", in: output)
+            model.route = [.read("还", "我还没还书", true, at: 3)]
+            try await settle()
+            perform("picture.hint")
+            try await capture("19-return", in: output)
+            guard !model.notebook.seen.contains("还") else { throw Failure.wrongState("hint revealed a word") }
+            model.route = [.stamps]
+            try await settle()
+            try await capture("20-album", in: output)
+            model.route.append(.stamp("饭"))
+            try await settle()
+            try await capture("21-stamp", in: output)
+            guard let stamp = model.library.stamp(for: "饭"), stamp.progress(in: model.notebook).read == 1
+            else { throw Failure.wrongState("missing back credit") }
+            model.route.append(.spot("饭"))
+            try await settle()
+            let before = model.notebook.marks
+            perform("picture.hint")
+            try await capture("22-spot", in: output)
+            perform("spot.蛋炒饭")
+            try await capture("23-retry", in: output)
+            guard model.notebook.marks == before else { throw Failure.wrongState("incorrect guess recorded") }
+            perform("spot.米饭")
+            try await capture("24-rice", in: output)
+            guard model.notebook.spotted == ["米饭"] else { throw Failure.wrongState("first scene") }
+            for text in ["蛋炒饭", "吃饭了吗"] {
+                perform("spot.next")
+                try await settle()
+                perform("spot." + text)
+                try await settle()
+            }
+            perform("spot.next")
+            try await capture("25-seal", in: output)
+            let after = try Notebook(directory: model.directory)
+            guard stamp.progress(in: after).filled, after.reviewed == 1,
+                  after.nextReview(of: "饭") == stored.nextReview(of: "饭"),
+                  after.marks.count == before.count + 3 else { throw Failure.wrongState("stamp or FSRS") }
+            model.route.removeLast()
+            try await settle()
+            try await capture("26-earned", in: output)
             if ProcessInfo.processInfo.arguments.contains("-check-photo") { try await checkPhoto(model.library) }
             try "ok".write(to: output.appendingPathComponent("done"), atomically: true, encoding: .utf8)
         } catch {
