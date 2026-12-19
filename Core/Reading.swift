@@ -36,11 +36,21 @@ public struct Reading: Codable, Identifiable, Sendable, Equatable {
     public let source: String?
     public let example: Example?
     public let senses: [String]?
+    public let atlasLines: [String]?
     public var id: String { text }
 
     public var displayReading: String {
         guard reading.hasSuffix(" r") else { return reading }
         return String(reading.dropLast(2)) + "r"
+    }
+
+    /// The footer can fit two longer lines. Join the closest pair without
+    /// breaking a phrase or changing the text used for speech or lookup.
+    public var atlasCaption: String {
+        guard let lines = atlasLines, (2...3).contains(lines.count) else { return text }
+        if lines.count == 2 { return lines.joined(separator: "\n") }
+        let boundary = lines[0].count >= lines[2].count ? 1 : 2
+        return lines.prefix(boundary).joined() + "\n" + lines.dropFirst(boundary).joined()
     }
 
     public var syllables: [String] { reading.split(separator: " ").map(String.init) }
@@ -54,7 +64,8 @@ public struct Reading: Codable, Identifiable, Sendable, Equatable {
     }
 
     public init(text: String, reading: String, meaning: String, note: String, kind: Kind,
-                history: String? = nil, source: String? = nil, example: Example? = nil, senses: [String]? = nil) {
+                history: String? = nil, source: String? = nil, example: Example? = nil, senses: [String]? = nil,
+                atlasLines: [String]? = nil) {
         self.text = text
         self.reading = reading
         self.meaning = meaning
@@ -64,6 +75,7 @@ public struct Reading: Codable, Identifiable, Sendable, Equatable {
         self.source = source
         self.example = example
         self.senses = senses
+        self.atlasLines = atlasLines
     }
 }
 
@@ -130,6 +142,7 @@ public struct Library: Sendable {
     public let forms: [String: Form]
     public let labels: [String: Component]
     public let strokes: [String: [String]]
+    public let landmarks: AtlasLandmarks
     public let neighborhoods: [String: [String]]
     public let cells: [String]
     public let width: Int
@@ -156,6 +169,7 @@ public struct Library: Sendable {
         neighborhoods = atlas.neighborhoods
         cells = atlas.cells
         width = atlas.width
+        landmarks = AtlasLandmarks(cells: atlas.cells, width: atlas.width, pictures: pictures)
         let terms = places.flatMap(\.terms) + collections.flatMap(\.terms)
         var seen = Set<String>()
         var sequence = [String]()

@@ -37,7 +37,9 @@
 @arrow.right 🚉|A station up ahead|下一站 下一站到了
 🏁 🚉|A finish flag and a station|终点站
 🛗|An elevator|电梯 电梯口
-🎫|A ticket|票 车票 门票 车票#2 一张票
+@ticket|A ticket|票 车票#2 一张票
+🚆 @ticket|A train and a ticket|车票
+🎫|An admission ticket|门票
 @shield.checkered|A checked shield|安检 安全检查 安 安检#1
 @door.left.hand.closed|A closed door|门 关门 关 关门#1
 🚪|A doorway|门口 门口#1 入口#2 出口#2 检票口#3 登机口#3 进站口#3 出站口#3 门口#2 关门#2 开门#2 大门#2
@@ -82,7 +84,7 @@
 🟥|A red square|红 红色
 🟩|A green square|绿 绿色 青 青菜#1 青椒#1
 💡|A lightbulb|灯 光
-@arrow.up|An arrow ahead|前面 一直往前走 前方 直走 直行 上 上面 楼上 前 前面#1 前方#1 直 直行#1 请先下后上#5 上车#1
+@arrow.up|An upward arrow|前面 一直往前走 前方 直走 直行 上 上面 楼上 前 前面#1 前方#1 直 直行#1 请先下后上#5 上车#1
 @arrow.uturn.backward|An arrow turning back|后面 掉头 返回 回 还书#1 我还没还书#4 还车#1 还钱#1 还给 退还 还给你 返 退还#2 今天要还书#4 还给你#1 退 退票#1 退款#1
 @arrow.left|An arrow to the left|左 左边 偏左 往左走 左侧
 @arrow.right|An arrow to the right|右 右边 偏右 右侧 靠右
@@ -97,8 +99,8 @@
 🚃|A passenger carriage|车厢 厢 车厢#2
 💺|A seat|座 座位
 🛏️ 🚃|A bed and a train carriage|卧 硬卧#2 软卧#2 软卧车厢#2 硬卧车厢#2
-🎫 @arrow.uturn.backward|A ticket and a return arrow|退票
-🎫 @arrow.left.arrow.right|A ticket and switching arrows|改签 可以改签吗 改签处
+@ticket @arrow.uturn.backward|A ticket and a return arrow|退票
+@ticket @arrow.left.arrow.right|A ticket and switching arrows|改签 可以改签吗 改签处
 @clock.badge.exclamationmark|A clock beside an alert|晚点 延误
 🪟 💺|A window and a seat|靠窗的座位
 ✈️|An airplane|飞 飞机 航班 飞机#1 航
@@ -106,7 +108,7 @@
 🌏 ✈️|A globe and an airplane|国际
 🧳|Suitcase|箱 行李 行李箱 箱子 旅 旅行#1
 🧳 ✈️|Luggage and an airplane|行李托运 托运
-🎫 ✈️|A ticket and an airplane|登机牌
+@ticket ✈️|A ticket and an airplane|登机牌
 🚪 ✈️|A gate and an airplane|登机口
 🛫|An airplane taking off|起飞
 🛬|An airplane landing|降落 飞机降落了
@@ -274,8 +276,8 @@
 🏛️|A museum building|博物馆 博物院
 🖼️|Framed art|美术馆 画
 🚫 📷|Camera crossed out|禁止拍照 请勿拍照
-🧒 🎫|A child and a ticket|儿童票
-🎓 🎫|A graduation cap and a ticket|学生票
+🧒 @ticket|A child and a ticket|儿童票
+🎓 @ticket|A graduation cap and a ticket|学生票
 👖|Trousers|裤子 裤
 👟|A shoe|鞋 鞋子 运动鞋
 🧢|A cap|帽 帽子
@@ -426,10 +428,10 @@
 🚇 🚉|Subway and station|地铁站
 🚇 🗺️|Subway and map|地铁图 线路图
 ♿ 🛗|A wheelchair and elevator|无障碍电梯
-🎫 💰|A ticket and money|买票 车票价格 票价
+@ticket 💰|A ticket and money|买票 车票价格 票价
 🕰️ 🚆|Clock and train|列车时刻表 发车时间
 ✈️ ❌|Airplane crossed out|航班取消
-🎫 ❓|A ticket and a question|还有票吗
+@ticket ❓|A ticket and a question|还有票吗
 🅿️ 💰|Parking and money|停车费
 🛏️ 🛏️|Two beds|双床 双床房 我要一间双床房 双床房#1
 @wifi 🔒|Network signal and padlock|上网密码 无线网密码
@@ -469,7 +471,7 @@
 🥵|An overheated face|今天真热
 ☀️ ❓|Sun and question mark|明天是晴天吗
 ⛴️|A ferry|渡船 轮渡 游船
-⛴️ 🎫|A ferry and a ticket|船票
+⛴️ @ticket|A ferry and a ticket|船票
 🧑‍🌾|A farmer|农民 农
 @books.vertical|Books lined up|读书 故事书
 🏫|A school building|小学 中学
@@ -580,7 +582,7 @@
 @arrow.down.circle|A download arrow|下载
 @qrcode|A QR code|乘车码 码 扫码#2 二维码#3
 @qrcode 🚉|QR code at a station|扫码进站
-@arrow.down.circle 🎫|Download sign and a ticket|请下载电子票
+@arrow.down.circle @ticket|Download sign and a ticket|请下载电子票
 🛬 🚗|A landing plane and a car|接机
 🚗 🛫|A car and a plane taking off|送机
 🚉 🚗|Station and car|接站
@@ -680,8 +682,8 @@
 🌅 @tram.fill|Sunrise and a train|首班车
 🌙 @tram.fill|Moon and a train|末班车 末班
 🌅 🚆 🌙|Sunrise, a train and the moon|首末班车
-🎫 @arrow.uturn.backward 💰|A ticket, return arrow and money|退票费
-🎫 @arrow.left.arrow.right 💰|A ticket, two-way arrows and money|改签费
+@ticket @arrow.uturn.backward 💰|A ticket, return arrow and money|退票费
+@ticket @arrow.left.arrow.right 💰|A ticket, two-way arrows and money|改签费
 🚗 🚪|A car and a door|车门
 ✈️ ❓|An airplane and a question mark|到底是哪个机场
 🧳 🛒|A suitcase and a trolley|行李车
@@ -727,7 +729,7 @@
 🐟 🧧|A fish and a red envelope|年年有余
 @figure.stand 🌅|A standing figure and sunrise|立早章
 📖 @1.circle|An open book and a circled one|第一章
-@arrow.clockwise 🎫|A circular arrow beside a ticket|重新买票
+@arrow.clockwise @ticket|A circular arrow beside a ticket|重新买票
 🕰️ 💨|A clock and a puff of wind|不知不觉
 🛣️ @shield|A road and a shield|一路平安
 🛣️ ⚠️|A road and a warning|路上小心
@@ -745,7 +747,7 @@
 🚇 @1.circle|A subway and a circled one|一号线
 🚇 @2.circle|A subway and a circled two|二号线
 @figure.seated.side 🚆|A seated figure and a train|乘客
-🎫 @arrow.right.to.line|Ticket and a barrier|闸机 闸 进站闸机
+@ticket @arrow.right.to.line|Ticket and a barrier|闸机 闸 进站闸机
 🚇 @arrow.right ✈️|Subway and arrow to an airplane|开往机场方向
 @bag @building.2|A shopping bag and buildings|商场
 👋 @door.left.hand.open|A wave at an open door|欢迎 欢迎光临
@@ -756,12 +758,12 @@
 @2.circle 💺|A circled two and a seat|二等座
 @1.circle 💺|A circled one and a seat|一等座
 @clock 💺|A clock and a seat|候车室
-🎫 @yensign|Ticket and a currency sign|售票处
-🎫 @square.and.arrow.down|A ticket and an arrow into a tray|取票
+@ticket @yensign|Ticket and a currency sign|售票处
+@ticket @square.and.arrow.down|A ticket and an arrow into a tray|取票
 @arrow.up.forward|An arrow leaving the corner|出发
 @arrow.down.to.line|An arrow reaching a line|到达 到 到达#1 低 最低气温#2
 🎟️ 🛑|A ticket and a stop sign|停止检票 已经停止检票
-@hand.point.right 🎫|A hand pointing at a ticket|请出示车票
+@hand.point.right @ticket|A hand pointing at a ticket|请出示车票
 🧳 @checkmark ✈️|Luggage, check mark and plane|值机
 @tag 💰|A price tag and money bag|原价
 💰 @arrow.down.to.line|Money arriving|收款
@@ -882,7 +884,7 @@
 @bed.double @arrow.uturn.backward|Bed and an arrow turning back|退房
 @bed.double @arrow.left.arrow.right ❓|Bed, exchange arrows and question symbol|可以换房吗
 @arrow.left.arrow.right 📦|Exchange arrows and a box|我要换货
-@gearshape 🎫|A gear and a ticket|自动售票机
+@gearshape @ticket|A gear and a ticket|自动售票机
 @gearshape|A gear|机 自动售票机#5 打印机#3
 @shield 🔢|A shield and numbers|验证码 请输入验证码
 @bed.double ❓|A bed and a question symbol|有空房吗
@@ -938,7 +940,7 @@
 @book|An open book|我在学中文#3
 🚗 ✋ 📍|A car, a raised palm and a location pin|请在这里停车
 🥩 @arrow.uturn.backward @frying.pan|A piece of meat going back to the pan|回锅肉 来一份回锅肉
-🎫 🚪 @arrow.left.arrow.right|A ticket, a door and switching arrows|检票口变更了
+@ticket 🚪 @arrow.left.arrow.right|A ticket, a door and switching arrows|检票口变更了
 📱 @qrcode @yensign.circle|A phone showing a QR code and a yuan sign|请出示付款码
 ⏳ 🚫 🍽️|An hourglass and a no symbol before a place setting|还没吃
 💭 🧑‍🍳 🍽️|A thought bubble, a cook and a place setting|我想吃你做的菜

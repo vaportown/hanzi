@@ -54,6 +54,27 @@ enum Walk {
         try bytes.write(to: output.appendingPathComponent(name + ".png"), options: .atomic)
     }
 
+    /// The footer can name a word even if the grid scrolled to another
+    /// column. Check the rendered cell in the viewport, including edges.
+    private static func visibleWord(_ model: ReaderModel, zoomed: Bool = false) throws {
+        func viewport(_ view: UIView) -> AtlasViewport? {
+            if let map = view as? AtlasViewport { return map }
+            for subview in view.subviews {
+                if let map = viewport(subview) { return map }
+            }
+            return nil
+        }
+        guard let window = UIApplication.shared.connectedScenes
+            .compactMap({ ($0 as? UIWindowScene)?.keyWindow }).first,
+              let map = viewport(window),
+              let index = model.library.landmarks.index(of: model.mapCenter),
+              let tile = map.cellForItem(at: IndexPath(item: index, section: 0)),
+              map.bounds.insetBy(dx: -1, dy: -1).contains(tile.frame),
+              tile.frame.width == (zoomed ? 116 : 80),
+              window.bounds.contains(tile.convert(tile.bounds, to: window))
+        else { throw Failure.wrongState("map tile outside viewport at " + model.mapCenter) }
+    }
+
     private static func containsInk(_ image: CGImage, _ rgb: Int, minimum: Int) -> Bool {
         let width = 60, height = 120
         var bytes = [UInt8](repeating: 0, count: width * height * 4)
@@ -207,6 +228,49 @@ enum Walk {
             try await capture("05-atlas", in: output)
             perform("cues.Readings")
             try await capture("05a-readings", in: output)
+            let beforeAtlas = model.notebook.marks
+            perform("cues.Pictures")
+            perform("map.landmarks")
+            try await capture("05b-landmarks", in: output)
+            perform("chart.words")
+            try await capture("05b1-personal", in: output)
+            guard model.library.landmarks.personalStops(in: model.notebook) == ["蛋炒饭"] else {
+                throw Failure.wrongState("personal word list")
+            }
+            perform("chart.words")
+            try await settle()
+            perform("landmark.地铁")
+            try await settle(840)
+            guard model.mapCenter == "地铁" else { throw Failure.wrongState("metro") }
+            try await capture("05c-metro", in: output)
+            try visibleWord(model)
+            perform("map.zoom")
+            try await settle(780)
+            try await capture("05d-zoom", in: output)
+            try visibleWord(model, zoomed: true)
+            perform("cues.Hanzi")
+            try await capture("05e-hanzi", in: output)
+            try visibleWord(model, zoomed: true)
+            perform("map.back")
+            try await settle()
+            guard model.mapCenter == "米饭" else { throw Failure.wrongState("previous word") }
+            try await capture("05f-return", in: output)
+            perform("cues.Pictures")
+            perform("map.landmarks")
+            try await settle()
+            perform("landmark.双木林")
+            try await settle(850)
+            guard model.mapCenter == "双木林" else { throw Failure.wrongState("map edge") }
+            try await capture("05g-trees", in: output)
+            try visibleWord(model)
+            perform("map.overview")
+            try await capture("05h-lin", in: output)
+            perform("map.back")
+            try await settle()
+            guard model.mapCenter == "米饭", model.notebook.marks == beforeAtlas,
+                  try Notebook(directory: model.directory).marks == beforeAtlas else {
+                throw Failure.wrongState("browsing the map changed the journal")
+            }
             model.tab = .places
             try await capture("06-places", in: output)
             model.route.append(.camera)
@@ -418,6 +482,24 @@ enum Walk {
             try await capture("47-rail", in: output)
             guard try Notebook(directory: model.directory).marks == after.marks else {
                 throw Failure.wrongState("sign listening changed the notebook")
+            }
+            let phrase = "我听得懂但是看不懂"
+            model.save(phrase)
+            let pinned = model.notebook.marks
+            model.showAtlas("地铁")
+            try await settle(900)
+            perform("map.landmarks")
+            try await settle()
+            perform("chart.words")
+            try await capture("48-my-words", in: output)
+            perform("landmark." + phrase)
+            try await settle(900)
+            try await capture("49-return-to-voice", in: output)
+            try visibleWord(model)
+            guard model.mapCenter == phrase, model.notebook.saved.contains(phrase),
+                  model.notebook.marks == pinned, try Notebook(directory: model.directory).marks == pinned,
+                  model.notebook.nextReview(of: "饭") == stored.nextReview(of: "饭") else {
+                throw Failure.wrongState("return to a saved phrase")
             }
             try "ok".write(to: output.appendingPathComponent("done"), atomically: true, encoding: .utf8)
         } catch {

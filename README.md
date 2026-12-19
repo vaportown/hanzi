@@ -24,9 +24,23 @@ An iPhone reader for people who can hear more Mandarin than they can read. Start
   <img src="Docs/story.png" width="30%" alt="The story of drawing feet on a snake and when to say 画蛇添足">
 </p>
 
+## Find your way around the Atlas
+
+Open **Atlas → Landmarks**. Try 🚇 地铁, then look for 地铁站 and 地铁图 nearby. In Pictures mode, tap the **+** magnifier to see more hints. Switch to **Hanzi** to see whether you can find the station again by its shape. The curved arrow takes you back to the neighborhood you left.
+
+<p>
+  <img src="Docs/landmarks.png" width="30%" alt="The Atlas with 24 landmarks, including a bowl of rice, a subway train and two trees">
+  <img src="Docs/metro.png" width="30%" alt="地铁 surrounded by station names, subway entrances and transport words">
+  <img src="Docs/lin.png" width="30%" alt="Two trees for 双木林 among other ways to introduce a name">
+</p>
+
+Try saving 我听得懂但是看不懂. Its pin keeps 我听得懂, 但是 and 看不懂 together so you can read the sentence a thought at a time.
+
+A dot turns green when you open an expression. **My words** appears after you read or save your first expression. When several words sit close together, bookmarks get the first pin, then recent reads. Tap a pin or a dot to visit that part of the map. You can pan, zoom and listen without starting a review.
+
 ## What you can read
 
-Edition 9 includes **913 simplified characters, 1,884 words, 477 practical phrases and 75 four-character expressions**. Each character appears in at least two distinct expressions. Try 井 in 水井 (a well), reverse it to get 井水 (well water), then look up 井底之蛙, the frog at the bottom of a well.
+Edition 10 includes **913 simplified characters, 1,884 words, 477 practical phrases and 75 four-character expressions**. Each character appears in at least two distinct expressions. Try 井 in 水井 (a well), reverse it to get 井水 (well water), then look up 井底之蛙, the frog at the bottom of a well.
 
 ## Follow the ink
 
@@ -40,9 +54,9 @@ Open **Notebook → Ink stamps**. Start with 饭. Which dish has an egg in it? W
 
 There are **72 stamps and 216 scenes**. In one, the same 还 appears twice in 我还没还书. A picture of an hourglass hints at the first 还. A return arrow helps with the second. In another, the eye that completes a dragon and the feet that spoil a snake tell you when an extra detail helps.
 
-Pictures are optional. Edition 9 has clues for 362 standalone characters, 1,357 expressions and 323 specific character positions. Each one is chosen for its meaning in context. A hint for the whole word is labeled. Some meanings are better left without a picture.
+Pictures are optional. Edition 10 has clues for 362 standalone characters, 1,357 expressions and 323 specific character positions. Each one is chosen for its meaning in context. A hint for the whole word is labeled. Some meanings are better left without a picture.
 
-**TestFlight build 3 includes edition 9.** You can use the whole library offline. On build 2, use Notebook → Settings → Check for updates for the latest pictures and all 72 stamps. Your earlier readings, bookmarks, filled stamps and review dates carry over. Build 1 can read the words. The stamps need build 2 or later and the interactive pictures need build 3.
+**TestFlight build 4 includes Atlas landmarks and edition 10.** You can use the whole library offline. On builds 2 and 3, use Notebook → Settings → Check for updates for the latest pictures and all 72 stamps. Your earlier readings, bookmarks, filled stamps and review dates carry over. Build 1 can read the words. The stamps need build 2 or later and the interactive pictures need build 3.
 
 Try **铁** at the station. Two expressions will get you somewhere. The third will get you a latte. On the way up to the café, look for **梯**. Can you pick out the stairs that move?
 

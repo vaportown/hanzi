@@ -34,7 +34,9 @@
 		E8D544AED0887FF62EBCBDA1 /* shops.png in Resources */ = {isa = PBXBuildFile; fileRef = CFFB4225B3C6769005516D52 /* shops.png */; };
 		E8DF2CFCF9BE915353A29005 /* rail.png in Resources */ = {isa = PBXBuildFile; fileRef = 47A16FEC37C5DEF187C46516 /* rail.png */; };
 		E9C4CAC489966B1EE6E3BA2C /* Ink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75AD151BAB633F5141DAA981 /* Ink.swift */; };
+		F00F2E4437E8924C296AB17B /* AtlasGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96CC4788A8B3A7C70F6E65C9 /* AtlasGrid.swift */; };
 		F11FFA211CD8C11DF48DC276 /* Street.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A91237D6B40DE91DC1097CE /* Street.swift */; };
+		F446E711CDCC97D7798E92DA /* AtlasChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 923FC4D67907E4A086DE39B7 /* AtlasChart.swift */; };
 		F78EB9424C1ADCB0CE6F3C60 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = ABD1B7154364E63125B6DE34 /* PrivacyInfo.xcprivacy */; };
 		FE2AE6DA4CC408F7DC748254 /* menu.png in Resources */ = {isa = PBXBuildFile; fileRef = 7930CE082D7F5DE5342133F9 /* menu.png */; };
 /* End PBXBuildFile section */
@@ -66,6 +68,8 @@
 		85B99FFBCEA75577FE5FD962 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		886B27D7180A1640FD04460A /* family.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = family.png; sourceTree = "<group>"; };
 		8A96CC5B4B1953F54B276243 /* HanziUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HanziUITests.swift; sourceTree = "<group>"; };
+		923FC4D67907E4A086DE39B7 /* AtlasChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtlasChart.swift; sourceTree = "<group>"; };
+		96CC4788A8B3A7C70F6E65C9 /* AtlasGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtlasGrid.swift; sourceTree = "<group>"; };
 		97D4E9FD9DDA5CC82C319E7F /* metro.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = metro.png; sourceTree = "<group>"; };
 		9D1E19219FBA1CA7514FC256 /* Walk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Walk.swift; sourceTree = "<group>"; };
 		9D2AB9EC406351769DBBDD76 /* FindByEar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FindByEar.swift; sourceTree = "<group>"; };
@@ -136,6 +140,8 @@
 			children = (
 				85B99FFBCEA75577FE5FD962 /* Assets.xcassets */,
 				819D56E179CAEBBA2FCF0782 /* Atlas.swift */,
+				923FC4D67907E4A086DE39B7 /* AtlasChart.swift */,
+				96CC4788A8B3A7C70F6E65C9 /* AtlasGrid.swift */,
 				A2A46FE5AD198ADEA4185B89 /* Browse.swift */,
 				9D2AB9EC406351769DBBDD76 /* FindByEar.swift */,
 				C5D31B84F41C07122EF5F2F7 /* HanziApp.swift */,
@@ -291,6 +297,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				2135BF6149B562917E3E4117 /* Atlas.swift in Sources */,
+				F446E711CDCC97D7798E92DA /* AtlasChart.swift in Sources */,
+				F00F2E4437E8924C296AB17B /* AtlasGrid.swift in Sources */,
 				CA130503B0F0564354C9116F /* Browse.swift in Sources */,
 				03D5986B8707D227F302AD3B /* FindByEar.swift in Sources */,
 				A151B84A8994CCDDA734C792 /* HanziApp.swift in Sources */,
@@ -437,7 +445,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -463,7 +471,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;

@@ -85,6 +85,10 @@ extension Library {
                   item.text.count == item.syllables.count, (item.kind == .character) == (item.text.count == 1),
                   (item.history == nil) == (item.source == nil),
                   item.history?.count ?? 0 <= 600, item.source?.count ?? 0 <= 24 else { throw PackError.incomplete }
+            if let lines = item.atlasLines {
+                guard (2...3).contains(lines.count), lines.allSatisfy({ (1...4).contains($0.count) }),
+                      lines.joined() == item.text else { throw PackError.incomplete }
+            }
             if let senses = item.senses {
                 guard senses.count == item.text.count, senses.allSatisfy({ $0.count <= 100 })
                 else { throw PackError.incomplete }
