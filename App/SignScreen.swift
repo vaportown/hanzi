@@ -144,7 +144,8 @@ struct SignScreen: View {
                 }.disabled(busy)
                 LabelLine("Try a line")
                 ForEach(["牛肉面 28元   蛋炒饭 18元", "下一站 人民路\n换乘二号线", "营业中  欢迎光临",
-                         "国内出发   国际出发\n国内到达   国际到达", "地铁   高铁   拿铁", "张老师   章老师", "想家了\n我也想你"], id: \.self) { text in
+                         "国内出发   国际出发\n国内到达   国际到达", "地铁   高铁   拿铁", "想家了\n我也想你",
+                         "还没吃   还书", "张老师   章老师", "闸机   炸鸡", "木字旁   目字旁"], id: \.self) { text in
                     Button {
                         replace(text)
                         editing = false
@@ -164,6 +165,8 @@ struct SignScreen: View {
         .walk("menu") { replace("牛肉面 28元   蛋炒饭 18元") }
         .walk("iron") { replace("地铁   高铁   拿铁") }
         .walk("names") { replace("张老师   章老师") }
+        .walk("gate") { replace("闸机   炸鸡") }
+        .walk("two.sounds") { replace("还没吃   还书") }
         .walk("edit") { replace(input + " ") }
         #if DEBUG && targetEnvironment(simulator)
         .walk("menu.photo") {
@@ -223,18 +226,19 @@ struct SignScreen: View {
                 }
                 CuePicker(selection: $mode)
             }
-            if let (a, b) = model.library.sameSound(in: keys) {
-                Button { model.say(a + "。" + b) } label: {
+            if let pair = model.library.sameSound(in: keys) {
+                Button { model.say(pair.recording) } label: {
                     HStack(spacing: 12) {
                         Image(systemName: "ear")
                         VStack(alignment: .leading, spacing: 5) {
                             Text("Two spellings, one sound").font(.book(18))
-                            Text("Listen to \(a) and \(b). Can you spot the difference?")
+                            Text("Tap to hear \(pair.first) and \(pair.second). \(pair.question)")
                                 .font(.subheadline).fixedSize(horizontal: false, vertical: true)
                         }
                     }.padding(14).frame(maxWidth: .infinity, alignment: .leading)
                         .foregroundStyle(Color.jade).background(Color.wash, in: RoundedRectangle(cornerRadius: 12))
                 }.buttonStyle(.plain).multilineTextAlignment(.leading).accessibilityIdentifier("sign.same")
+                    .walk("sign.same") { model.say(pair.recording) }
             }
             LazyVStack(spacing: 0) {
                 ForEach(keys.indices, id: \.self) { i in

@@ -1,14 +1,40 @@
 import Foundation
 
+/// In spoken Mandarin both choices work. A question about the shapes
+/// gives the reader a reason to look more closely.
+public struct SoundPair: Equatable, Sendable {
+    public let first, second: String
+    public var recording: String { first + "。" + second }
+    public var question: String {
+        let pair = Set([first, second])
+        if pair == ["闸机", "炸鸡"] {
+            return "You walk through one and eat the other. Can you find the door and the fire?"
+        }
+        if pair == ["张老师", "章老师"] {
+            return "Two teachers. Which surname has a bow in it?"
+        }
+        if pair == ["木字旁", "目字旁"] {
+            return "One part looks like a tree. Can you find the eye in the other?"
+        }
+        if pair == ["街道", "接到"] {
+            return "Look for a hand. Which one could you use for picking someone up?"
+        }
+        if pair.isSubset(of: ["他们", "她们", "它们"]) {
+            return "Both mean “they.” Who or what does the character before 们 point to?"
+        }
+        return "What changes in the writing?"
+    }
+}
+
 extension Library {
     /// Equal readings including tone can teach something even when they
     /// should be left out of an audio-only exercise.
-    public func sameSound(in matches: [SignMatch]) -> (String, String)? {
+    public func sameSound(in matches: [SignMatch]) -> SoundPair? {
         var first = [String: String]()
         for match in matches where match.key.count > 1 {
             guard let row = items[match.key] else { continue }
             let reading = row.displayReading.lowercased()
-            if let other = first[reading], other != match.key { return (other, match.key) }
+            if let other = first[reading], other != match.key { return SoundPair(first: other, second: match.key) }
             first[reading] = match.key
         }
         return nil
@@ -94,12 +120,21 @@ public struct SignListening: Sendable {
     public mutating func reveal() { shown = true }
 
     /// Point back into the writing after a miss, without translating it.
-    public var clue: String? {
+    public func clue(in library: Library) -> String? {
         guard let attempt, !shown else { return nil }
         let a = Array(attempt), b = Array(target.key)
         let first = zip(a, b).prefix { $0 == $1 }.count
         let last = zip(a.reversed(), b.reversed()).prefix { $0 == $1 }.count
         let shortest = min(a.count, b.count)
+        // The shared ink can itself be what changed in the recording.
+        if let left = library.items[attempt]?.syllables, let right = library.items[target.key]?.syllables {
+            if first > 0, first < shortest, left.prefix(first) != right.prefix(first) {
+                return "Both start with \(String(a.prefix(first))). Listen for two ways to say it."
+            }
+            if last > 0, last < shortest, left.suffix(last) != right.suffix(last) {
+                return "Both end in \(String(a.suffix(last))). Listen for two ways to say it."
+            }
+        }
         if first > 0, first < shortest {
             return "Both start with \(String(a.prefix(first))). Listen for what comes next."
         }

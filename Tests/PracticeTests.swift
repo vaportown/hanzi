@@ -16,13 +16,27 @@ import Testing
     #expect(rail.contains("D213 重庆西 10:32 3B"))
     #expect(rail.contains("D213 2B → 3B"))
     struct Sample: Decodable {
-        struct Region: Decodable { let label: String }
+        struct Region: Decodable {
+            let label: String
+            let spoken: String?
+        }
         let id: String
         let regions: [Region]
     }
     let scenes = try JSONDecoder().decode([Sample].self,
         from: Data(contentsOf: root.appendingPathComponent("Docs/Practice/Signs.json")))
     #expect(scenes.count == transcripts.count)
+    let departures = try #require(scenes.first { $0.id == "rail" })
+    let directions = try #require(scenes.first { $0.id == "airport" })
+    #expect(directions.regions.allSatisfy { $0.spoken?.contains("arrow") == true })
+    #expect(directions.regions.first { $0.label == "行李提取" }?.spoken?.contains("left arrow") == true)
+    for row in departures.regions.suffix(5) {
+        let spoken = try #require(row.spoken)
+        let reference = row.label == "检票口变更了" ? "D213 2B → 3B" :
+            try #require(rail.split(separator: "\n").first { $0.contains(row.label) }).description
+        let details = reference.replacingOccurrences(of: "→", with: "to").split(separator: " ")
+        #expect(details.count >= 4 && details.allSatisfy { spoken.contains($0) })
+    }
     for (scene, text) in zip(scenes, transcripts) {
         let matches = lib.signMatches(lib.segments(in: text))
         let pieces = try scene.regions.map { row in

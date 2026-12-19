@@ -6,6 +6,9 @@ import HanziKit
 struct PrintedSign: Decodable, Identifiable {
     struct Region: Decodable {
         let label: String
+        // Preserve non-dictionary information printed beside a target. Never
+        // include these details in the Mandarin prompt or lookup key.
+        let spoken: String?
         let x, y, width, height: CGFloat
         var rect: CGRect { CGRect(x: x, y: y, width: width, height: height) }
         var term: String { String(label.prefix { !$0.isWhitespace }) }
@@ -98,7 +101,7 @@ struct PrintedSignScreen: View {
 
     var body: some View {
         if let listening {
-            FindByEar(round: listening, clippings: sample.clips(), sourceTitle: sample.title) { self.listening = nil }
+            FindByEar(round: listening, clippings: sample.clips(), sheet: sample) { self.listening = nil }
         } else {
             Page(gap: 14) {
                 TopBar(sample.title, back: close) {
@@ -160,7 +163,7 @@ struct PrintedSignScreen: View {
                         }
                         .buttonStyle(.plain)
                         .position(x: line.rect.midX * scale, y: line.rect.midY * scale)
-                        .accessibilityLabel(line.label)
+                        .accessibilityLabel(line.spoken ?? line.label)
                         .accessibilityHint(selected ? "Explore this expression." : "Hear this line.")
                         .accessibilityAddTraits(selected ? .isSelected : [])
                         .accessibilityIdentifier("ink." + sample.id + "." + String(i))

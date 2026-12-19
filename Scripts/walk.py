@@ -166,6 +166,8 @@ def record(device, app, target, *, fresh_device=False):
                           ("34-other", "35-type"), ("35-type", "36-heard"),
                           ("36-heard", "37-show"), ("33-photo", "38-edited"),
                           ("38-edited", "39-shared"), ("39-shared", "39a-names"),
+                          ("39a-names", "39b-pronunciation"), ("39b-pronunciation", "39c-gate"),
+                          ("39c-gate", "40-gallery"),
                           ("40-gallery", "41-message"),
                           ("41-message", "42-bubbles"), ("42-bubbles", "43-lunch"),
                           ("43-lunch", "44-shops"), ("44-shops", "45-subway"),

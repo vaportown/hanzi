@@ -182,7 +182,7 @@
         },
         {
           "action": "Try 蛋炒饭 while listening for 牛肉面.",
-          "expect": "The voice switches to 蛋炒饭. Hear again returns to 牛肉面. No grade or notebook entry is recorded.",
+          "expect": "The voice switches to 蛋炒饭. The hint remains in place. No grade or notebook entry is recorded.",
           "image": "34-other.png"
         },
         {
@@ -192,12 +192,12 @@
         },
         {
           "action": "Tap 牛肉面.",
-          "expect": "The noodles are selected, with pinyin, English and a way into the word.",
+          "expect": "The noodles are selected, with pinyin, English and a way into the word. The voice returns to 牛肉面.",
           "image": "36-heard.png"
         },
         {
-          "action": "Choose Hear another and then Show me.",
-          "expect": "The other dish is revealed without having to make a guess. The button returns to the sign.",
+          "action": "Choose Hear another. Tap 牛肉面 and immediately choose Show me.",
+          "expect": "The voice switches back to 蛋炒饭 as the answer appears. The button returns to the sign.",
           "image": "37-show.png"
         },
         {
@@ -214,6 +214,16 @@
           "action": "Paste 张老师 and 章老师 together.",
           "expect": "The two spellings can be heard side by side. There is no impossible listening question and no pinyin before choosing Readings.",
           "image": "39a-names.png"
+        },
+        {
+          "action": "Paste 还没吃 and 还书. Start Find by ear, then try 还书.",
+          "expect": "The retry points to both sounds of the shared first character. Pinyin stays hidden and the voice reads 还书.",
+          "image": "39b-pronunciation.png"
+        },
+        {
+          "action": "Read 闸机 and 炸鸡, then tap Two spellings, one sound.",
+          "expect": "The voice reads both words in order. Look for a door and a fire. A ticket and a chicken leg sit beside the two choices.",
+          "image": "39c-gate.png"
         },
         {
           "action": "Return to the sign and clear its text.",

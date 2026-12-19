@@ -64,11 +64,15 @@ Open **Places → Read a sign** with the viewfinder button. Tap **From home**. R
   <img src="Docs/airport.png" width="30%" alt="An airport sign with the baggage claim line selected">
 </p>
 
-Try the **Find by ear** button. Hanzi says one line from the picture. Tap the line you heard. If you try another line, you’ll hear how it sounds. Ask for a picture or choose **Show me** at any time. Tap a translation to explore its characters. No grades or new review dates come from this game.
+Try the **Find by ear** button. Hanzi says one line from the picture. Tap the line you heard. If you try another line, you’ll hear how it sounds. Try a picture hint when available, or choose **Show me** at any time. Tap a translation to explore its characters. No grades or new review dates come from this game.
 
 The six pictures work offline. You can also choose your own photo or paste two or more words. When a picture has clearly separated lines, try switching between the original lettering and type. Editing the text switches to type. The reader will keep a price next to the dish when it follows on the same line.
 
-For a surprise, paste **张老师 章老师**. Those two names sound alike. Hanzi lets you listen to them side by side. Look for 弓 in one surname and 早 in the other.
+Try **闸机 炸鸡**. You walk through one and eat the other. Tap **Two spellings, one sound**. Both sound like *zhá jī*. Look for 门 in the gate and 火 in the food.
+
+For another pair, paste **张老师 章老师**. Those two names sound alike. Hanzi lets you listen to them side by side. Look for 弓 in one surname and 早 in the other.
+
+Now paste **还没吃 还书**. This time the first character looks identical. Listen for the change between “haven’t eaten yet” and “return a book.” Then find both sounds in **我还没还书**.
 
 ## Where to go next
 

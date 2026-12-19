@@ -76,6 +76,8 @@ def practice_pictures():
         texts = []
         for region in sample["regions"]:
             text = region["label"]
+            spoken = region.get("spoken", text)
+            require(text in spoken and len(spoken) <= 110, f"Check the spoken context for {text} in {name}")
             x, y, w, h = (region[key] for key in ("x", "y", "width", "height"))
             require(0 <= x < x+w <= 1080 and 0 <= y < y+h <= 1350, f"Clipped area in {name} for {text}")
             require(all(x+w <= l or x >= r or y+h <= t or y >= b for l, t, r, b in boxes),

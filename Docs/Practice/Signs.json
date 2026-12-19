@@ -4,13 +4,13 @@
     "title": "From home",
     "guide": "Read 想 three ways. What do you want to eat? What do you miss? Who misses you?",
     "regions": [
-      {"label":"妈妈","x":240,"y":38,"width":234,"height":132},
-      {"label":"你吃了吗","x":72,"y":295,"width":426,"height":139},
-      {"label":"还没吃","x":656,"y":465,"width":352,"height":139},
-      {"label":"我想吃你做的菜","x":360,"y":635,"width":648,"height":139},
-      {"label":"想家了","x":656,"y":805,"width":352,"height":139},
-      {"label":"我也想你","x":72,"y":975,"width":426,"height":139},
-      {"label":"早点休息","x":72,"y":1145,"width":426,"height":139}
+      {"label":"妈妈","x":240,"y":38,"width":234,"height":132,"spoken":"妈妈, 19:36"},
+      {"label":"你吃了吗","x":72,"y":295,"width":426,"height":139,"spoken":"妈妈, 你吃了吗"},
+      {"label":"还没吃","x":656,"y":465,"width":352,"height":139,"spoken":"You, 还没吃"},
+      {"label":"我想吃你做的菜","x":360,"y":635,"width":648,"height":139,"spoken":"You, 我想吃你做的菜"},
+      {"label":"想家了","x":656,"y":805,"width":352,"height":139,"spoken":"You, 想家了"},
+      {"label":"我也想你","x":72,"y":975,"width":426,"height":139,"spoken":"妈妈, 我也想你"},
+      {"label":"早点休息","x":72,"y":1145,"width":426,"height":139,"spoken":"妈妈, 早点休息"}
     ]
   },
   {
@@ -34,17 +34,17 @@
   {
     "id": "shops",
     "title": "Along the block",
-    "guide": "One shop is taking a break. Another stays open all day and night. Tap a name or its hours.",
+    "guide": "One shop is taking a break. Another stays open all day and night. Tap a shop name or the sign next to it.",
     "regions": [
       {"label":"中山路","x":315,"y":27,"width":456,"height":151},
       {"label":"面包店","x":83,"y":313,"width":427,"height":158},
-      {"label":"营业中","x":594,"y":335,"width":364,"height":119},
+      {"label":"营业中","x":594,"y":335,"width":364,"height":119,"spoken":"面包店, 营业中"},
       {"label":"理发店","x":83,"y":576,"width":427,"height":158},
-      {"label":"暂停营业","x":594,"y":598,"width":364,"height":119},
+      {"label":"暂停营业","x":594,"y":598,"width":364,"height":119,"spoken":"理发店, 暂停营业"},
       {"label":"药店","x":83,"y":839,"width":427,"height":158},
-      {"label":"营业中","x":594,"y":861,"width":364,"height":119},
+      {"label":"营业中","x":594,"y":861,"width":364,"height":119,"spoken":"药店, 营业中"},
       {"label":"便利店","x":83,"y":1102,"width":427,"height":158},
-      {"label":"二十四小时营业","x":555,"y":1124,"width":436,"height":119}
+      {"label":"二十四小时营业","x":555,"y":1124,"width":436,"height":119,"spoken":"便利店, 二十四小时营业"}
     ]
   },
   {
@@ -52,29 +52,29 @@
     "title": "On the subway",
     "guide": "Look for the number on your train. Now find the line you can change to.",
     "regions": [
-      {"label":"二号线","x":66,"y":70,"width":340,"height":165},
-      {"label":"机场","x":490,"y":69,"width":225,"height":166},
-      {"label":"方向","x":715,"y":69,"width":205,"height":166},
+      {"label":"二号线","x":66,"y":70,"width":340,"height":165,"spoken":"二号线, blue line"},
+      {"label":"机场","x":490,"y":69,"width":225,"height":166,"spoken":"机场, in 机场方向"},
+      {"label":"方向","x":715,"y":69,"width":205,"height":166,"spoken":"方向, in 机场方向"},
       {"label":"下一站","x":387,"y":378,"width":310,"height":106},
-      {"label":"人民路","x":250,"y":489,"width":582,"height":236},
-      {"label":"中山路","x":55,"y":886,"width":256,"height":126},
-      {"label":"人民路","x":425,"y":886,"width":230,"height":126},
-      {"label":"机场","x":793,"y":886,"width":198,"height":126},
-      {"label":"换乘","x":100,"y":1093,"width":285,"height":161},
-      {"label":"一号线","x":426,"y":1102,"width":335,"height":142}
+      {"label":"人民路","x":250,"y":489,"width":582,"height":236,"spoken":"人民路, under 下一站"},
+      {"label":"中山路","x":55,"y":886,"width":256,"height":126,"spoken":"中山路, left stop"},
+      {"label":"人民路","x":425,"y":886,"width":230,"height":126,"spoken":"人民路, highlighted middle stop"},
+      {"label":"机场","x":793,"y":886,"width":198,"height":126,"spoken":"机场, right stop"},
+      {"label":"换乘","x":100,"y":1093,"width":285,"height":161,"spoken":"换乘, right arrow"},
+      {"label":"一号线","x":426,"y":1102,"width":335,"height":142,"spoken":"一号线, red line, right arrow"}
     ]
   },
   {
     "id": "airport",
     "title": "At the airport",
-    "guide": "One plane is leaving. One has just arrived. Which arrow takes you to your bag?",
+    "guide": "You’ve just landed. Which four characters tell you where to collect your bag?",
     "regions": [
-      {"label":"国内出发","x":74,"y":66,"width":935,"height":168},
-      {"label":"国际到达","x":74,"y":276,"width":935,"height":168},
-      {"label":"行李提取","x":74,"y":486,"width":935,"height":168},
-      {"label":"登机口","x":74,"y":696,"width":935,"height":168},
-      {"label":"机场大巴","x":74,"y":906,"width":935,"height":168},
-      {"label":"地铁","x":74,"y":1116,"width":935,"height":168}
+      {"label":"国内出发","x":74,"y":66,"width":935,"height":168,"spoken":"国内出发, up arrow, departing plane"},
+      {"label":"国际到达","x":74,"y":276,"width":935,"height":168,"spoken":"国际到达, left arrow, arriving plane"},
+      {"label":"行李提取","x":74,"y":486,"width":935,"height":168,"spoken":"行李提取, left arrow, suitcase"},
+      {"label":"登机口","x":74,"y":696,"width":935,"height":168,"spoken":"登机口, up arrow, A1 to A8"},
+      {"label":"机场大巴","x":74,"y":906,"width":935,"height":168,"spoken":"机场大巴, right arrow, bus"},
+      {"label":"地铁","x":74,"y":1116,"width":935,"height":168,"spoken":"地铁, right arrow, train"}
     ]
   },
   {
@@ -82,16 +82,16 @@
     "title": "A gate change",
     "guide": "Follow D213 to 重庆西. Check the yellow notice before you head to the gate.",
     "regions": [
-      {"label":"火车站","x":56,"y":43,"width":352,"height":154},
+      {"label":"火车站","x":56,"y":43,"width":352,"height":154,"spoken":"火车站, clock reads 10:08"},
       {"label":"车次","x":69,"y":236,"width":172,"height":119},
       {"label":"到达站","x":285,"y":236,"width":252,"height":119},
       {"label":"时间","x":577,"y":236,"width":196,"height":119},
       {"label":"检票口","x":800,"y":236,"width":225,"height":119},
-      {"label":"广州南","x":57,"y":370,"width":966,"height":138},
-      {"label":"重庆西","x":57,"y":524,"width":966,"height":138},
-      {"label":"西安","x":57,"y":678,"width":966,"height":138},
-      {"label":"成都","x":57,"y":832,"width":966,"height":138},
-      {"label":"检票口变更了","x":294,"y":1061,"width":494,"height":103}
+      {"label":"广州南","x":57,"y":370,"width":966,"height":138,"spoken":"G62, 广州南, 10:21, 5A"},
+      {"label":"重庆西","x":57,"y":524,"width":966,"height":138,"spoken":"D213, 重庆西, 10:32, 3B"},
+      {"label":"西安","x":57,"y":678,"width":966,"height":138,"spoken":"G59, 西安, 10:50, 2A"},
+      {"label":"成都","x":57,"y":832,"width":966,"height":138,"spoken":"D74, 成都, 11:16, 1B"},
+      {"label":"检票口变更了","x":294,"y":1061,"width":494,"height":103,"spoken":"检票口变更了. D213, 2B to 3B."}
     ]
   }
 ]

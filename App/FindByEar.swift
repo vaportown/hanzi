@@ -7,7 +7,7 @@ struct FindByEar: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @State var round: SignListening
     let clippings: [String: CGImage]
-    var sourceTitle: String? = nil
+    var sheet: PrintedSign? = nil
     let leave: () -> Void
     @State private var preferType = false
     @State private var started = false
@@ -24,9 +24,14 @@ struct FindByEar: View {
     }
 
     private func tryLine(_ key: String) {
-        if round.shown { model.say(key); return }
         round.choose(key)
-        if !round.shown { model.say(key) }
+        // A long, incorrect line may still be playing when the answer appears.
+        model.say(key)
+    }
+
+    private func reveal() {
+        round.reveal()
+        model.say(round.target.key)
     }
 
     var body: some View {
@@ -48,7 +53,7 @@ struct FindByEar: View {
         } content: {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    LabelLine(sourceTitle ?? (showPhoto ? "From your photo" : "On your sign"), tint: .jade)
+                    LabelLine(sheet?.title ?? (showPhoto ? "From your photo" : "On your sign"), tint: .jade)
                     Spacer()
                     Text("\(round.index + 1) of \(round.lines.count)")
                         .font(.footnote.monospacedDigit()).foregroundStyle(Color.secondaryInk)
@@ -73,14 +78,14 @@ struct FindByEar: View {
             if round.shown, let item = model.library.items[round.target.key] {
                 result(item)
             } else {
-                if let clue = round.clue {
+                if let clue = round.clue(in: model.library) {
                     Text(clue).font(.body).lineSpacing(3).foregroundStyle(Color.secondaryInk)
                         .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("find.retry")
                 }
-                Button { round.reveal() } label: {
+                Button(action: reveal) {
                     Label("Show me", systemImage: "eye").font(.subheadline.weight(.semibold))
                         .foregroundStyle(Color.jade).frame(maxWidth: .infinity, minHeight: 44)
-                }.buttonStyle(.plain).accessibilityIdentifier("find.show").walk("find.show") { round.reveal() }
+                }.buttonStyle(.plain).accessibilityIdentifier("find.show").walk("find.show", reveal)
             }
         }
         .id(round.index)
@@ -96,6 +101,7 @@ struct FindByEar: View {
     private func choice(_ line: SignMatch, clip: CGImage?) -> some View {
         let answer = round.shown && round.target == line
         let retry = !round.shown && round.attempt == line.key
+        let description = clip == nil ? nil : sheet?.regions.first { $0.term == line.key }?.spoken
         return Button { tryLine(line.key) } label: {
             HStack(spacing: 10) {
                 if let clip {
@@ -125,7 +131,7 @@ struct FindByEar: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("find.line." + line.key)
-        .accessibilityLabel([line.key, line.price].compactMap { $0 }.joined(separator: " "))
+        .accessibilityLabel(description ?? [line.key, line.price].compactMap { $0 }.joined(separator: " "))
         .accessibilityAddTraits(answer ? .isSelected : [])
         .accessibilityHint(round.shown ? "Hear this line again." : "Choose this line.")
         .walk("find.line." + line.key) { tryLine(line.key) }
