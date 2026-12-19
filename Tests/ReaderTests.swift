@@ -180,10 +180,13 @@ private func remoteFiles(edition: Int, corrupt: Bool = false) throws -> [String:
 @Test func contextualSensesAndExamples() throws {
     let lib = try sample.get()
     for (text, index, target) in [("理发店", 1, "hair"), ("音乐", 1, "music"), ("有空房吗", 1, "vacant"),
+                                  ("快递柜", 2, "locker, cabinet"), ("柜台", 0, "counter"),
                                   ("一举两得", 3, "gain"), ("狐假虎威", 1, "borrow")] {
         let item = try #require(lib.items[text])
         #expect(lib.meaning(of: item, at: index) == target)
     }
+    #expect(lib.items["有空房吗"]?.displayReading == "yǒu kōng fáng ma")
+    #expect(lib.items["有空常回来"]?.displayReading == "yǒu kòng cháng huí lái")
     for entry in lib.items.values where entry.kind == .idiom {
         #expect(entry.example?.sentence.contains(entry.text) == true)
     }

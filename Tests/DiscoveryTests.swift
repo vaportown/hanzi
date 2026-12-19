@@ -78,13 +78,16 @@ private let when = Date(timeIntervalSince1970: 1_790_000_000)
     for set in [["电梯", "楼梯", "扶梯"], ["车票", "小票", "发票", "账单"],
                 ["国内到达", "国际到达", "国内出发", "国际出发"],
                 ["推开", "拉开", "自动门"], ["单人间", "双人间", "双床房", "大床房"],
-                ["一千", "一万"], ["一斤", "半斤", "一共两斤"], ["招牌", "招牌菜", "车牌"]] {
+                ["检票口变更了", "改签", "检票口"], ["一千", "一万"], ["请出示付款码", "请扫码付款"],
+                ["一斤", "半斤", "一共两斤"], ["招牌", "招牌菜", "车牌"]] {
         let clues = Set(set.compactMap { library.picture(for: $0)?.glyphs })
         #expect(clues.count == set.count, "The point of difference is missing in \(set)")
     }
     #expect(library.picture(for: "电扶梯")?.glyphs == library.picture(for: "扶梯")?.glyphs)
     #expect(library.picture(for: "铁", within: "地铁")?.glyphs == ["🛤️"])
     #expect(library.picture(for: "铁", within: "拿铁")?.subject == "拿铁")
+    #expect(library.picture(for: "请在这里停车")?.glyphs == ["🚗", "✋", "📍"])
+    #expect(library.picture(for: "回锅肉")?.glyphs.last == "@frying.pan")
     #expect(library.picture(for: "八折")?.glyphs == ["@8.circle", "@divide", "@10.circle"])
 }
 

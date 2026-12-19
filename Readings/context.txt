@@ -539,6 +539,7 @@
 邮件|件|piece of mail
 地址|地|place
 外卖柜|柜|locker
+快递柜|柜|locker, cabinet
 楼下|下|below
 上楼|上|go up
 手机|机|device

@@ -31,7 +31,7 @@ For an older writing, the lookup key can differ substantially from the modern fo
 
 Compare [拿鐵 in a guide to ordering coffee](https://multilingual.mofa.gov.tw/web/web_UTF-8/out/4302/43-2.pdf#page=54) with the rail sense of 铁 on the other two signs. The 回 stamp follows pork back into the wok. [A description from Sichuan](https://www.scspc.gov.cn/dbfc/202305/154903.html) describes cooking and slicing the meat first. The story sticks to the cooking sequence and leaves out the origin legend.
 
-For the 票 stamp compare [a shopper’s 小票 and 发票](https://liaoning.chinatax.gov.cn/art/2026/5/18/art_813_166669.html). A seal distinguishes the invoice in the hint. It’s a memory aid. You can also see 电子发票 on a phone. The 空 stamp uses the [hotel question 有空房吗](https://www.digmandarin.com/wp-content/uploads/2017/04/Hotel-Conversation-in-Chinese-PDF.pdf#page=3) with the reading *kòng* for a vacancy.
+For the 票 stamp compare [a shopper’s 小票 and 发票](https://liaoning.chinatax.gov.cn/art/2026/5/18/art_813_166669.html). A seal distinguishes the invoice in the hint. It’s a memory aid. You can also see 电子发票 on a phone. The 空 stamp uses *kōng fáng* for a vacant room, as in [the first page of this hotel dialogue](https://www.digmandarin.com/wp-content/uploads/2017/04/Hotel-Conversation-in-Chinese-PDF.pdf#page=1). The note also recognizes [the alternative *kòng fáng* in a hotel example](https://products.innovativelanguage.com/books/CORE2000/Chinese_CORE2000.pdf#page=115). In 有空常回来, 有空 means having time to spare.
 
 ### When a relative spells a name aloud
 

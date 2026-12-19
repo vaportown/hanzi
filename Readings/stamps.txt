@@ -261,7 +261,7 @@
 乘车码|You’re boarding a bus with a code on your phone.
 验证码|A sign-in form asks for a verification code.
 
-@room|空|An opening in the day|In 有空房吗, listen for a vacancy in a hotel. In 有空常回来, listen for a vacancy in your calendar. Say 空调 next. The first syllable levels out and the air in that room gets cooler.
+@room|空|An opening in the day|Take a breath on 空调. The kōng is air. Read 空房 for an empty room. In 有空常回来, listen for the falling kòng. The opening is in your calendar, a chance to come home.
 空调|It’s too hot in the room. Find the air conditioner.
 有空房吗|You don’t have a booking. Ask about available rooms.
 有空常回来|A relative at the door invites you to come back whenever you have time.

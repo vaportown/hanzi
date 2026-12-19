@@ -872,7 +872,6 @@
 @map 🛬 🛫|A folded map, arrival and departure planes|国内中转
 🌏 ✈️ @building.2.fill|A globe, plane and buildings|国际机场
 @door.french.closed|Double doors|大门
-@parkingsign 📍|Parking sign and pin|请在这里停车
 @1.circle ⚖️|One and a scale|一斤
 @circle.lefthalf.filled ⚖️|A half-filled circle and a scale|半斤
 @2.circle ⚖️|Two and a scale|一共两斤
@@ -884,10 +883,8 @@
 @bed.double @arrow.uturn.backward|Bed and an arrow turning back|退房
 @bed.double @arrow.left.arrow.right ❓|Bed, exchange arrows and question symbol|可以换房吗
 @arrow.left.arrow.right 📦|Exchange arrows and a box|我要换货
-🥩 @arrow.uturn.backward 🍳|A piece of meat going back to the pan|回锅肉 来一份回锅肉
 @gearshape 🎫|A gear and a ticket|自动售票机
 @gearshape|A gear|机 自动售票机#5 打印机#3
-🎟️ @arrow.left.arrow.right|Ticket and exchange arrows|检票口变更了
 @shield 🔢|A shield and numbers|验证码 请输入验证码
 @bed.double ❓|A bed and a question symbol|有空房吗
 @person.2 @door.left.hand.closed|Two people and a door|双人间
@@ -938,6 +935,9 @@
 @minus.circle 🧊 🍬|A minus symbol followed by an ice cube and candy|少冰少糖
 @person.text.rectangle 🛵 🥡|A person, a scooter and a takeout box|外卖员
 @person.text.rectangle 📦|A person and package|配送员
-@qrcode @yensign.circle|A QR code and yuan symbol|请出示付款码
 🚗 🪧|Car and signboard|车牌
 @book|An open book|我在学中文#3
+🚗 ✋ 📍|A car, a raised palm and a location pin|请在这里停车
+🥩 @arrow.uturn.backward @frying.pan|A piece of meat going back to the pan|回锅肉 来一份回锅肉
+🎫 🚪 @arrow.left.arrow.right|A ticket, a door and switching arrows|检票口变更了
+📱 @qrcode @yensign.circle|A phone showing a QR code and a yuan sign|请出示付款码
