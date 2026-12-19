@@ -51,7 +51,7 @@ struct InkStudy: View {
             }
             .aspectRatio(1, contentMode: .fit)
             .containerRelativeFrame(.horizontal) { width, _ in
-                width <= 380 ? 186 : min(228, width * 0.58)
+                width <= 380 ? 186 : min(width > 700 ? 320 : 228, width * 0.58)
             }
             .overlay {
                 GeometryReader { proxy in

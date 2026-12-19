@@ -2,7 +2,7 @@
 
 # Hanzi
 
-An iPhone reader for people who can hear more Mandarin than they can read. Start with a real task, like ordering noodles, then follow a sound, a shape or a story as far as you like.
+An iPhone and iPad reader for people who can hear more Mandarin than they can read. Start with a real task, like ordering noodles, then follow a sound, a shape or a story as far as you like.
 
 <p>
   <img src="Docs/menu.png" width="30%" alt="A large 饭 above three dishes and their prices">
@@ -15,28 +15,28 @@ An iPhone reader for people who can hear more Mandarin than they can read. Start
 1. **Try a hint.** Tap Hint for a picture before any pinyin appears. Tap the left of 饭. The three red strokes are 饣, the short form of 食. Tap the right. Say 反 *fǎn* with a falling tone to get 饭 *fàn*. Open the linked history or step through the strokes.
 2. **Follow the menu.** Try 蛋炒饭. Find 炒饭 inside the dish, then follow 火 into other ways to cook. Open 牛肉面 to remember the noodles.
 3. **Start from a sound.** In Places, open At a noodle shop and choose Listen first. With 牛肉面 already in your notebook, you’ll see three spaces followed by 牛肉面. Listen at normal speed or slow it down. Tap one space or show the whole line.
-4. **Wander.** The Atlas places similar expressions near one another. Tap a neighbor to move the center, then tap the center to read. Switch between Hanzi, Pictures and Readings. The grid button opens the larger map.
-5. **Keep a thread.** Bookmark what you like. If you want to practice, choose a recall rating. FSRS-6 brings the item back alongside your reading. Looking around never creates a score.
+4. **Turn a card.** Open **Cards** and tap Start. Each card begins with the Hanzi alone. Ask for a sound, a picture or a word that uses it if you need one, then show the answer: pinyin, meaning, parts, an example and related words, all at once. Rate how easily you knew it.
+5. **Keep a thread.** Bookmark what you like. Pages in Explore start as flashcards too: tap the character or word to see its reading. Looking around never creates a score; only a rating does.
 
 <p>
   <img src="Docs/voice.png" width="30%" alt="The familiar 牛肉面 remains visible with three spaces before it">
-  <img src="Docs/atlas.png" width="30%" alt="A grid of related foods around 米饭">
+  <img src="Docs/cards.png" width="30%" alt="A flashcard for 米 turned over: mǐ, rice, the brush character and four rating buttons">
   <img src="Docs/story.png" width="30%" alt="The story of drawing feet on a snake and when to say 画蛇添足">
 </p>
 
-## Find your way around the Atlas
+## Flashcards, three ways
 
-Open **Atlas → Landmarks**. Try 🚇 地铁, then look for 地铁站 and 地铁图 nearby. In Pictures mode, tap the **+** magnifier to see more hints. Switch to **Hanzi** to see whether you can find the station again by its shape. The curved arrow takes you back to the neighborhood you left.
+**Read** cards show a character or word and ask for its sound and meaning. New characters follow the walk, starting with 米 and 饭, and new words join once you know their characters. **Listen** cards play the sound first and hide the Hanzi. **Write** cards give the meaning, the pinyin and a word with the character left out. Draw it on the practice grid with a finger or Apple Pencil, then check. Your attempt sits beside the model with any missing strokes in red, along with a shape score, the stroke count and whether the order looks right. A suggested rating is outlined, but you choose.
 
 <p>
-  <img src="Docs/landmarks.png" width="30%" alt="The Atlas with 24 landmarks, including a bowl of rice, a subway train and two trees">
-  <img src="Docs/metro.png" width="30%" alt="地铁 surrounded by station names, subway entrances and transport words">
-  <img src="Docs/lin.png" width="30%" alt="Two trees for 双木林 among other ways to introduce a name">
+  <img src="Docs/writing.png" width="30%" alt="A handwritten 木 beside the model, with a 98% shape score, four strokes in order and Good suggested">
 </p>
 
-Try saving 我听得懂但是看不懂. Its pin keeps 我听得懂, 但是 and 看不懂 together so you can read the sentence a thought at a time.
+A character joins listening and writing practice once it settles in reading. Writing stays out of the daily cards unless you turn it on in card settings. Use **Write from memory** whenever you feel like writing, or **Try writing it** on the back of any card. Each way of knowing has its own FSRS-6 schedule. **Saved cards** studies only your bookmarks. **Learn 5 more** adds new cards when you finish early. On an iPad the question and the full answer sit side by side, and a keyboard works too: space shows the answer and 1–4 rate it.
 
-A dot turns green when you open an expression. **My words** appears after you read or save your first expression. When several words sit close together, bookmarks get the first pin, then recent reads. Tap a pin or a dot to visit that part of the map. You can pan, zoom and listen without starting a review.
+## Your notebook on every device
+
+Turn on **Notebook → Settings → iCloud** to keep your readings, bookmarks, stamps and review dates the same on your iPhone and iPad. Each device writes its own copy to Hanzi’s iCloud folder and merges the others, so nothing is overwritten. You still need iCloud Drive turned on for Hanzi. Export a copy at any time.
 
 ## What you can read
 
@@ -56,7 +56,7 @@ There are **72 stamps and 216 scenes**. In one, the same 还 appears twice in �
 
 Pictures are optional. Edition 10 has clues for 362 standalone characters, 1,357 expressions and 323 specific character positions. Each one is chosen for its meaning in context. A hint for the whole word is labeled. Some meanings are better left without a picture.
 
-**TestFlight build 4 includes Atlas landmarks and edition 10.** You can use the whole library offline. On builds 2 and 3, use Notebook → Settings → Check for updates for the latest pictures and all 72 stamps. Your earlier readings, bookmarks, filled stamps and review dates carry over. Build 1 can read the words. The stamps need build 2 or later and the interactive pictures need build 3.
+**TestFlight build 5 adds Cards, writing practice, iCloud sync and iPad layouts with edition 10.** You can use the whole library offline. On builds 2 and 3, use Notebook → Settings → Check for updates for the latest pictures and all 72 stamps. Your earlier readings, bookmarks, filled stamps and review dates carry over. Build 1 can read the words. The stamps need build 2 or later and the interactive pictures need build 3.
 
 Try **铁** at the station. Two expressions will get you somewhere. The third will get you a latte. On the way up to the café, look for **梯**. Can you pick out the stairs that move?
 
@@ -111,7 +111,7 @@ Every saying has an example and translation. The five collections include chengy
 
 Everything is open on day one. A first pass takes about 77, 115 or 183 days at 12, 8 or 5 new characters a day. The notebook counts characters you’ve explored. Remembering them takes further encounters.
 
-**I know it by ear** starts with 我听得懂但是看不懂, “I can follow it by ear, but I can’t read it.” Find the two 懂 characters. Tap the syllable before each one. Switch to the Atlas and follow 听得懂 to 听得见, “can hear.” Try saying both when you imagine a noisy phone call.
+**I know it by ear** starts with 我听得懂但是看不懂, “I can follow it by ear, but I can’t read it.” Find the two 懂 characters. Tap the syllable before each one. Open 听得懂 and look under Nearby meanings for 听得见, “can hear.” Try saying both when you imagine a noisy phone call.
 
 In **Which Zhang?**, imagine getting a voice message from a teacher. 张老师 and 章老师 sound exactly alike. Try asking 弓长张还是立早章. Trace the bow 弓 on the left of 张 or find 早 under 立 in 章. Then try 古月胡. The word 月 names a shape you can see. The older character used the sign for flesh.
 

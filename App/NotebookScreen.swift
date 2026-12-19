@@ -46,7 +46,7 @@ struct NotebookScreen: View {
                         }
                     }
                     if book.reviewed == 0 {
-                        Text("Choose “Practice this later” on a reading. You’ll see it again while exploring.")
+                        Text("Open Cards for today’s flashcards, or choose “Practice this later” on a reading.")
                             .font(.subheadline).foregroundStyle(Color.secondaryInk)
                     } else if due.isEmpty {
                         Text("Nothing due yet. \(book.reviewed) in practice.").font(.subheadline).foregroundStyle(Color.secondaryInk)

@@ -122,18 +122,23 @@ struct Page<Header: View, Content: View>: View {
     var header: Header
     var content: Content
     let gap: CGFloat
-    init(gap: CGFloat = 21, @ViewBuilder header: () -> Header, @ViewBuilder content: () -> Content) {
+    /// On iPad, a reading column, or the full width for two columns.
+    let wide: Bool
+    @Environment(\.horizontalSizeClass) private var width
+    init(gap: CGFloat = 21, wide: Bool = false, @ViewBuilder header: () -> Header, @ViewBuilder content: () -> Content) {
         self.gap = gap
+        self.wide = wide
         self.header = header()
         self.content = content()
     }
     var body: some View {
         VStack(spacing: 0) {
-            header
+            header.frame(maxWidth: width == .regular ? (wide ? 1180 : 820) : .infinity)
             ScrollView {
                 VStack(alignment: .leading, spacing: gap) { content }
-                    .padding(.horizontal, 22).padding(.top, 9).padding(.bottom, 32)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, width == .regular ? 32 : 22).padding(.top, 9).padding(.bottom, 32)
+                    .frame(maxWidth: width == .regular ? (wide ? 1180 : 820) : .infinity, alignment: .leading)
+                    .frame(maxWidth: .infinity)
             }.scrollIndicators(.hidden)
         }
         .background(Color.paper.ignoresSafeArea())
@@ -147,10 +152,15 @@ struct RowLink: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     let text: String
     var annotation: String?
-    var mode: CueMode = .readings
+    /// Without an explicit mode, lists show Hanzi alone unless the reader
+    /// asked for readings in settings. Search results always show them.
+    var mode: CueMode? = nil
     var practice = false
+    var always = false
     var action: (() -> Void)?
+    @AppStorage("lists.readings") private var listReadings = false
     var body: some View {
+        let mode = mode ?? (always || listReadings ? .readings : .hanzi)
         if let item = model.library.items[text] {
             Button {
                 if let action { action() } else { model.open(text, practice: practice) }
@@ -186,7 +196,7 @@ struct RowLink: View {
 
 struct WordList: View {
     let terms: [String]
-    var mode: CueMode = .readings
+    var mode: CueMode? = nil
     var practice = false
     var body: some View {
         LazyVStack(alignment: .leading, spacing: 0) {

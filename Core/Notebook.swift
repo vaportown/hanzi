@@ -23,6 +23,33 @@ public enum Recall: Int, CaseIterable, Sendable {
     }
 }
 
+/// Each way of knowing keeps its own FSRS schedule. Reading keeps the
+/// original "rate" action so earlier notebooks and builds stay compatible.
+public enum Skill: String, CaseIterable, Sendable, Hashable {
+    case read, listen, write
+
+    public var action: String {
+        switch self {
+        case .read: "rate"
+        case .listen: "rate.listen"
+        case .write: "rate.write"
+        }
+    }
+
+    public init?(action: String) {
+        guard let skill = Self.allCases.first(where: { $0.action == action }) else { return nil }
+        self = skill
+    }
+
+    public var title: String {
+        switch self {
+        case .read: "Read"
+        case .listen: "Listen"
+        case .write: "Write"
+        }
+    }
+}
+
 public enum NotebookError: Error, Equatable {
     case invalidBackup, outOfSequence, unreadable
 }
@@ -56,21 +83,40 @@ public struct Notebook: Sendable {
     public private(set) var spotted = Set<String>()
     public private(set) var opened = [String: Date]()
     public private(set) var firstRead = [String: Date]()
-    private var cards = [String: Card]()
+    private var schedules = [Skill: [String: Card]]()
+    /// When each text first entered practice, per skill.
+    private var introduced = [Skill: [String: Date]]()
     private var ids = Set<UUID>()
+    private var cards: [String: Card] { schedules[.read] ?? [:] }
     public var reviewed: Int { cards.count }
 
     public init() {}
 
-    public func nextReview(of text: String) -> Date? { cards[text]?.due }
+    public func nextReview(of text: String, skill: Skill = .read) -> Date? { schedules[skill]?[text]?.due }
 
-    public func due(at now: Date, in library: Library) -> [String] {
-        cards.filter { $0.value.due <= now && library.items[$0.key] != nil }
+    /// The latest rating in this skill, possibly from another device's clock.
+    public func lastReview(of text: String, skill: Skill = .read) -> Date? { schedules[skill]?[text]?.lastReview }
+
+    public func practicing(_ skill: Skill) -> [String: Date] { schedules[skill]?.mapValues(\.due) ?? [:] }
+
+    /// A card has graduated from its first learning steps.
+    public func settled(_ text: String, skill: Skill = .read) -> Bool {
+        guard let card = schedules[skill]?[text] else { return false }
+        return card.state == .review
+    }
+
+    public func due(at now: Date, in library: Library, skill: Skill = .read) -> [String] {
+        (schedules[skill] ?? [:]).filter { $0.value.due <= now && library.items[$0.key] != nil }
             .sorted { ($0.value.due, $0.key) < ($1.value.due, $1.key) }.map(\.key)
     }
 
-    public func preview(_ text: String, now: Date) -> [Recall: Date] {
-        let card = cards[text] ?? Card(due: now)
+    /// Texts that entered practice in this skill on the same day as `now`.
+    public func introducedToday(_ skill: Skill = .read, at now: Date, calendar: Calendar = .current) -> Int {
+        (introduced[skill] ?? [:]).values.filter { calendar.isDate($0, inSameDayAs: now) }.count
+    }
+
+    public func preview(_ text: String, now: Date, skill: Skill = .read) -> [Recall: Date] {
+        let card = schedules[skill]?[text] ?? Card(due: now)
         guard let results = try? Self.fsrs.repeat(card: card, now: now) else { return [:] }
         return Recall.allCases.reduce(into: [:]) { $0[$1] = results[$1.rating]?.card.due }
     }
@@ -99,12 +145,14 @@ public struct Notebook: Sendable {
             if seen.insert(mark.text).inserted { firstRead[mark.text] = mark.date }
         case "save": saved.insert(mark.text)
         case "remove": saved.remove(mark.text)
-        case "rate":
-            guard let value = mark.value, let grade = Recall(rawValue: value) else { throw NotebookError.invalidBackup }
-            let card = cards[mark.text] ?? Card(due: mark.date)
+        case Skill.read.action, Skill.listen.action, Skill.write.action:
+            guard let skill = Skill(action: mark.action), let value = mark.value,
+                  let grade = Recall(rawValue: value) else { throw NotebookError.invalidBackup }
+            let card = schedules[skill]?[mark.text] ?? Card(due: mark.date)
             if let last = card.lastReview, last > mark.date { throw NotebookError.outOfSequence }
             let result = try Self.fsrs.next(card: card, now: mark.date, grade: grade.rating)
-            cards[mark.text] = result.card
+            schedules[skill, default: [:]][mark.text] = result.card
+            if introduced[skill]?[mark.text] == nil { introduced[skill, default: [:]][mark.text] = mark.date }
         default: break // Preserve future event types when exporting.
         }
         marks.append(mark)
@@ -118,6 +166,14 @@ public struct Notebook: Sendable {
 
     public func backup() throws -> Data {
         try JSONEncoder().encode(Backup(version: 1, marks: marks))
+    }
+
+    /// Whether a backup holds any mark this notebook lacks, without replaying it.
+    public func adds(_ data: Data) throws -> Bool {
+        guard data.count < 24 * 1024 * 1024 else { throw NotebookError.invalidBackup }
+        let other = try JSONDecoder().decode(Backup.self, from: data)
+        guard other.version == 1 else { throw NotebookError.invalidBackup }
+        return other.marks.contains { !ids.contains($0.id) }
     }
 
     public func merging(_ data: Data) throws -> Notebook {

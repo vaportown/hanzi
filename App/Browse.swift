@@ -62,7 +62,7 @@ struct Lookup: View {
                         LabelLine(query.isEmpty ? "Try one of these" : "Matches").padding(.top, 16)
                         LazyVStack(spacing: 0) {
                             ForEach(results, id: \.self) { key in
-                                RowLink(text: key) {
+                                RowLink(text: key, always: true) {
                                     dismiss()
                                     model.open(key)
                                 }
@@ -184,7 +184,7 @@ struct PlacesScreen: View {
 struct PlaceScreen: View {
     @Environment(ReaderModel.self) private var model
     let place: Place
-    @State private var mode: CueMode = .pictures
+    @State private var mode: CueMode = .hanzi
 
     var body: some View {
         let chars = place.terms.joined().reduce(into: [String]()) { result, ch in
@@ -222,7 +222,7 @@ struct PlaceScreen: View {
 }
 
 struct SayingScreen: View {
-    @State private var mode: CueMode = .pictures
+    @State private var mode: CueMode = .hanzi
     @Environment(ReaderModel.self) private var model
     let key: String
     var body: some View {

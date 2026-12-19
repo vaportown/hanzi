@@ -21,19 +21,20 @@ enum Destination: Hashable {
     case stamps
     case stamp(String)
     case spot(String)
+    case study(StudyKind)
 }
 
 enum SectionTab: String, CaseIterable {
+    case cards = "Cards"
     case explore = "Explore"
     case places = "Places"
-    case atlas = "Atlas"
     case notebook = "Notebook"
 
     var symbol: String {
         switch self {
+        case .cards: "rectangle.on.rectangle.angled"
         case .explore: "book.pages"
         case .places: "map"
-        case .atlas: "square.grid.3x3"
         case .notebook: "bookmark"
         }
     }
@@ -106,14 +107,14 @@ private struct Opening: View {
     let root: URL
     var notebook: Notebook
     var route = [Destination]()
-    var tab = SectionTab.explore
+    var tab = ReaderModel.rehearsal ? SectionTab.explore : .cards
     var homeText = "饭"
     var homeContext: String? = "蛋炒饭"
     var searchVisible = false
-    var mapCenter = "米饭"
     var issue: String?
     var profile: String?
     var progressIntact = true
+    let sync = NotebookSync()
     private var dirty = false
     @ObservationIgnored private let voice = AVSpeechSynthesizer()
     @ObservationIgnored private let defaults = UserDefaults.standard
@@ -146,6 +147,13 @@ private struct Opening: View {
     }
 
     @discardableResult func record(_ mark: Mark) -> Bool {
+        var mark = mark
+        // Another device's clock can run ahead. Keep the rating just after
+        // its last one instead of refusing it.
+        if let skill = Skill(action: mark.action), let last = notebook.lastReview(of: mark.text, skill: skill),
+           last >= mark.date {
+            mark = Mark(mark.text, mark.action, value: mark.value, at: last.addingTimeInterval(1), id: mark.id)
+        }
         guard progressIntact else {
             if mark.action != "reveal" { issue = "Restore a backup from Notebook settings to resume saving." }
             return false
@@ -161,6 +169,7 @@ private struct Opening: View {
             else { try Notebook.append(mark, to: directory) }
             dirty = false
             notebook = next
+            sync.soon(self)
             return true
         } catch {
             // A partial line may be present. Replace it with the last known
@@ -169,6 +178,14 @@ private struct Opening: View {
             issue = "Couldn’t save this change. Check available space and try again."
             return false
         }
+    }
+
+    /// Replace the notebook with a merge that already contains every local mark.
+    func adopt(_ merged: Notebook) throws {
+        guard progressIntact else { return }
+        try merged.write(to: directory)
+        notebook = merged
+        dirty = false
     }
 
     func save(_ text: String) { record(Mark(text, notebook.saved.contains(text) ? "remove" : "save")) }
@@ -194,7 +211,7 @@ private struct Opening: View {
         dirty = false
         homeText = next.recent(limit: 1, in: library).first ?? "饭"
         homeContext = library.uses[homeText]?.first
-        mapCenter = "米饭"
+        Task { await sync.sync(self) }
     }
 
     func restore(_ bytes: Data) throws {
@@ -204,13 +221,6 @@ private struct Opening: View {
         notebook = next
         progressIntact = true
         dirty = false
-    }
-
-    func showAtlas(_ term: String) {
-        guard library.neighborhoods[term] != nil else { return }
-        mapCenter = term
-        route.removeAll()
-        tab = .atlas
     }
 
     func stopSpeaking() {
@@ -239,6 +249,7 @@ private struct Opening: View {
 
 struct Home: View {
     @Environment(ReaderModel.self) private var model
+    @Environment(\.scenePhase) private var phase
 
     var body: some View {
         @Bindable var bindings = model
@@ -249,7 +260,7 @@ struct Home: View {
                     ReaderScreen(text: model.homeText, context: model.homeContext, home: true)
                         .id(model.homeText)
                 case .places: PlacesScreen()
-                case .atlas: AtlasScreen()
+                case .cards: CardsScreen()
                 case .notebook: NotebookScreen()
                 }
             }
@@ -268,6 +279,7 @@ struct Home: View {
                     if let stamp = model.library.stamp(for: key) { StampPage(stamp: stamp) }
                 case .spot(let key):
                     if let stamp = model.library.stamp(for: key) { SpotScreen(stamp: stamp) }
+                case .study(let kind): StudyScreen(kind: kind)
                 case .listen(let key):
                     if let place = model.library.places.first(where: { $0.id == key }) { ListenScreen(place: place) }
                 }
@@ -276,6 +288,15 @@ struct Home: View {
             .safeAreaInset(edge: .bottom, spacing: 0) { NavigationStrip() }
         }
         .sheet(isPresented: $bindings.searchVisible) { Lookup() }
+        .task(id: phase) {
+            // Pick up another device's notes on launch, on return, and
+            // every few minutes while open.
+            guard phase == .active else { return }
+            while !Task.isCancelled {
+                await model.sync.sync(model)
+                try? await Task.sleep(for: .seconds(180))
+            }
+        }
         .alert("Hanzi", isPresented: Binding(get: { model.issue != nil }, set: { if !$0 { model.issue = nil } })) {
             Button("OK") { model.issue = nil }
         } message: { Text(model.issue ?? "") }

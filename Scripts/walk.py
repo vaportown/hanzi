@@ -164,11 +164,8 @@ def record(device, app, target, *, fresh_device=False):
             raise SystemExit("Invalid screenshot " + path.name)
         shutil.copy(path, target / path.name)
     for before, after in [("01-menu", "01a-hint"), ("02-food", "03-sound"),
-                          ("05-atlas", "05a-readings"), ("05a-readings", "05b-landmarks"),
-                          ("05b-landmarks", "05b1-personal"), ("05b1-personal", "05c-metro"),
-                          ("05c-metro", "05d-zoom"),
-                          ("05d-zoom", "05e-hanzi"), ("05e-hanzi", "05f-return"),
-                          ("05f-return", "05g-trees"), ("05g-trees", "05h-lin"),
+                          ("04-dish", "04a-dish-read"), ("05a-front", "05b-hint"),
+                          ("05b-hint", "05c-back"), ("05c-back", "05d-next"),
                           ("22-spot", "23-retry"),
                           ("23-retry", "24-rice"), ("21-stamp", "26-earned"),
                           ("27-trains", "28-stairs"), ("29-doors", "30-receipts"),
@@ -182,7 +179,8 @@ def record(device, app, target, *, fresh_device=False):
                           ("41-message", "42-bubbles"), ("42-bubbles", "43-lunch"),
                           ("43-lunch", "44-shops"), ("44-shops", "45-subway"),
                           ("45-subway", "46-air"), ("46-air", "47-rail"),
-                          ("47-rail", "48-my-words"), ("48-my-words", "49-return-to-voice")]:
+                          ("47-rail", "48-write"), ("48-write", "48a-drawn"),
+                          ("48a-drawn", "49-compare")]:
         if (target / (before + ".png")).read_bytes() == (target / (after + ".png")).read_bytes():
             raise SystemExit(f"Reading view did not change from {before} to {after}")
     if photo:

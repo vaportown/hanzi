@@ -31,7 +31,7 @@ struct VaporProfile: View {
                 Tool("xmark", "Cancel", "profile.cancel") { dismiss() }
             }
             Text("A notebook of your own").font(.book(28))
-            Text("Use your Vapor email to open a separate notebook on this iPhone. You can move it to another device by exporting a copy.")
+            Text("Use your Vapor email to open a separate notebook. With iCloud sync on, it follows you to your other devices.")
             if !model.notebook.marks.isEmpty && confirmed == nil {
                 Toggle("Add a copy of my guest notes", isOn: $copy).tint(.jade)
                 Text("Your guest notebook will stay on this phone.").font(.footnote).foregroundStyle(Color.secondaryInk)
