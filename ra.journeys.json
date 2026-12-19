@@ -69,6 +69,21 @@
           "action": "Show the whole line.",
           "expect": "New characters appear in red beside 牛肉面. The pinyin, meaning and a direct link into the phrase appear without a grade.",
           "image": "13-line.png"
+        },
+        {
+          "action": "In I know it by ear, show the first line.",
+          "expect": "我听得懂但是看不懂 shows the light de and bu between the verbs and 懂. The repeated characters remain individually readable.",
+          "image": "14-hearing.png"
+        },
+        {
+          "action": "Open 弓长张还是立早章 in Which Zhang?",
+          "expect": "The two spellings of Zhāng appear either side of 还是. Each of the eight characters has its own syllable.",
+          "image": "15-which-zhang.png"
+        },
+        {
+          "action": "Open 张 at the third position and tap the bow on its left.",
+          "expect": "弓 turns red. The reading uses the surname sense for 张. The notebook still has only the one earlier grade.",
+          "image": "16-bow.png"
         }
       ],
       "run": [
@@ -91,7 +106,9 @@
         "Tests/ReaderTests.swift",
         "UITests/HanziUITests.swift",
         "Scripts/walk.py",
-        "App/Listen.swift"
+        "App/Listen.swift",
+        "Readings/places.txt",
+        "Readings/context.txt"
       ]
     }
   }

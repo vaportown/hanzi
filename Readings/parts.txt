@@ -710,7 +710,7 @@
 黄|由|shape|Look through the middle of the color word for a shape like 由. 黄瓜 can name a cucumber with green skin.
 黄|八|shape|Let your eye rest on the two strokes below 由. Compare 黄 and 黑. Black has four dots at the base.
 胡|古|sound|古 gǔ and 胡 hú end in the same vowel. In 胡萝卜, carrot, look for 古 beside 月.
-胡|⺼|meaning|The right side originally pointed to flesh. For a carrot, treat the whole string 胡萝卜 as the name.
+胡|⺼|meaning|The shape comes from 肉, flesh. When you spell the surname out loud, 古月胡 names the shape you see today.
 萝|艹|meaning|With the plant top you have 萝 in 萝卜. Without it you have 罗 luó, which sounds just the same.
 萝|罗|sound|The plant sign goes over 罗 luó. Pair 萝 with a much smaller 卜 for radish.
 卜|丨|shape|One long upright and one short stroke give 卜. At the end of 白萝卜 the syllable is light.
@@ -1259,7 +1259,7 @@
 惊|京|sound|北京 ends in jīng. The same 京 gives the sound of 惊, the sudden feeling in 吃惊.
 怪|忄|meaning|The narrow heart on the left marks a reaction. Think of the feeling behind 好奇怪, how strange.
 怪|圣|sound|圣 once gave a sound clue. For a visual trick, find 又 above 土 and picture a strange hand reaching out of the ground.
-张|弓|meaning|Trace the bends of the bow. Picture stretching a sheet of paper wide for 一张纸.
+张|弓|meaning|Trace the bends of 弓. When someone spells the surname 弓长张, the first sound names the bow on the left.
 张|长|sound|长 can mean long, cháng, or grow, zhǎng. Hold zhǎng high and level for 张 zhāng.
 望|亡|sound|Say 亡 wáng with a falling tone for 望 wàng. Find the small 亡 over 王 in 希望, hope.
 望|月|shape|Spot 月 above the long base. Imagine looking far into the distance at the rising moon.
@@ -1814,3 +1814,29 @@
 制|牛|shape|Follow the long upright down through the frame. The modern strokes make a shape like 牛.
 制|冂|shape|The frame wraps around the long upright. Look to the right for the blade.
 制|刂|meaning|The older picture cut wood with a knife. The knife stands upright at the right, as in 割, to cut.
+姓|女|meaning|Spot 女 next to 生. You’ll see the same 女 in the family words 妈 and 姐.
+姓|生|sound|Think of birth, shēng. The old sound clue has shifted. Listen for the ng at the end of both 生 and 姓 xìng.
+章|立|shape|Say lì for the top five strokes. When spelling a name, that’s the first part of 立早章.
+章|早|shape|The 日 over 十 makes 早. Name this whole lower piece zǎo to finish spelling 章.
+吴|口|shape|Trace the little mouth above 天. In older writing the mouth was next to a figure.
+吴|天|shape|Find the two bars at the top of 天. Say 口天吴 to help someone write the family name.
+陈|阝|meaning|On the left this shape comes from 阜, hill. People call out 耳 in 耳东陈 because of how it looks.
+陈|东|shape|The old 東 simplified to 东. This is the second shape named in 耳东陈.
+许|讠|meaning|Use 言, the full speech sign, to name the little left side in 言午许.
+许|午|sound|Read this part wǔ, noon. This old sound clue has shifted. You can still hear the third tone in both 午 and 许 xǔ.
+王|三|shape|Find all three bars of 三 at once. When you trace them, pause after the second to write the upright stroke.
+王|丨|shape|This is the 竖, the stroke down the middle. Write it third, just before the long base.
+横|木|meaning|A wooden bar once held a door shut. Imagine it stretching sideways like a horizontal stroke.
+横|黄|sound|From 黄 huáng to 横 héng, listen for the same h at the start and ng at the end.
+竖|刂|shape|Two short lines point down like the stroke you’re learning. Use their direction as a visual reminder.
+竖|又|shape|Find the crossing strokes of 又 beside the pair of uprights. This is a shortcut in the modern shape.
+竖|立|shape|The whole bottom looks like 立, stand. Picture your pen standing upright before you draw a vertical line.
+偏|亻|meaning|Imagine a person leaning to one side. Find the person sign on the left of 扁.
+偏|扁|sound|From biǎn to piān the ending stays in place. Let out a puff of air for the p in piān.
+部|咅|sound|Spot 立 above 口. This whole shape gave an old sound clue to 部. Look for it again in 陪, to keep someone company.
+部|阝|meaning|On the right this shape comes from 邑, a settlement. Look at 陈 to see the same outline on the left with a different history.
+立|立|whole|Trace the long line at the bottom. Picture someone standing on it, then find 立 over 早 in 章.
+笔|⺮|meaning|See two little sprays of bamboo above 毛. Imagine the bamboo handle of a writing brush.
+笔|毛|shape|The lower part of simplified 笔 is 毛, hair. Think of the soft tip of a brush.
+第|⺮|shape|The bamboo top helps you tell 第 from 弟. Compare it with the same six strokes on 笔.
+第|弟|sound|Look below the bamboo for the lower strokes of 弟. Say dì, exactly as you would for younger brother.
