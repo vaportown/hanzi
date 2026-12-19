@@ -144,6 +144,36 @@
           "action": "Return to the expressions.",
           "expect": "All three are spotted. The connection and replay are available.",
           "image": "26-earned.png"
+        },
+        {
+          "action": "Peek at the connection in 铁.",
+          "expect": "Two trains and a latte share a final character. The note distinguishes the sound in the drink.",
+          "image": "27-trains.png"
+        },
+        {
+          "action": "Open 梯 and peek again.",
+          "expect": "The elevator, moving steps and fixed stairs have different pictures.",
+          "image": "28-stairs.png"
+        },
+        {
+          "action": "Compare the three doors in 门.",
+          "expect": "A hand pushing away, a hand pulling back and an automatic door are distinct.",
+          "image": "29-doors.png"
+        },
+        {
+          "action": "Look inside 票.",
+          "expect": "The ticket, receipt and formal invoice have different hints.",
+          "image": "30-receipts.png"
+        },
+        {
+          "action": "Read both halves of the flight signs in 国.",
+          "expect": "One cue shows a map, one a globe. The planes show takeoff or landing.",
+          "image": "31-arrivals.png"
+        },
+        {
+          "action": "Compare three ways to talk about your Chinese in 说.",
+          "expect": "The story is visible. None of the previews awarded readings, discoveries or ratings.",
+          "image": "32-again.png"
         }
       ],
       "run": [
@@ -175,7 +205,8 @@
         "Core/Discoveries.swift",
         "Readings/stamps.txt",
         "Readings/pictures.txt",
-        "Tests/DiscoveryTests.swift"
+        "Tests/DiscoveryTests.swift",
+        "Tests/UpgradeTests.swift"
       ]
     }
   }

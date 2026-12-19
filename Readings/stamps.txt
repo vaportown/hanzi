@@ -180,3 +180,183 @@
 一路顺风|Choose the farewell with a following wind.
 一路平安|Wish someone peace and safety for the whole journey.
 路上小心|Remind a friend to be careful on the way.
+
+@iron|铁|Two trains and a latte|Circle 铁 on the station map and the coffee menu. In 地铁 and 高铁 it points to rail. Say 拿铁 aloud. The two syllables borrow the sound of “latte.”
+地铁|You’re staying in the city. Follow the subway signs.
+高铁|You’ve booked a seat on a high-speed train to another city.
+拿铁|You’d like an espresso with steamed milk for the ride.
+
+@lift|梯|Which steps move?|Three ways up end in 梯. Look at what comes first. 扶 suggests holding a rail, 楼 points to the floors of a building and 电 suggests power. Put 电 and 扶 together in 电扶梯 and you get the moving staircase again.
+电梯|You want the lift with buttons for each floor.
+扶梯|You can stand still as the steps carry you up.
+楼梯|These steps are fixed. You’ll have to do the climbing.
+
+@slips|票|What’s in your pocket?|Try emptying your pockets after a train trip. 车票 got you aboard. 小票 lists what you bought at the kiosk. For a work expense you might also ask for 发票, the formal invoice.
+车票|Find the ticket that got you through the station gate.
+小票|The cashier hands you a little slip listing your snacks.
+发票|Your company wants an invoice with its name on it.
+
+@onboard|上|Who moves first?|Stand in the doorway and read 请先下后上 in three beats. 请 is “please.” 先下 lets riders off first. 后上 invites the waiting crowd aboard afterward. Cover the first character of 上车 and 下车 and both just say “vehicle.”
+上车|Your bus has arrived. Time to board.
+下车|This is your stop. Time to get off.
+请先下后上|The sign at the door tells two groups who should go first.
+
+@giveback|退|What comes back?|At a station you can 退票. At a hotel you can 退房. Look for a different ending to learn what your bank has sent back. The 款 in 退款 is the money.
+退票|Cancel the rail ticket you can’t use.
+退房|Return the key at the end of your hotel stay.
+退款|A shop has sent the money back to your card.
+
+@action|打|The busiest hand|A single 打 can keep you busy all afternoon. Let the rest of the word tell you what your hands are doing. Wrap the leftovers, mark down a price, dial a number. How many can you act out?
+打包|Have the noodles put in a box to go.
+打折|The shoes in the window have been marked down.
+打个电话|Call the person who left their scarf behind.
+
+@hearth|火|Follow the flame|Imagine a steam locomotive, a bubbling table pot and a blinking alarm. Each starts with 火. Even a modern train with no coal on board can still be a 火车.
+火车|Follow the tracks to the passenger train.
+火锅|Pick a broth. You’ll cook each bite at the table.
+火警|Find the label for the fire alarm.
+
+@clock|时|How long is childhood?|Add 候 to 小时 and a unit on a clock becomes a time in your life. In 我小时候, the speaker is about to take you back to childhood. On a shop window, count the hours instead.
+小时|The unit on the parking meter is sixty minutes.
+小时候|Grandma opens the album to a photo of you as a little kid.
+二十四小时营业|It’s three in the morning. Which shop advertises round-the-clock hours?
+
+@wok|回|Even pork comes back|In 回家 a person comes home. In 返回首页 you land back on the first page. What goes back in 回锅肉? Cooked pork, sliced and tossed back into a hot wok.
+回家|Text your family that you’re going home.
+返回首页|You’re lost in an app. Go back to its start screen.
+回锅肉|Order the Sichuan pork dish that gets cooked twice.
+
+@crossing|门|Which way does it swing?|Look at the left side of 推 and 拉. Each has 扌, the hand. Try miming the two movements. Then find the door that opens by itself. Its sign doesn’t need either hand.
+推开|The door opens away from you. Give it a push.
+拉开|The door swings toward you. Pull the handle.
+自动门|The doors slide apart as you approach.
+
+@platforms|检|A gate can change|On a departure board your eye may jump straight to 检票, the ticket check. Read both sides of it. 开始 starts the check, 停止 stops it. A message ending in 变更了 sends you looking for a new gate.
+开始检票|You’ve been waiting in the hall. The gate has just opened for ticket checks.
+停止检票|The board says ticket checks have ended.
+检票口变更了|The train is the same, but you have to find another gate.
+
+@changes|换|Keep one thing, change another|Try swapping the word after 换. A different ride gets you to the same destination. A different room is still in the same hotel. A different item can come from the same shop.
+换乘|Follow the passage to change trains.
+可以换房吗|Ask to move to a quieter hotel room.
+我要换货|The shirt is too small. Ask the shop for an exchange.
+
+@arrivals|国|Which half of the sign?|Read the sign in pairs. Look left for 国内 or 国际, domestic or international. Look right for 出发 or 到达, departures or arrivals. Now build the missing fourth sign for a flight headed abroad.
+国内到达|You’re in Shanghai to meet a friend flying in from Beijing.
+国际到达|You’re in Shanghai to meet a friend arriving from Tokyo.
+国内出发|You’re leaving Shanghai to fly to Chengdu.
+
+@table|单|Dinner in three slips|At a restaurant you can move through the whole meal with 单. 菜单 lists what you could eat. 账单 lists what you owe. Say 买单 and the waiter will know you’re ready to pay.
+菜单|You’ve just sat down. Find the list of dishes.
+账单|Look over the itemized bill before paying.
+买单|Tell the waiter you’d like to settle up.
+
+@cash|款|Follow the money|Imagine the two screens at a fruit stall. 付 sends money from the buyer’s side. 收 takes it in on the seller’s side. Pay in cash and a few coins might make the reverse trip.
+付款|Your screen asks you to send the money for the fruit.
+收款|The vendor opens the screen for receiving a payment.
+找零|The cashier counts out the change for a large bill.
+
+@code|码|Three doors, three codes|The 码 at the end tells you to expect a code. Cover it. 取件 is picking up a parcel. 乘车 is taking a ride. 验证 is confirming something. Now try spotting those two-character actions elsewhere.
+取件码|A package is waiting in a locker. Find the pickup code.
+乘车码|You’re boarding a bus with a code on your phone.
+验证码|A sign-in form asks for a verification code.
+
+@room|空|An opening in the day|In 有空房吗, listen for a vacancy in a hotel. In 有空常回来, listen for a vacancy in your calendar. Say 空调 next. The first syllable levels out and the air in that room gets cooler.
+空调|It’s too hot in the room. Find the air conditioner.
+有空房吗|You don’t have a booking. Ask about available rooms.
+有空常回来|A relative at the door invites you to come back whenever you have time.
+
+@beds|床|Count beds or people?|In 双人间 the pair is two people. In 双床房 it’s two beds. One more question is worth asking at check-in. Do you want two separate beds or one big one?
+双人间|Ask for a room for two people without specifying the number of beds.
+双床房|You and a friend want separate beds.
+大床房|You want one large bed.
+
+@opening|开|Can you open water?|A door can open, a train can head out and water can come to a boil. Each expression starts with 开. For a little surprise, find 开水 again on the train.
+开门|Ask someone to open the door.
+开往|On the train display these characters introduce the destination.
+开水|The label by the dispenser refers to boiled water.
+
+@leaf|层|Which floor is below you?|The 一 in 一层 and 地下一层 looks reassuringly familiar. Covering 地下, below ground, would put you on the wrong side of the street-level entrance. Watch for that pair on parking signs too.
+一层|The map shows the first floor at street level.
+地下一层|Your car is one floor underground.
+二层|The café is on the second floor.
+
+@signage|牌|From a board to a dish|Outside a restaurant, 招牌 is the sign above the door. Add 菜 and it becomes the dish the restaurant would put its name on. Look back at the street and find 牌 on a car.
+招牌|The painted shop sign has faded in the sun.
+招牌菜|Ask for the specialty of the house.
+车牌|You spot a metal license plate on the back of the taxi.
+
+@again|说|A language you remember|Which line feels most like you? Find 以前 before 会说 to talk about the past. Look for 一点 after 会说 to say how much you speak now. 我在学 tells someone you’re learning.
+我以前会说中文|Tell an aunt that you used to speak Chinese.
+我会说一点中文|Say you can speak a little Chinese now.
+我在学中文|Tell someone you’re learning Chinese.
+
+@slow|慢|At the table and the door|A host can say 慢慢吃 to give you time over a meal, then 慢走 at the door to see you off. If the conversation itself is moving too fast, borrow 慢 for a request of your own.
+慢慢吃|Tell a guest to take their time over dinner.
+慢走|Say a warm goodbye as your guest heads out.
+请说慢一点|Ask someone to speak a little more slowly.
+
+@roots|乡|Where is home?|If you introduce your 家乡, you’re talking about a place. Introduce a 老乡 and it’s a person from there. Find 乡 in 入乡随俗 for a reminder to notice how people do things when you’re the visitor.
+家乡|You’re filling in the name of your hometown.
+老乡|You meet someone who grew up in the same part of China.
+入乡随俗|A visitor follows the local custom at dinner. Which saying fits?
+
+@meet|见|Have we met?|Which reunion can happen between strangers? 一见如故 describes the feeling of meeting someone for the first time and talking as if you’d known each other for years.
+好久不见|You finally see a friend after years apart.
+一见如故|You’ve just met and already feel like old friends.
+我们明天见吧|Suggest meeting again tomorrow.
+
+@earprint|音|Where did that voice grow up?|Take one familiar word and listen to two relatives say it. The 声调 is its tone. A familiar 口音 can remind you of a place or a person. Put the voice in a chat and you have a 语音消息.
+声调|You’re learning to hear the pitch pattern of each syllable.
+口音|You recognize someone’s accent from home.
+语音消息|The chat bubble plays a recording when you tap it.
+
+@recognition|字|I know that one|Keep 这个字, “this character,” fixed. Put 怎么 before 读 or 写 to ask for the sound or the strokes. One day the question can give way to 这个字我认识.
+这个字怎么读|Point at a sign and ask how to say this character.
+这个字怎么写|You heard it clearly. Ask a relative how to write it.
+这个字我认识|You recognize the character on a shop window. Tell your friend.
+
+@album|谁|A mystery in the album|Imagine turning a family photo over. On the front you can ask 这是谁 or 我像谁. On the back there’s a date in faded handwriting. Move 谁 into the middle to ask who wrote it.
+这是谁|Point to the stranger next to Grandpa and ask who it is.
+我像谁|Ask which relative you take after.
+这是谁写的|You want to know whose handwriting is on the back.
+
+@firsttime|认|Nice to recognize you|Listen to 认识 in a first introduction. You’re getting to know a person. With a single 字 you’re learning to recognize writing. And when a screen says 确认, it wants your confirmation.
+很高兴认识你|Greet the cousin you’ve just met for the first time.
+认字|A child is learning to recognize written characters.
+确认|You’ve checked the order. Pick the button that confirms it.
+
+@plain|白|A bowl, a leaf, a thought|白 can name a color in 白菜 or suggest plain, unseasoned porridge in 白粥. At the end of 明白, try hearing a whole reply. When someone explains the menu, 明白了 means “Got it.”
+白菜|Find the leafy Chinese cabbage at a produce stall.
+白粥|Order a bowl of plain rice porridge.
+明白|The explanation finally makes sense. You understand.
+
+@head|头|Heads at the ferry|Imagine walking onto a 码头 with a 馒头 in your hand. The pier and the bun both end in a light 头. Look up at the low beam. The 头 in 小心碰头 is the one on your shoulders.
+码头|Your boat is waiting at the pier.
+馒头|You want the plain steamed bun without a filling.
+小心碰头|The sign above the low doorway says to mind your head.
+
+@accent|话|The words around the table|Imagine switching between 普通话 and a relative’s 方言 at dinner. Which one might you hear on a train announcement? Now let someone tell a 笑话 in whichever feels funniest.
+普通话|You’re choosing Standard Mandarin for an audio guide.
+方言|The expressions your relatives use are particular to their region.
+笑话|Grandpa starts telling a joke. Everyone knows the punchline.
+
+@numbers|意|Try counting a feeling|Read just the numbers in 一心一意 and 三心二意. One and one hold to a single purpose. Three and two pull apart. Then try seven up, eight down for that jumpy feeling before a big moment.
+一心一意|You’re giving one project your full attention.
+三心二意|You keep changing your mind between two plans.
+七上八下|The results are about to be announced. Your stomach is fluttering.
+
+@promise|言|What is a word worth?|Two friends shake hands and say 一言为定. Weeks later one keeps the promise. The other can now say 言而有信. The same 信 at the start of 信口开河 introduces a warning about loose talk.
+一言为定|Both of you have just agreed. Say “It’s a deal.”
+言而有信|Praise the friend who always keeps a promise.
+信口开河|A storyteller is making wild claims with no basis.
+
+@learn|学|Three ways to learn|Find one expression you knew by ear. Notice something new in its writing. Use it to order lunch. Try again until it comes easily. Now you’ve lived all three sayings.
+温故知新|Rereading an old message teaches you something new.
+学以致用|You spot the word from your lesson and use it to buy a ticket.
+熟能生巧|After many tries the strokes seem to draw themselves.
+
+@lesson|兔|After something goes wrong|A rabbit ran into a stump. A sword fell into a river. A sheep went missing. Two stories warn about repeating an idea that won’t work. The third offers a repair you can still make.
+守株待兔|Someone waits for the same lucky accident to happen again.
+刻舟求剑|A map is years out of date. Your friend insists on following it exactly.
+亡羊补牢|A loss has shown you what to fix. It’s still worth doing.

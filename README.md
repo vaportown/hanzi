@@ -26,7 +26,7 @@ An iPhone reader for people who can hear more Mandarin than they can read. Start
 
 ## What you can read
 
-Edition 7 includes **913 simplified characters, 1,884 words, 477 practical phrases and 75 four-character expressions**. Each character appears in at least two distinct expressions. Try 井 in 水井 (a well), reverse it to get 井水 (well water), then look up 井底之蛙, the frog at the bottom of a well.
+Edition 8 includes **913 simplified characters, 1,884 words, 477 practical phrases and 75 four-character expressions**. Each character appears in at least two distinct expressions. Try 井 in 水井 (a well), reverse it to get 井水 (well water), then look up 井底之蛙, the frog at the bottom of a well.
 
 ## Follow the ink
 
@@ -38,11 +38,21 @@ Open **Notebook → Ink stamps**. Start with 饭. Which dish has an egg in it? W
   <img src="Docs/earned.png" width="30%" alt="A red 饭 stamp and an explanation of how rice becomes a meal">
 </p>
 
-There are **36 stamps and 108 scenes**. In one, the same 还 appears twice in 我还没还书. A picture of an hourglass hints at the first 还. A return arrow helps with the second. In another, the eye that completes a dragon and the feet that spoil a snake tell you when an extra detail helps.
+There are **72 stamps and 216 scenes**. In one, the same 还 appears twice in 我还没还书. A picture of an hourglass hints at the first 还. A return arrow helps with the second. In another, the eye that completes a dragon and the feet that spoil a snake tell you when an extra detail helps.
 
-Pictures are optional. Edition 7 has clues for 347 standalone characters, 1,266 expressions and 251 specific character positions. Each one is chosen for its meaning in context. A hint for the whole word is labeled. Some meanings are better left without a picture.
+Pictures are optional. Edition 8 has clues for 360 standalone characters, 1,344 expressions and 300 specific character positions. Each one is chosen for its meaning in context. A hint for the whole word is labeled. Some meanings are better left without a picture.
 
-**On TestFlight build 1**, open Notebook → Settings → Check for updates. Build 1 already works offline. One update adds 72 characters, 48 walks and a collection of sayings. That’s 1,413 more expressions. Your bookmarks and review dates stay in place. Install build 2 or later for the picture controls and stamps.
+**In TestFlight, install build 2 or later.** Open Notebook → Settings → Check for updates to get edition 8. Build 2 works offline with the first 36 stamps. The update doubles the collection. It recognizes words you’ve already read and keeps your bookmarks, filled stamps and review dates. Build 1 can read the new words. The picture controls and stamps need build 2.
+
+Try **铁** at the station. Two expressions will get you somewhere. The third will get you a latte. On the way up to the café, look for **梯**. Can you pick out the stairs that move?
+
+For something closer to home, open **说**. Start with 我以前会说中文, “I used to speak Chinese.” Find a line that tells a relative how much you speak now, then another that says you’re learning. You can peek at the connection without marking any of them as read.
+
+<p>
+  <img src="Docs/trains.png" width="30%" alt="地铁, 高铁 and 拿铁 next to a subway, a high-speed train and a latte">
+  <img src="Docs/doors.png" width="30%" alt="Push, pull and automatic doors. Look for 扌 on the first two.">
+  <img src="Docs/again.png" width="30%" alt="Three ways to tell someone about learning Chinese">
+</p>
 
 ## Where to go next
 

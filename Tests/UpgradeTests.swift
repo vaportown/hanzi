@@ -31,6 +31,16 @@ func updateFromPreviousLibrary() async throws {
     let shelf = Shelf(bundled: source, cache: cache) { name, limit in try await transfer.read(name, limit: limit) }
     let installed = try await shelf.open()
     #expect(installed.edition == before.edition)
+    let journal = cache.appendingPathComponent("notebook")
+    // Start with a filled stamp and two of the three readings for a stamp
+    // that was introduced in edition 8. No migration should be necessary.
+    for stop in installed.stamp(for: "饭")?.stops ?? [] {
+        try Notebook.append(Mark(stop.text, "spot"), to: journal)
+    }
+    try Notebook.append(Mark("地铁", "reveal"), to: journal)
+    try Notebook.append(Mark("高铁", "reveal"), to: journal)
+    try Notebook.append(Mark("高铁", "rate", value: Recall.good.rawValue), to: journal)
+    let due = try #require(try Notebook(directory: journal).nextReview(of: "高铁"))
     let update = try await shelf.refresh()
     let received = await transfer.received
     var expected = changed.mapValues(\.size)
@@ -51,6 +61,23 @@ func updateFromPreviousLibrary() async throws {
     #expect(reopened.items == next.items)
     #expect(reopened.pictures == next.pictures)
     #expect(reopened.stamps.map(\.id) == next.stamps.map(\.id))
+    let book = try Notebook(directory: journal)
+    for old in installed.stamps {
+        let current = try #require(reopened.stamp(for: old.seal))
+        #expect(current.id == old.id)
+        #expect(Set(current.stops.map(\.text)) == Set(old.stops.map(\.text)))
+    }
+    if installed.stamp(for: "饭") != nil {
+        #expect(reopened.stamp(for: "饭")?.progress(in: book).filled == true)
+    }
+    if after.edition >= 8 {
+        let iron = try #require(reopened.stamp(for: "铁"))
+        #expect(iron.progress(in: book).read == 2)
+        #expect(!iron.progress(in: book).earned)
+        #expect(iron.progress(in: book).spotted == 0)
+        #expect(book.nextReview(of: "高铁") == due)
+        #expect(book.reviewed == 1)
+    }
     // After installing an app update, a cached earlier edition must not
     // take priority over newer bundled activities while offline.
     let priorCache = cache.appendingPathComponent("prior")

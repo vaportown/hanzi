@@ -249,6 +249,7 @@ struct StampPage: View {
                     Label("Peek at the connection", systemImage: "eye")
                         .foregroundStyle(Color.jade).font(.subheadline.weight(.medium)).frame(minHeight: 44)
                 }.accessibilityIdentifier("stamp.peek")
+                    .walk("stamp.peek") { peek = true }
             }
             Button { model.route.append(.spot(stamp.seal)) } label: {
                 Label(state.filled ? "Spot them again" : "Spot it", systemImage: "viewfinder")

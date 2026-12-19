@@ -161,7 +161,7 @@
 点菜|菜|dish
 买单|买|pay
 买单|单|bill
-招牌|招|part of 招牌, signature
+招牌|招|part of 招牌, shop sign or signature
 招牌|牌|signboard, signature
 来一碗|来|bring, serve
 可以|以|part of 可以, can

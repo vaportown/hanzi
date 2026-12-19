@@ -27,6 +27,12 @@ Compare the vocabulary with public signs, menus and dictionaries. Write fresh ex
 
 For an older writing, the lookup key can differ substantially from the modern form. The bronze inscription behind 糯 is discussed under [需](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E9%9C%80). The four dots under 蘸 are a useful way to picture dripping sauce. [The entry for 蘸](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E8%98%B8) leaves the original construction uncertain, so the four dots are labeled as a visual cue.
 
+### From the train platform to a table
+
+Compare [拿鐵 in a guide to ordering coffee](https://multilingual.mofa.gov.tw/web/web_UTF-8/out/4302/43-2.pdf#page=54) with the rail sense of 铁 on the other two signs. The 回 stamp follows pork back into the wok. [A description from Sichuan](https://www.scspc.gov.cn/dbfc/202305/154903.html) describes cooking and slicing the meat first. The story sticks to the cooking sequence and leaves out the origin legend.
+
+For the 票 stamp compare [a shopper’s 小票 and 发票](https://liaoning.chinatax.gov.cn/art/2026/5/18/art_813_166669.html). A seal distinguishes the invoice in the hint. It’s a memory aid. You can also see 电子发票 on a phone. The 空 stamp uses the [hotel question 有空房吗](https://www.digmandarin.com/wp-content/uploads/2017/04/Hotel-Conversation-in-Chinese-PDF.pdf#page=3) with the reading *kòng* for a vacancy.
+
 ### When a relative spells a name aloud
 
 Names for visible pieces can differ from the history in the character entry. Compare the ways people identify surnames in [People’s Education Press’s 姓氏歌](https://www.pep.com.cn/xw/zt/hd/ywsd/sfsd/1x/201901/t20190103_1934991.shtml) with the historical discussion of [胡](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E8%83%A1). A speaker can call the right side 月. The ink group retains its flesh label ⺼. For [章](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E7%AB%A0), identify 立 and 早 as modern shapes. The interpretation of the early bronze form is uncertain.
@@ -46,7 +52,7 @@ Run the preflight after repacking. It checks the edited ownership, exact coverag
 For a wording, pronunciation or history correction use Python 3. Check the largest edition already published in `Library/current.json`, then choose the next number.
 
 ```sh
-python3 Tools/pack.py --edition 8
+python3 Tools/pack.py --edition 9
 bash Scripts/preflight.sh
 python3 Scripts/test.py origin/main
 ```
@@ -70,7 +76,7 @@ curl -fL --max-time 120 "$model/tokenizer.json" -o "$SOURCES/tokenizer.json"
 python Tools/forms.py "$SOURCES/makemeahanzi"
 python Tools/review.py Readings
 python Tools/map.py "$SOURCES"
-python Tools/pack.py --edition 8
+python Tools/pack.py --edition 9
 bash Scripts/preflight.sh
 ```
 
@@ -105,6 +111,8 @@ python Tools/suggest.py "$SOURCES" --limit 120
 ```
 
 The command ranks unseen terms against existing illustrations with centered Chinese embeddings. It prints up to three different neighboring pictures and their glosses. It cannot write to the source tables. Use a model as judge for each proposed match. Compare the pronunciation, local meaning, negation, quantity and direction to the picture and to its closest alternative. A reviewer can accept, redraw or leave the word blank. The first pass paired 奶奶 (paternal grandmother) with 奶 (milk) and 下午好 (good afternoon) with 上午好 (good morning). Both had high similarity. Both needed different illustrations.
+
+Check all three possible answers in each stamp as a set. A run also suggested an elevator for 电扶梯. In this scene it’s an escalator. 扶梯 and 电扶梯 share moving steps, 电梯 has a lift and 楼梯 has steps alone. Keep the model’s candidate out of the library until both readings and pictures agree. The test suite rejects identical images within a stamp and checks contrasts such as the four arrival and departure signs.
 
 Use one to three space-separated emoji or system symbol names prefixed with `@`. Describe what a listener would perceive in the picture. Keep the pinyin and any explanation of the word for the reveal. Specify a complete entry or use a one-based position, as in `我还没还书#4`. That position gets a return arrow while the earlier 还 gets an hourglass. Without an explicit local choice, the reader can offer a labeled hint for the whole expression. It never guesses a character meaning from its standalone drawing. The simulator checks the SF Symbols. A missing symbol on a device suppresses the entire hint, since dropping a slash or minus could reverse its meaning.
 
