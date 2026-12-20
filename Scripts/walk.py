@@ -30,7 +30,15 @@ def sim(*args, timeout=80):
 
 def runtime():
     available = []
-    for r in json.loads(sim("list", "runtimes", "-j"))["runtimes"]:
+    # A cold hosted Mac may be starting CoreSimulator on the first list.
+    # Only this read is retried. Creating or installing twice could leave
+    # the walkthrough pointed at the wrong simulator.
+    try:
+        catalog = sim("list", "runtimes", "-j")
+    except subprocess.TimeoutExpired:
+        report("CoreSimulator did not answer the first listing. Retrying once.")
+        catalog = sim("list", "runtimes", "-j", timeout=160)
+    for r in json.loads(catalog)["runtimes"]:
         if r["isAvailable"] and r["identifier"].startswith("com.apple.CoreSimulator.SimRuntime.iOS-"):
             version = tuple(map(int, r["version"].split(".")))
             if version[0] >= 17:

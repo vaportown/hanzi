@@ -200,6 +200,19 @@ extension HanziUITests {
         tap("readings.source")
         XCTAssertTrue(element("scene.words").waitForExistence(timeout: 5))
         XCTAssertTrue(element("line.1").exists)
+        tap("back")
+        XCTAssertTrue(element("card.reading").waitForExistence(timeout: 5))
+        tap("back")
+        tap("cards.start")
+        XCTAssertTrue(element("card.occurrence").waitForExistence(timeout: 5))
+        tap("card.flip")
+        XCTAssertTrue(element("card.reading").waitForExistence(timeout: 5))
+        XCTAssertEqual(element("card.reading").label, "huán")
+        tap("card.save")
+        XCTAssertEqual(element("card.reading").label, "huán")
+        XCTAssertTrue(element("readings.source").exists)
+        tap("card.save")
+        XCTAssertEqual(element("card.reading").label, "huán")
     }
 }
 

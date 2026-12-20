@@ -65,7 +65,7 @@
         "That line ends in 堂食. Check the other line.",
         ""
       ],
-      "hint": "Read the right edge of the order. 包 is the character to look for.",
+      "hint": "Look at the end of each order. Find the one with 包.",
       "why": "打包 puts the fried rice in the bag. 堂食 keeps the noodles here. 少辣 leaves a little heat."
     }
   },

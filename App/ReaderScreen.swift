@@ -261,7 +261,7 @@ struct ReaderScreen: View {
             let others = targets.filter { $0 != key }
             if let next = others.first(where: { !model.notebook.seen.contains($0) }) ?? others.first {
                 Button {
-                    if home { model.homeText = next; model.homeContext = place.terms.first { $0.contains(next) } }
+                    if home { model.showHome(next, within: place.terms.first { $0.contains(next) }) }
                     else { model.open(next, within: place.terms.first { $0.contains(next) }) }
                 } label: {
                     HStack {

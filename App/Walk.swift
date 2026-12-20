@@ -10,6 +10,7 @@ enum Walk {
     private enum Failure: Error { case noWindow, missingImage, wrongState(String) }
     private static let event = Notification.Name("HanziWalk")
     static let running = ReaderModel.rehearsal && ProcessInfo.processInfo.arguments.contains("-render-walk")
+    static var displayedAnswer: StudyPrompt?
     static let listening = running || (ReaderModel.rehearsal && ProcessInfo.processInfo.arguments.contains("-show-card"))
 
     static func receive(_ key: String, action: @escaping () -> Void) -> some ViewModifier {
@@ -31,7 +32,8 @@ enum Walk {
         try await Task.sleep(for: .milliseconds(duration))
     }
 
-    private static func capture(_ name: String, in output: URL) async throws {
+    private static func capture(_ name: String, in output: URL, changedFrom prior: String? = nil,
+                                retries: Int = 3) async throws {
         try await settle()
         guard let window = UIApplication.shared.connectedScenes
             .compactMap({ ($0 as? UIWindowScene)?.keyWindow }).first else { throw Failure.noWindow }
@@ -52,6 +54,10 @@ enum Walk {
             else { throw Failure.wrongState("Art missing in " + name) }
         }
         guard let bytes = image.pngData() else { throw Failure.missingImage }
+        if let prior, try bytes == Data(contentsOf: output.appendingPathComponent(prior + ".png")) {
+            guard retries > 0 else { throw Failure.wrongState("View did not change for " + name) }
+            return try await capture(name, in: output, changedFrom: prior, retries: retries - 1)
+        }
         try bytes.write(to: output.appendingPathComponent(name + ".png"), options: .atomic)
     }
 
@@ -244,8 +250,13 @@ enum Walk {
             throw Failure.wrongState("saved source absent or wrong sound")
         }
         try await capture("58a-saved", in: output)
+        displayedAnswer = nil
         perform("card.flip")
-        try await capture("58b-sense", in: output)
+        for _ in 0..<40 where displayedAnswer?.context != context { try await settle(100) }
+        guard displayedAnswer?.card == saved, displayedAnswer?.context == context else {
+            throw Failure.wrongState("saved answer did not open at the selected occurrence")
+        }
+        try await capture("58b-sense", in: output, changedFrom: "58a-saved")
         perform("card.detour")
         try await settle()
         perform("detour.meaning")

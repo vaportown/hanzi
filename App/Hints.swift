@@ -299,7 +299,11 @@ struct HintShelf: View {
             PinyinLine(item.kind == .character ? material.reading : item.displayReading)
                 .font(.title3.weight(.medium)).foregroundStyle(Color.jade)
         case .meaning:
-            Text(material.meaning).font(.book(20)).fixedSize(horizontal: false, vertical: true)
+            let sense = usage == .listening
+                ? ListeningPrompt.meaningClue(material.meaning, hiding: item.text)
+                : material.meaning
+            Text(sense).font(.book(20)).fixedSize(horizontal: false, vertical: true)
+                .accessibilityLabel(sense.replacingOccurrences(of: "〇", with: " blank "))
         }
     }
 }
@@ -353,7 +357,6 @@ private struct ShapeHint: View {
                         .accessibilityValue(stroke.map { "Stroke \($0 + 1) of \(count)" } ?? "All strokes")
                         .accessibilityIdentifier("hints.stroke")
                         .walk("hints.stroke") { step(count) }
-                        .tactile(.selection, trigger: stroke)
                     }
                     VStack(alignment: .leading, spacing: 4) {
                         Text("\(count) \(count == 1 ? "stroke" : "strokes")").font(.caption)

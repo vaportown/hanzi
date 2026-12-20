@@ -350,3 +350,78 @@ private let start = Date(timeIntervalSince1970: 1_800_000_000)
     #expect(local.clippings.first?.date == clip.date)
     #expect(Clipping("a" + String(repeating: "\u{0300}", count: 9_000)) == nil)
 }
+
+@Test func readingAheadCannotUseUpAScheduledReturn() throws {
+    let home = try #require(ReadingRoom.passage(101))
+    let change = try #require(ReadingRoom.passage(201))
+    for beforeOriginal in [true, false] {
+        var progress = ReadingProgress()
+        progress.keepingAttempts = true
+        func finish(_ scene: Passage, _ time: Date) throws {
+            var attempt = progress.start(scene, at: time)
+            progress.begin(scene)
+            attempt.choose(try #require(scene.decision?.answer))
+            progress.finish(scene, attempt: attempt, at: time)
+        }
+        if beforeOriginal { try finish(change, start.addingTimeInterval(-86400)) }
+        try finish(home, start)
+        let due = try #require(progress.due(change))
+        if !beforeOriginal { try finish(change, due.addingTimeInterval(-1)) }
+        #expect(progress.ready(at: due.addingTimeInterval(-1)).isEmpty)
+        #expect(progress.suggestion(at: due) == change)
+        #expect(progress.ready(at: due) == [change])
+        #expect(progress.start(change, at: due).preview)
+        try finish(change, due)
+        #expect(progress.ready(at: due).isEmpty)
+        #expect(progress.attempts.filter { $0.passage == change.id }.allSatisfy { $0.preview })
+    }
+}
+
+@Test func returningFromAWordPreservesNestedMissesAndCompletions() throws {
+    let scene = try #require(ReadingRoom.passage(101))
+    var progress = ReadingProgress()
+    progress.keepingAttempts = true
+    var original = progress.start(scene, at: start)
+    progress.begin(scene)
+    original.ask(.word)
+    progress.pause(original)
+    var fromWord = progress.start(scene)
+    fromWord.addTime(4)
+    fromWord.ask(.cue)
+    fromWord.choose(0)
+    progress.pause(fromWord)
+    progress.pause(original)
+    #expect(progress.unfinished[scene.id] == fromWord)
+    #expect(progress.latest(original) == fromWord)
+    #expect(progress.start(scene).first == .wrong)
+    fromWord.choose(1)
+    progress.finish(scene, attempt: fromWord, at: start)
+    progress.pause(original)
+    #expect(progress.unfinished[scene.id] == nil)
+    #expect(progress.start(scene).id != original.id)
+    #expect(progress.attempts == [fromWord])
+    #expect(progress.latest(original) == fromWord)
+    var fresh = progress.start(scene)
+    fresh.ask(.sound)
+    progress.pause(fresh)
+    progress.finish(scene, attempt: fromWord, at: start)
+    #expect(progress.unfinished[scene.id] == fresh)
+}
+
+@Test func aPausedReadingCanBeFinishedAfterTurningHistoryOff() throws {
+    let scene = try #require(ReadingRoom.passage(101))
+    var progress = ReadingProgress()
+    progress.keepingAttempts = true
+    var first = progress.start(scene, at: start)
+    progress.begin(scene)
+    first.choose(0)
+    progress.pause(first)
+    progress.keepingAttempts = false
+    var fresh = progress.start(scene, at: start)
+    #expect(first.id != fresh.id && fresh.choices.isEmpty)
+    fresh.choose(1)
+    progress.finish(scene, attempt: fresh, at: start)
+    #expect(progress.completed[scene.id] == start)
+    #expect(progress.unfinished.isEmpty && progress.attempts.isEmpty)
+    #expect(progress.current == nil)
+}

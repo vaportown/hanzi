@@ -11,6 +11,13 @@ public struct ListeningPrompt: Equatable, Sendable {
     public let spoken: String
     public let focus: String
     public let occurrence: WordOccurrence?
+
+    /// Some glosses name the character as part of a word. On a listening
+    /// prompt the printed answer stays hidden, including in VoiceOver.
+    public static func meaningClue(_ sense: String, hiding target: String) -> String {
+        guard !target.isEmpty else { return sense }
+        return sense.replacingOccurrences(of: target, with: "〇")
+    }
 }
 
 extension Library {
@@ -70,7 +77,7 @@ extension Library {
     private static let spokenContexts = [
         "闸机": "刷卡过闸机。", "炸鸡": "我想吃炸鸡。", "街道": "这条街道很长。", "接到": "接到电话。",
         "他们": "他们是我爸爸和哥哥。", "她们": "她们是我妈妈和姐姐。", "它们": "它们是两只猫。",
-        "张老师": "弓长张，张老师。", "章老师": "立早章，章老师。",
+        "张老师": "张老师，弓长张。", "章老师": "章老师，立早章。",
         "木字旁": "树木的木，木字旁。", "目字旁": "目标的目，目字旁。"
     ]
 }
@@ -166,14 +173,30 @@ public struct CardContext: Equatable, Sendable {
 }
 
 extension Library {
+    public func readingExample(for key: String, in notebook: Notebook, within term: String? = nil) -> WordOccurrence? {
+        if let term, let i = items[term]?.position(of: key, at: nil) {
+            return WordOccurrence(text: term, index: i)
+        }
+        if let saved = cardContext(Flashcard(key, .read), in: notebook) {
+            return WordOccurrence(text: saved.word, index: saved.index)
+        }
+        return example(for: key)
+    }
+
     public func cardContext(_ card: Flashcard, in notebook: Notebook) -> CardContext? {
         let key = card.text
         guard key.count == 1, let entry = items[key], card.skill != .write else { return nil }
         if let pin = notebook.source(for: key), let scene = ReadingRoom.passage(pin.passage),
            let position = scene.lines[pin.line].occurrence(at: pin.offset, in: self),
            let word = items[position.text] {
+            var spoken = position.text
+            if card.skill == .listen, let phrase = Self.spokenContexts[position.text] {
+                // Put the selected word first so counting from the start
+                // works for the recording and the printed highlight.
+                spoken = phrase.hasPrefix(position.text) ? phrase : position.text + "。" + phrase
+            }
             return CardContext(word: position.text, index: position.index, reading: word.syllables[position.index],
-                               meaning: meaning(of: word, at: position.index), spoken: position.text,
+                               meaning: meaning(of: word, at: position.index), spoken: spoken,
                                instruction: "Listen for character number \(position.index + 1).")
         }
         guard card.skill == .listen else { return nil }
@@ -207,8 +230,13 @@ extension Library {
         let target: String
         var comparisons = [String]()
         var accent: String?
+        var targetIndex: Int?
         if key.count == 1 {
-            target = context.flatMap { items[$0.word]?.text } ?? example(for: key)?.text ?? key
+            let use = context.flatMap { c in
+                items[c.word].map { WordOccurrence(text: $0.text, index: c.index) }
+            } ?? example(for: key)
+            target = use?.text ?? key
+            targetIndex = use?.index
             let sound = context?.reading ?? item.reading
             let uses = (uses[key] ?? []).filter { $0.count <= 6 }
             let contrast = uses.filter { word in
@@ -236,7 +264,7 @@ extension Library {
         let original = sound(target)
         guard let other = comparisons.first(where: { $0 != target && items[$0] != nil && sound($0) != original }) else { return nil }
         guard let accent, let left = items[target], let right = items[other],
-              let first = left.position(of: accent, at: context?.word == target ? context?.index : nil),
+              let first = left.position(of: accent, at: targetIndex),
               let second = right.position(of: accent, at: nil) else {
             return ReadingPair(primary: target, other: other, accent: nil, primaryIndex: nil, otherIndex: nil)
         }
@@ -255,5 +283,21 @@ extension Library {
         guard !outlines.isEmpty else { return nil }
         let one = Part(symbol: target.symbol, strokes: Array(outlines.indices), role: target.role, hint: target.hint)
         return try? Brush(strokes: outlines, parts: [one])
+    }
+}
+
+/// Keep the question and its answer together for one turn. A bookmark
+/// edited here or on another device can change the next turn's context.
+public struct StudyPrompt: Equatable, Sendable {
+    public let card: Flashcard
+    public let source: BookmarkSource?
+    public let context: CardContext?
+    public let lastReview: Date?
+
+    public init(_ card: Flashcard, in library: Library, notebook: Notebook) {
+        self.card = card
+        source = notebook.source(for: card.text)
+        context = library.cardContext(card, in: notebook)
+        lastReview = notebook.lastReview(of: card.text, skill: card.skill)
     }
 }

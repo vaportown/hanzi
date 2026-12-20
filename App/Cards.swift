@@ -297,7 +297,7 @@ struct StudyScreen: View {
     @State private var face = PrintFace.sign
     @State private var tick = 0
     @State private var bonus = Set<String>()
-    @State private var displayedReview: Date?
+    @State private var turn: StudyPrompt?
     @AppStorage("cards.minutes") private var minutes = 0
     private let preferences = CardPreferences.current
 
@@ -324,20 +324,24 @@ struct StudyScreen: View {
                     Text(progress).lineLimit(2).minimumScaleFactor(0.7)
                         .font(.subheadline.monospacedDigit()).foregroundStyle(Color.secondaryInk)
                         .padding(.trailing, 8).accessibilityIdentifier("study.progress")
+                    if flipped, let turn, turn.card == queue[index] {
+                        SaveTool(text: turn.card.text, source: turn.source, identifier: "card.save")
+                    }
                 }
             }
-            if tick >= 0, index < queue.count, !waiting(queue[index]), let item = model.library.items[queue[index].text] {
-                let card = queue[index]
+            if tick >= 0, index < queue.count, !waiting(queue[index]),
+               let turn, turn.card == queue[index], let item = model.library.items[turn.card.text] {
+                let card = turn.card
                 ScrollView {
                     let regular = width == .regular
                     let layout = regular ? AnyLayout(HStackLayout(alignment: .top, spacing: 28))
                         : AnyLayout(VStackLayout(spacing: 22))
                     layout {
-                        CardFront(card: card, item: item, flipped: flipped, lines: $lines, pad: $pad, attempt: attempt,
+                        CardFront(turn: turn, item: item, flipped: flipped, lines: $lines, pad: $pad, attempt: attempt,
                                   face: face, help: $help)
                             .frame(maxWidth: regular ? 460 : .infinity)
                         if flipped {
-                            CardBack(card: card, item: item)
+                            CardBack(turn: turn, item: item)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .transition(.opacity)
                         }
@@ -383,13 +387,13 @@ struct StudyScreen: View {
     }
 
     private func prompt() {
-        guard index < queue.count, !waiting(queue[index]) else { return }
+        guard index < queue.count, !waiting(queue[index]) else { turn = nil; return }
         let card = queue[index]
-        displayedReview = model.notebook.lastReview(of: card.text, skill: card.skill)
+        let next = StudyPrompt(card, in: model.library, notebook: model.notebook)
+        turn = next
         face = PrintFace.choose(card.text, in: model.notebook, mix: mix)
         if card.skill == .listen {
-            model.say(model.library.cardContext(card, in: model.notebook)?.spoken
-                      ?? model.library.listeningPrompt(for: card.text).spoken)
+            model.say(next.context?.spoken ?? model.library.listeningPrompt(for: card.text).spoken)
         }
     }
 
@@ -398,7 +402,7 @@ struct StudyScreen: View {
         let current = queue[index]
         let updated = Deck.remaining(resting, notebook: model.notebook, options: options, extra: bonus)
         let revised = model.notebook.lastReview(of: current.text, skill: current.skill)
-        let changed = updated.first != current || revised != displayedReview
+        let changed = updated.first != current || turn?.card != current || revised != turn?.lastReview
         if updated != resting { queue = Array(queue.prefix(index)) + updated }
         if changed {
             model.stopSpeaking()
@@ -411,8 +415,9 @@ struct StudyScreen: View {
     }
 
     private func mayStudy(_ card: Flashcard) -> Bool {
+        guard let turn, turn.card == card, !kind.savedOnly || model.notebook.saved.contains(card.text) else { return false }
         let last = model.notebook.lastReview(of: card.text, skill: card.skill)
-        return last == displayedReview && !waiting(card) && (!card.isNew || last == nil)
+        return last == turn.lastReview && !waiting(card) && (!card.isNew || last == nil)
     }
 
     private func flip() {
@@ -424,7 +429,7 @@ struct StudyScreen: View {
         }
         withAnimation(reduced ? nil : .easeOut(duration: 0.18)) { flipped = true }
         if preferences.speak && card.skill != .listen {
-            model.say(model.library.cardContext(card, in: model.notebook)?.spoken ?? card.text)
+            model.say(turn?.context?.spoken ?? card.text)
         }
         if !model.notebook.seen.contains(card.text) { model.record(Mark(card.text, "reveal")) }
     }
@@ -575,7 +580,8 @@ struct StudyScreen: View {
 /// The question side. It never shows pinyin or a meaning unless the card
 /// asks for the character from them.
 struct CardFront: View {
-    let card: Flashcard
+    let turn: StudyPrompt
+    private var card: Flashcard { turn.card }
     let item: Reading
     let flipped: Bool
     @Binding var lines: [[CGPoint]]
@@ -602,7 +608,7 @@ struct CardFront: View {
             case .listen: listening
             case .write: writing
             }
-            if flipped && width == .regular, let pin = model.notebook.source(for: card.text),
+            if flipped && width == .regular, let pin = turn.source,
                let scene = ReadingRoom.passage(pin.passage) {
                 DisclosureGroup("Original line") {
                     let line = scene.lines[pin.line]
@@ -640,7 +646,7 @@ struct CardFront: View {
             .overlay { RoundedRectangle(cornerRadius: 18).stroke(Color.rule, lineWidth: 0.7) }
             .accessibilityIdentifier("card.text")
         if !flipped {
-            let context = model.library.cardContext(card, in: model.notebook)
+            let context = turn.context
             if let context {
                 Highlight(context.word, match: item.text, at: context.index).font(.chinese(23))
                     .accessibilityLabel("In \(context.word), character \(context.index + 1)")
@@ -651,7 +657,7 @@ struct CardFront: View {
     }
 
     @ViewBuilder private var listening: some View {
-        let context = model.library.cardContext(card, in: model.notebook)
+        let context = turn.context
         let prompt = model.library.listeningPrompt(for: card.text)
         let spoken = context?.spoken ?? prompt.spoken
         VStack(spacing: 14) {
@@ -708,7 +714,8 @@ struct CardFront: View {
 
 /// The answer side: everything known about the text at once.
 struct CardBack: View {
-    let card: Flashcard
+    let turn: StudyPrompt
+    private var card: Flashcard { turn.card }
     let item: Reading
     @Environment(ReaderModel.self) private var model
     @State private var selected: Int?
@@ -719,7 +726,7 @@ struct CardBack: View {
 
     var body: some View {
         let brush = item.kind == .character ? model.library.brush(for: item.text) : nil
-        let context = model.library.cardContext(card, in: model.notebook)
+        let context = turn.context
         let reading = context?.reading ?? item.displayReading
         let sense = context?.meaning ?? item.meaning
         VStack(alignment: .leading, spacing: 18) {
@@ -751,7 +758,7 @@ struct CardBack: View {
                 Text("On its own, \(item.text) reads \(item.displayReading), “\(item.meaning).”")
                     .font(.subheadline).foregroundStyle(Color.secondaryInk)
             }
-            ReadingSourceLink(key: item.text)
+            if let source = turn.source { OriginalLineLink(key: item.text, source: source) }
             if card.skill != .write { ShortPractice(key: item.text, context: context) }
             let note = context.flatMap { model.library.items[$0.word]?.note } ?? item.note
             Text(note).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
@@ -788,18 +795,14 @@ struct CardBack: View {
                 DisclosureGroup("Compare lettering") { PrintComparison(text: item.text).padding(.top, 10) }
                     .tint(.jade)
             }
-            HStack(spacing: 10) {
-                Button { model.open(item.text, within: context?.word, at: context?.index) } label: {
-                    Label("Explore", systemImage: "book.pages").frame(maxWidth: .infinity, minHeight: 44)
-                }.buttonStyle(.bordered).tint(.jade).accessibilityIdentifier("card.explore")
-                Button { model.save(item.text) } label: {
-                    let saved = model.notebook.saved.contains(item.text)
-                    Label(saved ? "Saved" : "Save", systemImage: saved ? "bookmark.fill" : "bookmark")
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                }.buttonStyle(.bordered).tint(.jade)
-            }
+            Button { model.open(item.text, within: context?.word, at: context?.index) } label: {
+                Label("Explore", systemImage: "book.pages").frame(maxWidth: .infinity, minHeight: 44)
+            }.buttonStyle(.bordered).tint(.jade).accessibilityIdentifier("card.explore")
         }
         .onAppear {
+            #if DEBUG && targetEnvironment(simulator)
+            if Walk.running { Walk.displayedAnswer = turn }
+            #endif
             // Highlight the first part only when there is more than one.
             if selected == nil, let brush, brush.parts.count > 1 { selected = 0 }
         }

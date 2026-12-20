@@ -25,9 +25,10 @@ struct PassageMaterial: View {
                     Label(scene.label, systemImage: scene.symbol)
                         .font(.subheadline.weight(.medium)).foregroundStyle(Color.jade)
                         .fixedSize(horizontal: false, vertical: true)
-                    Spacer(minLength: 0)
+                    Spacer(minLength: 12)
                     if let time = scene.time {
                         Text(time).font(.caption.monospacedDigit()).foregroundStyle(Color.secondaryInk)
+                            .fixedSize()
                     }
                 }
                 switch scene.format {
@@ -38,8 +39,9 @@ struct PassageMaterial: View {
                                                                bottomTrailingRadius: 19, topTrailingRadius: 19))
                 case .receipt:
                     dashed
-                    if scene.id == 102 && !typeSize.isAccessibilitySize {
-                        receipt
+                    if scene.id == 102 {
+                        if typeSize.isAccessibilitySize { foldedReceipt }
+                        else { receipt }
                     } else {
                         lines(size: 24)
                     }
@@ -91,25 +93,43 @@ struct PassageMaterial: View {
         }
     }
 
+    // Keep each instruction intact at large sizes, with a divider between
+    // dishes. The final column always ends its own order.
+    private var foldedReceipt: some View {
+        VStack(alignment: .leading, spacing: 11) {
+            ForEach(scene.lines.indices, id: \.self) { i in
+                let row = scene.lines[i].spans(in: model.library).filter(\.known)
+                WordFlow(gap: 22, lineGap: 6) {
+                    ForEach(row) { span in
+                        receiptCell(span, line: i, expanded: false)
+                    }
+                }
+                if i + 1 < scene.lines.count { Rule() }
+            }
+        }.environment(\.layoutDirection, .leftToRight)
+    }
+
+    private func receiptCell(_ span: WordSpan, line i: Int, expanded: Bool) -> some View {
+        Button { select(SelectedWord(line: i, span: span)) } label: {
+            Text(span.text)
+                .font(.custom("PingFangSC-Regular", size: 22, relativeTo: .body))
+                .lineLimit(1).minimumScaleFactor(0.65)
+                .frame(maxWidth: expanded ? .infinity : nil, minHeight: 44, alignment: .leading)
+                .foregroundStyle(marker(i)?.overlaps(span.range) == true ? Color.vermilion : .ink)
+                .background(breaks ? Color.jade.opacity(0.08) : .clear, in: RoundedRectangle(cornerRadius: 8))
+                .contentShape(Rectangle())
+        }.buttonStyle(.plain)
+        .accessibilityLabel("Order line \(i + 1), \(span.text)")
+        .accessibilityIdentifier("word.\(i).\(span.first)")
+    }
+
     private var receipt: some View {
         Grid(alignment: .leading, horizontalSpacing: 9, verticalSpacing: 11) {
             ForEach(scene.lines.indices, id: \.self) { i in
                 let row = scene.lines[i].spans(in: model.library).filter(\.known)
                 GridRow {
                     ForEach(row) { span in
-                        Button { select(SelectedWord(line: i, span: span)) } label: {
-                            Text(span.text)
-                                .font(.custom("PingFangSC-Regular", size: 22, relativeTo: .body))
-                                .lineLimit(1).minimumScaleFactor(0.65)
-                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                                .foregroundStyle(marker(i)?.overlaps(span.range) == true ? Color.vermilion : .ink)
-                                .background(breaks ? Color.jade.opacity(0.08) : .clear,
-                                            in: RoundedRectangle(cornerRadius: 8))
-                                .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Order line \(i + 1), \(span.text)")
-                        .accessibilityIdentifier("word.\(i).\(span.first)")
+                        receiptCell(span, line: i, expanded: true)
                     }
                 }
                 if i + 1 < scene.lines.count { Rule().gridCellUnsizedAxes(.horizontal) }

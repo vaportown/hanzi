@@ -47,6 +47,7 @@ extension Clue {
 }
 
 struct HintSettings: View {
+    var canSample = true
     @Environment(\.dismiss) private var dismiss
     @AppStorage("hints.order") private var encoded = ""
     @AppStorage("hints.choose") private var expanded = false
@@ -62,11 +63,13 @@ struct HintSettings: View {
         NavigationStack {
             Form {
                 Section {
-                    NavigationLink {
-                        HintSampler()
-                    } label: {
-                        Label("Try your hints", systemImage: "sparkles.rectangle.stack")
-                    }.accessibilityIdentifier("hints.try")
+                    if canSample {
+                        NavigationLink {
+                            HintSampler()
+                        } label: {
+                            Label("Try your hints", systemImage: "sparkles.rectangle.stack")
+                        }.accessibilityIdentifier("hints.try")
+                    }
                     Picker("Hint buttons", selection: $expanded) {
                         Text("One step at a time").tag(false)
                         Text("Choose a hint").tag(true)

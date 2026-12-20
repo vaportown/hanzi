@@ -107,14 +107,23 @@ struct SearchTool: View {
 struct SaveTool: View {
     @Environment(ReaderModel.self) private var model
     let text: String
+    var source: BookmarkSource?
+    var identifier = "save"
+
+    private func toggle() {
+        if let source, !model.notebook.saved.contains(text) {
+            model.record(Mark(text, "save", value: source.value))
+        } else { model.save(text) }
+    }
+
     var body: some View {
         let saved = model.notebook.saved.contains(text)
-        Tool(saved ? "bookmark.fill" : "bookmark", saved ? "Remove bookmark" : "Save to notebook", "save") {
-            model.save(text)
+        Tool(saved ? "bookmark.fill" : "bookmark", saved ? "Remove bookmark" : "Save to notebook", identifier) {
+            toggle()
         }
         .foregroundStyle(saved ? Color.vermilion : Color.ink)
         .tactile(.selection, trigger: saved)
-        .walk("bookmark") { model.save(text) }
+        .walk("bookmark") { toggle() }
     }
 }
 

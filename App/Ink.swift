@@ -211,7 +211,10 @@ struct WordStudy: View {
     var body: some View {
         let keys = item.letters
         let syllables = item.syllables
-        let count = min(typeSize.isAccessibilitySize ? 2 : 4, keys.count <= 4 ? keys.count : (keys.count + 1) / 2)
+        let compact = typeSize.isAccessibilitySize
+        let keepTogether = keys.count == 3 && typeSize <= .accessibility2
+        let limit = compact && !keepTogether ? 2 : 4
+        let count = min(limit, keys.count <= 4 ? keys.count : (keys.count + 1) / 2)
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: count), spacing: 14) {
             ForEach(keys.indices, id: \.self) { index in
                 Button {

@@ -255,8 +255,21 @@ public struct ReadingProgress: Codable, Equatable, Sendable {
         pilot?.markOpened(scene)
     }
 
+    /// A bookmark can lead back to a passage further down the navigation
+    /// stack. On return prefer the furthest point reached in that same try.
+    public func latest(_ attempt: ReadingAttempt) -> ReadingAttempt {
+        if let finished = attempts.last(where: { $0.id == attempt.id }) { return finished }
+        if let checked = pilot?.checks[attempt.passage], checked.id == attempt.id { return checked }
+        guard let paused = unfinished[attempt.passage], paused.id == attempt.id else { return attempt }
+        guard attempt.choices.starts(with: paused.choices), attempt.help.starts(with: paused.help),
+              attempt.seconds >= paused.seconds else { return paused }
+        return attempt
+    }
+
     public mutating func pause(_ attempt: ReadingAttempt) {
-        guard !attempt.finished, let scene = ReadingRoom.passage(attempt.passage),
+        guard !attempt.finished, latest(attempt) == attempt,
+              unfinished[attempt.passage].map({ $0.id == attempt.id }) ?? true,
+              let scene = ReadingRoom.passage(attempt.passage),
               scene.heldOut ? pilot != nil : keepingAttempts else { return }
         unfinished[scene.id] = attempt
     }
@@ -268,10 +281,15 @@ public struct ReadingProgress: Codable, Equatable, Sendable {
 
     public mutating func finish(_ scene: Passage, attempt: ReadingAttempt?, at now: Date = .now) {
         if let attempt {
-            guard attempt.passage == scene.id, attempt.finished else { return }
+            guard attempt.passage == scene.id, attempt.finished, latest(attempt) == attempt,
+                  !attempts.contains(where: { $0.id == attempt.id }) else { return }
+            // With history off a fresh unrecorded reading can finish a
+            // paused line. Its choices must never be copied into history.
+            if scene.heldOut || keepingAttempts, let paused = unfinished[scene.id],
+               paused.id != attempt.id { return }
             unfinished[scene.id] = nil
             if scene.heldOut { pilot?.record(attempt) }
-            else if keepingAttempts && !attempts.contains(where: { $0.id == attempt.id }) {
+            else if keepingAttempts {
                 attempts.append(attempt)
             }
             if attempt.skipped {
@@ -279,7 +297,13 @@ public struct ReadingProgress: Codable, Equatable, Sendable {
                 return
             }
         } else if !scene.story { return }
-        if !scene.heldOut && completed[scene.id] == nil { completed[scene.id] = now }
+        if !scene.heldOut {
+            // Count an early read in the bookshelf but leave its scheduled
+            // encounter pending until the reader finishes it on or after
+            // the return date. Never move the original lesson's date.
+            let returning = pendingReturn(scene).map { $0 <= now } ?? false
+            if completed[scene.id] == nil || returning { completed[scene.id] = now }
+        }
         if current == scene.id { current = nil }
     }
 
@@ -290,11 +314,16 @@ public struct ReadingProgress: Codable, Equatable, Sendable {
         keepingAttempts = false
     }
 
+    public func pendingReturn(_ scene: Passage) -> Date? {
+        guard !scene.heldOut, let date = due(scene), (completed[scene.id] ?? .distantPast) < date else { return nil }
+        return date
+    }
+
     public func ready(at date: Date) -> [Passage] {
-        ReadingRoom.passages.filter { scene in
-            guard !scene.heldOut, completed[scene.id] == nil, let due = due(scene) else { return false }
-            return due <= date
-        }
+        ReadingRoom.passages.compactMap { scene -> (Date, Passage)? in
+            guard let due = pendingReturn(scene), due <= date else { return nil }
+            return (due, scene)
+        }.sorted { ($0.0, $0.1.id) < ($1.0, $1.1.id) }.map { $0.1 }
     }
 
     public func suggestion(at date: Date, topic: Int? = nil) -> Passage? {

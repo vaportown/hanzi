@@ -286,3 +286,93 @@ private let start = Date(timeIntervalSince1970: 1_780_000_000)
         #expect(terms.count <= spans.filter(\.known).count)
     }
 }
+
+@Test func aLocalBookmarkChangeFollowsAFastRemoteClockAcrossReload() throws {
+    let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: directory) }
+    let scene = try #require(ReadingRoom.passage(103))
+    let first = try #require(scene.source(of: "还", line: 1, offset: 1))
+    let second = try #require(scene.source(of: "还", line: 1, offset: 3))
+    var remote = Notebook()
+    let saved = Mark("还", "save", value: first.value, at: start.addingTimeInterval(30))
+    try remote.apply(saved)
+    var local = try Notebook().merging(remote.backup())
+    let change = Mark("还", "save", value: second.value, at: start)
+    let relink = local.forRecording(change)
+    #expect(relink.id == change.id && relink.date > saved.date)
+    try local.apply(relink)
+    try local.write(to: directory)
+    let onDisk = try Notebook(directory: directory)
+    #expect(onDisk.source(for: "还") == second)
+    let merged = try remote.merging(onDisk.backup())
+    #expect(merged.source(for: "还") == second)
+    #expect(merged.marks.first == saved)
+    let remove = local.forRecording(Mark("还", "remove", at: start))
+    try local.apply(remove)
+    try Notebook.append(remove, to: directory)
+    let reopened = try Notebook(directory: directory)
+    #expect(!reopened.saved.contains("还"))
+    #expect(try !merged.merging(reopened.backup()).saved.contains("还"))
+    let independent = Mark("米", "save", at: start)
+    #expect(local.forRecording(independent) == independent)
+}
+
+@Test func aVisibleTurnRetainsItsOccurrenceUntilTheNextPrompt() throws {
+    let lib = try sample.get()
+    let scene = try #require(ReadingRoom.passage(103))
+    let earlier = try #require(scene.source(of: "还", line: 1, offset: 1))
+    let later = try #require(scene.source(of: "还", line: 1, offset: 3))
+    var book = Notebook()
+    try book.apply(Mark("还", "save", value: later.value, at: start))
+    let read = Flashcard("还", .read, isNew: true)
+    let home = try #require(lib.readingExample(for: "还", in: book))
+    let reading = StudyPrompt(read, in: lib, notebook: book)
+    let listening = StudyPrompt(Flashcard("还", .listen), in: lib, notebook: book)
+    var other = Notebook()
+    try other.apply(Mark("还", "save", value: earlier.value, at: start.addingTimeInterval(4)))
+    book = try book.merging(other.backup())
+    #expect(StudyPrompt(read, in: lib, notebook: book).context?.reading == "hái")
+    #expect(reading.context?.reading == "huán" && listening.context?.reading == "huán")
+    #expect(listening.context?.index == 3 && listening.source == later)
+    try book.apply(Mark("还", "remove", at: start.addingTimeInterval(5)))
+    #expect(reading.source == later && reading.context?.meaning == "give back, return")
+    #expect(StudyPrompt(read, in: lib, notebook: book).context == nil)
+    #expect(home.text == "我还没还书" && home.index == 3)
+    #expect(lib.readingExample(for: "睛", in: book)?.index == 3)
+    #expect(Deck.remaining([read], notebook: book, options: .init(source: .saved), at: start).isEmpty)
+}
+
+@Test func pairAndListeningHintsKeepTheirTargetPosition() throws {
+    let lib = try sample.get()
+    let pair = try #require(lib.pair(for: "睛"))
+    #expect(pair.primary == "眼睛的睛")
+    #expect(pair.position(in: pair.primary) == 3)
+    let scene = try #require(ReadingRoom.passage(2003))
+    let saved = try #require(scene.source(of: "章", line: 7))
+    var book = Notebook()
+    try book.apply(Mark("章", "save", value: saved.value, at: start))
+    let context = try #require(lib.cardContext(Flashcard("章", .listen), in: book))
+    #expect(context.word == "章老师" && context.index == 0)
+    #expect(context.spoken == "章老师，立早章。")
+    #expect(lib.cardContext(Flashcard("章", .read), in: book)?.spoken == "章老师")
+}
+
+@Test func listeningCluesNeverPrintTheHiddenCharacter() throws {
+    let lib = try sample.get()
+    var cases = 0
+    func check(_ key: String, _ gloss: String) {
+        let clue = ListeningPrompt.meaningClue(gloss, hiding: key)
+        #expect(!clue.contains(key))
+        if gloss.contains(key) { cases += 1 }
+        else { #expect(clue == gloss) }
+    }
+    for key in lib.order {
+        guard let entry = lib.items[key] else { continue }
+        check(key, entry.meaning)
+        for index in entry.letters.indices {
+            check(entry.letters[index], lib.meaning(of: entry, at: index))
+        }
+    }
+    #expect(cases > 50)
+    #expect(ListeningPrompt.meaningClue("sound in 咖啡, coffee", hiding: "咖") == "sound in 〇啡, coffee")
+}

@@ -22,7 +22,7 @@ Hanzi helps you read Mandarin you recognize by ear. On iPhone or iPad, open **Ca
 
 On a card or inside a reading, **Hint** adds one clue at a time. Tap **Choose** to pick one directly. Try **Shape** on 清 and follow the left strokes into related characters. Ask for **Lettering** to put the sign, book, and brush forms side by side. **Tones** draws the dictionary contours and can tap out the pattern on a supported phone. **Pinyin** and **Meaning** open separately, by request.
 
-The palette button opens **Hints & touch**. Move clues earlier, hide the ones you don’t want, put Next hint on the left, or start with the full set of buttons. Repeated colors, symbols, and taps are memory aids. Turn on **Vary lettering on later cards** for a different face after each reading grade.
+The palette button opens **Hints & touch**. Tap **Try your hints** to test the order on sample words without grading a card. Move clues earlier, hide the ones you don’t want, put Next hint on the left, or start with the full set of buttons. Repeated colors, symbols, and taps are memory aids. Turn on **Vary lettering on later cards** for a different face after each reading grade.
 
 ## Read something new
 
@@ -46,7 +46,7 @@ The palette button opens **Hints & touch**. Move clues earlier, hide the ones yo
 
 Once a character settles in reading, it can join listening and writing practice. Each skill has its own FSRS-6 schedule. Writing in daily cards is optional. You can also try **Write from memory** or use the practice grid on a character’s answer.
 
-**Card settings** shares one daily limit across all new cards, including bookmarks. Reviews come first. Choose a setting to start with words from those readings, prioritize saved words, or set a time reminder. **Learn 5 more** asks for an extra set when you want one. On iPad, the answer can sit beside the prompt. Press Space to reveal the answer and 1–4 to grade.
+**Card settings** shares one daily limit across all new cards, including bookmarks. Reviews come first. Choose a setting to start with words from those readings, prioritize saved words, or set a time reminder. **Learn 5 more** asks for an extra set when you want one. On iPad, the answer can sit beside the prompt. Expand **Original line** to see the saved position. On either device, **Back to the line** opens the reading. Press Space to reveal the answer and 1–4 to grade.
 
 ## Your notebook on every device
 

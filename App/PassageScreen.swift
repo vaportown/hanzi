@@ -144,7 +144,7 @@ struct PassageScreen: View {
         .tactile(.impact(flexibility: .soft, intensity: 0.5), trigger: clue) { _, shown in shown }
         .tactile(.impact(weight: .light, intensity: 0.55), trigger: lastMiss) { _, miss in miss != nil }
         .tactile(.success, trigger: done) { _, _ in attempt?.solved == true || finishedStory }
-        .sheet(isPresented: $settings) { HintSettings() }
+        .sheet(isPresented: $settings) { HintSettings(canSample: scene.story || done) }
         .sheet(item: $selected, onDismiss: {
             if let jump { model.route.append(jump); self.jump = nil }
         }) { selection in
@@ -273,6 +273,9 @@ struct PassageScreen: View {
         if attempt?.skipped == true {
             Text("Skipped").font(.book(25))
             Text("You can leave this line here.").foregroundStyle(Color.secondaryInk)
+            if !recorded && model.localIntact {
+                Button("Try saving progress again") { finish() }.frame(minHeight: 44)
+            }
             Button("Back") { dismiss() }.buttonStyle(ReadingAction())
         } else {
             let correct = attempt?.solved == true
@@ -337,8 +340,10 @@ struct PassageScreen: View {
                 }.buttonStyle(ReadingAction()).accessibilityIdentifier("scene.next")
                     .walk("scene.next") { replace(with: .passage(next.id)) }
             }
-            if let changed = ReadingRoom.passages.first(where: { !$0.heldOut && $0.parent == scene.id }),
-                      let due = model.local.progress.due(changed), due > .now {
+            if let due = model.local.progress.pendingReturn(scene), due > .now {
+                Text("This line will come back \(due.formatted(date: .abbreviated, time: .shortened)).")
+                    .font(.callout).foregroundStyle(Color.secondaryInk)
+            } else if let due = nextChange {
                 Text("A different line returns \(due.formatted(date: .abbreviated, time: .shortened)).")
                     .font(.callout).foregroundStyle(Color.secondaryInk)
             }
@@ -353,6 +358,13 @@ struct PassageScreen: View {
         if !recorded && model.localIntact {
             Button("Try saving progress again") { finish() }.frame(minHeight: 44)
         }
+    }
+
+    private var nextChange: Date? {
+        let parent = scene.parent ?? scene.id
+        let progress = model.local.progress
+        return ReadingRoom.passages.filter { $0.parent == parent && $0.id != scene.id && !$0.heldOut }
+            .compactMap { progress.pendingReturn($0) }.filter { $0 > .now }.min()
     }
 
     private var nextScene: Passage? {
@@ -373,9 +385,19 @@ struct PassageScreen: View {
     }
 
     private func begin() {
-        guard !started else { return }
-        started = true
         let progress = model.local.progress
+        if started {
+            if let attempt {
+                let latest = progress.latest(attempt)
+                if latest != attempt {
+                    self.attempt = latest
+                    choices = true
+                    recorded = latest.finished
+                }
+            }
+            return
+        }
+        started = true
         if !scene.story {
             attempt = progress.start(scene, previousReview: model.notebook.lastReview(of: scene.focus))
         }

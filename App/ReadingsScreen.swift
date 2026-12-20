@@ -137,16 +137,28 @@ struct BookLink: View {
     }
 }
 
+struct OriginalLineLink: View {
+    @Environment(ReaderModel.self) private var model
+    let key: String
+    let source: BookmarkSource
+
+    var body: some View {
+        if let scene = ReadingRoom.passage(source.passage) {
+            BookLink(title: "Back to the line", detail: scene.title, icon: "bookmark.fill", destination: .source(source, key))
+                .accessibilityIdentifier("readings.source")
+                .walk("readings.source") { model.route.append(.source(source, key)) }
+        }
+    }
+}
+
 struct ReadingSourceLink: View {
     @Environment(ReaderModel.self) private var model
     let key: String
     var offerNew = false
 
     var body: some View {
-        if let source = model.notebook.source(for: key), let scene = ReadingRoom.passage(source.passage) {
-            BookLink(title: "Back to the line", detail: scene.title, icon: "bookmark.fill", destination: .source(source, key))
-                .accessibilityIdentifier("readings.source")
-                .walk("readings.source") { model.route.append(.source(source, key)) }
+        if let source = model.notebook.source(for: key) {
+            OriginalLineLink(key: key, source: source)
         } else if offerNew, let scene = ReadingRoom.link(for: key) {
             BookLink(title: scene.title, detail: "Read in context · " + scene.chapter, icon: scene.symbol,
                      destination: .passage(scene.id))
@@ -271,13 +283,13 @@ struct ReadingsScreen: View {
 
     private func subtitle(_ scene: Passage) -> String {
         let progress = model.local.progress
-        if progress.completed[scene.id] != nil { return "Read again" }
         if progress.current == scene.id { return "Continue" }
+        if let date = progress.pendingReturn(scene) {
+            if date <= .now { return "Ready to revisit" }
+            return "Practice early · " + date.formatted(date: .abbreviated, time: .shortened)
+        }
+        if progress.completed[scene.id] != nil { return "Read again" }
         if let delay = scene.delay {
-            if let date = progress.due(scene) {
-                if date <= .now { return "Ready today" }
-                return "Practice early · " + date.formatted(date: .abbreviated, time: .shortened)
-            }
             return "Practice early · Returns after \(delay) days"
         }
         if scene.story {

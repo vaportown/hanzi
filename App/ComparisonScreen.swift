@@ -164,6 +164,9 @@ struct ComparisonScreen: View {
                     let why = round.stop == .timed ? "Time up" : round.stop == .done ? "Finished early" : "Paused"
                     Text("\(why) · \(round.seconds)s · \(round.showings) prompts")
                     Text("\(round.help) hints · \(round.retries) retries")
+                    if pilot.mode(family) == .scenes && round.showings < 2 {
+                        Text("No scene shown").foregroundStyle(Color.vermilion)
+                    }
                 } else { Text("Waiting to start") }
                 if pilot.otherPractice.contains(family) {
                     Text("Also opened in Everyday readings.").foregroundStyle(Color.vermilion)

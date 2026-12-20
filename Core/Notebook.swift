@@ -126,7 +126,9 @@ public struct Notebook: Sendable {
     }
 
     public func recent(limit: Int, in library: Library) -> [String] {
-        Array(opened.filter { library.items[$0.key] != nil }.sorted { $0.value > $1.value }.prefix(limit).map(\.key))
+        Array(opened.filter { library.items[$0.key] != nil }.sorted {
+            $0.value == $1.value ? $0.key < $1.key : $0.value > $1.value
+        }.prefix(limit).map(\.key))
     }
 
     /// Replaying a union of devices must give the same result in either
@@ -134,6 +136,19 @@ public struct Notebook: Sendable {
     private static func earlier(_ a: Mark, _ b: Mark) -> Bool {
         if a.date != b.date { return a.date < b.date }
         return a.id.uuidString < b.id.uuidString
+    }
+
+    /// A local action happens after the previous action that the person
+    /// has already seen. Keep dates from imports and replays untouched.
+    public func forRecording(_ mark: Mark) -> Mark {
+        let previous: Date?
+        if let skill = Skill(action: mark.action) {
+            previous = lastReview(of: mark.text, skill: skill)
+        } else if mark.action == "save" || mark.action == "remove" {
+            previous = marks.last { $0.text == mark.text && ($0.action == "save" || $0.action == "remove") }?.date
+        } else { return mark }
+        guard let previous, previous >= mark.date else { return mark }
+        return Mark(mark.text, mark.action, value: mark.value, at: previous.addingTimeInterval(1), id: mark.id)
     }
 
     public mutating func apply(_ mark: Mark) throws {

@@ -118,11 +118,12 @@ private struct Opening: View {
     private(set) var localIntact = true
     var route = [Destination]()
     var tab = ReaderModel.rehearsal ? SectionTab.explore : .cards
-    var homeText = "饭"
-    var homeContext: String? = "蛋炒饭"
-    var homePosition: Int? {
-        let saved = library.cardContext(Flashcard(homeText, .read), in: notebook)
-        return saved?.word == homeContext ? saved?.index : nil
+    private(set) var homeText = "饭"
+    private(set) var homeExample: WordOccurrence?
+
+    func showHome(_ key: String, within term: String? = nil) {
+        homeText = key
+        homeExample = library.readingExample(for: key, in: notebook, within: term)
     }
     var searchVisible = false
     var issue: String?
@@ -156,10 +157,8 @@ private struct Opening: View {
         loadReading()
         if notebook.recoveredTail { issue = "Recovered your notebook after an interrupted save. The last change may be missing." }
         if let last = notebook.recent(limit: 1, in: library).first {
-            homeText = last
-            homeContext = library.cardContext(Flashcard(last, .read), in: notebook)?.word
-                ?? library.example(for: last)?.text
-        }
+            showHome(last)
+        } else { showHome("饭", within: "蛋炒饭") }
     }
 
     private func loadReading() {
@@ -191,13 +190,7 @@ private struct Opening: View {
     }
 
     @discardableResult func record(_ mark: Mark) -> Bool {
-        var mark = mark
-        // Another device's clock can run ahead. Keep the rating just after
-        // its last one instead of refusing it.
-        if let skill = Skill(action: mark.action), let last = notebook.lastReview(of: mark.text, skill: skill),
-           last >= mark.date {
-            mark = Mark(mark.text, mark.action, value: mark.value, at: last.addingTimeInterval(1), id: mark.id)
-        }
+        let mark = notebook.forRecording(mark)
         guard progressIntact else {
             if mark.action != "reveal" { issue = "Restore a backup from Notebook settings to resume saving." }
             return false
@@ -255,9 +248,8 @@ private struct Opening: View {
         if next.recoveredTail { issue = "Recovered your notebook after an interrupted save. The last change may be missing." }
         progressIntact = true
         dirty = false
-        homeText = next.recent(limit: 1, in: library).first ?? "饭"
-        homeContext = library.cardContext(Flashcard(homeText, .read), in: notebook)?.word
-            ?? library.example(for: homeText)?.text
+        if let last = next.recent(limit: 1, in: library).first { showHome(last) }
+        else { showHome("饭", within: "蛋炒饭") }
         Task { await sync.sync(self) }
     }
 
@@ -309,8 +301,8 @@ struct Home: View {
             Group {
                 switch model.tab {
                 case .explore:
-                    ReaderScreen(text: model.homeText, context: model.homeContext, position: model.homePosition, home: true)
-                        .id(model.homeText)
+                    ReaderScreen(text: model.homeText, context: model.homeExample?.text, position: model.homeExample?.index, home: true)
+                        .id(model.homeText + (model.homeExample?.text ?? "") + String(model.homeExample?.index ?? -1))
                 case .places: PlacesScreen()
                 case .cards: CardsScreen()
                 case .notebook: NotebookScreen()

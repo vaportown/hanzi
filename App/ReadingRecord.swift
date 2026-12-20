@@ -63,8 +63,10 @@ struct ReadingRecordScreen: View {
                 LabelLine("In progress")
                 ForEach(pending.sorted { $0.date > $1.date }) { attempt in
                     if let scene = ReadingRoom.passage(attempt.passage) {
-                        BookLink(title: scene.title, detail: "\(attempt.seconds)s · \(attempt.choices.count) choices",
-                                 icon: "pause.circle", destination: .passage(scene.id))
+                        let detail = record.keepingAttempts
+                            ? "\(attempt.seconds)s · \(attempt.choices.count) choices"
+                            : "Start again without keeping answers"
+                        BookLink(title: scene.title, detail: detail, icon: "pause.circle", destination: .passage(scene.id))
                     }
                 }
             }
