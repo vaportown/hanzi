@@ -167,6 +167,16 @@ extension HanziUITests {
         tap("readings.start")
         XCTAssertFalse(element("scene.key").exists)
         tap("scene.words")
+        let first = element("word.1.0")
+        XCTAssertTrue(first.waitForExistence(timeout: 6))
+        // Two full-width characters take more than the minimum hit target.
+        // A punctuation mark must not compress the preceding button to “…”.
+        XCTAssertGreaterThan(first.frame.width, 50)
+        for id in ["word.1.2", "word.1.8"] {
+            let word = element(id)
+            XCTAssertTrue(word.waitForExistence(timeout: 5), id)
+            XCTAssertGreaterThanOrEqual(word.frame.width, first.frame.width - 1, id)
+        }
         tap("word.0.1")
         XCTAssertTrue(element("inspect.line").waitForExistence(timeout: 5))
         tap("hints.next")

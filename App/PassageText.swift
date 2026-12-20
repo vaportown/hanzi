@@ -51,7 +51,9 @@ struct PassageText: View {
                         if span.known {
                             HStack(spacing: 0) {
                                 Button { select(SelectedWord(line: line, span: span)) } label: {
-                                    Text(span.text).padding(.horizontal, 6)
+                                    Text(span.text)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                        .padding(.horizontal, 6)
                                         .frame(minWidth: 44, minHeight: 44)
                                         .background(tint.opacity(0.085), in: RoundedRectangle(cornerRadius: 7))
                                         .foregroundStyle(highlight?.overlaps(span.range) == true ? Color.vermilion : tint)
@@ -59,10 +61,15 @@ struct PassageText: View {
                                 .buttonStyle(.plain)
                                 .accessibilityLabel("\(span.text), position \(span.first + 1)")
                                 .accessibilityIdentifier("word.\(line).\(span.first)")
-                                if !word.closing.isEmpty { Text(word.closing).foregroundStyle(tint) }
+                                // A flexible punctuation label otherwise takes
+                                // half the line and squeezes the word into “…”.
+                                if !word.closing.isEmpty {
+                                    Text(word.closing).fixedSize().foregroundStyle(tint)
+                                }
                             }
                         } else if !(span.text + word.closing).trimmingCharacters(in: .whitespaces).isEmpty {
-                            Text(span.text + word.closing).foregroundStyle(tint)
+                            Text(span.text + word.closing).fixedSize(horizontal: false, vertical: true)
+                                .foregroundStyle(tint)
                         }
                     }
                 }
