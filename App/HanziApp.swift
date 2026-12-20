@@ -328,10 +328,12 @@ struct Home: View {
                 case .passage(let id):
                     if let scene = ReadingRoom.passage(id), canRead(scene) {
                         PassageScreen(scene: scene).id(id)
+                            .id(model.local.progress.recordingID(for: scene))
                     }
                 case .source(let source, let key):
                     if let scene = ReadingRoom.passage(source.passage), !scene.heldOut, source.contains(key, in: scene) {
                         PassageScreen(scene: scene, source: source, savedKey: key).id(source)
+                            .id(model.local.progress.recordingID(for: scene))
                     } else {
                         ReaderScreen(text: key, context: nil)
                     }

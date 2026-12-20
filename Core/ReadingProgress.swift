@@ -55,6 +55,7 @@ public enum FirstDecision: String, Codable, CaseIterable, Sendable {
 /// passage, but can never turn an earlier miss into independent recognition.
 public struct ReadingAttempt: Codable, Identifiable, Equatable, Sendable {
     public let id: UUID
+    fileprivate var recordingID: UUID?
     public let passage: Int
     public let date: Date
     public let previousReview: Date?
@@ -147,6 +148,7 @@ public struct ReadingPilot: Codable, Equatable, Sendable {
         public var date: Date?
     }
     public let date: Date
+    fileprivate let recordingID: UUID?
     public let baseline: [Int: StartingPoint]
     public let sceneFamilies: Set<Int>
     public private(set) var rounds = [Int: Round]()
@@ -158,6 +160,7 @@ public struct ReadingPilot: Codable, Equatable, Sendable {
 
     public init(at date: Date = .now, baseline: [Int: StartingPoint], seed: UInt8 = .random(in: .min ... .max)) {
         self.date = date
+        recordingID = UUID()
         self.baseline = baseline
         // Choose at random among the best-balanced assignments, keeping
         // each pair intact and the availability of prior help comparable.
@@ -218,7 +221,18 @@ public struct ReadingPilot: Codable, Equatable, Sendable {
 /// Passage history is a device-local opt-in. Completion dates support the
 /// reading list and optional return visits without retaining answers.
 public struct ReadingProgress: Codable, Equatable, Sendable {
-    public var keepingAttempts = false
+    // Only the view opened under this recording choice can write answers.
+    // A comparison has its own consent, independent of ordinary history.
+    private var historyID: UUID?
+    public var keepingAttempts = false {
+        didSet {
+            if oldValue != keepingAttempts { historyID = keepingAttempts ? UUID() : nil }
+        }
+    }
+
+    public func recordingID(for passage: Passage) -> UUID? {
+        passage.heldOut ? pilot?.recordingID : historyID
+    }
     public private(set) var unfinished = [Int: ReadingAttempt]()
     public var pilot: ReadingPilot?
     public private(set) var current: Int?
@@ -237,13 +251,19 @@ public struct ReadingProgress: Codable, Equatable, Sendable {
     }
 
     public func start(_ passage: Passage, at now: Date = .now, previousReview: Date? = nil) -> ReadingAttempt {
-        if (passage.heldOut || keepingAttempts), let active = unfinished[passage.id], !active.finished {
+        let recording = recordingID(for: passage)
+        if (passage.heldOut || keepingAttempts), var active = unfinished[passage.id], !active.finished {
+            // An explicit return can resume a saved attempt after switching
+            // history off and on. Deletion always clears these drafts.
+            active.recordingID = recording
             return active
         }
         let early = (due(passage) ?? .distantPast) > now || (passage.parent != nil && due(passage) == nil)
         let preview = early || started.contains(passage.id) ||
             (passage.heldOut && (pilot?.opened.contains(passage.id) != false || due(passage) == nil))
-        return ReadingAttempt(passage: passage.id, preview: preview, at: now, previousReview: previousReview)
+        var attempt = ReadingAttempt(passage: passage.id, preview: preview, at: now, previousReview: previousReview)
+        attempt.recordingID = recording
+        return attempt
     }
 
     public mutating func begin(_ scene: Passage) {
@@ -269,7 +289,7 @@ public struct ReadingProgress: Codable, Equatable, Sendable {
     public mutating func pause(_ attempt: ReadingAttempt) {
         guard !attempt.finished, latest(attempt) == attempt,
               unfinished[attempt.passage].map({ $0.id == attempt.id }) ?? true,
-              let scene = ReadingRoom.passage(attempt.passage),
+              let scene = ReadingRoom.passage(attempt.passage), attempt.recordingID == recordingID(for: scene),
               scene.heldOut ? pilot != nil : keepingAttempts else { return }
         unfinished[scene.id] = attempt
     }
@@ -281,7 +301,8 @@ public struct ReadingProgress: Codable, Equatable, Sendable {
 
     public mutating func finish(_ scene: Passage, attempt: ReadingAttempt?, at now: Date = .now) {
         if let attempt {
-            guard attempt.passage == scene.id, attempt.finished, latest(attempt) == attempt,
+            guard attempt.passage == scene.id, attempt.finished, attempt.recordingID == recordingID(for: scene),
+                  latest(attempt) == attempt,
                   !attempts.contains(where: { $0.id == attempt.id }) else { return }
             // With history off a fresh unrecorded reading can finish a
             // paused line. Its choices must never be copied into history.
