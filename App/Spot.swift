@@ -67,10 +67,10 @@ struct SpotScreen: View {
         }
         .id(index)
         .onAppear { if scenes.isEmpty { start() } }
-        .sensoryFeedback(.selection, trigger: match?.solved == true) { _, solved in
+        .tactile(.selection, trigger: match?.solved == true) { _, solved in
             solved && index + 1 < scenes.count
         }
-        .sensoryFeedback(.success, trigger: index == scenes.count && !scenes.isEmpty) { _, finished in finished }
+        .tactile(.success, trigger: index == scenes.count && !scenes.isEmpty) { _, finished in finished }
     }
 
     private func question(_ round: SceneMatch) -> some View {

@@ -30,7 +30,15 @@ def sim(*args, timeout=80):
 
 def runtime():
     available = []
-    for r in json.loads(sim("list", "runtimes", "-j"))["runtimes"]:
+    # A cold hosted Mac may be starting CoreSimulator on the first list.
+    # Only this read is retried. Creating or installing twice could leave
+    # the walkthrough pointed at the wrong simulator.
+    try:
+        catalog = sim("list", "runtimes", "-j")
+    except subprocess.TimeoutExpired:
+        report("CoreSimulator did not answer the first listing. Retrying once.")
+        catalog = sim("list", "runtimes", "-j", timeout=160)
+    for r in json.loads(catalog)["runtimes"]:
         if r["isAvailable"] and r["identifier"].startswith("com.apple.CoreSimulator.SimRuntime.iOS-"):
             version = tuple(map(int, r["version"].split(".")))
             if version[0] >= 17:
@@ -180,7 +188,18 @@ def record(device, app, target, *, fresh_device=False):
                           ("43-lunch", "44-shops"), ("44-shops", "45-subway"),
                           ("45-subway", "46-air"), ("46-air", "47-rail"),
                           ("47-rail", "48-write"), ("48-write", "48a-drawn"),
-                          ("48a-drawn", "49-compare")]:
+                          ("48a-drawn", "49-compare"),
+                          ("05b-hint", "05b1-association"), ("05b1-association", "05b2-part"),
+                          ("05b1-association", "05b1a-choose"), ("05b2-part", "05b2a-stroke"),
+                          ("05b2-part", "05b3-letters"), ("05b3-letters", "05b4-pinyin"),
+                          ("50-home", "51-words"),
+                          ("53-miss", "54-retry"), ("55-order", "56-note"),
+                          ("57-return", "58-tone"), ("58a-saved", "58b-sense"),
+                          ("58b-sense", "58c-compare"), ("58c-compare", "58d-listen"),
+                          ("61-conversation", "62-translation"), ("64-family", "64a-water"),
+                          ("64a-water", "64b-compare"),
+                          ("63-contrast", "64-family"), ("67-personal", "68-excerpt"),
+                          ("69-unseen", "70-practice"), ("70-practice", "71-results")]:
         if (target / (before + ".png")).read_bytes() == (target / (after + ".png")).read_bytes():
             raise SystemExit(f"Reading view did not change from {before} to {after}")
     if photo:

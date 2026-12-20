@@ -41,6 +41,9 @@ def verify(package, team, project):
         check(signed.get("beta-reports-active"), "An App Store Connect distribution profile is required")
         check(not plistlib.loads((app / "PrivacyInfo.xcprivacy").read_bytes())["NSPrivacyTracking"],
               "Review tracking declaration")
+        check(info.get("UIAppFonts") == ["Library/HanziBook.otf"], "Book lettering is unavailable")
+        passages = (app / "HanziKit_HanziKit.bundle/Passages.json").read_bytes()
+        check(passages == (project / "Core/Passages.json").read_bytes(), "Reading material mismatch")
         sheets = (project / "Docs/Practice/Signs.json").read_bytes()
         check((app / "Signs.json").read_bytes() == sheets, "Gallery metadata mismatch")
         for sign in json.loads(sheets):

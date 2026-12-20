@@ -20,20 +20,23 @@ public struct DeckOptions: Sendable, Equatable {
         case walk, saved
     }
 
-    /// New texts a day for reading. Listening and writing each add up to the
-    /// same number from items that already passed their first reading steps.
+    /// One limit shared by every skill and source. Due reviews do not spend it.
     public var newPerDay: Int
     public var skills: Set<Skill>
     /// Add words once each of their characters is in practice.
     public var words: Bool
     public var source: Source
+    public var prioritizeSaved: Bool
+    public var startingWords: [String]
 
     public init(newPerDay: Int = 8, skills: Set<Skill> = [.read, .listen], words: Bool = true,
-                source: Source = .walk) {
+                source: Source = .walk, prioritizeSaved: Bool = true, startingWords: [String] = []) {
         self.newPerDay = newPerDay
         self.skills = skills
         self.words = words
         self.source = source
+        self.prioritizeSaved = prioritizeSaved
+        self.startingWords = startingWords
     }
 }
 
@@ -53,51 +56,91 @@ public enum Deck {
         return due.map(\.1) + fresh(notebook, in: library, options: options, at: now, calendar: calendar)
     }
 
+    /// A change of deck or skill never refills today's allowance. The optional
+    /// extra block is one deliberate request, independent of earlier sessions.
     public static func fresh(_ notebook: Notebook, in library: Library, options: DeckOptions,
-                             at now: Date = .now, calendar: Calendar = .current) -> [Flashcard] {
-        let limit = max(0, min(100, options.newPerDay))
-        var result = [Flashcard]()
+                             at now: Date = .now, calendar: Calendar = .current, extra: Int? = nil) -> [Flashcard] {
+        let used = Skill.allCases.reduce(0) { $0 + notebook.introducedToday($1, at: now, calendar: calendar) }
+        let budget = min(100, max(0, extra ?? (max(0, options.newPerDay) - used)))
+        guard budget > 0 else { return [] }
+        let reading = notebook.practicing(.read)
+        let saved = notebook.saved
+        let chosen = options.prioritizeSaved || options.source == .saved
+        let bookmarks = chosen && !saved.isEmpty ? library.order.filter { saved.contains($0) } : []
+        // Avoid walking the dictionary for each tab and practice shortcut
+        // on a new notebook. These piles only use graduated readings.
+        let graduated = reading.keys.contains { notebook.settled($0) }
+        var piles = [Skill: [String]]()
         if options.skills.contains(.read) {
-            let budget = max(0, limit - notebook.introducedToday(.read, at: now, calendar: calendar))
-            let reading = notebook.practicing(.read)
-            var picks = [String]()
-            let candidates: [String]
-            switch options.source {
-            case .walk:
-                var words = [String]()
-                if options.words {
-                    words = library.order.filter { text in
-                        guard text.count > 1, reading[text] == nil, library.items[text]?.kind == .word else { return false }
-                        return text.allSatisfy { notebook.settled(String($0)) }
-                    }
+            var picks = Array(bookmarks.filter { reading[$0] == nil }.prefix(budget))
+            if options.source == .walk && picks.count < budget {
+                for key in options.startingWords where picks.count < budget {
+                    guard library.items[key] != nil, reading[key] == nil, !picks.contains(key) else { continue }
+                    picks.append(key)
                 }
-                let characters = library.characters.filter { reading[$0] == nil }
-                // Alternate so a new word reinforces characters already met.
-                var merged = [String]()
-                var w = words.makeIterator(), c = characters.makeIterator()
-                while merged.count < budget {
+                let priority = Set(picks)
+                let characters = library.characters.lazy.filter { reading[$0] == nil && !priority.contains($0) }
+                let candidates = options.words && graduated ? library.order : []
+                let words = candidates.lazy.filter { text in
+                    guard text.count > 1, reading[text] == nil,
+                          !priority.contains(text), library.items[text]?.kind == .word else { return false }
+                    return text.allSatisfy { notebook.settled(String($0)) }
+                }
+                var c = characters.makeIterator(), w = words.makeIterator()
+                while picks.count < budget {
                     let a = c.next(), b = w.next()
                     if a == nil && b == nil { break }
-                    if let a { merged.append(a) }
-                    if let b { merged.append(b) }
+                    if let a { picks.append(a) }
+                    if let b { picks.append(b) }
                 }
-                candidates = merged
-            case .saved:
-                candidates = library.order.filter { notebook.saved.contains($0) && reading[$0] == nil }
             }
-            picks = Array(candidates.prefix(budget))
-            result += picks.map { Flashcard($0, .read, isNew: true) }
+            piles[.read] = picks
         }
-        for skill in [Skill.listen, .write] where options.skills.contains(skill) {
-            let budget = max(0, limit - notebook.introducedToday(skill, at: now, calendar: calendar))
+        for skill in [Skill.listen, .write] where graduated && options.skills.contains(skill) {
             let known = notebook.practicing(skill)
-            let ready = library.order.filter { text in
-                known[text] == nil && notebook.settled(text) &&
-                    (options.source == .walk || notebook.saved.contains(text)) &&
-                    (skill != .write || text.count == 1)
-            }
-            result += ready.prefix(budget).map { Flashcard($0, skill, isNew: true) }
+            let source = options.source == .saved ? bookmarks :
+                (bookmarks.isEmpty ? library.order : bookmarks + library.order.filter { !saved.contains($0) })
+            piles[skill] = Array(source.lazy.filter { text in
+                known[text] == nil && notebook.settled(text) && (skill != .write || text.count == 1)
+            }.prefix(budget))
         }
-        return result
+        // Take turns. Reverse the secondary skills on alternate rounds so
+        // writing gets a turn in a five-card session. Empty piles cost nothing.
+        let cycle: [Skill] = [.read, .listen, .write, .read, .write, .listen]
+        var cards = [Flashcard]()
+        let introduced = Skill.allCases.reduce(0) { $0 + notebook.practicing($1).count }
+        var offset = budget < 3 ? introduced : used
+        while cards.count < budget {
+            guard let step = cycle.indices.first(where: {
+                !(piles[cycle[(offset + $0) % cycle.count]]?.isEmpty ?? true)
+            }) else { break }
+            offset += step
+            let skill = cycle[offset % cycle.count]
+            if let key = piles[skill]?.removeFirst() {
+                cards.append(Flashcard(key, skill, isNew: true))
+            }
+            offset += 1
+        }
+        return cards
+    }
+
+    /// Keep the current order when sync or another page grades a card.
+    /// An explicitly requested extra block retains its own allowance. A
+    /// long-interval review belongs to a later session.
+    public static func remaining(_ pending: [Flashcard], notebook: Notebook, options: DeckOptions,
+                                 extra: Set<String> = [], at now: Date = .now,
+                                 calendar: Calendar = .current) -> [Flashcard] {
+        let used = Skill.allCases.reduce(0) { $0 + notebook.introducedToday($1, at: now, calendar: calendar) }
+        var left = max(0, min(100, options.newPerDay) - used)
+        return pending.filter { card in
+            if options.source == .saved && !notebook.saved.contains(card.text) { return false }
+            let due = notebook.nextReview(of: card.text, skill: card.skill)
+            if !card.isNew { return due.map { $0 <= now.addingTimeInterval(20 * 60) } ?? false }
+            guard due == nil else { return false }
+            if extra.contains(card.id) { return true }
+            guard left > 0 else { return false }
+            left -= 1
+            return true
+        }
     }
 }

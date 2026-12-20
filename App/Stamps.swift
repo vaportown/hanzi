@@ -257,7 +257,7 @@ struct StampPage: View {
             Text("Listen to any of the three scenes. Some also have picture hints.")
                 .font(.footnote).foregroundStyle(Color.secondaryInk)
         }
-        .sensoryFeedback(.success, trigger: state.earned)
+        .tactile(.success, trigger: state.earned)
     }
 }
 

@@ -82,6 +82,8 @@ def stamp_trails(terms):
 def compile_reader():
     places, collections, roles = [], [], {}
     for slug, title, name, symbol, focus, tip, words, phrases in rows("places.txt", 8):
+        if any(place["id"] == slug for place in places):
+            sys.exit(f"Duplicate place id {slug}")
         if focus not in words + phrases:
             sys.exit(f"No context for {focus} in {slug}")
         places.append(dict(id=slug, title=title, name=name, symbol=symbol, focus=focus, tip=tip,

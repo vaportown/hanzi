@@ -12,17 +12,18 @@ enum SignReader {
         let clippings: [String: CGImage]
     }
 
+    typealias Line = (text: String, bounds: CGRect, confidence: Float)
+
     /// Only keep a crop when a whole line contains exactly one reading
     /// and its optional price. A partial line can show a neighboring answer.
-    static func read(_ lines: [(text: String, bounds: CGRect, confidence: Float)],
-                     image: CGImage, library: Library) -> Scan {
+    static func read(_ lines: [Line], image: CGImage, library: Library,
+                     recheck: (CGImage) -> [Line] = { _ in [] }) -> Scan {
         var clippings = [String: CGImage]()
         var used = Set<String>()
         let full = CGRect(x: 0, y: 0, width: image.width, height: image.height)
+        var retries = 4
         for line in lines {
-            // Accurate Chinese recognition can report 0.5 even on clear
-            // print. Also require a complete row, a known term and usable ink.
-            guard line.confidence >= 0.5, line.text.count <= 48 else { continue }
+            guard line.confidence >= 0.3, line.text.count <= 48 else { continue }
             let matches = library.signMatches(library.segments(in: line.text))
             guard matches.count == 1, let match = matches.first, match.key.count > 1,
                   line.text.filter({ !$0.isWhitespace }) == (match.key + (match.price ?? "")).filter({ !$0.isWhitespace })
@@ -36,8 +37,19 @@ enum SignReader {
             rect.origin.y = full.height - rect.maxY
             guard rect.height >= 16, (1.1...13).contains(rect.width / rect.height) else { continue }
             let crop = rect.insetBy(dx: -rect.height * 0.22, dy: -rect.height * 0.13).integral.intersection(full)
-            guard !crop.isEmpty else { continue }
-            clippings[match.key] = image.cropping(to: crop)
+            guard !crop.isEmpty, let clip = image.cropping(to: crop) else { continue }
+            // Some Vision versions give a clean menu row 0.3. Keep the
+            // original confidence floor unless the isolated print produces
+            // one stronger reading of the same characters and price.
+            if line.confidence < 0.5 {
+                guard retries > 0, !Task.isCancelled else { continue }
+                retries -= 1
+                let result = recheck(clip)
+                guard result.count == 1, let other = result.first, other.confidence >= 0.5,
+                      other.text.filter({ !$0.isWhitespace }) == line.text.filter({ !$0.isWhitespace })
+                else { continue }
+            }
+            clippings[match.key] = clip
         }
         return Scan(text: lines.map(\.text).joined(separator: "\n"), clippings: clippings)
     }
@@ -53,18 +65,27 @@ enum SignReader {
               let source = CGImageSourceCreateWithData(data as CFData, nil),
               let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
         else { throw Failure.image }
+        let lines = try detect(image, correcting: true)
+        try Task.checkCancellation()
+        guard !lines.isEmpty else { throw Failure.blank }
+        let scan = read(lines, image: image, library: library) { crop in
+            (try? detect(crop, correcting: false)) ?? []
+        }
+        try Task.checkCancellation()
+        return scan
+    }
+
+    private static func detect(_ image: CGImage, correcting: Bool) throws -> [Line] {
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
         request.recognitionLanguages = ["zh-Hans", "en-US"]
-        request.usesLanguageCorrection = true
+        request.usesLanguageCorrection = correcting
         let handler = VNImageRequestHandler(cgImage: image)
         try handler.perform([request])
         try Task.checkCancellation()
-        let lines = (request.results ?? []).compactMap { observation in
+        return (request.results ?? []).compactMap { observation in
             observation.topCandidates(1).first.map { ($0.string, observation.boundingBox, $0.confidence) }
         }
-        guard !lines.isEmpty else { throw Failure.blank }
-        return read(lines, image: image, library: library)
     }
 }
 
@@ -74,11 +95,14 @@ struct SignScreen: View {
     @State private var source: PhotosPickerItem?
     @State private var input = ""
     @State private var clippings = [String: CGImage]()
-    @State private var mode: CueMode = .pictures
+    @State private var mode = CueMode.preferred
     @State private var listening: SignListening?
     @State private var message: String?
     @State private var busy = false
+    @State private var inspect = false
+    @State private var keep = false
     @FocusState private var editing: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduced
     private let limit = 1_200
 
     var body: some View {
@@ -90,7 +114,15 @@ struct SignScreen: View {
             } else if let listening {
                 FindByEar(round: listening, clippings: clippings) { self.listening = nil }
             } else {
-                reader
+                ScrollViewReader { proxy in
+                    reader.onChange(of: inspect) {
+                        if inspect {
+                            withAnimation(reduced ? nil : .easeOut(duration: 0.2)) {
+                                proxy.scrollTo("sign-actions", anchor: .top)
+                            }
+                        }
+                    }
+                }
             }
         }
         .onDisappear { model.stopSpeaking() }
@@ -98,6 +130,7 @@ struct SignScreen: View {
 
     private func replace(_ text: String, clippings: [String: CGImage] = [:]) {
         model.stopSpeaking()
+        inspect = false
         self.clippings = text.count <= limit ? clippings : [:]
         input = String(text.prefix(limit))
         message = text.count <= limit ? nil : "Showing the first \(limit) characters. Paste a shorter section to see more."
@@ -111,7 +144,7 @@ struct SignScreen: View {
                 } else { SearchTool() }
             }
         } content: {
-            Text("Pick a menu or sign from Photos, or paste the Chinese below. Recognition runs on your iPhone.")
+            Text("Pick a menu or sign from Photos, or paste the Chinese below. Recognition runs on this device.")
                 .font(.subheadline).foregroundStyle(Color.secondaryInk)
             let recognizing = busy
             PhotosPicker(selection: $source, matching: .images) {
@@ -135,7 +168,41 @@ struct SignScreen: View {
                 if let message { Text(message).font(.footnote).foregroundStyle(Color.vermilion) }
             }
             if !input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                matches
+                WordFlow(gap: 14, lineGap: 3) {
+                    Button {
+                        editing = false
+                        inspect.toggle()
+                    } label: {
+                        Label(inspect ? "Close reader" : "Read in context", systemImage: "text.alignleft")
+                            .frame(minHeight: 44)
+                    }.accessibilityIdentifier("sign.context").walk("sign.context") { inspect.toggle() }
+                    if model.local.clippings.contains(where: { $0.text == input.trimmingCharacters(in: .whitespacesAndNewlines) }) {
+                        Button("View excerpts") { model.route.append(.clippings) }.frame(minHeight: 44)
+                    } else if Clipping(input) != nil {
+                        Button {
+                            editing = false
+                            keep = true
+                        } label: {
+                            Label("Keep excerpt", systemImage: "doc.badge.plus").frame(minHeight: 44)
+                        }
+                        .confirmationDialog("Keep this text on this device?", isPresented: $keep, titleVisibility: .visible) {
+                            Button("Keep on this device") { saveClipping() }.accessibilityIdentifier("sign.keep.confirm")
+                            Button("Cancel", role: .cancel) {}
+                        } message: {
+                            Text("Only the text is saved. It stays out of sync and exports. You can edit or delete it in Notebook.")
+                        }
+                        .accessibilityIdentifier("sign.keep")
+                        .walk("sign.keep") { saveClipping() }
+                    }
+                }
+                .id("sign-actions")
+                .disabled(busy)
+                .buttonStyle(.plain).font(.subheadline.weight(.medium)).foregroundStyle(Color.jade)
+                if inspect {
+                    ExcerptReader(text: input).id(input)
+                } else {
+                    matches
+                }
             } else {
                 SignGallery { picked in
                     editing = false
@@ -251,6 +318,11 @@ struct SignScreen: View {
             Text("Outside this edition  \(String(misses))")
                 .foregroundStyle(Color.secondaryInk).font(.footnote).textSelection(.enabled)
         }
+    }
+
+    private func saveClipping() {
+        guard !busy, let clip = Clipping(input) else { return }
+        model.updateLocal { $0.keep(clip) }
     }
 
     private func begin(_ exercise: SignListening) {

@@ -53,6 +53,14 @@ struct NotebookScreen: View {
                     }
                 }
             }
+            Rule()
+            VStack(alignment: .leading, spacing: 9) {
+                LabelLine("Reading on this device", tint: .jade)
+                BookLink(title: "Reading record", detail: "\(model.local.progress.completed.count) finished · Optional results",
+                         icon: "chart.bar", destination: .readingRecord).accessibilityIdentifier("notebook.record")
+                BookLink(title: "Your excerpts", detail: "Saved from a photo or pasted text.", icon: "doc.text",
+                         destination: .clippings).accessibilityIdentifier("notebook.clips")
+            }
             if !library.stamps.isEmpty {
                 Rule()
                 AlbumLink()
@@ -90,16 +98,18 @@ struct NotebookScreen: View {
         VStack(alignment: .leading, spacing: 13) {
             Button { showPace.toggle() } label: {
                 HStack {
-                    LabelLine("Today", tint: .jade)
+                    LabelLine("Exploring", tint: .jade)
                     Spacer()
                     Text("\(daily) a day").font(.subheadline.weight(.medium))
                     Image(systemName: showPace ? "chevron.up" : "chevron.down").font(.caption)
                 }.frame(minHeight: 32).foregroundStyle(Color.jade).contentShape(Rectangle())
             }.buttonStyle(.plain).accessibilityIdentifier("pace")
-            Text("\(today) new \(today == 1 ? "character" : "characters")").font(.book(26))
+            Text("\(today) new \(today == 1 ? "character" : "characters") today").font(.book(26))
             ProgressView(value: Double(count), total: Double(total)).tint(.jade)
             Text("\(count) of \(total) characters explored").font(.subheadline).foregroundStyle(Color.secondaryInk)
             if showPace {
+                Text("Set a pace for exploring characters. Choose your daily card limit in Cards.")
+                    .font(.footnote).foregroundStyle(Color.secondaryInk)
                 HStack {
                     ForEach([5, 8, 12], id: \.self) { amount in
                         Button {

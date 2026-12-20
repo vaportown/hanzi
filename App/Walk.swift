@@ -10,6 +10,9 @@ enum Walk {
     private enum Failure: Error { case noWindow, missingImage, wrongState(String) }
     private static let event = Notification.Name("HanziWalk")
     static let running = ReaderModel.rehearsal && ProcessInfo.processInfo.arguments.contains("-render-walk")
+    static var displayedAnswer: StudyPrompt?
+    static var cardViewport = CGRect.zero
+    static var cardClues: [Clue: CGRect] = [:]
     static let listening = running || (ReaderModel.rehearsal && ProcessInfo.processInfo.arguments.contains("-show-card"))
 
     static func receive(_ key: String, action: @escaping () -> Void) -> some ViewModifier {
@@ -31,8 +34,16 @@ enum Walk {
         try await Task.sleep(for: .milliseconds(duration))
     }
 
-    private static func capture(_ name: String, in output: URL) async throws {
+    private static func capture(_ name: String, in output: URL, changedFrom prior: String? = nil,
+                                clue: Clue? = nil, retries: Int = 3) async throws {
         try await settle()
+        if let clue {
+            let frame = cardClues[clue] ?? .zero
+            if frame.isEmpty || !cardViewport.insetBy(dx: -1, dy: -1).contains(frame) {
+                guard retries > 0 else { throw Failure.wrongState("New hint outside the card viewport in " + name) }
+                return try await capture(name, in: output, changedFrom: prior, clue: clue, retries: retries - 1)
+            }
+        }
         guard let window = UIApplication.shared.connectedScenes
             .compactMap({ ($0 as? UIWindowScene)?.keyWindow }).first else { throw Failure.noWindow }
         let format = UIGraphicsImageRendererFormat()
@@ -52,6 +63,10 @@ enum Walk {
             else { throw Failure.wrongState("Art missing in " + name) }
         }
         guard let bytes = image.pngData() else { throw Failure.missingImage }
+        if let prior, try bytes == Data(contentsOf: output.appendingPathComponent(prior + ".png")) {
+            guard retries > 0 else { throw Failure.wrongState("View did not change for " + name) }
+            return try await capture(name, in: output, changedFrom: prior, clue: clue, retries: retries - 1)
+        }
         try bytes.write(to: output.appendingPathComponent(name + ".png"), options: .atomic)
     }
 
@@ -85,6 +100,7 @@ enum Walk {
     /// The study queue and the last handwriting check, for the walk's assertions.
     static var study = [Flashcard]()
     static var written: Handwriting?
+    static var strokes = 0
     static var playback: (text: String, slowly: Bool)?
 
     /// The walk keeps the device muted. Check what the real controls
@@ -135,6 +151,28 @@ enum Walk {
             ("地铁 高铁", box, 1), ("拿铁", .zero, 1)
         ], image: pixels, library: library)
         guard uncertain.clippings.isEmpty else { throw Failure.wrongState("ambiguous photo cutout") }
+        let faint: [SignReader.Line] = [("牛肉面28元", box, 0.3)]
+        let repeated: SignReader.Line = ("牛肉面 28元", box, 0.5)
+        let confirmed = SignReader.read(faint, image: pixels, library: library) { _ in [repeated] }
+        guard confirmed.clippings["牛肉面"] != nil, confirmed.text == "牛肉面28元" else {
+            throw Failure.wrongState("corroborated menu line")
+        }
+        let doubtful: [[SignReader.Line]] = [
+            [], faint, [("牛肉面 38元", box, 1)], [("蛋炒饭28元", box, 1)], [repeated, repeated]
+        ]
+        for lines in doubtful {
+            let result = SignReader.read(faint, image: pixels, library: library) { _ in lines }
+            guard result.clippings.isEmpty else { throw Failure.wrongState("unverified menu line") }
+        }
+        let five: [SignReader.Line] = ["牛肉面", "蛋炒饭", "米饭", "地铁", "高铁"].enumerated().map { i, key in
+            (key, CGRect(x: 0.1, y: 0.82 - CGFloat(i) * 0.19, width: 0.4, height: 0.15), 0.3)
+        }
+        var rechecks = 0
+        let unconfirmed = SignReader.read(five, image: pixels, library: library) { _ in
+            rechecks += 1
+            return []
+        }
+        guard rechecks == 4, unconfirmed.clippings.isEmpty else { throw Failure.wrongState("menu retry limit") }
         for (key, clip) in scan.clippings where ProcessInfo.processInfo.arguments.contains("-check-photo") {
             guard let data = UIImage(cgImage: clip).pngData() else { throw Failure.missingImage }
             let readBack = try await SignReader.recognize(data, in: library)
@@ -175,6 +213,194 @@ enum Walk {
         guard arguments.contains("-flip") else { return }
         try? await Task.sleep(for: .seconds(1))
         perform("card.flip")
+    }
+
+    private static func readingWalk(_ model: ReaderModel, in output: URL) async throws {
+        let before = model.notebook
+        guard ReadingRoom.passages.count == 99, UIFont(name: "HanziBook-Regular", size: 32) != nil else {
+            throw Failure.wrongState("missing text or book font")
+        }
+        model.route = []
+        model.tab = .cards
+        try await settle()
+        perform("readings.start")
+        try await capture("50-home", in: output)
+        guard model.route.last == .passage(101), model.local.progress.current == 101 else {
+            throw Failure.wrongState("first line")
+        }
+        perform("scene.words")
+        try await capture("51-words", in: output)
+        perform("scene.hear")
+        try heard("我还没到。\n先别出站，在站里等我。")
+        perform("scene.stop")
+        perform("scene.hint")
+        try await capture("52-clue", in: output)
+        perform("scene.choice.0")
+        try await capture("53-miss", in: output)
+        guard model.local.progress.completed.isEmpty else { throw Failure.wrongState("miss marked complete") }
+        perform("scene.choice.1")
+        try await capture("54-retry", in: output)
+        guard model.local.progress.completed[101] != nil, model.local.progress.attempts.isEmpty else {
+            throw Failure.wrongState("recording should be opt-in")
+        }
+        perform("scene.next")
+        try await capture("55-order", in: output)
+        perform("scene.choice.2")
+        try await settle()
+        perform("scene.next")
+        try await capture("56-note", in: output)
+        guard model.route.last == .passage(103), model.local.progress.completed[102] != nil else {
+            throw Failure.wrongState("receipt transition")
+        }
+        perform("line.1.last")
+        try await settle(730)
+        perform("inspect.part.0")
+        try await settle()
+        perform("hints.next")
+        try await capture("57-return", in: output)
+        perform("hints.tone")
+        try await capture("58-tone", in: output)
+        perform("tones.play")
+        try await settle()
+        guard model.notebook.marks == before.marks else { throw Failure.wrongState("lookups changed a card") }
+        perform("scene.save")
+        try await settle()
+        guard let source = model.notebook.source(for: "还"), source.passage == 103, source.line == 1, source.offset == 3 else {
+            throw Failure.wrongState("wrong occurrence saved")
+        }
+        perform("inspect.close")
+        try await settle(720)
+        perform("scene.choice.0")
+        try await settle()
+        guard model.local.progress.completed[103] != nil else { throw Failure.wrongState("note unanswered") }
+        model.route = [.study(.saved)]
+        try await settle()
+        guard let saved = study.first, saved.text == "还",
+              let context = model.library.cardContext(saved, in: model.notebook),
+              context.word == "我还没还书", context.index == 3, context.reading == "huán",
+              let pair = model.library.pair(for: "还", context: context), pair.position(in: pair.primary) == 3 else {
+            throw Failure.wrongState("saved source absent or wrong sound")
+        }
+        try await capture("58a-saved", in: output)
+        displayedAnswer = nil
+        perform("card.flip")
+        for _ in 0..<40 where displayedAnswer?.context != context { try await settle(100) }
+        guard displayedAnswer?.card == saved, displayedAnswer?.context == context else {
+            throw Failure.wrongState("saved answer did not open at the selected occurrence")
+        }
+        try await capture("58b-sense", in: output, changedFrom: "58a-saved")
+        perform("card.detour")
+        try await settle()
+        perform("detour.meaning")
+        try await capture("58c-compare", in: output)
+        perform("pair.ear")
+        try await capture("58d-listen", in: output)
+        guard let text = playback?.text, pair.choices.contains(text) else {
+            throw Failure.wrongState("by-ear choice did not play")
+        }
+        perform("pair.close")
+        try await settle(750)
+        guard study.first == saved, model.notebook.nextReview(of: "还") == before.nextReview(of: "还") else {
+            throw Failure.wrongState("a comparison advanced the card")
+        }
+        perform("readings.source")
+        try await capture("59-source", in: output)
+        guard model.route.last == .source(source, "还") else { throw Failure.wrongState("source link") }
+        model.route = [.readings]
+        try await capture("60-shelf", in: output)
+        perform("readings.section.2")
+        try await settle()
+        perform("readings.2001")
+        try await capture("61-conversation", in: output)
+        perform("story.translate.0")
+        try await capture("62-translation", in: output)
+        perform("story.done")
+        try await settle()
+        model.route = [.passage(3002)]
+        try await capture("63-contrast", in: output)
+        perform("scene.choice.1")
+        try await capture("64-family", in: output)
+        perform("part.draw")
+        try await capture("64a-water", in: output)
+        let beforeSketch = model.notebook.marks
+        written = nil
+        perform("part.sample")
+        try await settle()
+        guard strokes == 3 else { throw Failure.wrongState("water strokes") }
+        perform("card.undo")
+        try await settle()
+        guard strokes == 2 else { throw Failure.wrongState("undo a stroke") }
+        perform("card.clear")
+        try await settle()
+        guard strokes == 0 else { throw Failure.wrongState("clear the sketch") }
+        perform("part.sample")
+        try await settle()
+        perform("part.check")
+        try await capture("64b-compare", in: output, changedFrom: "64a-water")
+        guard written?.expected == 3, written?.drawn == 3, written?.missing.isEmpty == true,
+              model.notebook.marks == beforeSketch else { throw Failure.wrongState("compare the water strokes") }
+        perform("part.close")
+        try await settle(750)
+        guard model.updateLocal({ $0.progress.keepingAttempts = true }) else { throw Failure.wrongState("local record") }
+        model.route = [.passage(201)]
+        try await capture("65-change", in: output)
+        perform("scene.choice.0")
+        try await settle()
+        perform("scene.choice.2")
+        try await settle()
+        let local = try LocalReading(directory: model.directory)
+        guard local.progress.completed[2001] != nil, local.progress.completed[3002] != nil,
+              local.progress.attempts.count == 1, local.progress.attempts.last?.first == .preview,
+              local.progress.attempts.last?.choices == [0, 2] else { throw Failure.wrongState("reading record") }
+        model.route = [.readingRecord]
+        try await capture("66-record", in: output)
+        model.route = [.camera]
+        try await settle()
+        perform("menu")
+        try await settle()
+        perform("sign.context")
+        try await capture("67-personal", in: output)
+        guard model.local.clippings.isEmpty else { throw Failure.wrongState("excerpt kept without asking") }
+        perform("sign.keep")
+        try await settle()
+        guard let clip = try LocalReading(directory: model.directory).clippings.first,
+              clip.text == "牛肉面 28元   蛋炒饭 18元" else { throw Failure.wrongState("excerpt") }
+        model.route = [.excerpt(clip.id)]
+        try await capture("68-excerpt", in: output)
+        var pilot = ReadingPilot(baseline: [:], seed: 5)
+        let past = Date.now.addingTimeInterval(-9 * 86_400)
+        let family = pilot.order[0]
+        pilot.practice(family, seconds: 90, showings: 3, help: 1, stop: .timed, at: past)
+        guard let due = pilot.pending(at: .now).first, due.day == 7,
+              let answer = due.decision?.answer, let next = pilot.nextTraining,
+              model.updateLocal({ $0.remove(clip); $0.progress.pilot = pilot }) else {
+            throw Failure.wrongState("comparison setup")
+        }
+        model.route = [.comparison, .passage(due.id)]
+        try await capture("69-unseen", in: output)
+        perform("scene.commit")
+        try await settle()
+        perform("scene.choice.\(answer)")
+        try await settle()
+        guard model.local.progress.pilot?.checks[due.id]?.first == .independent else {
+            throw Failure.wrongState("independent check")
+        }
+        model.route = [.comparison, .training(next)]
+        try await capture("70-practice", in: output)
+        perform("training.turn")
+        try await settle()
+        perform("training.finish")
+        try await settle()
+        model.route = [.comparison]
+        try await capture("71-results", in: output)
+        let restored = try LocalReading(directory: model.directory)
+        let journal = try Notebook(directory: model.directory)
+        guard restored.clippings.isEmpty, restored.progress.pilot?.rounds[next]?.stop == .done,
+              journal.source(for: "还") == source,
+              journal.marks.filter({ Skill(action: $0.action) != nil }) == before.marks.filter({ Skill(action: $0.action) != nil }),
+              !String(decoding: try journal.backup(), as: UTF8.self).contains(clip.text) else {
+            throw Failure.wrongState("local results changed scheduled reviews or leaked")
+        }
     }
 
     static func run(_ model: ReaderModel) async {
@@ -234,8 +460,21 @@ enum Walk {
                   model.notebook.marks == beforeCards.marks else {
                 throw Failure.wrongState("card front changed the notebook")
             }
+            cardClues.removeAll()
             perform("card.context")
-            try await capture("05b-hint", in: output)
+            try await capture("05b-hint", in: output, clue: .example)
+            perform("hints.next")
+            try await capture("05b1-association", in: output, clue: .association)
+            perform("hints.choose")
+            try await capture("05b1a-choose", in: output)
+            perform("hints.shape")
+            try await capture("05b2-part", in: output)
+            perform("hints.stroke")
+            try await capture("05b2a-stroke", in: output)
+            perform("hints.print")
+            try await capture("05b3-letters", in: output, clue: .print)
+            perform("hints.pinyin")
+            try await capture("05b4-pinyin", in: output, clue: .pinyin)
             guard model.notebook.marks == beforeCards.marks else { throw Failure.wrongState("card hint") }
             perform("card.flip")
             try await capture("05c-back", in: output)
@@ -302,9 +541,11 @@ enum Walk {
             }
             model.route = [.place("menu")]
             try await settle()
+            perform("cues.Pictures")
             try await capture("17-pictures", in: output)
             model.route = [.sayings("stories")]
             try await settle()
+            perform("cues.Pictures")
             try await capture("18-rebus", in: output)
             model.route = [.read("还", "我还没还书", true, at: 3)]
             try await settle()
@@ -488,6 +729,7 @@ enum Walk {
             guard model.notebook.nextReview(of: "木", skill: .write) != nil,
                   model.notebook.marks.last?.action == "rate.write", model.notebook.marks.last?.text == "木",
                   model.notebook.marks.count == practiced.count + 5 else { throw Failure.wrongState("writing rating") }
+            try await readingWalk(model, in: output)
             try "ok".write(to: output.appendingPathComponent("done"), atomically: true, encoding: .utf8)
         } catch {
             try? String(describing: error).write(to: output.appendingPathComponent("failed"), atomically: true, encoding: .utf8)

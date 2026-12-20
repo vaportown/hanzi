@@ -48,12 +48,22 @@ When a split would leave unnamed strokes or suggest a misleading relationship, a
 
 Run the preflight after repacking. It checks the edited ownership, exact coverage, labels and cue text. The Swift tests sample visible points on every group, call the same hit test used on the phone, and check the Chinese characters in the text with Core Text. For a new label or rare variant, also check the target iOS runtime.
 
+## Edit a reading
+
+Build 6 ships `Core/Passages.json` as a Swift package resource. The edition download updates the dictionary. New reading screens, passages, and fonts ship with the app.
+
+Each passage ID identifies one version. Bookmarks refer to its zero-based line and character offsets. Give a changed line or answer a new ID and keep the previous ID reserved. Reuse the same written entry for scheduling. Never put a whole message, price, or personal excerpt in a journal event.
+
+A bar in `words` marks a boundary in that occurrence. Preserve punctuation, speakers, and order. Check that the spans reconstruct the line, the intended character is selected after repeated occurrences, and the active syllable and sense agree. Compare the two 还 in 我还没还书. Test the correct action, a plausible mistake, and a changed line that reverses the action. Keep day 7 and day 28 items outside recommendations, ordinary practice, and saved sources.
+
+`Core/CueFamilies.swift` assigns recurring memory cues. Keep a color paired with a symbol and an accessible name. Use a component as a fallback only for a documented meaning part. Check the cue in context and leave it out when the sense changes. Run the passage and practice tests, then follow the saved card back to its highlighted source in the simulator walk.
+
 ## Prepare a change
 
 For a wording, pronunciation or history correction use Python 3. Check the largest edition already published in `Library/current.json`, then choose the next number.
 
 ```sh
-python3 Tools/pack.py --edition 10
+python3 Tools/pack.py --edition 11
 bash Scripts/preflight.sh
 python3 Scripts/test.py origin/main
 ```
@@ -77,11 +87,20 @@ curl -fL --max-time 120 "$model/tokenizer.json" -o "$SOURCES/tokenizer.json"
 python Tools/forms.py "$SOURCES/makemeahanzi"
 python Tools/review.py Readings
 python Tools/map.py "$SOURCES"
-python Tools/pack.py --edition 10
+python Tools/pack.py --edition 11
 bash Scripts/preflight.sh
 ```
 
 `review.py` lists differences with pypinyin for a reader to resolve. It looks at each occurrence, including the two readings in 我还没还书. The numbers in brackets are one-based positions. With a packed dictionary it also compares component readings and flags possible conflicts between sound cues and the characters they describe. It never changes a reading by itself. Spoken neutral tones, context-dependent readings and erhua can differ from automatic suggestions. `forms.py` checks the two source digests and maps source stroke matches to component indices. Interleaved strokes in enclosing forms such as 国 stay with the correct part. Some forms stay whole where geometric cuts would imply a misleading origin. Each path belongs to exactly one selectable group.
+
+## Rebuild the book face
+
+Regenerate the subset after changing the character inventory. Use the preparation environment above. Save the pinned [Noto Serif CJK SC Regular master](https://github.com/notofonts/noto-cjk/blob/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Regular.otf) as `Song.otf` and the [Serif license](https://github.com/notofonts/noto-cjk/blob/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Serif/LICENSE) as `OFL.txt` under `$SOURCES`. The script checks both input digests, renames the face, and verifies coverage against the packed dictionary.
+
+```sh
+python Tools/print.py "$SOURCES"
+bash Scripts/preflight.sh
+```
 
 ## Optional assisted drafting
 
@@ -159,4 +178,5 @@ The notebook lives outside the edition. Replaying its small line-delimited JSON 
 
 - The application code, original English explanations, editorial files and artwork use [FSL-1.1-ALv2](../LICENSE). The mark is drawn by `node Design/mark.mjs` using parameterized Euler spirals and six pressure profiles. Regenerating the raster assets requires `rsvg-convert`.
 - [Make Me a Hanzi at the pinned revision](https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92) supplies the data subset. Its dictionary derives from Unihan and CJKlib. The selected and rearranged dictionary remains under LGPL-3.0-or-later. The stroke outlines derived from Arphic PL KaitiM GB and UKai remain under the Arphic Public License. This repository provides the modified output and the preparation tools. See [upstream notices](../Library/Notices/MakeMeAHanzi.txt), [LGPL](../Library/Notices/LGPL.txt), [GPL](../Library/Notices/GPL.txt) and [Arphic terms](../Library/Notices/ARPHICPL.TXT).
+- Hanzi Book is a renamed subset of Noto Serif CJK SC Regular 2.003 under the [SIL Open Font License](../Library/Notices/HanziBook.txt). The sign face uses the system font. Brush forms use the stroke outlines above.
 - SwiftFSRS is included under its [own license](../Library/Notices/FSRS.txt). All applicable notices are bundled and viewable in Notebook → Settings.

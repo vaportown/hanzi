@@ -113,7 +113,7 @@ def build(src):
             labels[symbol] = dict(meaning=meaning, reading=next(iter(origin.get("pinyin", [])), ""))
     if set(notes) != used:
         raise ValueError(f"Missing shape for {set(notes) - used}")
-    edition = "2026-12-18"
+    edition = "2026-12-20"
     dictionary = {"notice": f"Make Me a Hanzi dictionary, LGPL-3.0-or-later. Selected, edited and regrouped {edition}. See Notices.",
                   "labels": labels, "forms": shapes}
     strokes = {"notice": f"Arphic Technology Co., Ltd. © 1999. Arphic Public License. Make Me a Hanzi graphics subset reformatted by Hanzi on {edition}. No warranty. See Notices/ARPHICPL.TXT.",

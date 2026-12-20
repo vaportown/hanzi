@@ -151,7 +151,7 @@ struct GlyphStrip: View {
 struct FamilyScreen: View {
     @Environment(ReaderModel.self) private var model
     let key: String
-    @State private var showHints = true
+    @State private var showHints = CueMode.preferred == .readings
     var body: some View {
         let label = model.library.labels[key]
         let forms = model.library.families[key] ?? []
@@ -160,10 +160,16 @@ struct FamilyScreen: View {
         } content: {
             HStack(spacing: 16) {
                 Text(key).font(.chinese(72)).foregroundStyle(Color.vermilion)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(label?.reading ?? "").font(.headline).foregroundStyle(Color.jade)
-                    Text(label?.meaning ?? "Component").font(.book(23))
+                if showHints {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(label?.reading ?? "").font(.headline).foregroundStyle(Color.jade)
+                        Text(label?.meaning ?? "Component").font(.book(23))
+                    }
                 }
+                Spacer()
+                Button(showHints ? "Hide hints" : "Show hints") { showHints.toggle() }
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(Color.jade)
+                    .frame(minHeight: 44).accessibilityIdentifier("family.hints")
             }
             if let full = label?.full {
                 Text("\(key) is a compact form of \(full).").foregroundStyle(Color.secondaryInk)
@@ -174,15 +180,7 @@ struct FamilyScreen: View {
             let sound = forms.filter { text in
                 model.library.forms[text]?.parts.contains(where: { $0.symbol == key && $0.role == .sound }) == true
             }
-            if !forms.isEmpty {
-                HStack {
-                    LabelLine("Find the shared part")
-                    Spacer()
-                    Button(showHints ? "Hide hints" : "Show hints") { showHints.toggle() }
-                        .font(.subheadline.weight(.semibold)).foregroundStyle(Color.jade)
-                        .frame(minHeight: 44)
-                }
-            }
+            if !forms.isEmpty { LabelLine("Find the shared part") }
             if !sound.isEmpty {
                 Button { model.say(sound.prefix(8).joined(separator: "。")) } label: {
                     Label("Hear the sound family", systemImage: "ear")

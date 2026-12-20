@@ -439,7 +439,7 @@ private func remoteFiles(edition: Int, corrupt: Bool = false) throws -> [String:
     #expect(lib.meaning(of: question, at: 2) == "surname Zhang")
     #expect(lib.meaning(of: question, at: 7) == "surname Zhang")
     #expect(lib.meaning(of: question, at: 3) == "part of 还是, or")
-    #expect(Set(lib.inside(question.text)) == ["弓长张", "立早章"])
+    #expect(Set(lib.inside(question.text)) == ["弓长张", "还是", "立早章"])
     #expect(lib.near("弓长张").contains("立早章"))
     #expect(lib.forms["张"]?.parts.map(\.symbol) == ["弓", "长"])
     #expect(lib.forms["章"]?.parts.map(\.symbol) == ["立", "早"])

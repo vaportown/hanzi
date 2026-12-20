@@ -67,17 +67,20 @@ struct ReaderScreen: View {
                         StampLink(stamp: stamp, concealed: true)
                     }
                 }
+                if !revealed { ReadingSourceLink(key: item.text) }
                 next(text, place: place)
             } else {
                 ContentUnavailableView("Outside this edition", systemImage: "book.closed",
                                        description: Text("Use search to find another place to start."))
             }
         }
+        .modifier(FollowHints())
         .onAppear {
             // Every page starts as a flashcard. Pinyin, meaning and parts
             // appear only after a tap.
             if brush == nil { brush = library.brush(for: text) }
         }
+        .onDisappear { model.stopSpeaking() }
     }
 
     @ViewBuilder private var parts: some View {
@@ -93,6 +96,7 @@ struct ReaderScreen: View {
     }
 
     @ViewBuilder private func connections(_ item: Reading, place: Place?) -> some View {
+        ReadingSourceLink(key: item.text, offerNew: true)
         if let stamp = model.library.stamp(for: text) {
             StampLink(stamp: stamp)
         }
@@ -124,7 +128,7 @@ struct ReaderScreen: View {
                     }.foregroundStyle(Color.jade).frame(minHeight: 40)
                 }.buttonStyle(.plain).accessibilityIdentifier("open.place")
             } else {
-                LabelLine(item.kind == .idiom ? "成语   ·   Chéngyǔ" : "Follow the strokes", tint: .jade)
+                LabelLine(item.kind == .idiom ? "成语" : "Follow the strokes", tint: .jade)
             }
             if !stacked { Spacer(minLength: 6) }
             if let context, context.contains(text), context != text {
@@ -152,28 +156,15 @@ struct ReaderScreen: View {
                 WordStudy(item: entry, revealed: revealed, reveal: reveal)
             }
             if !revealed {
-                let picture = model.library.picture(for: text, within: context, at: position)
-                let hint = picture.flatMap { $0.drawable ? $0 : nil }
-                let tap = Button(action: reveal) {
-                    Label(entry.kind == .character ? "Tap a stroke" : "Read", systemImage: "hand.tap")
-                        .foregroundStyle(Color.secondaryInk).frame(minHeight: 44)
+                Button(action: reveal) {
+                    Label(entry.kind == .character ? "Tap a stroke or show answer" : "Show answer",
+                          systemImage: "hand.tap")
+                        .font(.subheadline.weight(.medium)).foregroundStyle(Color.secondaryInk)
+                        .frame(minHeight: 44)
                 }.accessibilityIdentifier("reveal")
                     .walk("reveal") { reveal() }
-                let separate = typeSize.isAccessibilitySize
-                if separate { tap.font(.subheadline.weight(.medium)) }
-                HStack(spacing: 13) {
-                    if !separate { tap }
-                    if let hint {
-                        PictureButton(picture: hint, forWord: hint.subject != text)
-                            .id(hint.subject)
-                    } else if !separate {
-                        Rectangle().fill(Color.rule).frame(width: 1, height: 16)
-                    }
-                    Button { model.say(context ?? text) } label: {
-                        Label("Listen", systemImage: "ear").foregroundStyle(Color.jade)
-                            .frame(minHeight: 44)
-                    }.accessibilityIdentifier("listen")
-                }.font(.subheadline.weight(.medium)).lineLimit(2).minimumScaleFactor(0.76)
+                HintShelf(item: entry, context: context, position: position, usage: .reader)
+                    .id(text)
             }
         }
         .frame(maxWidth: .infinity)
@@ -248,7 +239,7 @@ struct ReaderScreen: View {
                 Button { model.open(ch, within: item.text, at: i) } label: {
                     HStack(spacing: 15) {
                         Text(ch).font(.chinese(31))
-                        Text(item.syllables[i]).foregroundStyle(Color.jade).font(.callout)
+                        Text(item.syllables[i]).foregroundStyle(Color.jade).font(.callout).lineLimit(1).minimumScaleFactor(0.7).layoutPriority(1)
                         Spacer()
                         Text(model.library.meaning(of: item, at: i)).font(.subheadline).multilineTextAlignment(.trailing)
                         Image(systemName: "chevron.right").font(.caption2)
@@ -270,7 +261,7 @@ struct ReaderScreen: View {
             let others = targets.filter { $0 != key }
             if let next = others.first(where: { !model.notebook.seen.contains($0) }) ?? others.first {
                 Button {
-                    if home { model.homeText = next; model.homeContext = place.terms.first { $0.contains(next) } }
+                    if home { model.showHome(next, within: place.terms.first { $0.contains(next) }) }
                     else { model.open(next, within: place.terms.first { $0.contains(next) }) }
                 } label: {
                     HStack {
@@ -360,6 +351,7 @@ struct RecallPanel: View {
     @Environment(ReaderModel.self) private var model
     let text: String
     @Binding var grade: Recall?
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var expanded = false
     private func schedule(_ choice: Recall) {
         guard grade == nil else { return }
@@ -387,11 +379,12 @@ struct RecallPanel: View {
                     let now = Date()
                     let preview = model.notebook.preview(text, now: now)
                     Text("How easily did you read this before the reveal?").font(.footnote).foregroundStyle(Color.secondaryInk)
-                    HStack(spacing: 6) {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6),
+                                             count: typeSize >= .xxLarge ? 2 : 4), spacing: 6) {
                         ForEach(Recall.allCases, id: \.self) { choice in
                             Button { schedule(choice) } label: {
                                 VStack(spacing: 4) {
-                                    Text(choice.title).font(.subheadline.weight(.semibold))
+                                    Text(choice.title).font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.65)
                                     if let date = preview[choice] {
                                         Text(date, style: .relative).font(.caption2).lineLimit(1).minimumScaleFactor(0.75)
                                     }

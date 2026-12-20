@@ -121,3 +121,36 @@ private func trace(_ glyph: Brush, in rect: CGRect) -> [[CGPoint]] { glyph.sketc
     #expect(mine.lastReview(of: "饭") == start)
     #expect(throws: (any Error).self) { try mine.adds(Data("{}".utf8)) }
 }
+
+@Test func resizingHalfwayThroughACharacterKeepsTheSameDrawing() throws {
+    let library = try sample.get()
+    let glyph = try #require(library.brush(for: "木"))
+    let model = CGRect(x: 18, y: 18, width: 324, height: 324)
+    let original = glyph.sketch(in: model)
+    let compact = glyph.sketch(in: CGRect(x: 18, y: 18, width: 144, height: 144))
+    let narrow = try #require(WritingGrid(size: CGSize(width: 180, height: 180)))
+    let wide = try #require(WritingGrid(size: CGSize(width: 360, height: 360)))
+    let early = compact.prefix(2).map { stroke in stroke.map { $0.applying(narrow.toGrid) } }
+    let later = original.dropFirst(2).map { stroke in stroke.map { $0.applying(wide.toGrid) } }
+    let drawn = early + later
+    let first = glyph.compare(original, in: model)
+    let resized = glyph.compare(drawn, in: WritingGrid.square)
+    for (before, after) in zip(original.joined(), drawn.joined()) {
+        let shown = after.applying(wide.toScreen)
+        #expect(hypot(before.x - shown.x, before.y - shown.y) < 0.01)
+    }
+    #expect(resized.matches == first.matches)
+    #expect(abs(resized.score - first.score) < 0.01)
+    #expect(resized.suggestion == .good)
+}
+
+@Test func writingGridIgnoresEmptyLayoutsAndKeepsStrokesOutsideTheGuide() throws {
+    #expect(WritingGrid(size: .zero) == nil)
+    #expect(WritingGrid(size: CGSize(width: CGFloat.infinity, height: 360)) == nil)
+    #expect(WritingGrid(size: CGSize(width: 36, height: 300)) == nil)
+    let grid = try #require(WritingGrid(size: CGSize(width: 200, height: 250), inset: 12))
+    let edge = CGPoint(x: 1, y: 32).applying(grid.toGrid)
+    #expect(edge.x < 0 && edge.y < 0)
+    #expect(CGPoint(x: 0.5, y: 0.5).applying(grid.toScreen) == CGPoint(x: 100, y: 125))
+    #expect(CGPoint.zero.applying(grid.toScreen) == CGPoint(x: 12, y: 37))
+}

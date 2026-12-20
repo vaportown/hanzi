@@ -260,3 +260,6 @@
 东|dōng|east|
 午|wǔ|noon|
 咅|pǒu|sound component in 部|
+尼|ní|Buddhist nun|
+阿|ā|familiar prefix|
+卉|huì|plants|

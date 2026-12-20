@@ -41,7 +41,7 @@
 🚆 @ticket|A train and a ticket|车票
 🎫|An admission ticket|门票
 @shield.checkered|A checked shield|安检 安全检查 安 安检#1
-@door.left.hand.closed|A closed door|门 关门 关 关门#1
+@door.left.hand.closed|A closed door|门 关门 关 关门#1 门关了
 🚪|A doorway|门口 门口#1 入口#2 出口#2 检票口#3 登机口#3 进站口#3 出站口#3 门口#2 关门#2 开门#2 大门#2
 @storefront.fill|A storefront|店 商店 便利店#3 商店#2
 🏪|A convenience store|便利店
@@ -85,7 +85,7 @@
 🟩|A green square|绿 绿色 青 青菜#1 青椒#1
 💡|A lightbulb|灯 光
 @arrow.up|An upward arrow|前面 一直往前走 前方 直走 直行 上 上面 楼上 前 前面#1 前方#1 直 直行#1 请先下后上#5 上车#1
-@arrow.uturn.backward|An arrow turning back|后面 掉头 返回 回 还书#1 我还没还书#4 还车#1 还钱#1 还给 退还 还给你 返 退还#2 今天要还书#4 还给你#1 退 退票#1 退款#1
+@arrow.uturn.backward|An arrow turning back|后面 掉头 返回 回 还书#1 我还没还书#4 还车#1 还钱#1 还给 退还 还给你 返 退还#2 今天要还书#4 还给你#1 退 退票#1 退款#1 还了#1 还没还书#3 还没还钱#3 还你钱#1 我还没还你钱#4 还给我#1 已经还了#3 还没还#3 刚还的#2
 @arrow.left|An arrow to the left|左 左边 偏左 往左走 左侧
 @arrow.right|An arrow to the right|右 右边 偏右 右侧 靠右
 @arrow.turn.up.left|An arrow turning left|左转 左拐
@@ -112,7 +112,7 @@
 🚪 ✈️|A gate and an airplane|登机口
 🛫|An airplane taking off|起飞
 🛬|An airplane landing|降落 飞机降落了
-❌|A cross mark|取消
+❌|A cross mark|取消 错
 🛬 🛫|Landing and taking off again|中转 转机 我们在北京转机
 🛄|Baggage claim sign|行李提取 行李转盘
 🛃|Customs sign|海关
@@ -340,7 +340,7 @@
 🚢|A ship|轮船
 🥾 ⛰️|Boot and mountain|爬山 爬山#1 一起去爬山吧
 🥾|A hiking boot|徒步 徒步旅行 远足
-🏃|A runner|跑 跑步
+🏃|A runner|跑 跑步 奔跑 奔
 ⚠️ @stairs|Steps and a warning|小心台阶
 🫂|An embrace|抱 拥抱 抱抱 抱一下吧
 🎤|A microphone|唱 唱歌 我喜欢唱歌 歌手 歌声
@@ -508,7 +508,7 @@
 🧊 🥤|Ice and a drink|有冰的饮品吗 冰可乐
 🍢 🍢 💰|Two skewers and money|两串多少钱
 💼|Briefcase|工作
-@questionmark.bubble|Question in a bubble|问题 疑问 我有个问题 问
+@questionmark.bubble|Question in a bubble|问题 疑问 我有个问题 问 呢 你呢 我呢
 💭 ❓|Thought bubble and question|你在想什么
 🌲 🏞️|A tree and a park|森林公园
 👴|An older man|老翁 爷 翁
@@ -520,7 +520,7 @@
 🔥 🚨|Fire and an alarm|火警
 ⚠️|An alert sign|小心
 🚫 @arrow.uturn.backward|No U-turn|禁止掉头
-⏳|Hourglass with sand running|等待 请在这里等待 我还没还书#2 还 还没吃#1
+⏳|Hourglass with sand running|等待 请在这里等待 我还没还书#2 还 还没吃#1 还没 我还没到#2 还没#1 还没还书#1 还没还钱#1 我还没还你钱#2 押金还没退#3 还没完#1 还没出门#1 还没回来#1 还没吃饭#1 等我 等你 还没还#1
 🧠|A brain|脑 脑子 头脑
 🌶️ 🐟|Chili and fish|水煮鱼
 🍆|An eggplant|茄 茄子 鱼香茄子#3
@@ -535,7 +535,7 @@
 @books.vertical.fill|Shelved books|书架
 📖 @arrow.uturn.backward|A book and a return arrow|还书 还书处 今天要还书
 🚗 @arrow.uturn.backward|Car and return arrow|还车 什么时候还车
-💰 @arrow.uturn.backward|Money and return arrow|还钱 还款 退还押金
+💰 @arrow.uturn.backward|Money and return arrow|还钱 还款 退还押金 退押金 还你钱
 @plus 📖|Plus sign and a book|还有一本书
 @text.alignleft|Rows of writing|一行字 上一行#3 下一行#3 这一行怎么读#3 一行字#2 行
 @arrow.up @text.alignleft|Arrow up one line|上一行
@@ -574,7 +574,7 @@
 ✈️ 🗺️|Airplane and map|机场地图
 @signpost.right|A signpost|指示牌 请看指示牌
 🛄 ❓|Baggage claim and a question mark|行李在哪个转盘
-@checkmark.circle|Tick in a circle|选好 选择 选 择 请选择
+@checkmark.circle|Tick in a circle|选好 选择 选 择 请选择 已经 完 完成 看完#2 吃完#2
 💺 @checkmark|Seat and check mark|选座 可以选座吗 自动选座
 💺 @number|Seat and number|座位号
 @arrow.right.circle|An arrow to the next step|下一步
@@ -676,7 +676,7 @@
 🛣️|A road|马路
 @arrow.right.to.line|Arrow towards a line|进 入境#1 入 入口#1 进站#1
 🚇 @arrow.right|Subway and arrow|开往
-@arrow.right 🚪|An arrow leading to a door|入口处 入口
+@arrow.right 🚪|An arrow leading to a door|入口处 入口 由此进入
 🛒 🚪|A cart and a doorway|超市入口
 🚆 🚉|A train and a station|火车站
 🌅 @tram.fill|Sunrise and a train|首班车
@@ -835,7 +835,7 @@
 @person.2|Two people|友 朋 朋友 朋友#1 朋友#2
 🍃|A leaf in the breeze|叶 茶叶#2 茶叶蛋#2
 🍈|A melon|瓜
-@pause.circle|A pause symbol|休
+@pause.circle|A pause symbol|休 先别 先别走#2 先别出站#2 先别做饭#2
 ⭕|A circle|圆
 🍁|A fall leaf|秋
 🌲 🌲 🌲|Three trees|森 森林#1
@@ -986,3 +986,35 @@
 🏥 🩺 @building.2|A hospital, stethoscope and building|门诊楼
 @cup.and.saucer|A cup and saucer|茶杯
 👥 @road.lanes|People beside a road|人民路
+@pause.circle 🚉|A pause beside a station|先别出站
+@pause.circle 🚶|A walker beside a pause|先别走
+@pause.circle 🍳|A pause beside a frying pan|先别做饭
+@nosign|A prohibition sign|请勿 请勿#2
+@nosign 🚶|A prohibition sign beside a walker|别去
+@hourglass 📍|Sand running beside a map pin|我还没到
+@checkmark.circle 📍|A check beside a map pin|我已经到了
+🧭 ⬇️ 🚪|Compass, arrow pointing down the map and door|从南门出来
+🏃 💨|A sprinter and a gust of wind|飞奔
+🚶 ❌|A walker and a cross|走错了
+✋ ❌|A hand and a cross|拿错了
+🚪 @arrow.right @checkmark|A check on an arrow pointing away from the door|只出不进
+@checkmark @arrow.right 🚪|A check on an arrow pointing toward the door|只进不出
+🧳 @arrow.triangle.2.circlepath|Suitcase and two arrows in a circle|转盘
+🚗 🛣️|Car on a road|在路上
+🚉 👤|Station and a person|站里
+@arrow.triangle.swap|Two arrows exchanging places|改为
+🤲|A pair of open hands|手里 拿着
+🍜 🍜|Two bowls with chopsticks|两碗
+🍽️ @checkmark|A place setting and a check|吃完 吃完了
+📖 @checkmark|An open book and a check|看完 看完了
+⏳ 💰 @arrow.uturn.backward|Hourglass, money and a return arrow|押金还没退 还没还钱 我还没还你钱
+⏳ 📖 @arrow.uturn.backward|Hourglass, book and return arrow|还没还书
+@arrow.uturn.backward @checkmark|Return arrow and a check|还了 已经还了
+📦 📍|Parcel beside a map pin|快递到了
+📦 🚪|Parcel at a door|请放门口
+🏢 🖥️|Office building and computer|办公室 办公
+🧑 🧑|Two people together|我和你
+🤔 💡|Thinking face and a light bulb|办法
+✅ ❌|A green check and a red cross|是非
+@tag @nosign|Tag beside a prohibition sign|不打折
+@clock @checkmark|Clock and a check|有空
