@@ -197,6 +197,7 @@ def record(device, app, target, *, fresh_device=False):
                           ("57-return", "58-tone"), ("58a-saved", "58b-sense"),
                           ("58b-sense", "58c-compare"), ("58c-compare", "58d-listen"),
                           ("61-conversation", "62-translation"), ("64-family", "64a-water"),
+                          ("64a-water", "64b-compare"),
                           ("63-contrast", "64-family"), ("67-personal", "68-excerpt"),
                           ("69-unseen", "70-practice"), ("70-practice", "71-results")]:
         if (target / (before + ".png")).read_bytes() == (target / (after + ".png")).read_bytes():

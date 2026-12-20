@@ -1,6 +1,22 @@
 import CoreGraphics
 import Foundation
 
+/// Store ink in one square even if the writing window changes size between
+/// strokes. Points outside the guide are preserved for the comparison.
+public struct WritingGrid: Sendable {
+    public static let square = CGRect(x: 0, y: 0, width: 1, height: 1)
+    public let toScreen: CGAffineTransform
+    public let toGrid: CGAffineTransform
+
+    public init?(size: CGSize, inset: CGFloat = 18) {
+        let side = min(size.width, size.height) - 2 * inset
+        guard size.width.isFinite, size.height.isFinite, inset >= 0, side >= 1 else { return nil }
+        toScreen = CGAffineTransform(a: side, b: 0, c: 0, d: side,
+                                     tx: (size.width - side) / 2, ty: (size.height - side) / 2)
+        toGrid = toScreen.inverted()
+    }
+}
+
 /// How closely a handwritten attempt follows the reference outline. Size and
 /// position are forgiven: the attempt is fitted to the character's own box.
 public struct Handwriting: Sendable, Equatable {

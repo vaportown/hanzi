@@ -176,7 +176,6 @@ private struct ComponentPractice: View {
     let letter: String
     @State private var part = 0
     @State private var lines = [[CGPoint]]()
-    @State private var pad = CGRect.zero
     @State private var result: Handwriting?
     @State private var trace = false
 
@@ -205,17 +204,21 @@ private struct ComponentPractice: View {
                     }
                 }
                 if let result {
-                    WritingResult(brush: brush, lines: lines, pad: pad, result: result)
+                    WritingResult(brush: brush, lines: lines, result: result)
                     Button("Try again") { lines = []; self.result = nil }.buttonStyle(ReadingAction())
                     Button("Return") { dismiss() }.frame(minHeight: 44)
                 } else {
                     Text("Use the whole square for the highlighted strokes. Try it from memory or trace the outline.")
                         .font(.callout).foregroundStyle(Color.secondaryInk)
                     Toggle("Show outline", isOn: $trace).tint(.jade)
-                    WritingPad(lines: $lines, pad: $pad, ghost: trace ? brush : nil)
-                    Button("Compare") { result = brush.compare(lines, in: pad) }
+                    WritingPad(lines: $lines, ghost: trace ? brush : nil)
+                        #if DEBUG && targetEnvironment(simulator)
+                        .walk("part.sample") { lines = brush.sketch(in: WritingGrid.square) }
+                        #endif
+                    Button("Compare") { compare(brush) }
                         .buttonStyle(ReadingAction()).disabled(lines.isEmpty).opacity(lines.isEmpty ? 0.5 : 1)
                         .accessibilityIdentifier("part.check")
+                        .walk("part.check") { compare(brush) }
                 }
                 Text("The comparison follows shape and order. This sketch stays out of your notebook.")
                     .font(.footnote).foregroundStyle(Color.secondaryInk)
@@ -223,5 +226,13 @@ private struct ComponentPractice: View {
         }
         .presentationDragIndicator(.visible)
         .foregroundStyle(Color.ink).tint(.jade).tactile(.selection, trigger: part)
+    }
+
+    private func compare(_ brush: Brush) {
+        guard !lines.isEmpty else { return }
+        result = brush.compare(lines, in: WritingGrid.square)
+        #if DEBUG && targetEnvironment(simulator)
+        Walk.written = result
+        #endif
     }
 }

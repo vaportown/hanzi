@@ -288,7 +288,6 @@ struct StudyScreen: View {
     @State private var finished = 0
     @State private var attempt: Handwriting?
     @State private var lines = [[CGPoint]]()
-    @State private var pad = CGRect.zero
     @State private var visited = Set<String>()
     @State private var help = Set<Clue>()
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -337,7 +336,7 @@ struct StudyScreen: View {
                     let layout = regular ? AnyLayout(HStackLayout(alignment: .top, spacing: 28))
                         : AnyLayout(VStackLayout(spacing: 22))
                     layout {
-                        CardFront(turn: turn, item: item, flipped: flipped, lines: $lines, pad: $pad, attempt: attempt,
+                        CardFront(turn: turn, item: item, flipped: flipped, lines: $lines, attempt: attempt,
                                   face: face, help: $help)
                             .frame(maxWidth: regular ? 460 : .infinity)
                         if flipped {
@@ -385,7 +384,7 @@ struct StudyScreen: View {
         .walk("card.good") { rate(.good) }
         .walk("card.sample") {
             if index < queue.count, let brush = model.library.brush(for: queue[index].text) {
-                lines = brush.sketch(in: pad)
+                lines = brush.sketch(in: WritingGrid.square)
             }
         }
         #endif
@@ -430,7 +429,7 @@ struct StudyScreen: View {
         guard mayStudy(queue[index]) else { reconcile(); return }
         let card = queue[index]
         if card.skill == .write, let brush = model.library.brush(for: card.text) {
-            attempt = brush.compare(lines, in: pad)
+            attempt = brush.compare(lines, in: WritingGrid.square)
         }
         withAnimation(reduced ? nil : .easeOut(duration: 0.18)) { flipped = true }
         if preferences.speak && card.skill != .listen {
@@ -590,7 +589,6 @@ struct CardFront: View {
     let item: Reading
     let flipped: Bool
     @Binding var lines: [[CGPoint]]
-    @Binding var pad: CGRect
     let attempt: Handwriting?
     @Environment(ReaderModel.self) private var model
     let face: PrintFace
@@ -709,9 +707,9 @@ struct CardFront: View {
         }
         if let brush = model.library.brush(for: card.text) {
             if flipped, let attempt {
-                WritingResult(brush: brush, lines: lines, pad: pad, result: attempt)
+                WritingResult(brush: brush, lines: lines, result: attempt)
             } else {
-                WritingPad(lines: $lines, pad: $pad)
+                WritingPad(lines: $lines)
             }
         }
     }
@@ -728,7 +726,6 @@ struct CardBack: View {
     @State private var step: Int?
     @State private var tracing = false
     @State private var traced = [[CGPoint]]()
-    @State private var tracePad = CGRect.zero
 
     var body: some View {
         let brush = item.kind == .character ? model.library.brush(for: item.text) : nil
@@ -772,9 +769,9 @@ struct CardBack: View {
                 if tracing {
                     VStack(alignment: .leading, spacing: 8) {
                         LabelLine("Trace it from memory", tint: .jade)
-                        WritingPad(lines: $traced, pad: $tracePad, ghost: nil)
+                        WritingPad(lines: $traced)
                         if !traced.isEmpty {
-                            let result = brush.compare(traced, in: tracePad)
+                            let result = brush.compare(traced, in: WritingGrid.square)
                             Text(WritingResult.describe(result)).font(.footnote).foregroundStyle(Color.secondaryInk)
                         }
                     }
@@ -857,12 +854,12 @@ struct CardBack: View {
     }
 }
 
-/// A square practice grid. Strokes are recorded in the pad's own coordinates.
+/// A resizable practice grid shared by cards, tracing, and component practice.
 struct WritingPad: View {
     @Binding var lines: [[CGPoint]]
-    @Binding var pad: CGRect
     var ghost: Brush? = nil
     @State private var current = [CGPoint]()
+    @GestureState private var drawing = false
 
     var body: some View {
         VStack(spacing: 8) {
@@ -870,22 +867,28 @@ struct WritingPad: View {
                 let size = proxy.size
                 Canvas { context, size in
                     Grid.draw(in: &context, size: size)
+                    guard let grid = WritingGrid(size: size) else { return }
                     if let ghost {
-                        let t = ghost.transform(in: CGRect(origin: .zero, size: size).insetBy(dx: 18, dy: 18))
+                        let t = ghost.transform(in: WritingGrid.square).concatenating(grid.toScreen)
                         for path in ghost.paths { context.fill(Path(path).applying(t), with: .color(.jade.opacity(0.13))) }
                     }
                     let width = max(5, size.width * 0.04)
-                    for line in lines + [current] { Self.stroke(line, in: &context, width: width, color: .ink) }
+                    for line in lines { Self.stroke(line, on: grid, in: &context, width: width) }
+                    Self.stroke(current, on: grid, in: &context, width: width)
                 }
                 .contentShape(Rectangle())
                 .gesture(DragGesture(minimumDistance: 0, coordinateSpace: .local)
-                    .onChanged { value in current.append(value.location) }
+                    .updating($drawing) { _, active, _ in active = true }
+                    .onChanged { value in
+                        guard let grid = WritingGrid(size: size) else { return }
+                        current.append(value.location.applying(grid.toGrid))
+                    }
                     .onEnded { _ in
                         if !current.isEmpty { lines.append(current) }
                         current = []
                     })
-                .onAppear { pad = CGRect(origin: .zero, size: size).insetBy(dx: 18, dy: 18) }
-                .onChange(of: size) { _, new in pad = CGRect(origin: .zero, size: new).insetBy(dx: 18, dy: 18) }
+                // A canceled drag never calls onEnded. Discard only that partial stroke.
+                .onChange(of: drawing) { _, active in if !active { current = [] } }
             }
             .aspectRatio(1, contentMode: .fit)
             .frame(maxWidth: 360)
@@ -894,32 +897,45 @@ struct WritingPad: View {
             .accessibilityLabel("Writing area")
             .accessibilityHint("Draw the character one stroke at a time")
             .accessibilityIdentifier("card.pad")
-            HStack(spacing: 18) {
-                Button { _ = lines.popLast() } label: { Label("Undo", systemImage: "arrow.uturn.backward") }
-                    .disabled(lines.isEmpty)
-                Button { lines = [] } label: { Label("Clear", systemImage: "trash") }
-                    .disabled(lines.isEmpty)
-                Spacer()
+            WordFlow(gap: 18, lineGap: 4, centered: true) {
+                Button(action: undo) {
+                    Label("Undo", systemImage: "arrow.uturn.backward").fixedSize().frame(minHeight: 44)
+                }
+                .disabled(lines.isEmpty).accessibilityIdentifier("card.undo")
+                .walk("card.undo", undo)
+                Button(action: clear) {
+                    Label("Clear", systemImage: "trash").fixedSize().frame(minHeight: 44)
+                }
+                .disabled(lines.isEmpty).accessibilityIdentifier("card.clear")
+                .walk("card.clear", clear)
                 Text("\(lines.count) \(lines.count == 1 ? "stroke" : "strokes")").monospacedDigit()
-                    .foregroundStyle(Color.secondaryInk)
+                    .fixedSize().foregroundStyle(Color.secondaryInk)
             }
-            .font(.subheadline.weight(.medium)).foregroundStyle(Color.jade)
-            .frame(maxWidth: 360, minHeight: 40)
+            .font(.subheadline.weight(.medium))
+            .foregroundStyle(lines.isEmpty ? Color.secondaryInk : Color.jade)
+            .frame(maxWidth: 360)
+            .tactile(.selection, trigger: lines.count) { old, new in new < old }
         }
         .frame(maxWidth: .infinity)
+        #if DEBUG && targetEnvironment(simulator)
+        .onChange(of: lines.count, initial: true) { _, count in Walk.strokes = count }
+        #endif
     }
 
-    static func stroke(_ line: [CGPoint], in context: inout GraphicsContext, width: CGFloat, color: Color) {
-        guard let first = line.first else { return }
+    private func undo() { _ = lines.popLast() }
+    private func clear() { lines = [] }
+
+    static func stroke(_ line: [CGPoint], on grid: WritingGrid, in context: inout GraphicsContext, width: CGFloat) {
+        guard let first = line.first?.applying(grid.toScreen) else { return }
         if line.count == 1 {
             context.fill(Path(ellipseIn: CGRect(x: first.x - width / 2, y: first.y - width / 2, width: width, height: width)),
-                         with: .color(color))
+                         with: .color(Color.ink))
             return
         }
         var path = Path()
         path.move(to: first)
-        for p in line.dropFirst() { path.addLine(to: p) }
-        context.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
+        for p in line.dropFirst() { path.addLine(to: p.applying(grid.toScreen)) }
+        context.stroke(path, with: .color(Color.ink), style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
     }
 }
 
@@ -942,16 +958,14 @@ private enum Grid {
 struct WritingResult: View {
     let brush: Brush
     let lines: [[CGPoint]]
-    let pad: CGRect
     let result: Handwriting
 
     var body: some View {
         VStack(spacing: 10) {
             HStack(spacing: 12) {
                 panel("Yours") { context, size in
-                    let scale = size.width / max(1, pad.width + 36)
-                    let moved = lines.map { $0.map { CGPoint(x: $0.x * scale, y: $0.y * scale) } }
-                    for line in moved { WritingPad.stroke(line, in: &context, width: max(3, size.width * 0.04), color: .ink) }
+                    guard let grid = WritingGrid(size: size, inset: 12) else { return }
+                    for line in lines { WritingPad.stroke(line, on: grid, in: &context, width: max(3, size.width * 0.04)) }
                 }
                 panel("Model") { context, size in
                     let t = brush.transform(in: CGRect(origin: .zero, size: size).insetBy(dx: 12, dy: 12))

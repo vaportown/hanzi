@@ -100,6 +100,7 @@ enum Walk {
     /// The study queue and the last handwriting check, for the walk's assertions.
     static var study = [Flashcard]()
     static var written: Handwriting?
+    static var strokes = 0
     static var playback: (text: String, slowly: Bool)?
 
     /// The walk keeps the device muted. Check what the real controls
@@ -163,6 +164,15 @@ enum Walk {
             let result = SignReader.read(faint, image: pixels, library: library) { _ in lines }
             guard result.clippings.isEmpty else { throw Failure.wrongState("unverified menu line") }
         }
+        let five: [SignReader.Line] = ["牛肉面", "蛋炒饭", "米饭", "地铁", "高铁"].enumerated().map { i, key in
+            (key, CGRect(x: 0.1, y: 0.82 - CGFloat(i) * 0.19, width: 0.4, height: 0.15), 0.3)
+        }
+        var rechecks = 0
+        let unconfirmed = SignReader.read(five, image: pixels, library: library) { _ in
+            rechecks += 1
+            return []
+        }
+        guard rechecks == 4, unconfirmed.clippings.isEmpty else { throw Failure.wrongState("menu retry limit") }
         for (key, clip) in scan.clippings where ProcessInfo.processInfo.arguments.contains("-check-photo") {
             guard let data = UIImage(cgImage: clip).pngData() else { throw Failure.missingImage }
             let readBack = try await SignReader.recognize(data, in: library)
@@ -312,6 +322,23 @@ enum Walk {
         try await capture("64-family", in: output)
         perform("part.draw")
         try await capture("64a-water", in: output)
+        let beforeSketch = model.notebook.marks
+        written = nil
+        perform("part.sample")
+        try await settle()
+        guard strokes == 3 else { throw Failure.wrongState("water strokes") }
+        perform("card.undo")
+        try await settle()
+        guard strokes == 2 else { throw Failure.wrongState("undo a stroke") }
+        perform("card.clear")
+        try await settle()
+        guard strokes == 0 else { throw Failure.wrongState("clear the sketch") }
+        perform("part.sample")
+        try await settle()
+        perform("part.check")
+        try await capture("64b-compare", in: output, changedFrom: "64a-water")
+        guard written?.expected == 3, written?.drawn == 3, written?.missing.isEmpty == true,
+              model.notebook.marks == beforeSketch else { throw Failure.wrongState("compare the water strokes") }
         perform("part.close")
         try await settle(750)
         guard model.updateLocal({ $0.progress.keepingAttempts = true }) else { throw Failure.wrongState("local record") }

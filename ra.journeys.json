@@ -431,6 +431,11 @@
           "image": "64a-water.png"
         },
         {
+          "action": "Draw the water strokes, undo one, clear the rest, then draw all three and tap Compare.",
+          "expect": "Undo and Clear keep their whole labels. Three strokes match in the comparison, and the sketch adds no grade.",
+          "image": "64b-compare.png"
+        },
+        {
           "action": "Turn on the reading record and read the next message early.",
           "expect": "The changed plan is for practice. A wrong and a right answer stay in order.",
           "image": "65-change.png"
