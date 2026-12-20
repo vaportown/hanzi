@@ -1190,3 +1190,108 @@
 竖心旁|旁|component at the side
 笔画|笔|pen stroke
 笔顺|笔|pen stroke
+先别|别|don’t
+别去|别|don’t
+出来|来|toward the speaker
+拿着|着|continuing action
+出来|出|go out
+就到|就|soon
+在路上|在|on
+才到|才|only just
+刚才|才|part of 刚才, a moment ago
+终于|于|part of 终于, finally
+终于|终|at last
+站里|站|station
+请勿|勿|do not
+只出|只|only
+只进|只|only
+只要|要|need
+只要|只|only
+由此|由|from
+由此|此|here
+此门|此|this
+改为|为|to, into
+前门|前|front
+后门|后|back
+门关了|关|close
+把门|把|marks what to act on
+让一让|让|give way
+车内|内|inside
+原定|定|scheduled
+不变|变|change
+拿错|错|by mistake
+走错|错|the wrong way
+两碗|碗|bowlful
+第二件|件|measure word for items
+不打折|折|discount
+照常|照|according to
+在这儿|在|at
+这里|这|this
+你呢|呢|sends the question back
+我呢|呢|asks about the speaker in turn
+我也要|要|want
+是啊|啊|agreement
+好啊|啊|warm response
+不用了|用|need
+和你|和|with, and
+看完|完|finish
+吃完|完|finish
+退押金|退|refund
+还没退|退|be refunded
+还要|要|want or need
+还给我|给|to
+打算|打|part of 打算, plan
+打算|算|plan
+关于|关|part of 关于, concerning
+关于|于|part of 关于, concerning
+算了|算|let it go
+还是算了|还|part of 还是, on second thought
+还是算了|是|part of 还是, on second thought
+没有|没|do not, does not
+不一定|一|part of 一定, definitely
+一定|定|certain
+办法|办|handle
+办法|法|way to do something
+非常|非|part of 非常, very
+非常|常|part of 非常, very
+应该|应|ought to
+该走了|该|time to
+不要|要|want
+然后|然|part of 然后, then
+自己|自|oneself
+再说|再|later
+办公室|室|room
+办公|公|official business
+别放|别|don’t
+别走|别|don’t
+别放|放|put, place
+来得及|得|can, able to
+来不及|不|cannot
+米线|线|strands of noodles
+一句|句|measure word for a sentence
+另一|一|one
+第一|一|one
+请放门口|放|put, leave
+二楼|楼|floor
+上楼|楼|floor, level
+下楼|楼|floor, level
+让一让|一|a little, briefly
+关上|上|marks the closed result
+做好|好|finished, ready
+等你|等|wait for
+两件|件|measure word for items
+两位|位|polite measure word for people
+本站|本|this
+八点|点|o’clock
+七点|点|o’clock
+五十五分|分|minute
+二十五分|分|minute
+一本|本|measure word for books
+再右转|再|then
+再过马路|再|then
+对啊|对|right, correct
+对啊|啊|agreement
+你还问我|还|even, expressing surprise
+还要|还|additionally, more
+还有|还|still, also
+还好|还|fairly

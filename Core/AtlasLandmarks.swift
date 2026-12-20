@@ -72,9 +72,9 @@ public struct AtlasLandmarks: Sendable {
         // Each name has an edited picture of the complete expression. Keep
         // the overview legible if a later library rearranges the grid.
         let favorites = [
-            "米饭", "地铁", "机场", "牛肉面", "药店", "双木林", "银行", "车票",
-            "读书", "朋友", "拉面", "红包", "门口", "卫生间", "相机", "毛笔",
-            "茶杯", "音乐", "雪山", "你好", "烤串", "结婚", "急诊", "听见"
+            "米饭", "地铁", "双木林", "面包", "朋友", "听见", "海边", "音乐",
+            "毛笔", "你好", "银行", "照片", "登机口", "护照", "红包", "门关了",
+            "无线网络", "开车时间", "手里", "请走楼梯", "我还没到", "安全检查", "肉串", "还书处"
         ]
         var selected = [Int]()
         for word in favorites {

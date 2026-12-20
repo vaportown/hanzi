@@ -74,7 +74,7 @@ struct InkStudy: View {
                 selected = brush.parts.indices.first
                 reveal()
             }
-            .sensoryFeedback(.selection, trigger: selected)
+            .tactile(.selection, trigger: selected)
             if let step {
                 HStack(spacing: 0) {
                     Tool("chevron.left", "Previous stroke", "stroke.previous") {
@@ -205,12 +205,13 @@ struct PartsPanel: View {
 struct WordStudy: View {
     let item: Reading
     let revealed: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
     let reveal: () -> Void
     @Environment(ReaderModel.self) private var model
     var body: some View {
         let keys = item.letters
         let syllables = item.syllables
-        let count = keys.count <= 4 ? keys.count : (keys.count + 1) / 2
+        let count = min(typeSize.isAccessibilitySize ? 2 : 4, keys.count <= 4 ? keys.count : (keys.count + 1) / 2)
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: count), spacing: 14) {
             ForEach(keys.indices, id: \.self) { index in
                 Button {
@@ -222,6 +223,7 @@ struct WordStudy: View {
                             .frame(maxWidth: .infinity).aspectRatio(1, contentMode: .fit)
                         if revealed {
                             Text(syllables[index]).foregroundStyle(Color.jade).font(.callout)
+                                .lineLimit(1).minimumScaleFactor(0.55)
                         }
                     }.contentShape(Rectangle())
                 }.buttonStyle(.plain).accessibilityIdentifier("letter.\(index)")

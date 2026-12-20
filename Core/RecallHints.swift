@@ -1,0 +1,259 @@
+import Foundation
+
+/// The target position stays attached to the recording. It distinguishes the
+/// first 还 from the second one, even if a word contains both pronunciations.
+public struct WordOccurrence: Equatable, Sendable {
+    public let text: String
+    public let index: Int
+}
+
+public struct ListeningPrompt: Equatable, Sendable {
+    public let spoken: String
+    public let focus: String
+    public let occurrence: WordOccurrence?
+}
+
+extension Library {
+    /// Prefer short words in the library's teaching order. An optional
+    /// headword example must use the reading we are actually practicing.
+    public func example(for letter: String, reading: String? = nil, meaning: String? = nil,
+                        excluding: String? = nil) -> WordOccurrence? {
+        guard let target = reading ?? items[letter]?.reading else { return nil }
+        for key in uses[letter] ?? [] where key != excluding && (2...6).contains(key.count) {
+            guard let item = items[key] else { continue }
+            let sounds = item.syllables
+            if let i = item.letters.indices.first(where: { i in
+                guard item.letters[i] == letter, sounds[i] == target else { return false }
+                guard let meaning else { return true }
+                let sense = self.meaning(of: item, at: i)
+                // 米 has two dictionary senses. Its first example 米饭
+                // should be available on a standalone card. In context,
+                // keep an exact match so a distance never suggests food.
+                return sense == meaning || (excluding == nil && meaning == items[letter]?.meaning &&
+                                             meaning.hasPrefix(sense + ", "))
+            }) {
+                return WordOccurrence(text: key, index: i)
+            }
+        }
+        return nil
+    }
+
+    /// Give words with the same sound a discriminating oral context. A few
+    /// bound forms are always unstressed in this edition. Retain that sound
+    /// in the prompt and show that word's pronunciation on the answer.
+    public func listeningPrompt(for key: String) -> ListeningPrompt {
+        let spoken = Self.spokenContexts[key] ?? key
+        guard key.count == 1, let entry = items[key] else {
+            return ListeningPrompt(spoken: spoken, focus: spoken == key ? "What did you hear?" : "Which word fits the line?",
+                                   occurrence: nil)
+        }
+        if let phrase = ["它": "它是一只猫。", "他": "他是我哥哥。", "她": "她是我姐姐。"][key] {
+            return ListeningPrompt(spoken: phrase, focus: "Listen for the first character.",
+                                   occurrence: WordOccurrence(text: phrase, index: 0))
+        }
+        let options = (uses[key] ?? []).compactMap { items[$0] }.filter {
+            $0.text.count <= 7 && Self.spokenContexts[$0.text] == nil
+        }
+        for matchReading in [true, false] {
+            for item in options {
+                let sounds = item.syllables, letters = item.letters
+                for i in letters.indices where letters[i] == key && (!matchReading || sounds[i] == entry.reading) {
+                    let position = i == 0 ? "first character" : i == letters.count - 1 ? "last character" : "character number \(i + 1)"
+                    return ListeningPrompt(spoken: item.text, focus: "Listen for the \(position).",
+                                           occurrence: WordOccurrence(text: item.text, index: i))
+                }
+            }
+        }
+        return ListeningPrompt(spoken: key, focus: "Which spellings can you think of?", occurrence: nil)
+    }
+
+    private static let spokenContexts = [
+        "闸机": "刷卡过闸机。", "炸鸡": "我想吃炸鸡。", "街道": "这条街道很长。", "接到": "接到电话。",
+        "他们": "他们是我爸爸和哥哥。", "她们": "她们是我妈妈和姐姐。", "它们": "它们是两只猫。",
+        "张老师": "弓长张，张老师。", "章老师": "立早章，章老师。",
+        "木字旁": "树木的木，木字旁。", "目字旁": "目标的目，目字旁。"
+    ]
+}
+
+/// Lexical tone contours, independent of pinyin spelling. An erhua suffix
+/// belongs to the previous syllable and doesn't get its own beat.
+public enum Tone: Int, CaseIterable, Sendable {
+    case light, level, rising, low, falling
+
+    public init(_ syllable: String) {
+        let marks = syllable.decomposedStringWithCanonicalMapping.unicodeScalars
+        if marks.contains("\u{304}") { self = .level }
+        else if marks.contains("\u{301}") { self = .rising }
+        else if marks.contains("\u{30C}") { self = .low }
+        else if marks.contains("\u{300}") { self = .falling }
+        else { self = .light }
+    }
+
+    public static func beats(_ reading: String) -> [Tone] {
+        reading.split(separator: " ").filter { $0 != "r" }.map { Tone(String($0)) }
+    }
+
+    public var name: String {
+        switch self {
+        case .light: "light"
+        case .level: "high and level"
+        case .rising: "rising"
+        case .low: "low, dipping"
+        case .falling: "falling"
+        }
+    }
+}
+
+/// Recurring memory cues, assigned to specific readings or a documented
+/// meaning component. They are associations, never claims about origins.
+public enum Association: String, CaseIterable, Sendable {
+    case water, heat, meal, heart, words, sight, light, hand, shelter, tree
+    case journey, waiting, returnTrip, stopping, open, family, money, time
+
+    case music, delivery
+
+    private static let meanings: [String: Association] = [
+        "氵": .water, "火": .heat, "饣": .meal, "忄": .heart, "讠": .words, "目": .sight,
+        "日": .light, "扌": .hand, "木": .tree, "辶": .journey, "足": .journey, "贝": .money
+    ]
+
+    public static func cue(for text: String, in library: Library, context: String? = nil,
+                           at index: Int? = nil) -> Association? {
+        if text.count == 1, let context, let term = library.items[context],
+           let offset = term.position(of: text, at: index) {
+            let sound = term.syllables[offset]
+            if text == "还" {
+                if sound == "huán" { return .returnTrip }
+                return library.meaning(of: term, at: offset) == "still" ? .waiting : nil
+            }
+            if text == "别", library.meaning(of: term, at: offset).contains("don’t") { return .stopping }
+            if text == "饭", library.meaning(of: term, at: offset) == "cooked rice" { return .meal }
+            if text == "米", library.meaning(of: term, at: offset) == "rice" { return .meal }
+            // Suppress a default that may be about a different sense.
+            guard sound == library.items[text]?.reading,
+                  library.meaning(of: term, at: offset) == library.items[text]?.meaning else { return nil }
+        }
+        if let cue = Self.index[text] { return cue }
+        guard let part = library.forms[text]?.parts.first(where: { $0.role == .meaning }) else { return nil }
+        return meanings[part.symbol]
+    }
+}
+
+extension Tone {
+    /// A short tactile mnemonic for a citation tone. This does not model
+    /// speech duration, pitch in a particular voice, or tone sandhi.
+    public var touchPattern: [Double] {
+        switch self {
+        case .level: [0.55, 0.55]
+        case .rising: [0.25, 0.65]
+        case .low: [0.46, 0.17, 0.53]
+        case .falling: [0.75, 0.21]
+        case .light: [0.18]
+        }
+    }
+}
+
+/// A character can have a different sound or sense in the saved line.
+/// Keep that position on both sides of the card. The schedule remains
+/// keyed by term and skill, even if a different occurrence is saved later.
+public struct CardContext: Equatable, Sendable {
+    public let word: String
+    public let index: Int
+    public let reading: String
+    public let meaning: String
+    public let spoken: String
+    public let instruction: String
+}
+
+extension Library {
+    public func cardContext(_ card: Flashcard, in notebook: Notebook) -> CardContext? {
+        let key = card.text
+        guard key.count == 1, let entry = items[key], card.skill != .write else { return nil }
+        if let pin = notebook.source(for: key), let scene = ReadingRoom.passage(pin.passage),
+           let position = scene.lines[pin.line].occurrence(at: pin.offset, in: self),
+           let word = items[position.text] {
+            return CardContext(word: position.text, index: position.index, reading: word.syllables[position.index],
+                               meaning: meaning(of: word, at: position.index), spoken: position.text,
+                               instruction: "Listen for character number \(position.index + 1).")
+        }
+        guard card.skill == .listen else { return nil }
+        let prompt = listeningPrompt(for: key)
+        guard let occurrence = prompt.occurrence else { return nil }
+        let word = items[occurrence.text]
+        let i = occurrence.index
+        return CardContext(word: occurrence.text, index: i, reading: word?.syllables[i] ?? entry.reading,
+                           meaning: word.map { meaning(of: $0, at: i) } ?? entry.meaning, spoken: prompt.spoken,
+                           instruction: prompt.focus)
+    }
+}
+
+/// Select a pair the reader can actually tell apart by ear. Prefer two
+/// readings of the same character, then an editorial contrast, then a
+/// neighboring expression. The two printed choices stay in the same order.
+public struct ReadingPair: Sendable, Equatable {
+    public let primary, other: String
+    public let accent: String?
+
+    let primaryIndex, otherIndex: Int?
+    public var choices: [String] { [primary, other] }
+    public func position(in word: String) -> Int? {
+        word == primary ? primaryIndex : word == other ? otherIndex : nil
+    }
+}
+
+extension Library {
+    public func pair(for key: String, context: CardContext? = nil) -> ReadingPair? {
+        guard let item = items[key] else { return nil }
+        let target: String
+        var comparisons = [String]()
+        var accent: String?
+        if key.count == 1 {
+            target = context.flatMap { items[$0.word]?.text } ?? example(for: key)?.text ?? key
+            let sound = context?.reading ?? item.reading
+            let uses = (uses[key] ?? []).filter { $0.count <= 6 }
+            let contrast = uses.filter { word in
+                guard let row = items[word] else { return false }
+                let syllables = row.syllables
+                return row.letters.enumerated().contains { i, ch in ch == key && syllables[i] != sound }
+            }
+            comparisons += contrast
+            comparisons += uses
+            accent = key
+        } else {
+            target = key
+            if let edited = ReadingRoom.passages.first(where: { $0.focus == key && !$0.heldOut })?.related {
+                comparisons.append(edited)
+            }
+        }
+        let nearby = near(target)
+        comparisons += nearby.filter { !Set($0).isDisjoint(with: target) }
+        comparisons += nearby
+        func sound(_ word: String) -> String {
+            (items[word]?.displayReading ?? "")
+                .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+                .filter { !$0.isWhitespace }
+        }
+        let original = sound(target)
+        guard let other = comparisons.first(where: { $0 != target && items[$0] != nil && sound($0) != original }) else { return nil }
+        guard let accent, let left = items[target], let right = items[other],
+              let first = left.position(of: accent, at: context?.word == target ? context?.index : nil),
+              let second = right.position(of: accent, at: nil) else {
+            return ReadingPair(primary: target, other: other, accent: nil, primaryIndex: nil, otherIndex: nil)
+        }
+        let syllables = right.syllables, letters = right.letters, current = left.syllables[first]
+        let contrasting = letters.indices.first { letters[$0] == accent && syllables[$0] != current }
+        return ReadingPair(primary: target, other: other, accent: accent,
+                           primaryIndex: first, otherIndex: contrasting ?? second)
+    }
+
+    /// Build the exact left, right, or enclosing form from the character's
+    /// strokes, preserving the original order and the visual proportions.
+    public func component(of letter: String, index: Int) -> Brush? {
+        guard let row = forms[letter], row.parts.indices.contains(index), let ink = strokes[letter] else { return nil }
+        let target = row.parts[index]
+        let outlines = target.strokes.sorted().compactMap { ink.indices.contains($0) ? ink[$0] : nil }
+        guard !outlines.isEmpty else { return nil }
+        let one = Part(symbol: target.symbol, strokes: Array(outlines.indices), role: target.role, hint: target.hint)
+        return try? Brush(strokes: outlines, parts: [one])
+    }
+}

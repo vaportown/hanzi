@@ -94,7 +94,7 @@ struct FindByEar: View {
             started = true
             model.say(round.target.key)
         }
-        .sensoryFeedback(.selection, trigger: round.shown) { _, shown in shown && round.attempt == round.target.key }
+        .tactile(.selection, trigger: round.shown) { _, shown in shown && round.attempt == round.target.key }
         .walk("find.back", close)
     }
 

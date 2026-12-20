@@ -138,7 +138,7 @@ struct PrintedSignScreen: View {
                 }
                 WordList(terms: terms, mode: .pictures)
             }
-            .sensoryFeedback(.selection, trigger: focus)
+            .tactile(.selection, trigger: focus)
             .walk("sample.back", close)
         }
     }

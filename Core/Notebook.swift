@@ -129,7 +129,28 @@ public struct Notebook: Sendable {
         Array(opened.filter { library.items[$0.key] != nil }.sorted { $0.value > $1.value }.prefix(limit).map(\.key))
     }
 
+    /// Replaying a union of devices must give the same result in either
+    /// direction, even when two clocks agree to the last fraction of a second.
+    private static func earlier(_ a: Mark, _ b: Mark) -> Bool {
+        if a.date != b.date { return a.date < b.date }
+        return a.id.uuidString < b.id.uuidString
+    }
+
     public mutating func apply(_ mark: Mark) throws {
+        guard !ids.contains(mark.id) else { return }
+        if let last = marks.last, Self.earlier(mark, last) {
+            self = try Notebook(replaying: marks + [mark])
+        } else {
+            try accept(mark)
+        }
+    }
+
+    private init(replaying entries: [Mark]) throws {
+        self.init()
+        for mark in entries.sorted(by: Self.earlier) { try accept(mark) }
+    }
+
+    private mutating func accept(_ mark: Mark) throws {
         guard !ids.contains(mark.id) else { return }
         guard (1...16).contains(mark.text.count),
               mark.text.unicodeScalars.allSatisfy({ (0x3400...0x9fff).contains($0.value) }),
@@ -165,7 +186,9 @@ public struct Notebook: Sendable {
     }
 
     public func backup() throws -> Data {
-        try JSONEncoder().encode(Backup(version: 1, marks: marks))
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+        return try encoder.encode(Backup(version: 1, marks: marks))
     }
 
     /// Whether a backup holds any mark this notebook lacks, without replaying it.
@@ -180,10 +203,8 @@ public struct Notebook: Sendable {
         guard data.count < 24 * 1024 * 1024 else { throw NotebookError.invalidBackup }
         let other = try JSONDecoder().decode(Backup.self, from: data)
         guard other.version == 1 else { throw NotebookError.invalidBackup }
-        var merged = Notebook()
         let candidates = marks + other.marks.filter { !ids.contains($0.id) }
-        for mark in candidates.sorted(by: { $0.date < $1.date }) { try merged.apply(mark) }
-        return merged
+        return try Notebook(replaying: candidates)
     }
 
     public init(directory: URL) throws {
@@ -192,9 +213,10 @@ public struct Notebook: Sendable {
         guard FileManager.default.fileExists(atPath: file.path) else { return }
         let data = try Data(contentsOf: file)
         let decoder = JSONDecoder()
+        var entries = [Mark]()
         for line in data.split(separator: 10) {
             do {
-                try apply(decoder.decode(Mark.self, from: line))
+                entries.append(try decoder.decode(Mark.self, from: line))
             } catch {
                 // A failed append can leave an incomplete final JSON object. A
                 // valid JSON object with an unknown format may be from a newer
@@ -202,11 +224,13 @@ public struct Notebook: Sendable {
                 guard line.endIndex == data.endIndex, data.last != 10,
                       (try? JSONSerialization.jsonObject(with: line, options: .fragmentsAllowed)) == nil
                 else { throw error }
+                self = try Notebook(replaying: entries)
                 try write(to: directory, preservingOriginal: true)
                 recoveredTail = true
                 return
             }
         }
+        self = try Notebook(replaying: entries)
         // A final object can be complete even when its newline was lost.
         if !data.isEmpty, data.last != 10 {
             var repaired = data

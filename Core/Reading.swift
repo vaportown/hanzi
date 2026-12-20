@@ -40,8 +40,13 @@ public struct Reading: Codable, Identifiable, Sendable, Equatable {
     public var id: String { text }
 
     public var displayReading: String {
-        guard reading.hasSuffix(" r") else { return reading }
-        return String(reading.dropLast(2)) + "r"
+        guard reading.contains(" r") else { return reading }
+        var joined = [String]()
+        for syllable in syllables {
+            if syllable == "r", !joined.isEmpty { joined[joined.count - 1] += "r" }
+            else { joined.append(syllable) }
+        }
+        return joined.joined(separator: " ")
     }
 
     /// The footer can fit two longer lines. Join the closest pair without

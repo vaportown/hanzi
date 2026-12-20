@@ -82,6 +82,8 @@ final class HanziUITests: XCTestCase {
         tap("back")
         tap("sign.example.牛肉面")
         XCTAssertTrue(element("cues.Pictures").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("cues.Hanzi").isSelected)
+        tap("cues.Pictures")
         XCTAssertTrue(element("cues.Pictures").isSelected)
         tap("cues.Readings")
         XCTAssertTrue(element("cues.Readings").isSelected)
@@ -137,5 +139,103 @@ final class HanziUITests: XCTestCase {
             tap("spot.next")
         }
         XCTAssertTrue(element("spot.complete").waitForExistence(timeout: 6))
+    }
+}
+
+extension HanziUITests {
+    @MainActor
+    func testReadChoiceAndSavedLine() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-hanzi-walk", "-clear-example", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        func element(_ id: String) -> XCUIElement {
+            app.descendants(matching: .any).matching(identifier: id).firstMatch
+        }
+        func tap(_ id: String) {
+            let target = element(id)
+            XCTAssertTrue(target.waitForExistence(timeout: 10), id)
+            for _ in 0..<4 where !target.isHittable {
+                if target.frame.midY < app.frame.midY { app.swipeDown(velocity: .slow) }
+                else { app.swipeUp(velocity: .slow) }
+            }
+            XCTAssertTrue(target.isHittable, id)
+            target.tap()
+        }
+        XCTAssertTrue(element("tab.Cards").waitForExistence(timeout: 25))
+        tap("tab.Cards")
+        tap("readings.start")
+        XCTAssertFalse(element("scene.key").exists)
+        tap("scene.words")
+        tap("word.0.1")
+        XCTAssertTrue(element("inspect.line").waitForExistence(timeout: 5))
+        tap("hints.next")
+        XCTAssertFalse(element("hints.layer.pinyin").exists)
+        XCTAssertFalse(element("hints.layer.meaning").exists)
+        tap("inspect.close")
+        tap("scene.hint")
+        tap("scene.choice.0")
+        XCTAssertTrue(element("scene.retry").waitForExistence(timeout: 5))
+        XCTAssertFalse(element("scene.key").exists)
+        tap("scene.choice.1")
+        XCTAssertTrue(element("scene.key").waitForExistence(timeout: 5))
+        tap("scene.next")
+        tap("scene.choice.2")
+        tap("scene.next")
+        tap("scene.words")
+        tap("word.1.3")
+        tap("inspect.part.0")
+        tap("scene.save")
+        tap("inspect.close")
+        tap("scene.choice.0")
+        XCTAssertTrue(element("scene.result").waitForExistence(timeout: 5))
+        app.terminate()
+        app.launchArguments = ["-hanzi-walk"]
+        app.launch()
+        XCTAssertTrue(element("tab.Cards").waitForExistence(timeout: 25))
+        tap("tab.Cards")
+        tap("cards.saved")
+        XCTAssertEqual(element("card.text").waitForExistence(timeout: 5), true)
+        tap("card.flip")
+        tap("readings.source")
+        XCTAssertTrue(element("scene.words").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("line.1").exists)
+    }
+}
+
+extension HanziUITests {
+    @MainActor
+    func testTryHintsWithoutGrading() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-hanzi-walk", "-clear-example", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        func find(_ id: String) -> XCUIElement {
+            app.descendants(matching: .any).matching(identifier: id).firstMatch
+        }
+        func tap(_ id: String) {
+            let target = find(id)
+            XCTAssertTrue(target.waitForExistence(timeout: 12), id)
+            for _ in 0..<3 where !target.isHittable {
+                if target.frame.midY < app.frame.midY { app.swipeDown(velocity: .slow) }
+                else { app.swipeUp(velocity: .slow) }
+            }
+            XCTAssertTrue(target.isHittable, id)
+            target.tap()
+        }
+        XCTAssertTrue(find("tab.Cards").waitForExistence(timeout: 25))
+        tap("tab.Cards")
+        tap("cards.hints")
+        tap("hints.try")
+        tap("hints.next")
+        XCTAssertTrue(find("hints.layer.association").waitForExistence(timeout: 6))
+        XCTAssertFalse(find("hints.layer.meaning").exists)
+        tap("sample.1")
+        XCTAssertFalse(find("hints.layer.association").exists)
+        tap("hints.choose")
+        tap("hint.pinyin")
+        XCTAssertTrue(find("hints.layer.pinyin").waitForExistence(timeout: 6))
+        XCTAssertFalse(find("hints.layer.meaning").exists)
+        XCTAssertFalse(find("card.rate.Good").exists)
     }
 }

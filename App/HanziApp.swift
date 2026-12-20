@@ -22,6 +22,14 @@ enum Destination: Hashable {
     case stamp(String)
     case spot(String)
     case study(StudyKind)
+    case readings
+    case passage(Int)
+    case source(BookmarkSource, String)
+    case readingRecord
+    case comparison
+    case training(Int)
+    case clippings
+    case excerpt(UUID)
 }
 
 enum SectionTab: String, CaseIterable {
@@ -106,10 +114,16 @@ private struct Opening: View {
     let shelf: Shelf
     let root: URL
     var notebook: Notebook
+    var local = LocalReading()
+    private(set) var localIntact = true
     var route = [Destination]()
     var tab = ReaderModel.rehearsal ? SectionTab.explore : .cards
     var homeText = "饭"
     var homeContext: String? = "蛋炒饭"
+    var homePosition: Int? {
+        let saved = library.cardContext(Flashcard(homeText, .read), in: notebook)
+        return saved?.word == homeContext ? saved?.index : nil
+    }
     var searchVisible = false
     var issue: String?
     var profile: String?
@@ -139,10 +153,40 @@ private struct Opening: View {
             self.progressIntact = false
             self.issue = "This notebook could not be opened. You can still read. Restore a backup from Notebook settings to resume saving."
         }
+        loadReading()
         if notebook.recoveredTail { issue = "Recovered your notebook after an interrupted save. The last change may be missing." }
         if let last = notebook.recent(limit: 1, in: library).first {
             homeText = last
-            homeContext = library.uses[last]?.first
+            homeContext = library.cardContext(Flashcard(last, .read), in: notebook)?.word
+                ?? library.example(for: last)?.text
+        }
+    }
+
+    private func loadReading() {
+        do {
+            local = try LocalReading(directory: directory)
+            localIntact = true
+        } catch {
+            local = LocalReading()
+            localIntact = false
+            issue = "Couldn’t open the readings on this device. Your files are unchanged. You can keep reading without saving."
+        }
+    }
+
+    @discardableResult func updateLocal(_ edit: (inout LocalReading) -> Void) -> Bool {
+        guard localIntact else {
+            issue = "The reading file is unavailable. Try again after unlocking this device."
+            return false
+        }
+        var next = local
+        edit(&next)
+        do {
+            try next.write(to: directory)
+            local = next
+            return true
+        } catch {
+            issue = "Couldn’t save on this device. Check the available space and try again."
+            return false
         }
     }
 
@@ -192,7 +236,8 @@ private struct Opening: View {
 
     func open(_ text: String, within context: String? = nil, at position: Int? = nil, practice: Bool = false) {
         guard library.items[text] != nil else { return }
-        route.append(.read(text, context, practice, at: position))
+        let saved = context == nil ? library.cardContext(Flashcard(text, .read), in: notebook) : nil
+        route.append(.read(text, context ?? saved?.word, practice, at: position ?? saved?.index))
     }
 
     func changeProfile(_ id: String?, bringNotes: Bool = false) throws {
@@ -206,11 +251,13 @@ private struct Opening: View {
         defaults.set(id, forKey: "profile")
         profile = id
         notebook = next
+        loadReading()
         if next.recoveredTail { issue = "Recovered your notebook after an interrupted save. The last change may be missing." }
         progressIntact = true
         dirty = false
         homeText = next.recent(limit: 1, in: library).first ?? "饭"
-        homeContext = library.uses[homeText]?.first
+        homeContext = library.cardContext(Flashcard(homeText, .read), in: notebook)?.word
+            ?? library.example(for: homeText)?.text
         Task { await sync.sync(self) }
     }
 
@@ -221,6 +268,7 @@ private struct Opening: View {
         notebook = next
         progressIntact = true
         dirty = false
+        sync.soon(self)
     }
 
     func stopSpeaking() {
@@ -251,13 +299,17 @@ struct Home: View {
     @Environment(ReaderModel.self) private var model
     @Environment(\.scenePhase) private var phase
 
+    private func canRead(_ scene: Passage) -> Bool {
+        !scene.heldOut || (model.local.progress.due(scene) ?? .distantFuture) <= .now
+    }
+
     var body: some View {
         @Bindable var bindings = model
         NavigationStack(path: $bindings.route) {
             Group {
                 switch model.tab {
                 case .explore:
-                    ReaderScreen(text: model.homeText, context: model.homeContext, home: true)
+                    ReaderScreen(text: model.homeText, context: model.homeContext, position: model.homePosition, home: true)
                         .id(model.homeText)
                 case .places: PlacesScreen()
                 case .cards: CardsScreen()
@@ -280,6 +332,25 @@ struct Home: View {
                 case .spot(let key):
                     if let stamp = model.library.stamp(for: key) { SpotScreen(stamp: stamp) }
                 case .study(let kind): StudyScreen(kind: kind)
+                case .readings: ReadingsScreen()
+                case .passage(let id):
+                    if let scene = ReadingRoom.passage(id), canRead(scene) {
+                        PassageScreen(scene: scene).id(id)
+                    }
+                case .source(let source, let key):
+                    if let scene = ReadingRoom.passage(source.passage), !scene.heldOut, source.contains(key, in: scene) {
+                        PassageScreen(scene: scene, source: source, savedKey: key).id(source)
+                    } else {
+                        ReaderScreen(text: key, context: nil)
+                    }
+                case .readingRecord: ReadingRecordScreen()
+                case .comparison: ComparisonScreen()
+                case .training(let family): ComparisonPractice(family: family).id(family)
+                case .clippings: ClippingsScreen()
+                case .excerpt(let id):
+                    if let clip = model.local.clippings.first(where: { $0.id == id }) {
+                        ExcerptScreen(clip: clip).id(id)
+                    }
                 case .listen(let key):
                     if let place = model.library.places.first(where: { $0.id == key }) { ListenScreen(place: place) }
                 }
@@ -289,12 +360,13 @@ struct Home: View {
         }
         .sheet(isPresented: $bindings.searchVisible) { Lookup() }
         .task(id: phase) {
+            if phase != .active { model.stopSpeaking() }
             // Pick up another device's notes on launch, on return, and
             // every few minutes while open.
             guard phase == .active else { return }
             while !Task.isCancelled {
                 await model.sync.sync(model)
-                try? await Task.sleep(for: .seconds(180))
+                try? await Task.sleep(for: .seconds(model.sync.waitingForTransfer ? 20 : 180))
             }
         }
         .alert("Hanzi", isPresented: Binding(get: { model.issue != nil }, set: { if !$0 { model.issue = nil } })) {

@@ -26,11 +26,14 @@ struct SettingsScreen: View {
     @State private var privacy = false
     @State private var licenses = false
     @State private var selected: String?
+    @State private var hints = false
 
     var body: some View {
         Page {
             TopBar("Settings") {}
         } content: {
+            row("Hints, lettering, and touch", "paintpalette", "settings.hints") { hints = true }
+            Rule()
             SyncSection()
             Rule()
             account
@@ -41,6 +44,7 @@ struct SettingsScreen: View {
             Rule()
             about
         }
+        .sheet(isPresented: $hints) { HintSettings() }
         .sheet(isPresented: $signingIn) { VaporProfile() }
         .fileExporter(isPresented: $exporting, document: document, contentType: .json,
                       defaultFilename: "Hanzi Notebook") { result in
@@ -156,13 +160,13 @@ struct SettingsScreen: View {
                 Text("The short note is a memory aid or usage tip. A separate form history or story links to a reference. Sound clues can be centuries old. Some parts are only shapes in today’s writing. Pinyin shows dictionary tones. 一 and 不 can change tone in speech. The iPhone voice may choose a different reading for an isolated character.")
                     .frame(maxWidth: .infinity, alignment: .leading).font(.subheadline)
             }
-            Text("Photos and reading history stay on this device. Only an update check contacts GitHub for the library. Sign-in uses vapor.town and saves a local account identifier. Hanzi has no ads or tracking.")
+            Text("Photo recognition runs here. Hanzi saves no photos. With iCloud on, your notebook shares reading history, bookmarks, and review dates across devices. Library updates use GitHub. Sign-in uses vapor.town. Hanzi has no ads or tracking.")
                 .font(.subheadline).foregroundStyle(Color.secondaryInk)
             DisclosureGroup("Credits and licenses", isExpanded: $licenses) {
                 VStack(alignment: .leading, spacing: 9) {
-                    Text("Make Me a Hanzi supplies the stroke outlines and decomposition data. SwiftFSRS schedules practice. CUHK and Taiwan’s Ministry of Education provide historical references. The Atlas uses BGE and ShuffleSnap.")
+                    Text("Make Me a Hanzi supplies the stroke outlines and decomposition data. SwiftFSRS schedules practice. CUHK and Taiwan’s Ministry of Education provide historical references. Nearby words use BGE and ShuffleSnap. Hanzi Book is a subset of Noto Serif CJK SC.")
                         .font(.subheadline)
-                    ForEach(["MakeMeAHanzi.txt", "ARPHICPL.TXT", "LGPL.txt", "GPL.txt", "FSRS.txt", "Hanzi.txt"], id: \.self) { file in
+                    ForEach(["MakeMeAHanzi.txt", "ARPHICPL.TXT", "LGPL.txt", "GPL.txt", "FSRS.txt", "HanziBook.txt", "Hanzi.txt"], id: \.self) { file in
                         row(file, "doc.text", "notice." + file) { selected = file }
                     }
                 }

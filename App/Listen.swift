@@ -111,7 +111,7 @@ struct ListenScreen: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel(visible ? "Explore \(letter)" : "Reveal character \(index + 1)")
                 .accessibilityIdentifier("listen.tile.\(index)")
-                .sensoryFeedback(.selection, trigger: uncovered.contains(index))
+                .tactile(.selection, trigger: uncovered.contains(index))
             }
         }.padding(.vertical, 16)
     }

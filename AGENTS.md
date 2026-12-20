@@ -17,6 +17,8 @@ Replay with `HANZI_LARGE_TEXT=1 bash Scripts/ra.sh walk follow-the-rice` to chec
 
 Keep the desktop undisturbed. Never launch Simulator.app for agent tests. Run XCUITest on the dedicated hosted CI runner via `Scripts/controls.py`. It also tests real gestures, offline recovery and persistence across launches. Keep network and device waits bounded. Set `NotificationTimeoutSeconds` on non-daemon background commands. Change the journey when changing a key flow.
 
+For the reading journey, inspect checkpoints 50–71 as well. Tap the second 还, save it from 还书, and follow the saved card back to that exact position. Try the listening comparison and the water strokes of 清. Confirm that help and comparisons leave the original card ungraded. An excerpt stays local only after confirmation. Test the day 7 prompt with the synthetic notebook and check the saved outcome after reopening. On a compact phone with large text, inspect the new clue after each step in 05b–05c.
+
 ## Verification
 
 - Use XcodeGen 2.46+ to run `bash Scripts/generate.sh` after changing target membership, assets or project settings. Check in the generated project and keep its Swift package pins aligned.
@@ -30,6 +32,6 @@ Keep the desktop undisturbed. Never launch Simulator.app for agent tests. Run XC
 Hanzi is a native iPhone and iPad app, deployed with bundle identifier `town.vapor.hanzi`. Notebook sync uses the iCloud Documents container `iCloud.town.vapor.hanzi`; automatic signing on the release machine must be allowed to add it to the App ID. A signing team is supplied only on an authorized release machine. The local display name is Hanzi. The App Store Connect record is Hanzi by Vapor.
 
 1. Bump `CURRENT_PROJECT_VERSION` in `project.yml` for a new upload, regenerate, test and commit.
-2. From a clean checkout, use `python3 Scripts/distribute.py --team "$APPLE_TEAM_ID" --output "$HOME/Builds/Hanzi-4"` with a fresh private output directory. This exports a signed IPA locally from an immutable Git snapshot. The script checks the app identity, entitlements, privacy manifest, icon and every bundled data file.
+2. From a clean checkout, use `python3 Scripts/distribute.py --team "$APPLE_TEAM_ID" --output "$HOME/Builds/Hanzi-6"` with a fresh private output directory. This exports a signed IPA locally from an immutable Git snapshot. The script checks the app identity, entitlements, privacy manifest, icon and every bundled data file.
 3. Include `--upload` on an authorized TestFlight run. The script performs the same checks before sending the archive. Keep Xcode signed into the appropriate team. Do not commit account data or copy signing credentials into build scripts.
 4. Verify processing and tester group assignment in App Store Connect. Check new builds in airplane mode. External distribution can require TestFlight App Review and separate contact information. This procedure does not submit to the public App Store.

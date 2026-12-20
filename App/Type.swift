@@ -113,7 +113,7 @@ struct SaveTool: View {
             model.save(text)
         }
         .foregroundStyle(saved ? Color.vermilion : Color.ink)
-        .sensoryFeedback(.selection, trigger: saved)
+        .tactile(.selection, trigger: saved)
         .walk("bookmark") { model.save(text) }
     }
 }
@@ -153,14 +153,13 @@ struct RowLink: View {
     let text: String
     var annotation: String?
     /// Without an explicit mode, lists show Hanzi alone unless the reader
-    /// asked for readings in settings. Search results always show them.
+    /// asked for readings in settings.
     var mode: CueMode? = nil
     var practice = false
-    var always = false
     var action: (() -> Void)?
     @AppStorage("lists.readings") private var listReadings = false
     var body: some View {
-        let mode = mode ?? (always || listReadings ? .readings : .hanzi)
+        let mode = mode ?? (listReadings ? .readings : .hanzi)
         if let item = model.library.items[text] {
             Button {
                 if let action { action() } else { model.open(text, practice: practice) }
@@ -182,7 +181,7 @@ struct RowLink: View {
                             PictureStrip(picture: picture)
                         } else if mode == .readings {
                             VStack(alignment: stacked ? .leading : .trailing, spacing: 3) {
-                                Text(item.displayReading).font(.subheadline).foregroundStyle(Color.jade)
+                                PinyinLine(item.displayReading).font(.subheadline).foregroundStyle(Color.jade)
                                 Text(item.meaning).font(.footnote).foregroundStyle(Color.secondaryInk)
                             }.multilineTextAlignment(stacked ? .leading : .trailing)
                         }

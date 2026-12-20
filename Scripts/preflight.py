@@ -39,13 +39,16 @@ def project():
     require("PrivacyInfo.xcprivacy in Resources" in pbx and "Library in Resources" in pbx, "Missing resources")
     info = plistlib.loads((ROOT / "App/Info.plist").read_bytes())
     require(info.get("CFBundleDisplayName") == "Hanzi", "Review app display name")
+    require(info.get("UIAppFonts") == ["Library/HanziBook.otf"] and
+            (ROOT / "Library/HanziBook.otf").read_bytes()[:4] == b"OTTO", "Check the bundled reading font")
+    require('.copy("Passages.json")' in (ROOT / "Package.swift").read_text(), "Include the readings in HanziKit")
     icons = ROOT / "App/Assets.xcassets/AppIcon.appiconset"
     icon = (icons / read(icons / "Contents.json")["images"][0]["filename"]).read_bytes()
     require(icon.startswith(b"\x89PNG") and struct.unpack(">II", icon[16:24]) == (1024, 1024)
             and icon[25] == 2, "A 1024×1024 opaque RGB icon is required")
     notices = ROOT / "Library/Notices"
     require((ROOT / "LICENSE").read_bytes() == (notices / "Hanzi.txt").read_bytes(), "License copy is stale")
-    for name in ["FSRS.txt", "MakeMeAHanzi.txt", "LGPL.txt", "GPL.txt", "ARPHICPL.TXT"]:
+    for name in ["FSRS.txt", "MakeMeAHanzi.txt", "LGPL.txt", "GPL.txt", "ARPHICPL.TXT", "HanziBook.txt"]:
         require((notices / name).is_file(), f"Missing notice {name}")
     journey = read("ra.journeys.json")["journeys"]["follow-the-rice"]
     walk = (ROOT / "App/Walk.swift").read_text()

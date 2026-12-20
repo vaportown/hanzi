@@ -2,6 +2,7 @@ import SwiftUI
 import HanziKit
 
 enum CueMode: String, CaseIterable {
+    static var preferred: Self { UserDefaults.standard.bool(forKey: "lists.readings") ? .readings : .hanzi }
     case hanzi = "Hanzi"
     case pictures = "Pictures"
     case readings = "Readings"
@@ -29,7 +30,7 @@ struct CuePicker: View {
             }
         }
         .padding(3).background(Color.wash, in: Capsule())
-        .sensoryFeedback(.selection, trigger: selection)
+        .tactile(.selection, trigger: selection)
     }
 }
 
@@ -59,6 +60,7 @@ struct PictureStrip: View {
             }
         }
         .fixedSize()
+        .environment(\.layoutDirection, .leftToRight)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Picture hint. " + picture.label)
         .accessibilityIdentifier("picture." + picture.subject)
@@ -95,7 +97,7 @@ struct PictureButton: View {
         .accessibilityIdentifier("picture.hint")
         .accessibilityLabel(shown ? "Hide picture" : (forWord ? "Picture for the whole word" : "Show picture hint"))
         .accessibilityValue(shown ? (forWord ? "Whole word. " : "") + picture.label : "")
-        .sensoryFeedback(.selection, trigger: shown)
+        .tactile(.selection, trigger: shown)
         .walk("picture.hint") { shown.toggle() }
     }
 }

@@ -5,6 +5,7 @@ struct Lookup: View {
     @Environment(ReaderModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
+    @State private var mode = CueMode.preferred
     @FocusState private var focused: Bool
     var body: some View {
         let results = query.isEmpty ? ["饭", "地铁", "请", "药店", "画蛇添足", "银行", "汉字"] : model.library.search(query)
@@ -59,10 +60,11 @@ struct Lookup: View {
             } else {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 4) {
+                        CuePicker(selection: $mode).padding(.top, 8)
                         LabelLine(query.isEmpty ? "Try one of these" : "Matches").padding(.top, 16)
                         LazyVStack(spacing: 0) {
                             ForEach(results, id: \.self) { key in
-                                RowLink(text: key, always: true) {
+                                RowLink(text: key, mode: mode) {
                                     dismiss()
                                     model.open(key)
                                 }
@@ -83,6 +85,7 @@ struct PlacesScreen: View {
     @Environment(ReaderModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var filter = 0
+    @AppStorage("lists.readings") private var listReadings = false
 
     var body: some View {
         Page {
@@ -112,6 +115,9 @@ struct PlacesScreen: View {
                 }
             }.frame(maxWidth: .infinity, alignment: .leading)
             if filter == 0 {
+                BookLink(title: "Readings", detail: "Everyday choices, short conversations, and contrasts.",
+                         icon: "books.vertical", destination: .readings)
+                    .accessibilityIdentifier("places.readings")
                 LabelLine("Start anywhere", tint: .jade)
                 Text("Choose something you’d like to read. Follow one character as far as you like.")
                     .font(.book(22, .regular)).lineSpacing(2)
@@ -149,7 +155,7 @@ struct PlacesScreen: View {
                             Button { model.route.append(.family(key)) } label: {
                                 VStack(spacing: 6) {
                                     Text(key).font(.chinese(39)).foregroundStyle(Color.jade)
-                                    Text(info.meaning).font(.caption).lineLimit(2).multilineTextAlignment(.center)
+                                    if listReadings { Text(info.meaning).font(.caption).multilineTextAlignment(.center) }
                                 }.padding(5).frame(maxWidth: .infinity, minHeight: 101)
                                     .background(Color.wash, in: RoundedRectangle(cornerRadius: 11))
                             }.buttonStyle(.plain).accessibilityIdentifier("family." + key)
@@ -184,7 +190,7 @@ struct PlacesScreen: View {
 struct PlaceScreen: View {
     @Environment(ReaderModel.self) private var model
     let place: Place
-    @State private var mode: CueMode = .hanzi
+    @State private var mode = CueMode.preferred
 
     var body: some View {
         let chars = place.terms.joined().reduce(into: [String]()) { result, ch in
@@ -222,7 +228,7 @@ struct PlaceScreen: View {
 }
 
 struct SayingScreen: View {
-    @State private var mode: CueMode = .hanzi
+    @State private var mode = CueMode.preferred
     @Environment(ReaderModel.self) private var model
     let key: String
     var body: some View {

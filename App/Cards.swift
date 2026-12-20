@@ -9,6 +9,8 @@ struct CardPreferences {
     var writing = false
     var words = true
     var speak = true
+    var savedFirst = true
+    var topic = -1
 
     static var current: CardPreferences {
         let defaults = UserDefaults.standard
@@ -18,6 +20,8 @@ struct CardPreferences {
         if let b = defaults.object(forKey: "cards.write") as? Bool { value.writing = b }
         if let b = defaults.object(forKey: "cards.words") as? Bool { value.words = b }
         if let b = defaults.object(forKey: "cards.speak") as? Bool { value.speak = b }
+        if let b = defaults.object(forKey: "cards.savedFirst") as? Bool { value.savedFirst = b }
+        if let n = defaults.object(forKey: "cards.topic") as? Int { value.topic = n }
         return value
     }
 
@@ -25,18 +29,24 @@ struct CardPreferences {
         var skills: Set<Skill> = writingOnly ? [.write] : [.read]
         if !writingOnly && listening { skills.insert(.listen) }
         if !writingOnly && writing { skills.insert(.write) }
-        return DeckOptions(newPerDay: newPerDay, skills: skills, words: words, source: source)
+        let focus = ReadingRoom.starters(for: topic).flatMap { [$0.focus, $0.related].compactMap { $0 } }
+        return DeckOptions(newPerDay: newPerDay, skills: skills, words: words, source: source,
+                           prioritizeSaved: savedFirst, startingWords: focus)
     }
 }
 
 enum StudyKind: String, Hashable {
-    case daily, saved, writing
+    case daily, saved, writing, extra, extraWriting, extraSaved
+
+    var savedOnly: Bool { self == .saved || self == .extraSaved }
+    var writingOnly: Bool { self == .writing || self == .extraWriting }
+    var bonus: Bool { self == .extra || self == .extraWriting || self == .extraSaved }
 
     var title: String {
         switch self {
-        case .daily: "Today’s cards"
-        case .saved: "Saved cards"
-        case .writing: "Writing"
+        case .daily, .extra: "Today’s cards"
+        case .saved, .extraSaved: "Saved cards"
+        case .writing, .extraWriting: "Writing"
         }
     }
 }
@@ -44,18 +54,23 @@ enum StudyKind: String, Hashable {
 struct CardsScreen: View {
     @Environment(ReaderModel.self) private var model
     @State private var settings = false
+    @State private var hints = false
     @AppStorage("cards.new") private var newPerDay = 8
     @AppStorage("cards.listen") private var listening = true
     @AppStorage("cards.write") private var writing = false
     @AppStorage("cards.words") private var words = true
+    @AppStorage("cards.savedFirst") private var savedFirst = true
+    @AppStorage("cards.topic") private var topic = -1
+    @AppStorage("cards.minutes") private var minutes = 0
     private var preferences: CardPreferences {
-        CardPreferences(newPerDay: newPerDay, listening: listening, writing: writing, words: words)
+        CardPreferences(newPerDay: newPerDay, listening: listening, writing: writing, words: words, savedFirst: savedFirst, topic: topic)
     }
 
     var body: some View {
         Page {
             TopBar("Cards", root: true) {
                 SearchTool()
+                Tool("paintpalette", "Hints and touch", "cards.hints") { hints = true }
                 Tool("slider.horizontal.3", "Card settings", "cards.settings") { settings = true }
             }
         } content: {
@@ -64,55 +79,83 @@ struct CardsScreen: View {
                 let library = model.library
                 let daily = Deck.queue(book, in: library, options: preferences.options(), at: clock.date)
                 let fresh = daily.filter(\.isNew).count
+                let more = daily.isEmpty ? Deck.fresh(book, in: library, options: preferences.options(), at: clock.date, extra: 5) : []
                 VStack(alignment: .leading, spacing: 18) {
                     VStack(alignment: .leading, spacing: 12) {
-                        LabelLine("Today", tint: .jade)
+                        WordFlow(gap: 12, lineGap: 3) {
+                            LabelLine("Today", tint: .jade)
+                            if ReadingRoom.topics.indices.contains(topic) {
+                                Text(ReadingRoom.topics[topic]).font(.footnote.weight(.medium)).foregroundStyle(Color.jade)
+                            }
+                            if minutes > 0 {
+                                Label("\(minutes) min", systemImage: "timer").font(.footnote).foregroundStyle(Color.secondaryInk)
+                            }
+                        }
                         if daily.isEmpty {
                             Text("All caught up").font(.book(30))
                             Text(upcoming(book, now: clock.date)).foregroundStyle(Color.secondaryInk)
                         } else {
-                            HStack(alignment: .firstTextBaseline, spacing: 18) {
+                            WordFlow(gap: 24, lineGap: 12) {
                                 count(daily.count - fresh, "to review")
                                 count(fresh, "new")
                             }
                             breakdown(daily)
                         }
-                        Button {
-                            model.route.append(.study(.daily))
-                        } label: {
-                            Label(daily.isEmpty ? "Nothing due" : "Start", systemImage: "rectangle.on.rectangle.angled")
+                        if !daily.isEmpty {
+                            Button { model.route.append(.study(.daily)) } label: {
+                                Label("Start", systemImage: "rectangle.on.rectangle.angled")
+                            }
+                            .buttonStyle(ReadingAction(fill: .jade))
+                            .accessibilityIdentifier("cards.start")
+                        } else if !more.isEmpty {
+                            Button { model.route.append(.study(.extra)) } label: {
+                                Label("Learn \(more.count) more", systemImage: "plus")
+                            }.buttonStyle(ReadingAction(fill: .jade)).accessibilityIdentifier("cards.more")
                         }
-                        .buttonStyle(ReadingAction(fill: daily.isEmpty ? .secondaryInk : .jade))
-                        .disabled(daily.isEmpty)
-                        .accessibilityIdentifier("cards.start")
                     }
                     .padding(18).background(Color.slip, in: RoundedRectangle(cornerRadius: 16))
 
-                    Text("Each card starts with the Hanzi alone. Hints are there if you ask, and nothing is shown until you flip it.")
-                        .font(.subheadline).foregroundStyle(Color.secondaryInk)
+                    ReadingTeaser(now: clock.date)
 
                     LabelLine("Practice another way")
-                    let writing = Deck.queue(book, in: library, options: preferences.options(writingOnly: true), at: clock.date)
-                    shortcut("Write from memory", detail: writing.isEmpty
-                             ? "Writing cards open once a character settles in reading."
-                             : "\(writing.count) ready. Draw with a finger or Apple Pencil.",
-                             icon: "pencil.and.scribble", key: "cards.writing", enabled: !writing.isEmpty) {
-                        model.route.append(.study(.writing))
+                    let savedOptions = preferences.options(source: .saved)
+                    let saved = Deck.queue(book, in: library, options: savedOptions, at: clock.date)
+                    let bonusSaved = saved.isEmpty && !book.saved.isEmpty
+                        ? Deck.fresh(book, in: library, options: savedOptions, at: clock.date, extra: 5) : []
+                    if !saved.isEmpty || !bonusSaved.isEmpty {
+                        shortcut("Saved cards", detail: saved.isEmpty
+                                 ? "Study \(bonusSaved.count) beyond today’s limit."
+                                 : "\(saved.count) from your bookmarks.",
+                                 icon: "bookmark", key: "cards.saved") {
+                            model.route.append(.study(saved.isEmpty ? .extraSaved : .saved))
+                        }
+                        Rule()
                     }
+                    let writeOptions = preferences.options(writingOnly: true)
+                    let writing = Deck.queue(book, in: library, options: writeOptions, at: clock.date)
+                    let bonusWriting = writing.isEmpty
+                        ? Deck.fresh(book, in: library, options: writeOptions, at: clock.date, extra: 5) : []
+                    if !writing.isEmpty || !bonusWriting.isEmpty {
+                        shortcut("Write from memory", detail: writing.isEmpty
+                                 ? "Write \(bonusWriting.count) beyond today’s limit."
+                                 : "\(writing.count) ready. Draw with a finger or Apple Pencil.",
+                                 icon: "pencil.and.scribble", key: "cards.writing") {
+                            model.route.append(.study(writing.isEmpty ? .extraWriting : .writing))
+                        }
+                        Rule()
+                    }
+                    shortcut("Read a sign", detail: "Use a picture, a photo, or pasted text.",
+                             icon: "text.viewfinder", key: "cards.scan") { model.route.append(.camera) }
                     Rule()
-                    let saved = Deck.queue(book, in: library, options: preferences.options(source: .saved), at: clock.date)
-                    shortcut("Saved cards", detail: book.saved.isEmpty
-                             ? "Bookmark a word or character to add it here."
-                             : (saved.isEmpty ? "Nothing due from your bookmarks." : "\(saved.count) from your bookmarks."),
-                             icon: "bookmark", key: "cards.saved", enabled: !saved.isEmpty) {
-                        model.route.append(.study(.saved))
-                    }
+                    shortcut("Hints & touch", detail: "Choose the order, lettering, and haptics.",
+                             icon: "paintpalette", key: "cards.layers") { hints = true }
                     Rule()
                     practiceTotals(book)
                 }
             }
         }
-        .sheet(isPresented: $settings) { CardSettings().presentationDetents([.medium, .large]) }
+        .sheet(isPresented: $settings) { CardSettings() }
+        .sheet(isPresented: $hints) { HintSettings() }
     }
 
     private func count(_ value: Int, _ label: String) -> some View {
@@ -133,14 +176,14 @@ struct CardsScreen: View {
     }
 
     private func upcoming(_ book: Notebook, now: Date) -> String {
-        let next = Skill.allCases.flatMap { book.practicing($0).values }.filter { $0 > now }.min()
+        let next = preferences.options().skills.flatMap { book.practicing($0).values }.filter { $0 > now }.min()
         guard let next else { return "Start the walk to add new cards, or raise the daily amount in settings." }
         let formatter = RelativeDateTimeFormatter()
         formatter.unitsStyle = .full
         return "The next card returns " + formatter.localizedString(for: next, relativeTo: now) + "."
     }
 
-    private func shortcut(_ title: String, detail: String, icon: String, key: String, enabled: Bool,
+    private func shortcut(_ title: String, detail: String, icon: String, key: String,
                           action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 14) {
@@ -151,12 +194,12 @@ struct CardsScreen: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 4)
-                if enabled { Image(systemName: "chevron.right").font(.caption.weight(.semibold)) }
+                Image(systemName: "chevron.right").font(.caption.weight(.semibold))
             }
-            .foregroundStyle(enabled ? Color.ink : Color.secondaryInk)
+            .foregroundStyle(Color.ink)
             .frame(minHeight: 56).contentShape(Rectangle())
         }
-        .buttonStyle(.plain).disabled(!enabled).accessibilityIdentifier(key)
+        .buttonStyle(.plain).accessibilityIdentifier(key)
     }
 
     private func practiceTotals(_ book: Notebook) -> some View {
@@ -181,8 +224,11 @@ struct CardSettings: View {
     @AppStorage("cards.listen") private var listening = true
     @AppStorage("cards.write") private var writing = false
     @AppStorage("cards.words") private var words = true
+    @AppStorage("cards.savedFirst") private var savedFirst = true
+    @AppStorage("cards.topic") private var topic = -1
+    @AppStorage("cards.minutes") private var minutes = 0
     @AppStorage("cards.speak") private var speak = true
-    @AppStorage("lists.readings") private var listReadings = false
+    @State private var hints = false
 
     var body: some View {
         NavigationStack {
@@ -191,9 +237,20 @@ struct CardSettings: View {
                     Picker("New cards a day", selection: $newPerDay) {
                         ForEach([0, 3, 5, 8, 12, 20], id: \.self) { Text("\($0)").tag($0) }
                     }
+                    Picker("Start with", selection: $topic) {
+                        Text("The walk").tag(-1)
+                        ForEach(ReadingRoom.topics.indices, id: \.self) { i in
+                            Text(ReadingRoom.topics[i]).tag(i)
+                        }
+                    }
+                    Picker("Time to pause", selection: $minutes) {
+                        Text("No reminder").tag(0)
+                        ForEach([3, 5, 10, 15, 20], id: \.self) { n in Text("\(n) min").tag(n) }
+                    }
                     Toggle("Add words after their characters", isOn: $words)
+                    Toggle("Prioritize bookmarks", isOn: $savedFirst)
                 } footer: {
-                    Text("New characters follow the walk, from 饭 onward.")
+                    Text("One allowance covers new reading, listening, and writing cards. Due reviews come first. Bookmarks and words in your chosen setting can come before individual characters. The reminder gives you a stopping point without grading the current card.")
                 }
                 Section {
                     Toggle("Listening cards", isOn: $listening)
@@ -201,16 +258,17 @@ struct CardSettings: View {
                 } header: {
                     Text("Ways of knowing")
                 } footer: {
-                    Text("A character joins listening and writing once you read it reliably. Leave daily writing off and use Write from memory when you feel like it.")
+                    Text("Listening and writing follow the first reading steps. You can also choose Write from memory once a character is ready.")
                 }
                 Section {
                     Toggle("Say the answer when a card turns", isOn: $speak)
-                    Toggle("Show pinyin and meaning in lists", isOn: $listReadings)
+                    Button("Hints, lettering, and touch") { hints = true }
                 } footer: {
-                    Text("Lists in Explore and Places show only Hanzi unless you turn this on.")
+                    Text("Hints never grade your cards. Choose a rating only after you turn a card.")
                 }
             }
             .tint(.jade)
+            .sheet(isPresented: $hints) { HintSettings() }
             .navigationTitle("Cards")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
@@ -231,27 +289,39 @@ struct StudyScreen: View {
     @State private var attempt: Handwriting?
     @State private var lines = [[CGPoint]]()
     @State private var pad = CGRect.zero
-    @State private var extra = 0
+    @State private var visited = Set<String>()
+    @State private var help = Set<Clue>()
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    @AppStorage("cards.mixType") private var mix = false
+    @State private var face = PrintFace.sign
     @State private var tick = 0
+    @State private var bonus = Set<String>()
+    @State private var displayedReview: Date?
+    @AppStorage("cards.minutes") private var minutes = 0
     private let preferences = CardPreferences.current
 
     private var options: DeckOptions {
-        preferences.options(source: kind == .saved ? .saved : .walk, writingOnly: kind == .writing)
+        preferences.options(source: kind.savedOnly ? .saved : .walk, writingOnly: kind.writingOnly)
     }
 
-    /// Five more in total: new reading cards, or new writing cards when writing.
-    private var more: DeckOptions {
-        var options = options
-        options.skills = kind == .writing ? [.write] : [.read]
-        options.newPerDay += extra
-        return options
+    private var extra: [Flashcard] {
+        Deck.fresh(model.notebook, in: model.library, options: options, extra: 5)
+    }
+
+    private var progress: String {
+        let count = resting.filter { !visited.contains($0.id) }.count
+        let repeats = resting.count - count
+        if repeats == 0 { return "\(count) left" }
+        if count == 0 { return "\(repeats) \(repeats == 1 ? "repeat" : "repeats")" }
+        return "\(count) left · \(repeats) \(repeats == 1 ? "repeat" : "repeats")"
     }
 
     var body: some View {
         VStack(spacing: 0) {
             TopBar(kind.title) {
                 if index < queue.count {
-                    Text("\(finished + 1) of \(finished + queue.count - index)")
+                    Text(progress).lineLimit(2).minimumScaleFactor(0.7)
                         .font(.subheadline.monospacedDigit()).foregroundStyle(Color.secondaryInk)
                         .padding(.trailing, 8).accessibilityIdentifier("study.progress")
                 }
@@ -263,7 +333,8 @@ struct StudyScreen: View {
                     let layout = regular ? AnyLayout(HStackLayout(alignment: .top, spacing: 28))
                         : AnyLayout(VStackLayout(spacing: 22))
                     layout {
-                        CardFront(card: card, item: item, flipped: flipped, lines: $lines, pad: $pad, attempt: attempt)
+                        CardFront(card: card, item: item, flipped: flipped, lines: $lines, pad: $pad, attempt: attempt,
+                                  face: face, help: $help)
                             .frame(maxWidth: regular ? 460 : .infinity)
                         if flipped {
                             CardBack(card: card, item: item)
@@ -276,7 +347,8 @@ struct StudyScreen: View {
                     .frame(maxWidth: .infinity)
                 }
                 .scrollIndicators(.hidden)
-                .id(card.id + String(finished))
+                .modifier(FollowHints())
+                .id(card.id + String(finished) + (flipped ? ".answer" : ".prompt"))
                 controls(card)
             } else {
                 summary
@@ -288,9 +360,15 @@ struct StudyScreen: View {
         .onAppear {
             guard !started else { return }
             started = true
-            queue = Deck.queue(model.notebook, in: model.library, options: options)
+            queue = kind.bonus ? extra : Deck.queue(model.notebook, in: model.library, options: options)
+            if kind.bonus { bonus = Set(queue.map(\.id)) }
             prompt()
         }
+        .onDisappear { model.stopSpeaking() }
+        .onChange(of: model.notebook.marks.count) { reconcile() }
+        .modifier(StudyPause(minutes: minutes, inProgress: index < queue.count))
+        .tactile(.impact(weight: .light, intensity: 0.6), trigger: flipped) { _, turned in turned }
+        .tactile(.selection, trigger: finished)
         #if DEBUG && targetEnvironment(simulator)
         .onChange(of: queue, initial: true) { _, next in Walk.study = Array(next.dropFirst(index)) }
         .onChange(of: attempt) { _, next in Walk.written = next }
@@ -305,24 +383,56 @@ struct StudyScreen: View {
     }
 
     private func prompt() {
+        guard index < queue.count, !waiting(queue[index]) else { return }
+        let card = queue[index]
+        displayedReview = model.notebook.lastReview(of: card.text, skill: card.skill)
+        face = PrintFace.choose(card.text, in: model.notebook, mix: mix)
+        if card.skill == .listen {
+            model.say(model.library.cardContext(card, in: model.notebook)?.spoken
+                      ?? model.library.listeningPrompt(for: card.text).spoken)
+        }
+    }
+
+    private func reconcile() {
         guard index < queue.count else { return }
-        if queue[index].skill == .listen { model.say(queue[index].text) }
+        let current = queue[index]
+        let updated = Deck.remaining(resting, notebook: model.notebook, options: options, extra: bonus)
+        let revised = model.notebook.lastReview(of: current.text, skill: current.skill)
+        let changed = updated.first != current || revised != displayedReview
+        if updated != resting { queue = Array(queue.prefix(index)) + updated }
+        if changed {
+            model.stopSpeaking()
+            help.removeAll()
+            flipped = false
+            lines = []
+            attempt = nil
+            advance()
+        }
+    }
+
+    private func mayStudy(_ card: Flashcard) -> Bool {
+        let last = model.notebook.lastReview(of: card.text, skill: card.skill)
+        return last == displayedReview && !waiting(card) && (!card.isNew || last == nil)
     }
 
     private func flip() {
         guard index < queue.count, !flipped else { return }
+        guard mayStudy(queue[index]) else { reconcile(); return }
         let card = queue[index]
         if card.skill == .write, let brush = model.library.brush(for: card.text) {
             attempt = brush.compare(lines, in: pad)
         }
-        withAnimation(.easeOut(duration: 0.18)) { flipped = true }
-        if preferences.speak && card.skill != .listen { model.say(card.text) }
+        withAnimation(reduced ? nil : .easeOut(duration: 0.18)) { flipped = true }
+        if preferences.speak && card.skill != .listen {
+            model.say(model.library.cardContext(card, in: model.notebook)?.spoken ?? card.text)
+        }
         if !model.notebook.seen.contains(card.text) { model.record(Mark(card.text, "reveal")) }
     }
 
     private func rate(_ choice: Recall) {
         guard index < queue.count, flipped else { return }
         let card = queue[index]
+        guard mayStudy(card) else { reconcile(); return }
         guard model.record(Mark(card.text, card.skill.action, value: choice.rawValue)) else { return }
         // Learning steps return within the session, a few cards later.
         if let due = model.notebook.nextReview(of: card.text, skill: card.skill),
@@ -330,6 +440,8 @@ struct StudyScreen: View {
             queue.append(Flashcard(card.text, card.skill))
         }
         model.stopSpeaking()
+        visited.insert(card.id)
+        help.removeAll()
         finished += 1
         index += 1
         flipped = false
@@ -341,7 +453,7 @@ struct StudyScreen: View {
     /// A card back from a learning step waits until it is due, so the
     /// 1 and 10 minute steps keep their spacing.
     private func waiting(_ card: Flashcard, at now: Date = .now) -> Bool {
-        guard !card.isNew, let due = model.notebook.nextReview(of: card.text, skill: card.skill) else { return false }
+        guard let due = model.notebook.nextReview(of: card.text, skill: card.skill) else { return false }
         return due > now
     }
 
@@ -360,14 +472,15 @@ struct StudyScreen: View {
         VStack(spacing: 8) {
             if flipped {
                 let preview = model.notebook.preview(card.text, now: .now, skill: card.skill)
-                Text(card.skill == .write ? "How well did you write it?" : "How easily did you know it?")
+                Text(card.skill == .write ? "How well did you write it?" : help.isEmpty ? "How easily did you know it?" : "Recall before hints")
                     .font(.footnote).foregroundStyle(Color.secondaryInk)
-                HStack(spacing: 6) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6),
+                                         count: typeSize >= .xxLarge ? 2 : 4), spacing: 6) {
                     ForEach(Recall.allCases, id: \.self) { choice in
                         let suggested = attempt?.suggestion == choice
                         Button { rate(choice) } label: {
                             VStack(spacing: 3) {
-                                Text(choice.title).font(.subheadline.weight(.semibold))
+                                Text(choice.title).font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.62)
                                 if let date = preview[choice] {
                                     Text(Self.interval(until: date)).font(.caption2).lineLimit(1).minimumScaleFactor(0.7)
                                 }
@@ -417,6 +530,7 @@ struct StudyScreen: View {
     }
 
     private var summary: some View {
+        ScrollView {
         VStack(spacing: 16) {
             Spacer()
             Seal(size: 54)
@@ -434,15 +548,19 @@ struct StudyScreen: View {
                 }
             }
             Text(finished == 0 ? "Read a few characters in Explore, or add more new cards in settings."
-                 : "\(finished) \(finished == 1 ? "card" : "cards") studied. Each one comes back when it’s due.")
+                 : "\(visited.count) \(visited.count == 1 ? "card" : "cards") studied. Each one comes back when it’s due.")
                 .multilineTextAlignment(.center).foregroundStyle(Color.secondaryInk)
-            if kind != .saved {
+            if finished > visited.count {
+                let count = finished - visited.count
+                Text("\(count) \(count == 1 ? "repeat" : "repeats")").foregroundStyle(Color.secondaryInk)
+            }
+            let additional = extra
+            if !additional.isEmpty {
                 Button {
-                    extra += 5
-                    let fresh = Deck.fresh(model.notebook, in: model.library, options: more)
-                    queue += fresh.filter { card in !queue[index...].contains { $0.id == card.id } }
+                    bonus.formUnion(additional.map(\.id))
+                    queue += additional
                     advance()
-                } label: { Label("Learn 5 more", systemImage: "plus") }
+                } label: { Label("Learn \(additional.count) more", systemImage: "plus") }
                     .buttonStyle(ReadingAction()).frame(maxWidth: 320)
                     .accessibilityIdentifier("study.more")
             }
@@ -450,6 +568,7 @@ struct StudyScreen: View {
             Spacer()
         }
         .padding(28).frame(maxWidth: .infinity)
+        }
     }
 }
 
@@ -463,7 +582,10 @@ struct CardFront: View {
     @Binding var pad: CGRect
     let attempt: Handwriting?
     @Environment(ReaderModel.self) private var model
-    @State private var context = false
+    let face: PrintFace
+    @Binding var help: Set<Clue>
+    @Environment(\.horizontalSizeClass) private var width
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(spacing: 16) {
@@ -480,6 +602,20 @@ struct CardFront: View {
             case .listen: listening
             case .write: writing
             }
+            if flipped && width == .regular, let pin = model.notebook.source(for: card.text),
+               let scene = ReadingRoom.passage(pin.passage) {
+                DisclosureGroup("Original line") {
+                    let line = scene.lines[pin.line]
+                    Highlight(line.text, match: card.text, at: pin.offset)
+                        .font(.chinese(24)).lineSpacing(5)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityLabel("\(line.text). \(card.text) at position \(pin.offset + 1).")
+                }
+                .tint(.jade).padding(15)
+                .background(Color.jade.opacity(0.06), in: RoundedRectangle(cornerRadius: 13))
+                .accessibilityIdentifier("card.original")
+            }
         }
         .frame(maxWidth: .infinity)
     }
@@ -492,38 +628,46 @@ struct CardFront: View {
         }
     }
 
-    private var word: String? {
-        guard card.text.count == 1 else { return nil }
-        return model.library.uses[card.text]?.first { $0.count > 1 && $0.count <= 6 }
-    }
+    private var word: String? { model.library.example(for: card.text)?.text }
 
     @ViewBuilder private var reading: some View {
-        Text(card.text)
-            .font(.chinese(card.text.count == 1 ? 150 : (card.text.count <= 3 ? 76 : 50)))
-            .lineLimit(card.text.count > 6 ? 3 : 1).minimumScaleFactor(0.4)
-            .multilineTextAlignment(.center)
-            .frame(maxWidth: .infinity, minHeight: 230)
+        let compactAnswer = typeSize.isAccessibilitySize && flipped
+        let natural: CGFloat = card.text.count == 1 ? 150 : card.text.count <= 3 ? 76 : max(34, min(52, 300 / CGFloat(card.text.count)))
+        let size = compactAnswer ? min(natural, 74) : natural
+        PrintedText(text: card.text, face: face, size: size)
+            .frame(maxWidth: .infinity, minHeight: compactAnswer ? 84 : flipped ? 130 : 218)
             .background(Color.slip, in: RoundedRectangle(cornerRadius: 18))
             .overlay { RoundedRectangle(cornerRadius: 18).stroke(Color.rule, lineWidth: 0.7) }
             .accessibilityIdentifier("card.text")
-        if !flipped { hints(sound: true) }
+        if !flipped {
+            let context = model.library.cardContext(card, in: model.notebook)
+            if let context {
+                Highlight(context.word, match: item.text, at: context.index).font(.chinese(23))
+                    .accessibilityLabel("In \(context.word), character \(context.index + 1)")
+                    .accessibilityIdentifier("card.occurrence")
+            }
+            HintShelf(item: item, context: context?.word, position: context?.index, requested: { help.insert($0) })
+        }
     }
 
     @ViewBuilder private var listening: some View {
+        let context = model.library.cardContext(card, in: model.notebook)
+        let prompt = model.library.listeningPrompt(for: card.text)
+        let spoken = context?.spoken ?? prompt.spoken
         VStack(spacing: 14) {
             if flipped {
                 Text(card.text).font(.chinese(card.text.count == 1 ? 120 : 60))
-                    .lineLimit(1).minimumScaleFactor(0.4)
+                    .lineLimit(3).minimumScaleFactor(0.55)
             } else {
                 Image(systemName: "waveform").font(.system(size: 64, weight: .light)).foregroundStyle(Color.jade)
                     .accessibilityHidden(true)
-                Text("What did you hear?").font(.book(22))
+                Text(context?.instruction ?? prompt.focus).font(.book(22)).multilineTextAlignment(.center).padding(.horizontal, 10)
             }
-            HStack(spacing: 12) {
-                Button { model.say(card.text) } label: {
+            WordFlow(gap: 12, centered: true) {
+                Button { model.say(spoken) } label: {
                     Label("Play", systemImage: "speaker.wave.2.fill").frame(minWidth: 110, minHeight: 46)
                 }.buttonStyle(.borderedProminent).tint(.jade).accessibilityIdentifier("card.play")
-                Button { model.say(card.text, slowly: true) } label: {
+                Button { model.say(spoken, slowly: true) } label: {
                     Label("Slowly", systemImage: "tortoise").frame(minHeight: 46)
                 }.buttonStyle(.bordered).tint(.jade)
             }
@@ -531,12 +675,15 @@ struct CardFront: View {
         .frame(maxWidth: .infinity, minHeight: 230)
         .background(Color.slip, in: RoundedRectangle(cornerRadius: 18))
         .overlay { RoundedRectangle(cornerRadius: 18).stroke(Color.rule, lineWidth: 0.7) }
-        if !flipped { hints(sound: false) }
+        if !flipped {
+            HintShelf(item: item, context: context?.word, position: context?.index,
+                      usage: .listening, requested: { help.insert($0) })
+        }
     }
 
     @ViewBuilder private var writing: some View {
         VStack(spacing: 6) {
-            Text(item.meaning).font(.book(28)).multilineTextAlignment(.center)
+            Text(flipped ? item.meaning : item.meaning.replacingOccurrences(of: card.text, with: "〇")).font(.book(28)).multilineTextAlignment(.center)
             HStack(spacing: 10) {
                 Text(item.reading).font(.title3).foregroundStyle(Color.jade)
                 Button { model.say(card.text) } label: {
@@ -557,29 +704,6 @@ struct CardFront: View {
         }
     }
 
-    @ViewBuilder private func hints(sound: Bool) -> some View {
-        let picture = model.library.picture(for: card.text, within: word, at: nil).flatMap { $0.drawable ? $0 : nil }
-        HStack(spacing: 12) {
-            if sound {
-                Button { model.say(card.text) } label: {
-                    Label("Hear", systemImage: "ear").frame(minHeight: 44)
-                }.foregroundStyle(Color.jade).accessibilityIdentifier("card.hear")
-            }
-            if let picture { PictureButton(picture: picture, forWord: picture.subject != card.text).id(card.id) }
-            if let word {
-                Button { context.toggle() } label: {
-                    if context {
-                        Highlight(word, match: card.text).font(.chinese(22)).frame(minHeight: 44)
-                    } else {
-                        Label("In a word", systemImage: "text.word.spacing").frame(minHeight: 44)
-                    }
-                }.foregroundStyle(Color.jade).accessibilityIdentifier("card.context")
-                    .walk("card.context") { context = true }
-            }
-        }
-        .font(.subheadline.weight(.medium))
-        .lineLimit(1).minimumScaleFactor(0.75)
-    }
 }
 
 /// The answer side: everything known about the text at once.
@@ -595,19 +719,42 @@ struct CardBack: View {
 
     var body: some View {
         let brush = item.kind == .character ? model.library.brush(for: item.text) : nil
+        let context = model.library.cardContext(card, in: model.notebook)
+        let reading = context?.reading ?? item.displayReading
+        let sense = context?.meaning ?? item.meaning
         VStack(alignment: .leading, spacing: 18) {
             HStack(alignment: .center, spacing: 16) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(item.displayReading).font(.title2.weight(.medium)).foregroundStyle(Color.jade)
+                    PinyinLine(reading).font(.title2.weight(.medium)).foregroundStyle(Color.jade)
                         .accessibilityIdentifier("card.reading")
-                    Text(item.meaning).font(.book(item.meaning.count > 26 ? 22 : 27))
+                    Text(sense).font(.book(sense.count > 26 ? 22 : 27))
                         .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("card.meaning")
                 }
                 Spacer(minLength: 4)
-                Tool("speaker.wave.2", "Hear Mandarin", "card.say") { model.say(item.text) }
+                Tool("speaker.wave.2", "Hear Mandarin", "card.say") { model.say(context?.spoken ?? item.text) }
                     .foregroundStyle(Color.jade).background(Color.jade.opacity(0.1), in: Circle())
             }
-            Text(item.note).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+            if card.skill == .listen || context != nil {
+                let spoken = context?.spoken ?? model.library.listeningPrompt(for: card.text).spoken
+                if spoken != card.text {
+                    VStack(alignment: .leading, spacing: 6) {
+                        LabelLine(card.skill == .listen ? "What you heard" : "In your reading")
+                        Highlight(spoken, match: card.text, at: context?.index).font(.chinese(24))
+                        if let word = model.library.items[spoken] {
+                            PinyinLine(word.displayReading).foregroundStyle(Color.jade)
+                            Text(word.meaning)
+                        }
+                    }
+                }
+            }
+            if reading != item.displayReading || sense != item.meaning {
+                Text("On its own, \(item.text) reads \(item.displayReading), “\(item.meaning).”")
+                    .font(.subheadline).foregroundStyle(Color.secondaryInk)
+            }
+            ReadingSourceLink(key: item.text)
+            if card.skill != .write { ShortPractice(key: item.text, context: context) }
+            let note = context.flatMap { model.library.items[$0.word]?.note } ?? item.note
+            Text(note).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
             if let brush, card.skill != .write {
                 if tracing {
                     VStack(alignment: .leading, spacing: 8) {
@@ -630,15 +777,19 @@ struct CardBack: View {
                     Spacer()
                 }.font(.subheadline.weight(.medium)).foregroundStyle(Color.jade)
                 if !tracing {
-                    PartsPanel(text: item.text, brush: brush, selected: $selected, step: $step, contextualReading: nil)
+                    PartsPanel(text: item.text, brush: brush, selected: $selected, step: $step, contextualReading: reading)
                 }
             } else if item.kind != .character {
                 letters
             }
             if let example = item.example { InConversation(item: item, example: example) }
             uses
+            if item.text.count <= 9 {
+                DisclosureGroup("Compare lettering") { PrintComparison(text: item.text).padding(.top, 10) }
+                    .tint(.jade)
+            }
             HStack(spacing: 10) {
-                Button { model.open(item.text) } label: {
+                Button { model.open(item.text, within: context?.word, at: context?.index) } label: {
                     Label("Explore", systemImage: "book.pages").frame(maxWidth: .infinity, minHeight: 44)
                 }.buttonStyle(.bordered).tint(.jade).accessibilityIdentifier("card.explore")
                 Button { model.save(item.text) } label: {
@@ -657,12 +808,16 @@ struct CardBack: View {
     @ViewBuilder private var letters: some View {
         VStack(spacing: 0) {
             ForEach(item.letters.indices, id: \.self) { i in
-                HStack(spacing: 14) {
-                    Text(item.letters[i]).font(.chinese(30))
-                    Text(item.syllables.indices.contains(i) ? item.syllables[i] : "").foregroundStyle(Color.jade)
-                    Spacer()
-                    Text(model.library.meaning(of: item, at: i)).font(.subheadline).multilineTextAlignment(.trailing)
-                }.padding(.vertical, 7)
+                Button { model.open(item.letters[i], within: item.text, at: i) } label: {
+                    HStack(spacing: 12) {
+                        Text(item.letters[i]).font(.chinese(30))
+                        Text(item.syllables[i]).foregroundStyle(Color.jade)
+                            .lineLimit(1).minimumScaleFactor(0.7).layoutPriority(1)
+                        Spacer()
+                        Text(model.library.meaning(of: item, at: i)).font(.subheadline).multilineTextAlignment(.trailing)
+                        Image(systemName: "chevron.right").font(.caption2)
+                    }.frame(minHeight: 44).padding(.vertical, 7).contentShape(Rectangle())
+                }.buttonStyle(.plain).accessibilityIdentifier("card.part.\(i)")
                 Rule()
             }
         }
@@ -676,6 +831,7 @@ struct CardBack: View {
                 LabelLine(item.kind == .character ? "In words" : "Words inside")
                 ForEach(Array(related), id: \.self) { term in
                     if let entry = model.library.items[term] {
+                        Button { model.open(term) } label: {
                         HStack(spacing: 12) {
                             Highlight(term, match: item.text).font(.chinese(22))
                             Spacer()
@@ -683,7 +839,8 @@ struct CardBack: View {
                                 Text(entry.displayReading).font(.footnote).foregroundStyle(Color.jade)
                                 Text(entry.meaning).font(.caption).foregroundStyle(Color.secondaryInk)
                             }.multilineTextAlignment(.trailing)
-                        }.padding(.vertical, 5)
+                        }.padding(.vertical, 5).frame(minHeight: 44).contentShape(Rectangle())
+                        }.buttonStyle(.plain)
                     }
                 }
             }
@@ -827,5 +984,45 @@ struct WritingResult: View {
             .overlay { RoundedRectangle(cornerRadius: 12).stroke(Color.rule, lineWidth: 0.7) }
             LabelLine(title)
         }
+    }
+}
+
+private struct StudyPause: ViewModifier {
+    let minutes: Int
+    let inProgress: Bool
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.dismiss) private var dismiss
+    @Environment(ReaderModel.self) private var model
+    @State private var began: ContinuousClock.Instant?
+    @State private var elapsed = Duration.zero
+    @State private var reminder = false
+    @State private var finished = false
+
+    func body(content: Content) -> some View {
+        content
+            .task(id: phase == .active && inProgress && !reminder && !finished) {
+                guard minutes > 0, phase == .active, inProgress, !reminder, !finished else { return }
+                began = .now
+                do {
+                    try await Task.sleep(for: max(.zero, .seconds(min(minutes, 180) * 60) - elapsed))
+                    try Task.checkCancellation()
+                    model.stopSpeaking()
+                    began = nil
+                    reminder = true
+                } catch { pause() }
+            }
+            .onDisappear { pause() }
+            .alert("Time for a break?", isPresented: $reminder) {
+                Button("Finish here") { dismiss() }
+                Button("Another \(minutes) minutes") { elapsed = .zero }
+                Button("Keep going", role: .cancel) { finished = true }
+            } message: {
+                Text("Your grades are saved. You can leave this card without rating it.")
+            }
+    }
+
+    private func pause() {
+        if let began { elapsed += began.duration(to: .now) }
+        began = nil
     }
 }

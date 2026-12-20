@@ -2,7 +2,7 @@
   "version": 1,
   "journeys": {
     "follow-the-rice": {
-      "title": "Follow 饭 through a menu, a picture hint and a set of three everyday scenes",
+      "title": "Follow 饭 from a menu to flashcards, a new reading, and a return to the original line",
       "start": "Use a Mac with Xcode and an available iOS 17+ iPhone Simulator runtime. This walk creates an isolated headless simulator. It never opens Simulator.app. The synthetic notebook never signs in or contacts a server.",
       "steps": [
         {
@@ -12,7 +12,7 @@
         },
         {
           "action": "Ask for a picture before touching the character.",
-          "expect": "A bowl of rice replaces the hint label. Meaning and pinyin stay hidden and the notebook is empty.",
+          "expect": "A bowl of rice appears below the hint controls. Meaning and pinyin stay hidden and the notebook is empty.",
           "image": "01a-hint.png"
         },
         {
@@ -37,18 +37,48 @@
         },
         {
           "action": "Open Cards.",
-          "expect": "Today shows reviews and new cards separately. The Start button, Write from memory and Saved cards are legible, and writing waits for a settled character.",
+          "expect": "Today shows reviews and new cards separately. A message invites you to read below Start. Writing waits for a settled character.",
           "image": "05-cards.png"
         },
         {
           "action": "Start today’s cards.",
-          "expect": "米 appears alone on a blank card marked New. There is no pinyin, meaning or picture. Hear, Hint and In a word wait below, and the notebook is unchanged.",
+          "expect": "米 appears alone on a card. In a word, Choose, and Hint are available. No pinyin, meaning, picture, or additional marks appear.",
           "image": "05a-front.png"
         },
         {
           "action": "Ask to see it in a word.",
-          "expect": "米饭 replaces the In a word button with 米 in red. Pinyin and meaning stay hidden and nothing is recorded.",
+          "expect": "米饭 appears below the buttons with 米 in red. Pinyin and meaning stay hidden and the notebook is unchanged.",
           "image": "05b-hint.png"
+        },
+        {
+          "action": "Ask for another hint on 米.",
+          "expect": "A warm meal symbol joins the word hint. Neither pinyin nor the answer appears.",
+          "image": "05b1-association.png"
+        },
+        {
+          "action": "Open Choose to pick a layer.",
+          "expect": "The hint palette separates Pinyin and Meaning from clues that stop short of the answer.",
+          "image": "05b1a-choose.png"
+        },
+        {
+          "action": "Choose Shape.",
+          "expect": "A stroke model and the selected part appear above the earlier clues.",
+          "image": "05b2-part.png"
+        },
+        {
+          "action": "Step through the strokes of 米.",
+          "expect": "The first stroke stands out against the remaining five. The counter starts at 1 of 6.",
+          "image": "05b2a-stroke.png"
+        },
+        {
+          "action": "Choose Lettering.",
+          "expect": "Compare the sign, book, and brush forms of 米. No hint writes a notebook mark.",
+          "image": "05b3-letters.png"
+        },
+        {
+          "action": "Reveal only Pinyin.",
+          "expect": "The mǐ label joins the earlier clues. Meaning and the four grades stay hidden.",
+          "image": "05b4-pinyin.png"
         },
         {
           "action": "Show the answer.",
@@ -299,6 +329,141 @@
           "action": "Check the writing.",
           "expect": "Your attempt sits beside the model with no strokes in red. The summary gives a shape score, 4 strokes and in order, and Good is outlined as the suggested rating.",
           "image": "49-compare.png"
+        },
+        {
+          "action": "Return to Cards and open the message from Mom.",
+          "expect": "The original text appears without spacing or translation. The question asks where to wait.",
+          "image": "50-home.png"
+        },
+        {
+          "action": "Choose Words.",
+          "expect": "Each known word becomes a separate button without changing the original order.",
+          "image": "51-words.png"
+        },
+        {
+          "action": "Play the message, stop, and ask for a clue.",
+          "expect": "The clue points to the two characters before 出站 without committing an answer.",
+          "image": "52-clue.png"
+        },
+        {
+          "action": "Choose to go out and wait.",
+          "expect": "A retry explains what to check. The reading is incomplete.",
+          "image": "53-miss.png"
+        },
+        {
+          "action": "Choose to wait inside.",
+          "expect": "The explanation and the link to the next reading appear. No attempt history was requested.",
+          "image": "54-retry.png"
+        },
+        {
+          "action": "Continue to the dinner receipt.",
+          "expect": "The first dish stays beside 少辣 and 堂食. The second goes with 不要辣 and 打包.",
+          "image": "55-order.png"
+        },
+        {
+          "action": "Choose the rice to go and continue.",
+          "expect": "The note contains two occurrences of 还. The answer is hidden.",
+          "image": "56-note.png"
+        },
+        {
+          "action": "Open 还书, then 还, and ask for a hint.",
+          "expect": "The return arrow belongs to the second 还. The line highlights its position.",
+          "image": "57-return.png"
+        },
+        {
+          "action": "Ask for the tone.",
+          "expect": "The rising second tone joins the arrow. No grade or reading reveal has been recorded.",
+          "image": "58-tone.png"
+        },
+        {
+          "action": "Follow the tone, save the second 还, finish the reading, and open Saved cards.",
+          "expect": "The prompt shows 还 with the second 还 highlighted in 我还没还书. Pinyin and meaning stay hidden.",
+          "image": "58a-saved.png"
+        },
+        {
+          "action": "Turn over the saved character.",
+          "expect": "The answer starts with huán and the sense of giving something back. The original reading remains accessible.",
+          "image": "58b-sense.png"
+        },
+        {
+          "action": "Open What felt familiar and choose The meaning.",
+          "expect": "Compare the pronunciation and meaning of two words using 还. Look for separate contour guides.",
+          "image": "58c-compare.png"
+        },
+        {
+          "action": "Choose Try by ear.",
+          "expect": "The app plays one of the printed choices. Both choices appear without their definitions. Closing the exercise leaves the card ungraded.",
+          "image": "58d-listen.png"
+        },
+        {
+          "action": "Close the listening exercise and follow the saved card back to its source.",
+          "expect": "The source link points to the second 还 in the original note. The line is practice on return.",
+          "image": "59-source.png"
+        },
+        {
+          "action": "Open All readings.",
+          "expect": "Three readings on the way home are complete. The changed lines show their return times.",
+          "image": "60-shelf.png"
+        },
+        {
+          "action": "Open Stories and At the south gate.",
+          "expect": "Read the conversation in order without English or a quiz.",
+          "image": "61-conversation.png"
+        },
+        {
+          "action": "Translate the first bubble.",
+          "expect": "Only the selected message shows English.",
+          "image": "62-translation.png"
+        },
+        {
+          "action": "Finish the conversation and compare the characters in the water question.",
+          "expect": "The choice uses five forms with 青. The indicated answer stays hidden.",
+          "image": "63-contrast.png"
+        },
+        {
+          "action": "Choose 清.",
+          "expect": "The explanation shows the water strokes. The shared shape and the five readings can be compared.",
+          "image": "64-family.png"
+        },
+        {
+          "action": "Choose Draw one part of 清.",
+          "expect": "The water strokes are selected. The square accepts a sketch with or without an outline. Closing the exercise keeps the notebook unchanged.",
+          "image": "64a-water.png"
+        },
+        {
+          "action": "Turn on the reading record and read the next message early.",
+          "expect": "The changed plan is for practice. A wrong and a right answer stay in order.",
+          "image": "65-change.png"
+        },
+        {
+          "action": "Open the record.",
+          "expect": "The practice visit is separate from unaided first attempts and from review grades.",
+          "image": "66-record.png"
+        },
+        {
+          "action": "Paste a sample order and read in context.",
+          "expect": "The price and both dishes survive. The excerpt has not been retained.",
+          "image": "67-personal.png"
+        },
+        {
+          "action": "Keep the text explicitly and open the saved excerpt.",
+          "expect": "Both prices remain on this device outside the notebook.",
+          "image": "68-excerpt.png"
+        },
+        {
+          "action": "Remove the excerpt and return to a synthetic comparison after nine days.",
+          "expect": "A new line and a question appear before the multiple choice answers.",
+          "image": "69-unseen.png"
+        },
+        {
+          "action": "Choose correctly without help, then practice a different topic.",
+          "expect": "A timed card is independent of the normal queue.",
+          "image": "70-practice.png"
+        },
+        {
+          "action": "Turn the practice card, finish early, and inspect results.",
+          "expect": "The earlier decision and the practice time persist on this device. No additional grades or private text appear in the journal.",
+          "image": "71-results.png"
         }
       ],
       "run": [
@@ -343,7 +508,39 @@
         "App/Sync.swift",
         "Core/Deck.swift",
         "Core/Handwriting.swift",
-        "Tests/CardTests.swift"
+        "Tests/CardTests.swift",
+        "App/SettingsScreen.swift",
+        "App/PassageMaterial.swift",
+        "App/Hints.swift",
+        "App/CueDesign.swift",
+        "App/VaporProfile.swift",
+        "App/Type.swift",
+        "App/ReadingsScreen.swift",
+        "App/PassageText.swift",
+        "App/HintSettings.swift",
+        "App/Excerpts.swift",
+        "App/PassageScreen.swift",
+        "App/ReadingRecord.swift",
+        "App/ComparisonPractice.swift",
+        "App/ComparisonScreen.swift",
+        "Core/Passage.swift",
+        "Core/Vapor.swift",
+        "Core/SyncResult.swift",
+        "Core/HintOptions.swift",
+        "Core/RecallHints.swift",
+        "Core/AtlasLandmarks.swift",
+        "Core/ReadingProgress.swift",
+        "Core/LocalReading.swift",
+        "Tests/PracticeLoadTests.swift",
+        "Tests/FormTests.swift",
+        "Tests/AtlasTests.swift",
+        "Tests/PassageTests.swift",
+        "Tests/VaporTests.swift",
+        "Core/Passages.json",
+        "Library/HanziBook.otf",
+        "App/ShortPractice.swift",
+        "Core/CueFamilies.swift",
+        "Tools/print.py"
       ]
     }
   }

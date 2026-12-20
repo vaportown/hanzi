@@ -6,7 +6,8 @@ public struct Fragment: Equatable, Sendable {
 }
 
 extension Library {
-    /// Longest prefix at each position. A line break or a price can't silently join
+    /// Prefer a complete expression. A leading 从 before a front entrance
+    /// points at a place. Keep 从前 available for stories. A line break or a price can't silently join
     /// unrelated words. Unrecognized runs survive verbatim so readers can correct OCR.
     public func segments(in input: String) -> [Fragment] {
         var spans = [Fragment]()
@@ -18,6 +19,7 @@ extension Library {
             if items[String(letters[start])] != nil {
                 for width in stride(from: min(16, letters.count - start), through: 1, by: -1) {
                     let candidate = String(letters[start..<(start + width)])
+                    if candidate == "从前", start + 2 < letters.count, letters[start + 2] == "门" { continue }
                     if items[candidate] != nil {
                         if !unknown.isEmpty {
                             spans.append(Fragment(text: unknown, known: false))

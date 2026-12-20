@@ -1,0 +1,3372 @@
+[
+  {
+    "id": 101,
+    "title": "A ride home",
+    "label": "A message from Mom",
+    "time": "18:06",
+    "format": "message",
+    "lines": [
+      {
+        "words": "我|还没|到。"
+      },
+      {
+        "words": "先别|出站，|在|站里|等我。"
+      }
+    ],
+    "translation": "I’m not there yet. Stay inside the station for now and wait for me there.",
+    "focus": "先别出站",
+    "related": "先别走",
+    "note": "The first 还 in this story means “still.” With 没 it tells you something hasn’t happened yet.",
+    "decision": {
+      "question": "What should you do?",
+      "choices": [
+        "Go out and wait",
+        "Wait inside the station",
+        "Take the next train"
+      ],
+      "answer": 1,
+      "wrong": [
+        "出站 means to exit. The word just before it changes the instruction.",
+        "",
+        "Look at 等我. Who is traveling to meet whom?"
+      ],
+      "hint": "Find the two characters just before 出站. Is Mom asking you to leave yet?",
+      "why": "先别 means “hold off for now.” 出站 is the action to delay. You’re waiting inside."
+    }
+  },
+  {
+    "id": 102,
+    "title": "Two orders",
+    "label": "Order 027",
+    "time": "18:32",
+    "format": "receipt",
+    "lines": [
+      {
+        "words": "牛肉面　|少辣　|堂食"
+      },
+      {
+        "words": "蛋炒饭　|不要辣　|打包"
+      }
+    ],
+    "translation": "Beef noodles, a little chili, eat in. Egg fried rice, no chili, to go.",
+    "focus": "打包",
+    "related": "可以打包吗",
+    "note": "饭 can mean cooked rice in 蛋炒饭 or a meal in 吃饭了吗. You could answer that question after eating noodles.",
+    "decision": {
+      "question": "What goes in the bag?",
+      "choices": [
+        "Both dishes",
+        "The beef noodles",
+        "The egg fried rice"
+      ],
+      "answer": 2,
+      "wrong": [
+        "Only one line ends in 打包.",
+        "That line ends in 堂食. Check the other line.",
+        ""
+      ],
+      "hint": "Read the right edge of the order. 包 is the character to look for.",
+      "why": "打包 puts the fried rice in the bag. 堂食 keeps the noodles here. 少辣 leaves a little heat."
+    }
+  },
+  {
+    "id": 103,
+    "title": "Two readings",
+    "label": "A note to myself",
+    "time": "19:10",
+    "format": "note",
+    "lines": [
+      {
+        "words": "书|看完|了。"
+      },
+      {
+        "words": "我|还|没|还书。"
+      }
+    ],
+    "translation": "I’ve finished the book. I still haven’t returned it.",
+    "focus": "我还没还书",
+    "related": "还没还钱",
+    "note": "The word that comes next helps you pick a sound. Compare 还有钱, “still have money,” with 还钱, “pay money back.”",
+    "decision": {
+      "question": "What’s left to do?",
+      "choices": [
+        "Return the book",
+        "Finish the book",
+        "Borrow the book"
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "完了 signals that the reading is finished.",
+        "Borrowing would be 借书. Look at the verb next to 书."
+      ],
+      "hint": "Tap the two occurrences of 还 separately. One goes with 没, the other with 书.",
+      "why": "The first 还 is hái in 还没, “not yet.” The second is huán in 还书, “return a book.” Same shape, two jobs."
+    }
+  },
+  {
+    "id": 201,
+    "title": "Plans change",
+    "label": "On the way back",
+    "time": "21:18",
+    "format": "message",
+    "lines": [
+      {
+        "words": "我|已经|到|了。"
+      },
+      {
+        "words": "北门|关|了。|从|南门|出来|吧。"
+      }
+    ],
+    "translation": "I’m here. The north gate is closed. Come out through the south gate.",
+    "focus": "从南门出来",
+    "related": "出站口",
+    "note": "The whole word 出站口 means station exit. A compass direction can tell you which one.",
+    "decision": {
+      "question": "Which way do you go?",
+      "choices": [
+        "北门",
+        "换乘",
+        "南门"
+      ],
+      "answer": 2,
+      "wrong": [
+        "关了 tells you something about the north gate.",
+        "换乘 is for changing trains. Look for the exit mentioned after 从.",
+        ""
+      ],
+      "hint": "Read past the first gate. What does 关了 tell you?",
+      "why": "已经到了 changes the plan. 关了 rules out the north gate. 从南门出来 directs you out the south gate."
+    },
+    "parent": 101
+  },
+  {
+    "id": 202,
+    "title": "A new order",
+    "label": "A text from the kitchen",
+    "time": "12:14",
+    "format": "message",
+    "lines": [
+      {
+        "words": "炒饭|在|这儿|吃。"
+      },
+      {
+        "words": "牛肉面|打包，|少辣。"
+      }
+    ],
+    "translation": "The fried rice is for here. Pack up the beef noodles, with a little chili.",
+    "focus": "少辣",
+    "related": "不要辣",
+    "note": "The two verbs in 打包 and 打电话 start alike. Keep the whole word together to get the right action.",
+    "decision": {
+      "question": "What goes in the bag this time?",
+      "choices": [
+        "Noodles with a little chili",
+        "Rice without chili",
+        "Noodles without chili"
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Read the first line through 吃. Where will the rice be eaten?",
+        "You picked the right dish. 少 sets the amount of chili."
+      ],
+      "hint": "Follow 打包 back to the dish. Then check how much chili the last two characters ask for.",
+      "why": "The dish beside 打包 changed. 少辣 means a little chili. 不要辣 would mean none."
+    },
+    "parent": 102
+  },
+  {
+    "id": 203,
+    "title": "The rental desk",
+    "label": "An update",
+    "time": "16:42",
+    "format": "note",
+    "lines": [
+      {
+        "words": "车|已经|还了，"
+      },
+      {
+        "words": "押金|还没|退。"
+      }
+    ],
+    "translation": "The vehicle has been returned. The deposit hasn’t been refunded yet.",
+    "focus": "押金还没退",
+    "related": "退押金",
+    "note": "Compare 还车, “return the vehicle,” with 退押金, “refund the deposit.” The person doing the returning changes.",
+    "decision": {
+      "question": "What are you waiting for?",
+      "choices": [
+        "A vehicle to rent",
+        "Your deposit",
+        "Someone to return the vehicle"
+      ],
+      "answer": 1,
+      "wrong": [
+        "The first line describes a completed action.",
+        "",
+        "已经 tells you that part is complete. Read the second line."
+      ],
+      "hint": "Find 已经 and 还没. Which event is over, and which one is pending?",
+      "why": "Here the order reverses. First huán for returning the vehicle, then hái in 还没 for money you’re waiting on."
+    },
+    "parent": 103
+  },
+  {
+    "id": 1010,
+    "title": "Waiting for family",
+    "label": "Family · A text",
+    "format": "message",
+    "lines": [
+      {
+        "words": "我|还没|到，|你|在|门口|等我。"
+      }
+    ],
+    "translation": "I’m not there yet. Wait for me at the entrance.",
+    "focus": "还没",
+    "related": "已经",
+    "note": "Look just before the action. 还没 leaves it unfinished. 已经 marks a change that has taken place.",
+    "decision": {
+      "question": "Has the sender arrived?",
+      "choices": [
+        "No. Wait at the entrance.",
+        "Yes. Meet the sender outside."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "The first three characters end with 没. Wait for the next message before looking for anyone."
+      ],
+      "hint": "The first three characters end with 没. Wait for the next message before looking for anyone.",
+      "why": "The sender has yet to arrive. 还没到 applies to 我. 门口 is where you’re asked to wait."
+    },
+    "family": 1
+  },
+  {
+    "id": 1011,
+    "title": "Waiting for family",
+    "label": "Family · A note",
+    "format": "note",
+    "lines": [
+      {
+        "words": "你|到|了|吗？|我|还没|出门。"
+      }
+    ],
+    "translation": "Have you arrived? I haven’t left home yet.",
+    "focus": "还没",
+    "related": "已经",
+    "note": "Look just before the action. 还没 leaves it unfinished. 已经 marks a change that has taken place.",
+    "decision": {
+      "question": "Has the sender set out yet?",
+      "choices": [
+        "Yes. The sender has already left.",
+        "No. The sender has yet to leave."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Follow the change from 你 to 我 at the question mark.",
+        ""
+      ],
+      "hint": "Follow the change from 你 to 我 at the question mark.",
+      "why": "The question asks about you. In the reply about the sender, 还没 rules out 出门."
+    },
+    "family": 1,
+    "parent": 1010
+  },
+  {
+    "id": 1012,
+    "title": "Waiting for family",
+    "label": "Family · A text",
+    "format": "message",
+    "lines": [
+      {
+        "words": "饭|做好|了，|爸爸|还没|回来。"
+      }
+    ],
+    "translation": "Dinner is ready. Dad isn’t back yet.",
+    "focus": "还没",
+    "related": "已经",
+    "note": "Look just before the action. 还没 leaves it unfinished. 已经 marks a change that has taken place.",
+    "decision": {
+      "question": "What are you waiting for?",
+      "choices": [
+        "Dad to come back.",
+        "The food to be cooked."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Which half ends in 了 and which has 没?"
+      ],
+      "hint": "Which half ends in 了 and which has 没?",
+      "why": "做好了 finishes the cooking. 还没 puts Dad’s return in the future."
+    },
+    "family": 1,
+    "parent": 1010
+  },
+  {
+    "id": 1020,
+    "title": "Picking someone up",
+    "label": "Family · A text",
+    "format": "message",
+    "lines": [
+      {
+        "words": "明天|我|去|接你。"
+      }
+    ],
+    "translation": "I’ll go pick you up tomorrow.",
+    "focus": "接你",
+    "related": "我来接你",
+    "note": "In a pickup message, read the person after 接 first. Then find the one making the trip.",
+    "decision": {
+      "question": "Who is collecting whom?",
+      "choices": [
+        "You pick up the sender.",
+        "The sender picks you up."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Who stands immediately after 接?",
+        ""
+      ],
+      "hint": "Who stands immediately after 接?",
+      "why": "The sender is 我. The person getting picked up is 你."
+    },
+    "family": 2
+  },
+  {
+    "id": 1021,
+    "title": "Picking someone up",
+    "label": "Family · A note",
+    "format": "note",
+    "lines": [
+      {
+        "words": "你|能|来|接我|吗？"
+      }
+    ],
+    "translation": "Can you come and pick me up?",
+    "focus": "接我",
+    "related": "我来接你",
+    "note": "In a pickup message, read the person after 接 first. Then find the one making the trip.",
+    "decision": {
+      "question": "What favor is requested?",
+      "choices": [
+        "You pick up the sender.",
+        "The sender will pick you up."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Compare the first and last people named in the question."
+      ],
+      "hint": "Compare the first and last people named in the question.",
+      "why": "The sender puts 我 after 接. You’re being asked to do the driving."
+    },
+    "family": 2,
+    "parent": 1020
+  },
+  {
+    "id": 1022,
+    "title": "Picking someone up",
+    "label": "Family · A text",
+    "format": "message",
+    "lines": [
+      {
+        "words": "妈妈|去|接|妹妹，|我|去|接你。"
+      }
+    ],
+    "translation": "Mom is picking up my little sister. I’m going to pick you up.",
+    "focus": "接你",
+    "related": "我来接你",
+    "note": "In a pickup message, read the person after 接 first. Then find the one making the trip.",
+    "decision": {
+      "question": "Who is coming for you?",
+      "choices": [
+        "Mom.",
+        "The sender."
+      ],
+      "answer": 1,
+      "wrong": [
+        "There are two pickups. Find the one ending in 你.",
+        ""
+      ],
+      "hint": "There are two pickups. Find the one ending in 你.",
+      "why": "妈妈 goes with 妹妹. The second clause puts 我 in charge of meeting you."
+    },
+    "family": 2,
+    "parent": 1020
+  },
+  {
+    "id": 1030,
+    "title": "Orders to go",
+    "label": "Food · A note",
+    "format": "note",
+    "lines": [
+      {
+        "words": "牛肉面|打包，|炒饭|在|这儿|吃。"
+      }
+    ],
+    "translation": "Pack the beef noodles. The fried rice is for here.",
+    "focus": "打包",
+    "related": "堂食",
+    "note": "打包 and 堂食 can share the same order. Pair each with its own dish.",
+    "decision": {
+      "question": "Which dish goes home?",
+      "choices": [
+        "Beef noodles.",
+        "Fried rice."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Read the two characters before the comma."
+      ],
+      "hint": "Read the two characters before the comma.",
+      "why": "打包 belongs with the noodles. 在这儿吃 keeps the rice here."
+    },
+    "family": 3
+  },
+  {
+    "id": 1031,
+    "title": "Orders to go",
+    "label": "Food · A text",
+    "format": "message",
+    "lines": [
+      {
+        "words": "面|在|这儿|吃，|给|我|打包|两个|包子。"
+      }
+    ],
+    "translation": "The noodles are for here. Please pack two buns for me.",
+    "focus": "打包",
+    "related": "堂食",
+    "note": "打包 and 堂食 can share the same order. Pair each with its own dish.",
+    "decision": {
+      "question": "What needs a bag?",
+      "choices": [
+        "Two buns.",
+        "Noodles."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "This time the action comes before the food. Find the quantity."
+      ],
+      "hint": "This time the action comes before the food. Find the quantity.",
+      "why": "The request starts at 给我. 两个包子 follows 打包, so the two buns go in the bag."
+    },
+    "family": 3,
+    "parent": 1030
+  },
+  {
+    "id": 1032,
+    "title": "Orders to go",
+    "label": "Food · A note",
+    "format": "note",
+    "lines": [
+      {
+        "words": "豆浆|打包，|饺子|堂食。"
+      }
+    ],
+    "translation": "Soy milk to go. Dumplings to eat here.",
+    "focus": "打包",
+    "related": "堂食",
+    "note": "打包 and 堂食 can share the same order. Pair each with its own dish.",
+    "decision": {
+      "question": "What stays at the table?",
+      "choices": [
+        "Soy milk.",
+        "Dumplings."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Look at the ending of each half. This question asks about 堂食.",
+        ""
+      ],
+      "hint": "Look at the ending of each half. This question asks about 堂食.",
+      "why": "打包 sends the drink home. 堂食 keeps the dumplings at the table."
+    },
+    "family": 3,
+    "parent": 1030
+  },
+  {
+    "id": 1040,
+    "title": "A little chili",
+    "label": "Food · The order",
+    "format": "receipt",
+    "lines": [
+      {
+        "words": "这|碗|不要辣，|那|碗|少辣。"
+      }
+    ],
+    "translation": "No chili in this bowl. Less chili in that one.",
+    "focus": "少辣",
+    "related": "不要辣",
+    "note": "Less heat and no added heat are different requests. Compare 少辣, 不要辣, and 不加辣.",
+    "decision": {
+      "question": "Which bowl gets a little chili?",
+      "choices": [
+        "This bowl.",
+        "The other bowl."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Compare 这 and 那. The two endings have different lengths.",
+        ""
+      ],
+      "hint": "Compare 这 and 那. The two endings have different lengths.",
+      "why": "不要辣 rules out chili in this bowl. 少辣 leaves some in the other one."
+    },
+    "family": 4
+  },
+  {
+    "id": 1041,
+    "title": "A little chili",
+    "label": "Food · A note",
+    "format": "note",
+    "lines": [
+      {
+        "words": "米线|少辣，|牛肉面|不要辣。"
+      }
+    ],
+    "translation": "A little chili for the rice noodles. None for the beef noodles.",
+    "focus": "少辣",
+    "related": "不要辣",
+    "note": "Less heat and no added heat are different requests. Compare 少辣, 不要辣, and 不加辣.",
+    "decision": {
+      "question": "Which dish gets no chili?",
+      "choices": [
+        "Rice noodles.",
+        "Beef noodles."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Find the dish next to 不.",
+        ""
+      ],
+      "hint": "Find the dish next to 不.",
+      "why": "少辣 reduces the heat. 不要辣 asks for none on the beef noodles."
+    },
+    "family": 4,
+    "parent": 1040
+  },
+  {
+    "id": 1042,
+    "title": "A little chili",
+    "label": "Food · The order",
+    "format": "receipt",
+    "lines": [
+      {
+        "words": "我|的|少辣，|她|的|不加辣。"
+      }
+    ],
+    "translation": "A little chili for mine. Don’t add chili to hers.",
+    "focus": "少辣",
+    "related": "不要辣",
+    "note": "Less heat and no added heat are different requests. Compare 少辣, 不要辣, and 不加辣.",
+    "decision": {
+      "question": "Who wants a little heat?",
+      "choices": [
+        "The speaker.",
+        "The woman they mention."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Follow 的 back to the person on each side."
+      ],
+      "hint": "Follow 的 back to the person on each side.",
+      "why": "我的 is the speaker’s order. 她的 belongs to someone else, who asked for no added chili."
+    },
+    "family": 4,
+    "parent": 1040
+  },
+  {
+    "id": 1050,
+    "title": "A shop notice",
+    "label": "Shops · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "今天|暂停营业，|明天|见。"
+      }
+    ],
+    "translation": "Closed today. See you tomorrow.",
+    "focus": "暂停营业",
+    "related": "照常营业",
+    "note": "暂停 pauses a service. 照常 keeps it going as usual. The part before either word names what is affected.",
+    "decision": {
+      "question": "Can you shop here today?",
+      "choices": [
+        "No. Try tomorrow.",
+        "Yes. Go in."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Find the time before 暂停."
+      ],
+      "hint": "Find the time before 暂停.",
+      "why": "今天 comes before the closure. 明天见 invites you back tomorrow."
+    },
+    "family": 5
+  },
+  {
+    "id": 1051,
+    "title": "A shop notice",
+    "label": "Shops · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "一楼|暂停营业，"
+      },
+      {
+        "words": "|请|上|二楼。"
+      }
+    ],
+    "translation": "The first floor is closed. Please go up to the second floor.",
+    "focus": "暂停营业",
+    "related": "照常营业",
+    "note": "暂停 pauses a service. 照常 keeps it going as usual. The part before either word names what is affected.",
+    "decision": {
+      "question": "Which floor should you use?",
+      "choices": [
+        "The first floor.",
+        "The second floor."
+      ],
+      "answer": 1,
+      "wrong": [
+        "After the comma, find the number after 上.",
+        ""
+      ],
+      "hint": "After the comma, find the number after 上.",
+      "why": "The pause applies to 一楼. The instruction after 请 sends you up to 二楼."
+    },
+    "family": 5,
+    "parent": 1050
+  },
+  {
+    "id": 1052,
+    "title": "A shop notice",
+    "label": "Shops · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "东门|店|暂停营业，|西门|店|照常营业。"
+      }
+    ],
+    "translation": "The east gate branch is closed. The west gate branch is open as usual.",
+    "focus": "暂停营业",
+    "related": "照常营业",
+    "note": "暂停 pauses a service. 照常 keeps it going as usual. The part before either word names what is affected.",
+    "decision": {
+      "question": "Which branch is open?",
+      "choices": [
+        "The west gate branch.",
+        "The east gate branch."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "The two branches both end in 营业. Compare the two characters just before it."
+      ],
+      "hint": "The two branches both end in 营业. Compare the two characters just before it.",
+      "why": "暂停 closes the east branch. 照常 keeps the west branch open as usual."
+    },
+    "family": 5,
+    "parent": 1050
+  },
+  {
+    "id": 1060,
+    "title": "Today’s offer",
+    "label": "Shops · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "买|两件，|第二件|半价。"
+      }
+    ],
+    "translation": "Buy two and get the second at half price.",
+    "focus": "半价",
+    "related": "全价",
+    "note": "Read the number or day beside the offer. The word 半 cuts the regular price in half.",
+    "decision": {
+      "question": "What is discounted?",
+      "choices": [
+        "Both items.",
+        "The second item only."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Look between the comma and 半价. Does 第 appear?",
+        ""
+      ],
+      "hint": "Look between the comma and 半价. Does 第 appear?",
+      "why": "两件 is how many you buy. 第二件 limits the discount to the second one."
+    },
+    "family": 6
+  },
+  {
+    "id": 1061,
+    "title": "Today’s offer",
+    "label": "Shops · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "咖啡|半价，"
+      },
+      {
+        "words": "|茶|不打折。"
+      }
+    ],
+    "translation": "Coffee is half price. There’s no discount on tea.",
+    "focus": "半价",
+    "related": "全价",
+    "note": "Read the number or day beside the offer. The word 半 cuts the regular price in half.",
+    "decision": {
+      "question": "Which drink is cheaper than its usual price?",
+      "choices": [
+        "Tea.",
+        "Coffee."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Which drink sits next to 不?",
+        ""
+      ],
+      "hint": "Which drink sits next to 不?",
+      "why": "半价 applies to 咖啡. The 不 before 打折 rules out a discount on tea."
+    },
+    "family": 6,
+    "parent": 1060
+  },
+  {
+    "id": 1062,
+    "title": "Today’s offer",
+    "label": "Shops · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "今天|全价，|明天|半价。"
+      }
+    ],
+    "translation": "Full price today, half price tomorrow.",
+    "focus": "半价",
+    "related": "全价",
+    "note": "Read the number or day beside the offer. The word 半 cuts the regular price in half.",
+    "decision": {
+      "question": "When is it cheaper?",
+      "choices": [
+        "Today.",
+        "Tomorrow."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Match each day to the character before 价.",
+        ""
+      ],
+      "hint": "Match each day to the character before 价.",
+      "why": "全 is the full price today. Half price starts tomorrow, after 明天."
+    },
+    "family": 6,
+    "parent": 1060
+  },
+  {
+    "id": 1070,
+    "title": "One-way doors",
+    "label": "Street · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "此门|只出不进。"
+      }
+    ],
+    "translation": "This door is for exits only.",
+    "focus": "只出不进",
+    "related": "前门",
+    "note": "On a one-way door, the direction after 只 is allowed. The one after 不 is ruled out.",
+    "decision": {
+      "question": "May you enter here?",
+      "choices": [
+        "No. This door is exit only.",
+        "Yes. Walk in."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Read just the character between 只 and 不."
+      ],
+      "hint": "Read just the character between 只 and 不.",
+      "why": "只 allows 出. The 不 before 进 rules out entering."
+    },
+    "family": 7
+  },
+  {
+    "id": 1071,
+    "title": "One-way doors",
+    "label": "Street · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "南门|只进不出，"
+      },
+      {
+        "words": "|北门|只出不进。"
+      }
+    ],
+    "translation": "Enter only through the south gate and exit only through the north gate.",
+    "focus": "只进不出",
+    "related": "前门",
+    "note": "On a one-way door, the direction after 只 is allowed. The one after 不 is ruled out.",
+    "decision": {
+      "question": "Where do you enter?",
+      "choices": [
+        "At the south gate.",
+        "At the north gate."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "At each door, read the character immediately after 只."
+      ],
+      "hint": "At each door, read the character immediately after 只.",
+      "why": "The south gate allows 进. The north gate allows 出."
+    },
+    "family": 7,
+    "parent": 1070
+  },
+  {
+    "id": 1072,
+    "title": "One-way doors",
+    "label": "Street · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "后门|只出不进，|请|从|前门|进。"
+      }
+    ],
+    "translation": "The back door is exit only. Enter through the front door.",
+    "focus": "只出不进",
+    "related": "前门",
+    "note": "On a one-way door, the direction after 只 is allowed. The one after 不 is ruled out.",
+    "decision": {
+      "question": "Which door lets you in?",
+      "choices": [
+        "The front door.",
+        "The back door."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "After 请, try keeping the two characters ending in 门 together."
+      ],
+      "hint": "After 请, try keeping the two characters ending in 门 together.",
+      "why": "从 introduces the place 前门. The last 进 confirms you can enter there."
+    },
+    "family": 7,
+    "parent": 1070
+  },
+  {
+    "id": 1080,
+    "title": "At a corner",
+    "label": "Street · A note",
+    "format": "note",
+    "lines": [
+      {
+        "words": "过|了|红绿灯|再|右转。"
+      }
+    ],
+    "translation": "Pass the traffic light, then turn right.",
+    "focus": "右转",
+    "related": "过马路",
+    "note": "Cover the arrows and work through the sequence. 先 and 再 put actions in order.",
+    "decision": {
+      "question": "When do you turn?",
+      "choices": [
+        "Turn right before the light.",
+        "Turn right after passing the light."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Find 再 between the two actions.",
+        ""
+      ],
+      "hint": "Find 再 between the two actions.",
+      "why": "过了 puts the light behind you. 再 introduces the next step, the right turn."
+    },
+    "family": 8
+  },
+  {
+    "id": 1081,
+    "title": "At a corner",
+    "label": "Street · A text",
+    "format": "message",
+    "lines": [
+      {
+        "words": "先|右转，|再|过马路。"
+      }
+    ],
+    "translation": "Turn right first, then cross the road.",
+    "focus": "右转",
+    "related": "过马路",
+    "note": "Cover the arrows and work through the sequence. 先 and 再 put actions in order.",
+    "decision": {
+      "question": "What comes first?",
+      "choices": [
+        "Cross the road.",
+        "Turn right."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Read one action after 先 and the other after 再.",
+        ""
+      ],
+      "hint": "Read one action after 先 and the other after 再.",
+      "why": "先 puts the turn first. 再 puts the crossing second."
+    },
+    "family": 8,
+    "parent": 1080
+  },
+  {
+    "id": 1082,
+    "title": "At a corner",
+    "label": "Street · A note",
+    "format": "note",
+    "lines": [
+      {
+        "words": "到|第|二|个|路口|右转。"
+      }
+    ],
+    "translation": "Turn right at the second intersection.",
+    "focus": "右转",
+    "related": "过马路",
+    "note": "Cover the arrows and work through the sequence. 先 and 再 put actions in order.",
+    "decision": {
+      "question": "Where do you turn?",
+      "choices": [
+        "Right at the second intersection.",
+        "Right at the first."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Which number follows 第?"
+      ],
+      "hint": "Which number follows 第?",
+      "why": "第二个 counts intersections. Turn at the second one."
+    },
+    "family": 8,
+    "parent": 1080
+  },
+  {
+    "id": 1090,
+    "title": "Changing lines",
+    "label": "Metro · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "下一站|换乘|二号线。"
+      }
+    ],
+    "translation": "Change to Line 2 at the next stop.",
+    "focus": "换乘",
+    "related": "二号线",
+    "note": "The place before 换乘 tells you where to change. The part after it names the new line or train.",
+    "decision": {
+      "question": "Where should you change trains?",
+      "choices": [
+        "At this stop.",
+        "At the next stop."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Look to the left of 换乘 for a stop, to the right for a line.",
+        ""
+      ],
+      "hint": "Look to the left of 换乘 for a stop, to the right for a line.",
+      "why": "下一站 names the next station. 二号线 names the line to take there."
+    },
+    "family": 9
+  },
+  {
+    "id": 1091,
+    "title": "Changing lines",
+    "label": "Metro · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "本站|可以|换乘|三号线。"
+      }
+    ],
+    "translation": "You can change to Line 3 at this station.",
+    "focus": "换乘",
+    "related": "二号线",
+    "note": "The place before 换乘 tells you where to change. The part after it names the new line or train.",
+    "decision": {
+      "question": "Where can you change trains?",
+      "choices": [
+        "Here.",
+        "One stop later."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Compare the first character with 下."
+      ],
+      "hint": "Compare the first character with 下.",
+      "why": "本站 refers to the station where this sign is posted. Change here."
+    },
+    "family": 9,
+    "parent": 1090
+  },
+  {
+    "id": 1092,
+    "title": "Changing lines",
+    "label": "Metro · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "到|人民路|换乘|开往|机场|的|列车。"
+      }
+    ],
+    "translation": "At Renmin Road, change to a train bound for the airport.",
+    "focus": "换乘",
+    "related": "二号线",
+    "note": "The place before 换乘 tells you where to change. The part after it names the new line or train.",
+    "decision": {
+      "question": "Where do you transfer?",
+      "choices": [
+        "At the airport.",
+        "At Renmin Road."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Find the place before 换乘 and the one after 开往.",
+        ""
+      ],
+      "hint": "Find the place before 换乘 and the one after 开往.",
+      "why": "Change at 人民路. The airport is the destination of the other train."
+    },
+    "family": 9,
+    "parent": 1090
+  },
+  {
+    "id": 1100,
+    "title": "On the platform",
+    "label": "Metro · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "请勿|倚靠|车门。"
+      }
+    ],
+    "translation": "Please don’t lean against the train doors.",
+    "focus": "请勿",
+    "related": "饮食",
+    "note": "请勿 is formal. A familiar person might use 别 for a similar warning in a message.",
+    "decision": {
+      "question": "What should you avoid?",
+      "choices": [
+        "Leaning against the train doors.",
+        "Holding a handrail."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Look at the last two characters. Which part of the train do they name?"
+      ],
+      "hint": "Look at the last two characters. Which part of the train do they name?",
+      "why": "勿 rules out the action 倚靠. The object is the train door, 车门."
+    },
+    "family": 10
+  },
+  {
+    "id": 1101,
+    "title": "On the platform",
+    "label": "Metro · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "请勿|在|车内|饮食。"
+      }
+    ],
+    "translation": "Please don’t eat or drink inside the vehicle.",
+    "focus": "请勿",
+    "related": "饮食",
+    "note": "请勿 is formal. A familiar person might use 别 for a similar warning in a message.",
+    "decision": {
+      "question": "What does this sign prohibit?",
+      "choices": [
+        "Cooking in the station.",
+        "Eating and drinking in the carriage."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Find the last two characters after the location.",
+        ""
+      ],
+      "hint": "Find the last two characters after the location.",
+      "why": "请勿 prohibits both actions in 饮食. 车内 sets the location inside."
+    },
+    "family": 10,
+    "parent": 1100
+  },
+  {
+    "id": 1102,
+    "title": "On the platform",
+    "label": "Metro · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "请勿|在|站台|上|奔跑。"
+      }
+    ],
+    "translation": "Please don’t run on the platform.",
+    "focus": "请勿",
+    "related": "饮食",
+    "note": "请勿 is formal. A familiar person might use 别 for a similar warning in a message.",
+    "decision": {
+      "question": "Which action is prohibited?",
+      "choices": [
+        "Waiting on the platform.",
+        "Running on the platform."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Look for a foot shape in the final character.",
+        ""
+      ],
+      "hint": "Look for a foot shape in the final character.",
+      "why": "奔跑 is running. The instruction applies on the platform, 站台上."
+    },
+    "family": 10,
+    "parent": 1100
+  },
+  {
+    "id": 1110,
+    "title": "A new departure",
+    "label": "Rail · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "检票口|由|2|号|改为|5|号。"
+      }
+    ],
+    "translation": "The ticket gate has changed from 2 to 5.",
+    "focus": "改为",
+    "related": "不变",
+    "note": "Read the small linking words as carefully as the large digits. 改为 introduces a replacement.",
+    "decision": {
+      "question": "Which gate should you use?",
+      "choices": [
+        "Gate 5.",
+        "Gate 2."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "One number follows 由. The other follows 改为."
+      ],
+      "hint": "One number follows 由. The other follows 改为.",
+      "why": "由 introduces the starting point. The number after 改为 is the one you need."
+    },
+    "family": 11
+  },
+  {
+    "id": 1111,
+    "title": "A new departure",
+    "label": "Rail · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "发车|时间|改为|九点，|检票口|不变。"
+      }
+    ],
+    "translation": "Departure moves to nine. The ticket gate stays the same.",
+    "focus": "改为",
+    "related": "不变",
+    "note": "Read the small linking words as carefully as the large digits. 改为 introduces a replacement.",
+    "decision": {
+      "question": "What changed?",
+      "choices": [
+        "The departure time.",
+        "The ticket gate."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Compare the noun before 改为 with the noun before 不变."
+      ],
+      "hint": "Compare the noun before 改为 with the noun before 不变.",
+      "why": "The time is attached to 改为. 不变 tells you to keep your original gate."
+    },
+    "family": 11,
+    "parent": 1110
+  },
+  {
+    "id": 1112,
+    "title": "A new departure",
+    "label": "Rail · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "原定|三号|站台，"
+      },
+      {
+        "words": "|现|改为|一|号|站台。"
+      }
+    ],
+    "translation": "Originally platform 3, changed to platform 1.",
+    "focus": "改为",
+    "related": "不变",
+    "note": "Read the small linking words as carefully as the large digits. 改为 introduces a replacement.",
+    "decision": {
+      "question": "Which platform should you go to?",
+      "choices": [
+        "Platform 1.",
+        "Platform 3."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Read beyond the comma. Find the number after 为."
+      ],
+      "hint": "Read beyond the comma. Find the number after 为.",
+      "why": "原定 marks the old plan. The platform after 改为 is 1."
+    },
+    "family": 11,
+    "parent": 1110
+  },
+  {
+    "id": 1120,
+    "title": "Check the time",
+    "label": "Rail · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "还有|十|分钟|停止检票。"
+      }
+    ],
+    "translation": "Ticket checks end in ten minutes.",
+    "focus": "停止检票",
+    "related": "发车",
+    "note": "发车 marks the departure. 停止检票 is a different event. These practice times are fictional.",
+    "decision": {
+      "question": "Is the gate closed to new passengers yet?",
+      "choices": [
+        "Yes. Checks have ended.",
+        "No. Ten minutes remain."
+      ],
+      "answer": 1,
+      "wrong": [
+        "What comes before the ten minutes?",
+        ""
+      ],
+      "hint": "What comes before the ten minutes?",
+      "why": "还有 means time remains. 停止检票 names the event at the end of the countdown."
+    },
+    "family": 12
+  },
+  {
+    "id": 1121,
+    "title": "Check the time",
+    "label": "Rail · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "本次|列车|已|停止检票。"
+      }
+    ],
+    "translation": "Ticket checks for this train have ended.",
+    "focus": "停止检票",
+    "related": "发车",
+    "note": "发车 marks the departure. 停止检票 is a different event. These practice times are fictional.",
+    "decision": {
+      "question": "Can a new passenger go through this check?",
+      "choices": [
+        "No. Checks have ended.",
+        "Yes. Checks have started."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Read the single character immediately before 停."
+      ],
+      "hint": "Read the single character immediately before 停.",
+      "why": "已 says it has happened. The gate is closed to new passengers for this train."
+    },
+    "family": 12,
+    "parent": 1120
+  },
+  {
+    "id": 1122,
+    "title": "Check the time",
+    "label": "Rail · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "十点|发车，"
+      },
+      {
+        "words": "|九点|五十五分|停止检票。"
+      }
+    ],
+    "translation": "Departure is at ten. Ticket checks end at nine fifty-five.",
+    "focus": "停止检票",
+    "related": "发车",
+    "note": "发车 marks the departure. 停止检票 is a different event. These practice times are fictional.",
+    "decision": {
+      "question": "Which time ends ticket checks?",
+      "choices": [
+        "10:00.",
+        "9:55."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Match each time to the action immediately after it.",
+        ""
+      ],
+      "hint": "Match each time to the action immediately after it.",
+      "why": "The train leaves at ten. The earlier time is the ticket cutoff."
+    },
+    "family": 12,
+    "parent": 1120
+  },
+  {
+    "id": 1130,
+    "title": "Meeting a flight",
+    "label": "Airport · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "国内|出发|在|二楼，"
+      },
+      {
+        "words": "|国际|到达|在|一楼。"
+      }
+    ],
+    "translation": "Domestic departures are on the second floor. International arrivals are on the first.",
+    "focus": "到达",
+    "related": "出发",
+    "note": "Read one pair for the kind of flight and another for the direction of travel.",
+    "decision": {
+      "question": "Where do you meet someone arriving from abroad?",
+      "choices": [
+        "On the first floor.",
+        "On the second floor."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Find both 国际 and 到达 before choosing a floor."
+      ],
+      "hint": "Find both 国际 and 到达 before choosing a floor.",
+      "why": "International arrivals appear in the second clause. The floor after 在 is 一楼."
+    },
+    "family": 13
+  },
+  {
+    "id": 1131,
+    "title": "Meeting a flight",
+    "label": "Airport · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "国际|到达|请|走|右侧|通道。"
+      }
+    ],
+    "translation": "For international arrivals, use the passage on the right.",
+    "focus": "到达",
+    "related": "出发",
+    "note": "Read one pair for the kind of flight and another for the direction of travel.",
+    "decision": {
+      "question": "Which way for international arrivals?",
+      "choices": [
+        "Right.",
+        "Left."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Find the direction before 侧."
+      ],
+      "hint": "Find the direction before 侧.",
+      "why": "右侧 is the right side. The instruction starts after 请."
+    },
+    "family": 13,
+    "parent": 1130
+  },
+  {
+    "id": 1132,
+    "title": "Meeting a flight",
+    "label": "Airport · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "国内|到达|在|东|区，"
+      },
+      {
+        "words": "|国际|到达|在|西|区。"
+      }
+    ],
+    "translation": "Domestic arrivals are in the east zone. International arrivals are in the west.",
+    "focus": "到达",
+    "related": "出发",
+    "note": "Read one pair for the kind of flight and another for the direction of travel.",
+    "decision": {
+      "question": "Which zone for domestic arrivals?",
+      "choices": [
+        "East.",
+        "West."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Both clauses have 到达. Only one has 内."
+      ],
+      "hint": "Both clauses have 到达. Only one has 内.",
+      "why": "The question asks about 国内, domestic. That clause ends in 东区."
+    },
+    "family": 13,
+    "parent": 1130
+  },
+  {
+    "id": 1140,
+    "title": "Find the bags",
+    "label": "Airport · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "行李提取|请|下楼。"
+      }
+    ],
+    "translation": "Go downstairs to collect luggage.",
+    "focus": "行李提取",
+    "related": "行李寄存",
+    "note": "Both signs start with luggage. The difference comes at the end of 行李提取 and 行李寄存.",
+    "decision": {
+      "question": "Where do you collect a checked suitcase?",
+      "choices": [
+        "Upstairs.",
+        "Downstairs."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Look at the character before 楼.",
+        ""
+      ],
+      "hint": "Look at the character before 楼.",
+      "why": "The verb 下 points down. This is where to collect a checked bag."
+    },
+    "family": 14
+  },
+  {
+    "id": 1141,
+    "title": "Find the bags",
+    "label": "Airport · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "行李提取|在|左，|行李寄存|在|右。"
+      }
+    ],
+    "translation": "Baggage claim is on the left. Luggage storage is on the right.",
+    "focus": "行李提取",
+    "related": "行李寄存",
+    "note": "Both signs start with luggage. The difference comes at the end of 行李提取 and 行李寄存.",
+    "decision": {
+      "question": "Which way to store your bag?",
+      "choices": [
+        "Left.",
+        "Right."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Both signs start with 行李. Which one has 寄存?",
+        ""
+      ],
+      "hint": "Both signs start with 行李. Which one has 寄存?",
+      "why": "提取 is collection, 寄存 is storage. The storage sign points right."
+    },
+    "family": 14,
+    "parent": 1140
+  },
+  {
+    "id": 1142,
+    "title": "Find the bags",
+    "label": "Airport · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "行李提取|请到|六|号|转盘，"
+      },
+      {
+        "words": "|别去|五号。"
+      }
+    ],
+    "translation": "Collect luggage at carousel 6. Don’t go to 5.",
+    "focus": "行李提取",
+    "related": "行李寄存",
+    "note": "Both signs start with luggage. The difference comes at the end of 行李提取 and 行李寄存.",
+    "decision": {
+      "question": "Where do you collect the bag?",
+      "choices": [
+        "Carousel 5.",
+        "Carousel 6."
+      ],
+      "answer": 1,
+      "wrong": [
+        "The two numbers come after different requests. Check 别.",
+        ""
+      ],
+      "hint": "The two numbers come after different requests. Check 别.",
+      "why": "请到 points to 6. 别去 rules out 5."
+    },
+    "family": 14,
+    "parent": 1140
+  },
+  {
+    "id": 1150,
+    "title": "At the rental desk",
+    "label": "Errands · A text",
+    "format": "message",
+    "lines": [
+      {
+        "words": "书|还了，|钱|还没|还。"
+      }
+    ],
+    "translation": "The book is back. The money hasn’t been repaid yet.",
+    "focus": "还了",
+    "related": "还没还书",
+    "note": "With a borrowed item, huán gives it back. Before 没 or 在, hái often means something is still true.",
+    "decision": {
+      "question": "What has been returned?",
+      "choices": [
+        "The book.",
+        "The money."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Find the object before 还了. Read the other half through 没."
+      ],
+      "hint": "Find the object before 还了. Read the other half through 没.",
+      "why": "The book is paired with huán le. In the second clause, hái méi delays the other huán."
+    },
+    "family": 15
+  },
+  {
+    "id": 1151,
+    "title": "At the rental desk",
+    "label": "Errands · A note",
+    "format": "note",
+    "lines": [
+      {
+        "words": "车|还没|还，|钥匙|已经|还了。"
+      }
+    ],
+    "translation": "The vehicle hasn’t been returned yet. The key has.",
+    "focus": "还了",
+    "related": "还没还书",
+    "note": "With a borrowed item, huán gives it back. Before 没 or 在, hái often means something is still true.",
+    "decision": {
+      "question": "What has been returned?",
+      "choices": [
+        "The key.",
+        "The vehicle."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Compare 已经 with 还没."
+      ],
+      "hint": "Compare 已经 with 还没.",
+      "why": "Only 钥匙 has the completed action 已经还了. The vehicle is outstanding."
+    },
+    "family": 15,
+    "parent": 1150
+  },
+  {
+    "id": 1152,
+    "title": "At the rental desk",
+    "label": "Errands · A text",
+    "format": "message",
+    "lines": [
+      {
+        "words": "伞|已经|还了，|书|还在|家。"
+      }
+    ],
+    "translation": "The umbrella has been returned. The book is still at home.",
+    "focus": "还了",
+    "related": "还没还书",
+    "note": "With a borrowed item, huán gives it back. Before 没 or 在, hái often means something is still true.",
+    "decision": {
+      "question": "What is at home?",
+      "choices": [
+        "The umbrella.",
+        "The book."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Look for 在 and read back to the object in its clause.",
+        ""
+      ],
+      "hint": "Look for 在 and read back to the object in its clause.",
+      "why": "The umbrella went back. In 书还在家 the second 还 is hái. The book is at home."
+    },
+    "family": 15,
+    "parent": 1150
+  },
+  {
+    "id": 1160,
+    "title": "Package delivery",
+    "label": "Errands · A text",
+    "format": "message",
+    "lines": [
+      {
+        "words": "快递|放在|门口，|别放|前台。"
+      }
+    ],
+    "translation": "Leave the delivery at the door. Don’t leave it at reception.",
+    "focus": "门口",
+    "related": "前台",
+    "note": "Read for who or what is at each location. A little 别 can reverse a delivery instruction.",
+    "decision": {
+      "question": "Where should the delivery go?",
+      "choices": [
+        "At reception.",
+        "At the door."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Which place follows 别放?",
+        ""
+      ],
+      "hint": "Which place follows 别放?",
+      "why": "门口 follows 放在. The second instruction rules out reception."
+    },
+    "family": 16
+  },
+  {
+    "id": 1161,
+    "title": "Package delivery",
+    "label": "Errands · A note",
+    "format": "note",
+    "lines": [
+      {
+        "words": "别放|门口，|放在|前台|吧。"
+      }
+    ],
+    "translation": "Don’t leave it at the door. Put it at reception instead.",
+    "focus": "门口",
+    "related": "前台",
+    "note": "Read for who or what is at each location. A little 别 can reverse a delivery instruction.",
+    "decision": {
+      "question": "Where should the delivery go?",
+      "choices": [
+        "At the door.",
+        "At reception."
+      ],
+      "answer": 1,
+      "wrong": [
+        "The first character changes the first instruction.",
+        ""
+      ],
+      "hint": "The first character changes the first instruction.",
+      "why": "别放 rules out the door. The second clause asks for reception."
+    },
+    "family": 16,
+    "parent": 1160
+  },
+  {
+    "id": 1162,
+    "title": "Package delivery",
+    "label": "Errands · A text",
+    "format": "message",
+    "lines": [
+      {
+        "words": "我|在|门口|等你，|包裹|在|前台。"
+      }
+    ],
+    "translation": "I’m waiting for you at the door. The parcel is at reception.",
+    "focus": "门口",
+    "related": "前台",
+    "note": "Read for who or what is at each location. A little 别 can reverse a delivery instruction.",
+    "decision": {
+      "question": "Where do you find the sender?",
+      "choices": [
+        "At the door.",
+        "At reception."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Which clause begins with a person?"
+      ],
+      "hint": "Which clause begins with a person?",
+      "why": "我 is at the door. The parcel is at the desk."
+    },
+    "family": 16,
+    "parent": 1160
+  },
+  {
+    "id": 1017,
+    "title": "Waiting for family",
+    "label": "Family · A text",
+    "format": "message",
+    "lines": [
+      {
+        "words": "车|到|了，|我|还没|上车。"
+      }
+    ],
+    "translation": "The vehicle is here, but I haven’t boarded yet.",
+    "focus": "还没",
+    "related": "已经",
+    "note": "Look just before the action. 还没 leaves it unfinished. 已经 marks a change that has taken place.",
+    "decision": {
+      "question": "What is the sender waiting to do?",
+      "choices": [
+        "Get off.",
+        "Get on."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Focus on what follows 我.",
+        ""
+      ],
+      "hint": "Focus on what follows 我.",
+      "why": "到 marks the vehicle’s arrival. 还没上车 leaves boarding ahead."
+    },
+    "family": 1,
+    "day": 7
+  },
+  {
+    "id": 1018,
+    "title": "Waiting for family",
+    "label": "Family · A note",
+    "format": "note",
+    "lines": [
+      {
+        "words": "我|已经|出门|了，|姐姐|还没|出门。"
+      }
+    ],
+    "translation": "I’ve left home. My older sister hasn’t.",
+    "focus": "还没",
+    "related": "已经",
+    "note": "Look just before the action. 还没 leaves it unfinished. 已经 marks a change that has taken place.",
+    "decision": {
+      "question": "Who has left home?",
+      "choices": [
+        "The sender.",
+        "The sister."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Two people share the same verb."
+      ],
+      "hint": "Two people share the same verb.",
+      "why": "已经 goes with 我. 姐姐 follows the comma and has 还没."
+    },
+    "family": 1,
+    "day": 28
+  },
+  {
+    "id": 1027,
+    "title": "Picking someone up",
+    "label": "Family · A text",
+    "format": "message",
+    "lines": [
+      {
+        "words": "哥哥|来|接我，|爸爸|来|接你。"
+      }
+    ],
+    "translation": "My older brother is meeting me. Dad is meeting you.",
+    "focus": "接你",
+    "related": "我来接你",
+    "note": "In a pickup message, read the person after 接 first. Then find the one making the trip.",
+    "decision": {
+      "question": "Who will pick you up?",
+      "choices": [
+        "The brother.",
+        "Dad."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Find 你 before choosing a person.",
+        ""
+      ],
+      "hint": "Find 你 before choosing a person.",
+      "why": "爸爸 appears in the clause that ends in 接你."
+    },
+    "family": 2,
+    "day": 7
+  },
+  {
+    "id": 1028,
+    "title": "Picking someone up",
+    "label": "Family · A note",
+    "format": "note",
+    "lines": [
+      {
+        "words": "你|去|接|妈妈，|我|去|接你。"
+      }
+    ],
+    "translation": "Go pick up Mom. I’ll pick you up.",
+    "focus": "接你",
+    "related": "我来接你",
+    "note": "In a pickup message, read the person after 接 first. Then find the one making the trip.",
+    "decision": {
+      "question": "Who are you asked to pick up?",
+      "choices": [
+        "Mom.",
+        "The sender."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Start with the first 你 and its action."
+      ],
+      "hint": "Start with the first 你 and its action.",
+      "why": "You are the one going to meet 妈妈. The sender will meet you."
+    },
+    "family": 2,
+    "day": 28
+  },
+  {
+    "id": 1037,
+    "title": "Orders to go",
+    "label": "Food · A note",
+    "format": "note",
+    "lines": [
+      {
+        "words": "饺子|打包，|包子|在|这里|吃。"
+      }
+    ],
+    "translation": "The dumplings are to go. The buns are for here.",
+    "focus": "打包",
+    "related": "堂食",
+    "note": "打包 and 堂食 can share the same order. Pair each with its own dish.",
+    "decision": {
+      "question": "Which food do you eat here?",
+      "choices": [
+        "Buns.",
+        "Dumplings."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "One 包 is part of a dish."
+      ],
+      "hint": "One 包 is part of a dish.",
+      "why": "打包 sends the dumplings away. The 包 in 包子 is part of the word for buns."
+    },
+    "family": 3,
+    "day": 7
+  },
+  {
+    "id": 1038,
+    "title": "Orders to go",
+    "label": "Food · A text",
+    "format": "message",
+    "lines": [
+      {
+        "words": "茶|在|这里|喝，|咖啡|打包。"
+      }
+    ],
+    "translation": "Drink the tea here. Take the coffee to go.",
+    "focus": "打包",
+    "related": "堂食",
+    "note": "打包 and 堂食 can share the same order. Pair each with its own dish.",
+    "decision": {
+      "question": "Which drink leaves the shop?",
+      "choices": [
+        "Coffee.",
+        "Tea."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Match the last two characters to a drink."
+      ],
+      "hint": "Match the last two characters to a drink.",
+      "why": "咖啡 immediately precedes 打包. Tea is for here."
+    },
+    "family": 3,
+    "day": 28
+  },
+  {
+    "id": 1047,
+    "title": "A little chili",
+    "label": "Food · The order",
+    "format": "receipt",
+    "lines": [
+      {
+        "words": "第一|碗|少辣，|第|二|碗|不要辣。"
+      }
+    ],
+    "translation": "Less chili in the first bowl. None in the second.",
+    "focus": "少辣",
+    "related": "不要辣",
+    "note": "Less heat and no added heat are different requests. Compare 少辣, 不要辣, and 不加辣.",
+    "decision": {
+      "question": "Which bowl should have no chili?",
+      "choices": [
+        "The first.",
+        "The second."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Look for the longer request.",
+        ""
+      ],
+      "hint": "Look for the longer request.",
+      "why": "少辣 leaves some heat. 不要辣 belongs with the second bowl."
+    },
+    "family": 4,
+    "day": 7
+  },
+  {
+    "id": 1048,
+    "title": "A little chili",
+    "label": "Food · A note",
+    "format": "note",
+    "lines": [
+      {
+        "words": "我|的|不加辣，|爸爸|的|少辣。"
+      }
+    ],
+    "translation": "No added chili for mine. Less chili for Dad’s.",
+    "focus": "少辣",
+    "related": "不要辣",
+    "note": "Less heat and no added heat are different requests. Compare 少辣, 不要辣, and 不加辣.",
+    "decision": {
+      "question": "Who asked for some chili?",
+      "choices": [
+        "The speaker.",
+        "Dad."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Read the names just before 的.",
+        ""
+      ],
+      "hint": "Read the names just before 的.",
+      "why": "爸爸 is paired with 少辣. The speaker asks for none to be added."
+    },
+    "family": 4,
+    "day": 28
+  },
+  {
+    "id": 1057,
+    "title": "A shop notice",
+    "label": "Shops · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "书店|照常营业，|花店|暂停营业。"
+      }
+    ],
+    "translation": "The bookshop is open as usual. The flower shop is closed.",
+    "focus": "暂停营业",
+    "related": "照常营业",
+    "note": "暂停 pauses a service. 照常 keeps it going as usual. The part before either word names what is affected.",
+    "decision": {
+      "question": "Where can you shop?",
+      "choices": [
+        "The bookshop.",
+        "The flower shop."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Look before each 营业."
+      ],
+      "hint": "Look before each 营业.",
+      "why": "照常 keeps 书店 open. 暂停 applies to 花店."
+    },
+    "family": 5,
+    "day": 7
+  },
+  {
+    "id": 1058,
+    "title": "A shop notice",
+    "label": "Shops · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "上午|照常营业，"
+      },
+      {
+        "words": "|下午|暂停营业。"
+      }
+    ],
+    "translation": "Open as usual in the morning. Closed in the afternoon.",
+    "focus": "暂停营业",
+    "related": "照常营业",
+    "note": "暂停 pauses a service. 照常 keeps it going as usual. The part before either word names what is affected.",
+    "decision": {
+      "question": "When can you come in?",
+      "choices": [
+        "In the morning.",
+        "In the afternoon."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Separate the day into its two parts."
+      ],
+      "hint": "Separate the day into its two parts.",
+      "why": "The pause comes after 下午. 上午 remains available."
+    },
+    "family": 5,
+    "day": 28
+  },
+  {
+    "id": 1067,
+    "title": "Today’s offer",
+    "label": "Shops · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "大碗|全价，|小碗|半价。"
+      }
+    ],
+    "translation": "Large bowls are full price. Small bowls are half price.",
+    "focus": "半价",
+    "related": "全价",
+    "note": "Read the number or day beside the offer. The word 半 cuts the regular price in half.",
+    "decision": {
+      "question": "Which size has a discount?",
+      "choices": [
+        "Small.",
+        "Large."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Look for the character directly before 价."
+      ],
+      "hint": "Look for the character directly before 价.",
+      "why": "半价 is beside 小碗. The larger bowl costs the full price."
+    },
+    "family": 6,
+    "day": 7
+  },
+  {
+    "id": 1068,
+    "title": "Today’s offer",
+    "label": "Shops · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "周一|半价，"
+      },
+      {
+        "words": "|周二|不打折。"
+      }
+    ],
+    "translation": "Half price Monday. No discount Tuesday.",
+    "focus": "半价",
+    "related": "全价",
+    "note": "Read the number or day beside the offer. The word 半 cuts the regular price in half.",
+    "decision": {
+      "question": "When can you get the deal?",
+      "choices": [
+        "Monday.",
+        "Tuesday."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Match the price to a day of the week."
+      ],
+      "hint": "Match the price to a day of the week.",
+      "why": "The offer follows 周一. 不打折 rules out Tuesday."
+    },
+    "family": 6,
+    "day": 28
+  },
+  {
+    "id": 1077,
+    "title": "One-way doors",
+    "label": "Street · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "东门|只进不出，|西门|只出不进。"
+      }
+    ],
+    "translation": "Enter through the east gate and leave through the west gate.",
+    "focus": "只出不进",
+    "related": "前门",
+    "note": "On a one-way door, the direction after 只 is allowed. The one after 不 is ruled out.",
+    "decision": {
+      "question": "Which gate lets you leave?",
+      "choices": [
+        "East.",
+        "West."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Look for 出 right after 只.",
+        ""
+      ],
+      "hint": "Look for 出 right after 只.",
+      "why": "The west gate allows 出. The east gate allows only 进."
+    },
+    "family": 7,
+    "day": 7
+  },
+  {
+    "id": 1078,
+    "title": "One-way doors",
+    "label": "Street · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "前门|只进不出，"
+      },
+      {
+        "words": "|后门|只出不进。"
+      }
+    ],
+    "translation": "Front door for entry only. Back door for exit only.",
+    "focus": "只进不出",
+    "related": "前门",
+    "note": "On a one-way door, the direction after 只 is allowed. The one after 不 is ruled out.",
+    "decision": {
+      "question": "Where can you go in?",
+      "choices": [
+        "The back door.",
+        "The front door."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Read each instruction from 只.",
+        ""
+      ],
+      "hint": "Read each instruction from 只.",
+      "why": "只进 allows entry at the front. The rear door allows only exits."
+    },
+    "family": 7,
+    "day": 28
+  },
+  {
+    "id": 1087,
+    "title": "At a corner",
+    "label": "Street · A note",
+    "format": "note",
+    "lines": [
+      {
+        "words": "先|过马路，|再|右转|进|小区。"
+      }
+    ],
+    "translation": "Cross the road first. Then turn right into the residential complex.",
+    "focus": "右转",
+    "related": "过马路",
+    "note": "Cover the arrows and work through the sequence. 先 and 再 put actions in order.",
+    "decision": {
+      "question": "Which action comes second?",
+      "choices": [
+        "Crossing the road.",
+        "Turning right."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Find the step after 再.",
+        ""
+      ],
+      "hint": "Find the step after 再.",
+      "why": "The road crossing follows 先. The turn comes afterward."
+    },
+    "family": 8,
+    "day": 7
+  },
+  {
+    "id": 1088,
+    "title": "At a corner",
+    "label": "Street · A text",
+    "format": "message",
+    "lines": [
+      {
+        "words": "到|第一个|路口|直行，|第|二|个|路口|右转。"
+      }
+    ],
+    "translation": "Go straight through the first junction. Turn right at the second.",
+    "focus": "右转",
+    "related": "过马路",
+    "note": "Cover the arrows and work through the sequence. 先 and 再 put actions in order.",
+    "decision": {
+      "question": "Where do you turn?",
+      "choices": [
+        "At the first junction.",
+        "At the second junction."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Each 路口 has its own instruction.",
+        ""
+      ],
+      "hint": "Each 路口 has its own instruction.",
+      "why": "直行 is the first step. 右转 belongs to the second junction."
+    },
+    "family": 8,
+    "day": 28
+  },
+  {
+    "id": 1097,
+    "title": "Changing lines",
+    "label": "Metro · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "本站|换乘|二号线，"
+      },
+      {
+        "words": "|下一站|换乘|一号线。"
+      }
+    ],
+    "translation": "Change here for Line 2. Change at the next stop for Line 1.",
+    "focus": "换乘",
+    "related": "二号线",
+    "note": "The place before 换乘 tells you where to change. The part after it names the new line or train.",
+    "decision": {
+      "question": "Where do you change to Line 1?",
+      "choices": [
+        "Here.",
+        "At the next stop."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Look back from 一号线.",
+        ""
+      ],
+      "hint": "Look back from 一号线.",
+      "why": "The second 换乘 follows 下一站. The transfer here is for Line 2."
+    },
+    "family": 9,
+    "day": 7
+  },
+  {
+    "id": 1098,
+    "title": "Changing lines",
+    "label": "Metro · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "到|中山路|换乘|三号线|去|机场。"
+      }
+    ],
+    "translation": "Change to Line 3 at Zhongshan Road for the airport.",
+    "focus": "换乘",
+    "related": "二号线",
+    "note": "The place before 换乘 tells you where to change. The part after it names the new line or train.",
+    "decision": {
+      "question": "Which station is the transfer?",
+      "choices": [
+        "The airport.",
+        "Zhongshan Road."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Separate the transfer from the destination.",
+        ""
+      ],
+      "hint": "Separate the transfer from the destination.",
+      "why": "中山路 comes before 换乘. 机场 comes after 去 and names where you’re going."
+    },
+    "family": 9,
+    "day": 28
+  },
+  {
+    "id": 1107,
+    "title": "On the platform",
+    "label": "Metro · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "请勿|在|门口|停车。"
+      }
+    ],
+    "translation": "Please don’t park at the entrance.",
+    "focus": "请勿",
+    "related": "饮食",
+    "note": "请勿 is formal. A familiar person might use 别 for a similar warning in a message.",
+    "decision": {
+      "question": "What must you avoid doing at the entrance?",
+      "choices": [
+        "Parking.",
+        "Smoking."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "The action comes after the place."
+      ],
+      "hint": "The action comes after the place.",
+      "why": "停车 is what the sign rules out. 门口 is where it applies."
+    },
+    "family": 10,
+    "day": 7
+  },
+  {
+    "id": 1108,
+    "title": "On the platform",
+    "label": "Metro · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "请勿|在|电梯|内|吸烟。"
+      }
+    ],
+    "translation": "Please don’t smoke in the elevator.",
+    "focus": "请勿",
+    "related": "饮食",
+    "note": "请勿 is formal. A familiar person might use 别 for a similar warning in a message.",
+    "decision": {
+      "question": "What does the sign prohibit?",
+      "choices": [
+        "Smoking.",
+        "Eating."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Look to the right of 内."
+      ],
+      "hint": "Look to the right of 内.",
+      "why": "The elevator is the location. 吸烟 is the action after it."
+    },
+    "family": 10,
+    "day": 28
+  },
+  {
+    "id": 1117,
+    "title": "A new departure",
+    "label": "Rail · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "上车点|改为|北门，"
+      },
+      {
+        "words": "|时间|不变。"
+      }
+    ],
+    "translation": "Pickup moves to the north gate. The time stays the same.",
+    "focus": "改为",
+    "related": "不变",
+    "note": "Read the small linking words as carefully as the large digits. 改为 introduces a replacement.",
+    "decision": {
+      "question": "What has changed?",
+      "choices": [
+        "The time.",
+        "The meeting point."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Check the noun beside each verb.",
+        ""
+      ],
+      "hint": "Check the noun beside each verb.",
+      "why": "改为 changes the pickup point. 不变 leaves the time alone."
+    },
+    "family": 11,
+    "day": 7
+  },
+  {
+    "id": 1118,
+    "title": "A new departure",
+    "label": "Rail · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "原定|八点|发车，|改为|七点半。"
+      }
+    ],
+    "translation": "Departure was scheduled for eight. It moves to seven thirty.",
+    "focus": "改为",
+    "related": "不变",
+    "note": "Read the small linking words as carefully as the large digits. 改为 introduces a replacement.",
+    "decision": {
+      "question": "When does the train leave?",
+      "choices": [
+        "Seven thirty.",
+        "Eight."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Find the time to the right of 为."
+      ],
+      "hint": "Find the time to the right of 为.",
+      "why": "The old time follows 原定. 七点半 is the replacement."
+    },
+    "family": 11,
+    "day": 28
+  },
+  {
+    "id": 1127,
+    "title": "Check the time",
+    "label": "Rail · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "九点|停止检票，"
+      },
+      {
+        "words": "|九点|十|分|发车。"
+      }
+    ],
+    "translation": "Checks end at nine. The train leaves at nine ten.",
+    "focus": "停止检票",
+    "related": "发车",
+    "note": "发车 marks the departure. 停止检票 is a different event. These practice times are fictional.",
+    "decision": {
+      "question": "When do ticket checks end?",
+      "choices": [
+        "9:00",
+        "9:10"
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Find both times and their verbs."
+      ],
+      "hint": "Find both times and their verbs.",
+      "why": "九点 is earlier than 九点十分. The ticket cutoff comes first."
+    },
+    "family": 12,
+    "day": 7
+  },
+  {
+    "id": 1128,
+    "title": "Check the time",
+    "label": "Rail · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "本次|列车|还没|停止检票。"
+      }
+    ],
+    "translation": "Ticket checks for this train haven’t ended yet.",
+    "focus": "停止检票",
+    "related": "发车",
+    "note": "发车 marks the departure. 停止检票 is a different event. These practice times are fictional.",
+    "decision": {
+      "question": "Have ticket checks ended?",
+      "choices": [
+        "Yes.",
+        "No."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Check the two characters before 停.",
+        ""
+      ],
+      "hint": "Check the two characters before 停.",
+      "why": "还没 changes the meaning of 停止检票. The cutoff has yet to happen."
+    },
+    "family": 12,
+    "day": 28
+  },
+  {
+    "id": 1137,
+    "title": "Meeting a flight",
+    "label": "Airport · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "国际|到达|在|东门，"
+      },
+      {
+        "words": "|国内|到达|在|西门。"
+      }
+    ],
+    "translation": "International arrivals are at the east gate. Domestic arrivals are at the west gate.",
+    "focus": "到达",
+    "related": "出发",
+    "note": "Read one pair for the kind of flight and another for the direction of travel.",
+    "decision": {
+      "question": "Where will you meet a domestic arrival?",
+      "choices": [
+        "West gate.",
+        "East gate."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Which arrival has 内?"
+      ],
+      "hint": "Which arrival has 内?",
+      "why": "国内 is in the second clause with 西门."
+    },
+    "family": 13,
+    "day": 7
+  },
+  {
+    "id": 1138,
+    "title": "Meeting a flight",
+    "label": "Airport · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "一楼|国际|出发，|二楼|国际|到达。"
+      }
+    ],
+    "translation": "International departures on floor one, arrivals on floor two.",
+    "focus": "到达",
+    "related": "出发",
+    "note": "Read one pair for the kind of flight and another for the direction of travel.",
+    "decision": {
+      "question": "Where do you wait for an arriving traveler?",
+      "choices": [
+        "Floor two.",
+        "Floor one."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Match the floor before 国际 to what follows it."
+      ],
+      "hint": "Match the floor before 国际 to what follows it.",
+      "why": "到达 appears after 二楼. Departures are on the first floor."
+    },
+    "family": 13,
+    "day": 28
+  },
+  {
+    "id": 1147,
+    "title": "Find the bags",
+    "label": "Airport · Information board",
+    "format": "board",
+    "lines": [
+      {
+        "words": "行李寄存|在|一楼，"
+      },
+      {
+        "words": "|行李提取|在|二楼。"
+      }
+    ],
+    "translation": "Luggage storage on floor one. Baggage claim on floor two.",
+    "focus": "行李提取",
+    "related": "行李寄存",
+    "note": "Both signs start with luggage. The difference comes at the end of 行李提取 and 行李寄存.",
+    "decision": {
+      "question": "Where do you collect your suitcase?",
+      "choices": [
+        "Floor two.",
+        "Floor one."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Read the two characters after each 行李."
+      ],
+      "hint": "Read the two characters after each 行李.",
+      "why": "提取 means collection. The sign points to 二楼."
+    },
+    "family": 14,
+    "day": 7
+  },
+  {
+    "id": 1148,
+    "title": "Find the bags",
+    "label": "Airport · A notice",
+    "format": "notice",
+    "lines": [
+      {
+        "words": "行李提取|改为|三号|转盘，|原定|二|号。"
+      }
+    ],
+    "translation": "Baggage claim moves to carousel 3, originally carousel 2.",
+    "focus": "行李提取",
+    "related": "行李寄存",
+    "note": "Both signs start with luggage. The difference comes at the end of 行李提取 and 行李寄存.",
+    "decision": {
+      "question": "Which carousel is in use?",
+      "choices": [
+        "Number 2.",
+        "Number 3."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Check where 原定 appears this time.",
+        ""
+      ],
+      "hint": "Check where 原定 appears this time.",
+      "why": "The update comes first. 改为 introduces 3 and 原定 introduces the earlier number 2."
+    },
+    "family": 14,
+    "day": 28
+  },
+  {
+    "id": 1157,
+    "title": "At the rental desk",
+    "label": "Errands · A text",
+    "format": "message",
+    "lines": [
+      {
+        "words": "伞|还没|还，|书|还了。"
+      }
+    ],
+    "translation": "The umbrella hasn’t been returned yet. The book has.",
+    "focus": "还了",
+    "related": "还没还书",
+    "note": "With a borrowed item, huán gives it back. Before 没 or 在, hái often means something is still true.",
+    "decision": {
+      "question": "Which item is due back?",
+      "choices": [
+        "The umbrella.",
+        "The book."
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Distinguish the object in each clause."
+      ],
+      "hint": "Distinguish the object in each clause.",
+      "why": "伞 is followed by 还没. The book has already gone back."
+    },
+    "family": 15,
+    "day": 7
+  },
+  {
+    "id": 1158,
+    "title": "At the rental desk",
+    "label": "Errands · A note",
+    "format": "note",
+    "lines": [
+      {
+        "words": "钱|已经|还了，|车|还在|家。"
+      }
+    ],
+    "translation": "The money has been paid back. The vehicle is still at home.",
+    "focus": "还了",
+    "related": "还没还书",
+    "note": "With a borrowed item, huán gives it back. Before 没 or 在, hái often means something is still true.",
+    "decision": {
+      "question": "What was returned?",
+      "choices": [
+        "The vehicle.",
+        "Money."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Find the item before 已经.",
+        ""
+      ],
+      "hint": "Find the item before 已经.",
+      "why": "钱 is paired with huán le. The 还 beside 在 means still."
+    },
+    "family": 15,
+    "day": 28
+  },
+  {
+    "id": 1167,
+    "title": "Package delivery",
+    "label": "Errands · A text",
+    "format": "message",
+    "lines": [
+      {
+        "words": "请|放在|门口，|我|在|前台|等你。"
+      }
+    ],
+    "translation": "Please leave it at the door. I’m waiting for you at reception.",
+    "focus": "门口",
+    "related": "前台",
+    "note": "Read for who or what is at each location. A little 别 can reverse a delivery instruction.",
+    "decision": {
+      "question": "Where should the parcel go?",
+      "choices": [
+        "At the desk.",
+        "At the door."
+      ],
+      "answer": 1,
+      "wrong": [
+        "There is a different location for each action.",
+        ""
+      ],
+      "hint": "There is a different location for each action.",
+      "why": "放在 introduces the parcel location. 我 introduces the person waiting."
+    },
+    "family": 16,
+    "day": 7
+  },
+  {
+    "id": 1168,
+    "title": "Package delivery",
+    "label": "Errands · A note",
+    "format": "note",
+    "lines": [
+      {
+        "words": "包裹|在|门口，|快递员|在|前台。"
+      }
+    ],
+    "translation": "The parcel is at the door. The courier is at reception.",
+    "focus": "门口",
+    "related": "前台",
+    "note": "Read for who or what is at each location. A little 别 can reverse a delivery instruction.",
+    "decision": {
+      "question": "Where is the courier?",
+      "choices": [
+        "At the door.",
+        "At reception."
+      ],
+      "answer": 1,
+      "wrong": [
+        "Read past the comma to find the person.",
+        ""
+      ],
+      "hint": "Read past the comma to find the person.",
+      "why": "快递员 is in the second clause at 前台. The parcel is at 门口."
+    },
+    "family": 16,
+    "day": 28
+  },
+  {
+    "id": 2001,
+    "title": "At the south gate",
+    "label": "Short conversation · 1",
+    "format": "story",
+    "lines": [
+      {
+        "words": "你|吃饭|了|吗？",
+        "speaker": "妈",
+        "time": "17:42",
+        "translation": "Have you eaten?"
+      },
+      {
+        "words": "还没。|你|呢？",
+        "speaker": "我",
+        "translation": "Not yet. You?"
+      },
+      {
+        "words": "我|也|没|吃。|你|想|吃|什么？",
+        "speaker": "妈",
+        "translation": "Me neither. What would you like?"
+      },
+      {
+        "words": "牛肉面|吧。|你|先别|做饭。",
+        "speaker": "我",
+        "translation": "How about beef noodles? Don’t start cooking yet."
+      },
+      {
+        "words": "你|到|哪儿|了？",
+        "speaker": "妈",
+        "time": "18:14",
+        "translation": "Where are you now?"
+      },
+      {
+        "words": "刚|出站。|我|在|南门|等你。",
+        "speaker": "我",
+        "translation": "I just left the station. I’m waiting for you at the south gate."
+      },
+      {
+        "words": "我|也|在|南门。|你|看见|我|了|吗？",
+        "speaker": "妈",
+        "translation": "I’m at the south gate too. Can you see me?"
+      },
+      {
+        "words": "那个|拿着|两碗|牛肉面|的|人|是|你|吗？",
+        "speaker": "我",
+        "translation": "Are you the one holding two bowls of beef noodles?"
+      },
+      {
+        "words": "是啊。|你|手里|拿|的|是|什么？",
+        "speaker": "妈",
+        "translation": "Yes. What are you carrying?"
+      },
+      {
+        "words": "也|是|两碗|牛肉面。",
+        "speaker": "我",
+        "translation": "Two bowls of beef noodles too."
+      },
+      {
+        "words": "那|明天|也|不用|做饭|了。",
+        "speaker": "妈",
+        "translation": "Well, I guess we won’t need to cook tomorrow either."
+      }
+    ],
+    "focus": "两碗",
+    "related": "先别做饭",
+    "note": "Each person meant to bring dinner for two. In 也是两碗, 也 gives away the surprise. They both brought noodles. Four bowls leave enough for tomorrow."
+  },
+  {
+    "id": 2002,
+    "title": "Two parcels, two names",
+    "label": "Short conversation · 2",
+    "format": "story",
+    "lines": [
+      {
+        "words": "快递|到|了|吗？",
+        "speaker": "我",
+        "time": "10:12",
+        "translation": "Has the delivery arrived?"
+      },
+      {
+        "words": "到|了。|我|让|他|放在|前台。",
+        "speaker": "弟",
+        "translation": "Yes. I told him to leave it at reception."
+      },
+      {
+        "words": "我|刚才|给|他|发|了|消息。",
+        "speaker": "我",
+        "translation": "I sent him a message a moment ago."
+      },
+      {
+        "words": "我|说，|请放门口。",
+        "speaker": "我",
+        "translation": "I said, “Please leave it at the door.”"
+      },
+      {
+        "words": "我|在|前台。|这里|有|一个|包裹。",
+        "speaker": "弟",
+        "time": "10:18",
+        "translation": "I’m at reception. There’s a parcel here."
+      },
+      {
+        "words": "门口|也|有|一个。",
+        "speaker": "我",
+        "translation": "There’s one at the door too."
+      },
+      {
+        "words": "你|买|了|两个？",
+        "speaker": "弟",
+        "translation": "Did you buy two?"
+      },
+      {
+        "words": "没有。|你|看看|名字。",
+        "speaker": "我",
+        "translation": "No. Check the name."
+      },
+      {
+        "words": "姓|张。",
+        "speaker": "弟",
+        "translation": "The surname is Zhang."
+      },
+      {
+        "words": "我|姓|章。",
+        "speaker": "我",
+        "translation": "Mine is Zhang, written 章."
+      },
+      {
+        "words": "啊，|拿错了。",
+        "speaker": "弟",
+        "translation": "Oh. I picked up the wrong one."
+      }
+    ],
+    "focus": "请放门口",
+    "related": "拿错了",
+    "note": "There’s a parcel at each place. The one at the front desk is addressed to 张, but the person who ordered it is 章. The names sound alike."
+  },
+  {
+    "id": 2003,
+    "title": "The name on the cup",
+    "label": "Short conversation · 3",
+    "format": "story",
+    "lines": [
+      {
+        "words": "帮|我|拿|一杯|咖啡|吧。",
+        "speaker": "姐",
+        "time": "14:06",
+        "translation": "Could you pick up a coffee for me?"
+      },
+      {
+        "words": "好啊。|谁|的？",
+        "speaker": "我",
+        "translation": "Sure. Whose is it?"
+      },
+      {
+        "words": "老师|的。",
+        "speaker": "姐",
+        "translation": "It’s for the teacher."
+      },
+      {
+        "words": "这里|有|两杯，|一杯|热|的，|一杯|冰|的。",
+        "speaker": "我",
+        "translation": "There are two here, one hot and one iced."
+      },
+      {
+        "words": "你|看看|名字。",
+        "speaker": "姐",
+        "translation": "Have a look at the names."
+      },
+      {
+        "words": "弓长张|还是|立早章？",
+        "speaker": "我",
+        "translation": "Zhang with the bow or Zhang with stand and early?"
+      },
+      {
+        "words": "弓长张。|热|的。",
+        "speaker": "姐",
+        "translation": "The one with the bow. Hot."
+      },
+      {
+        "words": "好。|另一杯|是|章老师|的。",
+        "speaker": "我",
+        "translation": "Okay. The other one belongs to Teacher 章."
+      },
+      {
+        "words": "等一下，|两杯|都|拿|吧。",
+        "speaker": "姐",
+        "translation": "Wait, take both."
+      },
+      {
+        "words": "为什么？",
+        "speaker": "我",
+        "translation": "Why?"
+      },
+      {
+        "words": "两位|老师|都|在|我|这里。",
+        "speaker": "姐",
+        "translation": "Both teachers are here with me."
+      }
+    ],
+    "focus": "弓长张",
+    "related": "立早章",
+    "note": "The two surnames sound the same. One teacher’s name starts with the bow 弓. The other uses 立 and 早. The drinks help tell them apart."
+  },
+  {
+    "id": 2004,
+    "title": "The train that waited",
+    "label": "Linked messages · 4",
+    "format": "story",
+    "lines": [
+      {
+        "words": "车票|在|你|手里|吗？",
+        "speaker": "爸",
+        "time": "08:35",
+        "translation": "Have you got the tickets?"
+      },
+      {
+        "words": "在。|九点|发车，|还有|时间。",
+        "speaker": "我",
+        "translation": "Yes. The train leaves at nine. There’s time."
+      },
+      {
+        "words": "你|再|看看|停止检票|的|时间。",
+        "speaker": "爸",
+        "translation": "Check the cutoff for ticket checks again."
+      },
+      {
+        "words": "八点|五十五分。|你|到|哪儿|了？",
+        "speaker": "我",
+        "translation": "Eight fifty-five. Where are you?"
+      },
+      {
+        "words": "我|刚|下车。|检票口|是|三号|吗？",
+        "speaker": "爸",
+        "translation": "I just got out of the car. Is it gate three?"
+      },
+      {
+        "words": "改为|五号|了。|先别|上楼。",
+        "speaker": "我",
+        "time": "08:46",
+        "translation": "It’s changed to five. Don’t go upstairs yet."
+      },
+      {
+        "words": "我|已经|在|二楼|了。",
+        "speaker": "爸",
+        "translation": "I’m on the second floor already."
+      },
+      {
+        "words": "等我。|我|去|接你。",
+        "speaker": "我",
+        "translation": "Wait for me. I’ll come get you."
+      },
+      {
+        "words": "来不及|了|吧？",
+        "speaker": "爸",
+        "time": "08:56",
+        "translation": "We’re too late, aren’t we?"
+      },
+      {
+        "words": "你|看|那一行。|发车|时间|也|改|了。",
+        "speaker": "我",
+        "translation": "Look at that line. The departure time changed too."
+      },
+      {
+        "words": "九点半|发车，|九点|二十五分|停止检票。|那|先|吃|早饭|吧。",
+        "speaker": "爸",
+        "translation": "Departure at 9:30, ticket checks close at 9:25. Let’s have breakfast first, then."
+      }
+    ],
+    "focus": "停止检票",
+    "related": "改为",
+    "note": "It’s 8:56. The first cutoff passed a minute ago. The new line gives them until 9:25 to get through the gate. This timetable is fictional."
+  },
+  {
+    "id": 2005,
+    "title": "The spare key",
+    "label": "Linked messages · 5",
+    "format": "story",
+    "lines": [
+      {
+        "words": "书|看完|了|吗？",
+        "speaker": "妈",
+        "time": "19:08",
+        "translation": "Finished the book?"
+      },
+      {
+        "words": "看完了，|已经还了。",
+        "speaker": "我",
+        "translation": "Yes, I returned it already."
+      },
+      {
+        "words": "那|你|把|钥匙|还给我|吧。",
+        "speaker": "妈",
+        "translation": "Then could you give me the key back?"
+      },
+      {
+        "words": "什么|钥匙？",
+        "speaker": "我",
+        "translation": "What key?"
+      },
+      {
+        "words": "家|里|的。|你|前天|拿|去|了。",
+        "speaker": "妈",
+        "translation": "The house key. You took it the day before yesterday."
+      },
+      {
+        "words": "我|记得|放在|书|里|了。",
+        "speaker": "我",
+        "translation": "I remember putting it inside a book."
+      },
+      {
+        "words": "哪|一本？",
+        "speaker": "妈",
+        "translation": "Which one?"
+      },
+      {
+        "words": "刚|还|的|那|一本。",
+        "speaker": "我",
+        "translation": "The one I just returned."
+      },
+      {
+        "words": "钥匙|还在|书|里？",
+        "speaker": "妈",
+        "translation": "Is the key still in the book?"
+      },
+      {
+        "words": "我|问|了。|书|还在，|钥匙|也|在。",
+        "speaker": "我",
+        "time": "19:16",
+        "translation": "I asked. The book is still there, and so is the key."
+      },
+      {
+        "words": "明天|去|拿|钥匙，|先别|借书|了。",
+        "speaker": "妈",
+        "translation": "Pick up the key tomorrow. Maybe take a break from borrowing books."
+      }
+    ],
+    "focus": "还给我",
+    "related": "还在",
+    "note": "Watch how the topic moves from the returned book to the key inside it. Read the line 还在书里 again and listen for hái. The return in 还给我 is huán."
+  },
+  {
+    "id": 2006,
+    "title": "One last line",
+    "label": "Longer conversation · 6",
+    "format": "story",
+    "lines": [
+      {
+        "words": "我|写|了|一个|故事。|你|能不能|帮|我|看看？",
+        "speaker": "我",
+        "time": "21:10",
+        "translation": "I wrote a story. Could you take a look?"
+      },
+      {
+        "words": "好啊。|说|的|是|谁？",
+        "speaker": "姐",
+        "translation": "Sure. Who is it about?"
+      },
+      {
+        "words": "我|和|妈妈。",
+        "speaker": "我",
+        "translation": "Mom and me."
+      },
+      {
+        "words": "是|那|两碗|牛肉面|的|事|吗？",
+        "speaker": "姐",
+        "translation": "Is it about those two bowls of beef noodles?"
+      },
+      {
+        "words": "是|四|碗。",
+        "speaker": "我",
+        "translation": "Four bowls."
+      },
+      {
+        "words": "看完了。|我|喜欢|妈妈|最后|说|的|那|句|话。",
+        "speaker": "姐",
+        "translation": "Finished. I like the last thing Mom says."
+      },
+      {
+        "words": "明天|也|不用|做饭|了？",
+        "speaker": "我",
+        "translation": "We won’t have to cook tomorrow either?"
+      },
+      {
+        "words": "对啊。|这|句|话|是|画龙点睛。",
+        "speaker": "姐",
+        "translation": "Yes. That line puts the finishing touch on it."
+      },
+      {
+        "words": "要不要|再|写|一|句，|说|我们|买|多|了？",
+        "speaker": "我",
+        "translation": "Should I add another line saying we bought too much?"
+      },
+      {
+        "words": "那|就|画蛇添足|了。",
+        "speaker": "姐",
+        "translation": "That would be adding legs to the snake."
+      },
+      {
+        "words": "好，|不|写|了。|明天|吃|什么？",
+        "speaker": "我",
+        "translation": "Okay, I’ll leave it there. What are we eating tomorrow?"
+      },
+      {
+        "words": "你|自己|写|的|故事，|你|还|问|我？",
+        "speaker": "姐",
+        "translation": "You wrote the story and you’re asking me?"
+      }
+    ],
+    "focus": "画龙点睛",
+    "related": "画蛇添足",
+    "note": "Here the first extra sentence gives the story a point. A second one would overexplain it. The two idioms carry opposite judgments about an addition."
+  },
+  {
+    "id": 3001,
+    "title": "A polite request",
+    "label": "The 青 family",
+    "format": "shapes",
+    "lines": [
+      {
+        "words": "请|进。"
+      }
+    ],
+    "translation": "Please come in.",
+    "focus": "请",
+    "related": "请问",
+    "note": "Compare qǐng, qīng, qíng, qíng, and jīng in 请、清、情、晴、睛. A sound clue can help without matching every sound or tone.",
+    "decision": {
+      "question": "Which character makes this a polite request?",
+      "choices": [
+        "晴",
+        "清",
+        "请",
+        "情",
+        "睛"
+      ],
+      "answer": 2,
+      "wrong": [
+        "Compare the left side with the question. Look on the left for a sign of speech.",
+        "Compare the left side with the question. Look on the left for a sign of speech.",
+        "",
+        "Compare the left side with the question. Look on the left for a sign of speech.",
+        "Compare the left side with the question. Look on the left for a sign of speech."
+      ],
+      "hint": "Look on the left for a sign of speech.",
+      "why": "讠 connects 请 to words and speech. 请进 invites someone in."
+    }
+  },
+  {
+    "id": 3002,
+    "title": "A glass on the table",
+    "label": "The 青 family",
+    "format": "shapes",
+    "lines": [
+      {
+        "words": "请|给|我|一杯|清水。"
+      }
+    ],
+    "translation": "A glass of plain water, please.",
+    "focus": "清",
+    "related": "清水",
+    "note": "Compare qǐng, qīng, qíng, qíng, and jīng in 请、清、情、晴、睛. A sound clue can help without matching every sound or tone.",
+    "decision": {
+      "question": "Which character before 水 describes the water?",
+      "choices": [
+        "情",
+        "清",
+        "晴",
+        "睛",
+        "请"
+      ],
+      "answer": 1,
+      "wrong": [
+        "Compare the left side with the question. Look for three drops.",
+        "",
+        "Compare the left side with the question. Look for three drops.",
+        "Compare the left side with the question. Look for three drops.",
+        "Compare the left side with the question. Look for three drops."
+      ],
+      "hint": "Look for three drops.",
+      "why": "The drops on the left of 清 point to water. The 请 at the beginning introduces the request."
+    }
+  },
+  {
+    "id": 3003,
+    "title": "After a good day",
+    "label": "The 青 family",
+    "format": "shapes",
+    "lines": [
+      {
+        "words": "今天|我|的|心情|很好。"
+      }
+    ],
+    "translation": "I’m in a good mood today.",
+    "focus": "情",
+    "related": "心情",
+    "note": "Compare qǐng, qīng, qíng, qíng, and jīng in 请、清、情、晴、睛. A sound clue can help without matching every sound or tone.",
+    "decision": {
+      "question": "Which character joins 心 to make a word for mood?",
+      "choices": [
+        "情",
+        "睛",
+        "晴",
+        "请",
+        "清"
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Compare the left side with the question. One of the pieces is another way to write 心.",
+        "Compare the left side with the question. One of the pieces is another way to write 心.",
+        "Compare the left side with the question. One of the pieces is another way to write 心.",
+        "Compare the left side with the question. One of the pieces is another way to write 心."
+      ],
+      "hint": "One of the pieces is another way to write 心.",
+      "why": "The left side 忄 is a compact heart. It appears beside 青 in 情."
+    }
+  },
+  {
+    "id": 3004,
+    "title": "A change in the sky",
+    "label": "The 青 family",
+    "format": "shapes",
+    "lines": [
+      {
+        "words": "明天|是|晴天。"
+      }
+    ],
+    "translation": "It will be sunny tomorrow.",
+    "focus": "晴",
+    "related": "晴天",
+    "note": "Compare qǐng, qīng, qíng, qíng, and jīng in 请、清、情、晴、睛. A sound clue can help without matching every sound or tone.",
+    "decision": {
+      "question": "Which character describes the weather?",
+      "choices": [
+        "情",
+        "睛",
+        "晴",
+        "清",
+        "请"
+      ],
+      "answer": 2,
+      "wrong": [
+        "Compare the left side with the question. Look for the sun.",
+        "Compare the left side with the question. Look for the sun.",
+        "",
+        "Compare the left side with the question. Look for the sun.",
+        "Compare the left side with the question. Look for the sun."
+      ],
+      "hint": "Look for the sun.",
+      "why": "The 日 on the left of 晴 helps you see the bright sky in 晴天."
+    }
+  },
+  {
+    "id": 3005,
+    "title": "A face in a picture",
+    "label": "The 青 family",
+    "format": "shapes",
+    "lines": [
+      {
+        "words": "她|的|眼睛|很|大。"
+      }
+    ],
+    "translation": "Her eyes are big.",
+    "focus": "睛",
+    "related": "眼睛的睛",
+    "note": "Compare qǐng, qīng, qíng, qíng, and jīng in 请、清、情、晴、睛. A sound clue can help without matching every sound or tone.",
+    "decision": {
+      "question": "Which character comes after 眼?",
+      "choices": [
+        "请",
+        "情",
+        "睛",
+        "清",
+        "晴"
+      ],
+      "answer": 2,
+      "wrong": [
+        "Compare the left side with the question. Look for an eye with two lines inside it.",
+        "Compare the left side with the question. Look for an eye with two lines inside it.",
+        "",
+        "Compare the left side with the question. Look for an eye with two lines inside it.",
+        "Compare the left side with the question. Look for an eye with two lines inside it."
+      ],
+      "hint": "Look for an eye with two lines inside it.",
+      "why": "目 suggests an eye. 睛 is jīng on its own. In 眼睛 it often loses the tone. 青 is only a partial sound clue here."
+    }
+  },
+  {
+    "id": 3101,
+    "title": "The joke",
+    "label": "One extra line",
+    "format": "saying",
+    "lines": [
+      {
+        "words": "大家|都|笑|了。|他|多|说|了|一|句，|大家|都|不|笑|了。"
+      }
+    ],
+    "translation": "Everyone laughed. He added a line and everyone stopped laughing.",
+    "focus": "画蛇添足",
+    "related": "画龙点睛",
+    "note": "Compare the traditional stories in the two entries. Today the speaker is judging the effect of an addition.",
+    "decision": {
+      "question": "How would you describe his addition?",
+      "choices": [
+        "画蛇添足",
+        "画龙点睛"
+      ],
+      "answer": 0,
+      "wrong": [
+        "",
+        "Compare the room before and after the last line."
+      ],
+      "hint": "Compare the room before and after the last line.",
+      "why": "His extra words spoiled the joke. 画蛇添足 is a criticism, so use it with care."
+    }
+  },
+  {
+    "id": 3102,
+    "title": "The toast",
+    "label": "One extra line",
+    "format": "saying",
+    "lines": [
+      {
+        "words": "最后一句|话|让|大家|都|记住|了|这|一|天。"
+      }
+    ],
+    "translation": "The last line made everyone remember the day.",
+    "focus": "画龙点睛",
+    "related": "画蛇添足",
+    "note": "Compare the traditional stories in the two entries. Today the speaker is judging the effect of an addition.",
+    "decision": {
+      "question": "How would you describe the last line?",
+      "choices": [
+        "画蛇添足",
+        "画龙点睛"
+      ],
+      "answer": 1,
+      "wrong": [
+        "What did the last sentence do for the listeners?",
+        ""
+      ],
+      "hint": "What did the last sentence do for the listeners?",
+      "why": "The final words made an ordinary speech memorable. 画龙点睛 is a compliment here."
+    }
+  }
+]

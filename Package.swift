@@ -9,7 +9,8 @@ let package = Package(
         .package(url: "https://github.com/open-spaced-repetition/swift-fsrs", exact: "6.0.0")
     ],
     targets: [
-        .target(name: "HanziKit", dependencies: [.product(name: "FSRS", package: "swift-fsrs")], path: "Core"),
+        .target(name: "HanziKit", dependencies: [.product(name: "FSRS", package: "swift-fsrs")], path: "Core",
+                resources: [.copy("Passages.json")]),
         .testTarget(name: "HanziKitTests", dependencies: ["HanziKit"], path: "Tests")
     ]
 )
