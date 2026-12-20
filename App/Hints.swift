@@ -85,6 +85,7 @@ struct HintShelf: View {
     @State private var settings = false
     @Environment(\.hintScroll) private var scroller
     @State private var pulse = 0
+    @State private var laidOut = 0
     @State private var last: Clue?
 
     var body: some View {
@@ -152,16 +153,21 @@ struct HintShelf: View {
                 .background(Color.slip, in: RoundedRectangle(cornerRadius: 14))
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("hints.layer." + cue.rawValue)
+                #if DEBUG && targetEnvironment(simulator)
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+                    if Walk.running && usage == .card { Walk.cardClues[cue] = frame }
+                }
+                #endif
                 .transition(.opacity)
                 .id("clue-" + cue.rawValue)
             }
         }
         .frame(maxWidth: .infinity)
         .tactile(feedback, trigger: pulse)
-        .task(id: pulse) {
-            guard let last, pulse > 0 else { return }
+        .task(id: laidOut) {
+            guard let last, laidOut > 0, laidOut == pulse else { return }
             await Task.yield()
-            guard !Task.isCancelled, revealed.contains(last) else { return }
+            guard !Task.isCancelled, laidOut == pulse, revealed.contains(last) else { return }
             withAnimation(reduced ? nil : .easeOut(duration: 0.18)) {
                 scroller?.scrollTo("clue-" + last.rawValue)
             }
@@ -245,8 +251,14 @@ struct HintShelf: View {
         palette = choose
         last = cue
         pulse += 1
-        if !revealed.contains(cue) {
-            withAnimation(reduced ? nil : .easeOut(duration: 0.15)) { revealed.append(cue) }
+        guard !revealed.contains(cue) else { laidOut = pulse; return }
+        let request = pulse
+        // The first clue can make a short card scrollable. Wait until the
+        // insertion has changed its content size before following the clue.
+        withAnimation(reduced ? nil : .easeOut(duration: 0.15), completionCriteria: .removed) {
+            revealed.append(cue)
+        } completion: {
+            if pulse == request { laidOut = request }
         }
     }
 

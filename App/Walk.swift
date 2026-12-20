@@ -11,6 +11,8 @@ enum Walk {
     private static let event = Notification.Name("HanziWalk")
     static let running = ReaderModel.rehearsal && ProcessInfo.processInfo.arguments.contains("-render-walk")
     static var displayedAnswer: StudyPrompt?
+    static var cardViewport = CGRect.zero
+    static var cardClues: [Clue: CGRect] = [:]
     static let listening = running || (ReaderModel.rehearsal && ProcessInfo.processInfo.arguments.contains("-show-card"))
 
     static func receive(_ key: String, action: @escaping () -> Void) -> some ViewModifier {
@@ -33,8 +35,15 @@ enum Walk {
     }
 
     private static func capture(_ name: String, in output: URL, changedFrom prior: String? = nil,
-                                retries: Int = 3) async throws {
+                                clue: Clue? = nil, retries: Int = 3) async throws {
         try await settle()
+        if let clue {
+            let frame = cardClues[clue] ?? .zero
+            if frame.isEmpty || !cardViewport.insetBy(dx: -1, dy: -1).contains(frame) {
+                guard retries > 0 else { throw Failure.wrongState("New hint outside the card viewport in " + name) }
+                return try await capture(name, in: output, changedFrom: prior, clue: clue, retries: retries - 1)
+            }
+        }
         guard let window = UIApplication.shared.connectedScenes
             .compactMap({ ($0 as? UIWindowScene)?.keyWindow }).first else { throw Failure.noWindow }
         let format = UIGraphicsImageRendererFormat()
@@ -56,7 +65,7 @@ enum Walk {
         guard let bytes = image.pngData() else { throw Failure.missingImage }
         if let prior, try bytes == Data(contentsOf: output.appendingPathComponent(prior + ".png")) {
             guard retries > 0 else { throw Failure.wrongState("View did not change for " + name) }
-            return try await capture(name, in: output, changedFrom: prior, retries: retries - 1)
+            return try await capture(name, in: output, changedFrom: prior, clue: clue, retries: retries - 1)
         }
         try bytes.write(to: output.appendingPathComponent(name + ".png"), options: .atomic)
     }
@@ -141,6 +150,19 @@ enum Walk {
             ("地铁 高铁", box, 1), ("拿铁", .zero, 1)
         ], image: pixels, library: library)
         guard uncertain.clippings.isEmpty else { throw Failure.wrongState("ambiguous photo cutout") }
+        let faint: [SignReader.Line] = [("牛肉面28元", box, 0.3)]
+        let repeated: SignReader.Line = ("牛肉面 28元", box, 0.5)
+        let confirmed = SignReader.read(faint, image: pixels, library: library) { _ in [repeated] }
+        guard confirmed.clippings["牛肉面"] != nil, confirmed.text == "牛肉面28元" else {
+            throw Failure.wrongState("corroborated menu line")
+        }
+        let doubtful: [[SignReader.Line]] = [
+            [], faint, [("牛肉面 38元", box, 1)], [("蛋炒饭28元", box, 1)], [repeated, repeated]
+        ]
+        for lines in doubtful {
+            let result = SignReader.read(faint, image: pixels, library: library) { _ in lines }
+            guard result.clippings.isEmpty else { throw Failure.wrongState("unverified menu line") }
+        }
         for (key, clip) in scan.clippings where ProcessInfo.processInfo.arguments.contains("-check-photo") {
             guard let data = UIImage(cgImage: clip).pngData() else { throw Failure.missingImage }
             let readBack = try await SignReader.recognize(data, in: library)
@@ -411,10 +433,11 @@ enum Walk {
                   model.notebook.marks == beforeCards.marks else {
                 throw Failure.wrongState("card front changed the notebook")
             }
+            cardClues.removeAll()
             perform("card.context")
-            try await capture("05b-hint", in: output)
+            try await capture("05b-hint", in: output, clue: .example)
             perform("hints.next")
-            try await capture("05b1-association", in: output)
+            try await capture("05b1-association", in: output, clue: .association)
             perform("hints.choose")
             try await capture("05b1a-choose", in: output)
             perform("hints.shape")
@@ -422,9 +445,9 @@ enum Walk {
             perform("hints.stroke")
             try await capture("05b2a-stroke", in: output)
             perform("hints.print")
-            try await capture("05b3-letters", in: output)
+            try await capture("05b3-letters", in: output, clue: .print)
             perform("hints.pinyin")
-            try await capture("05b4-pinyin", in: output)
+            try await capture("05b4-pinyin", in: output, clue: .pinyin)
             guard model.notebook.marks == beforeCards.marks else { throw Failure.wrongState("card hint") }
             perform("card.flip")
             try await capture("05c-back", in: output)

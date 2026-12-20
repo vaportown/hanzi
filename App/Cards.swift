@@ -351,6 +351,11 @@ struct StudyScreen: View {
                     .frame(maxWidth: .infinity)
                 }
                 .scrollIndicators(.hidden)
+                #if DEBUG && targetEnvironment(simulator)
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { bounds in
+                    if Walk.running { Walk.cardViewport = bounds }
+                }
+                #endif
                 .modifier(FollowHints())
                 .id(card.id + String(finished) + (flipped ? ".answer" : ".prompt"))
                 controls(card)
@@ -640,8 +645,9 @@ struct CardFront: View {
         let compactAnswer = typeSize.isAccessibilitySize && flipped
         let natural: CGFloat = card.text.count == 1 ? 150 : card.text.count <= 3 ? 76 : max(34, min(52, 300 / CGFloat(card.text.count)))
         let size = compactAnswer ? min(natural, 74) : natural
+        let space: CGFloat = typeSize.isAccessibilitySize ? 160 : 218
         PrintedText(text: card.text, face: face, size: size)
-            .frame(maxWidth: .infinity, minHeight: compactAnswer ? 84 : flipped ? 130 : 218)
+            .frame(maxWidth: .infinity, minHeight: compactAnswer ? 84 : flipped ? 130 : space)
             .background(Color.slip, in: RoundedRectangle(cornerRadius: 18))
             .overlay { RoundedRectangle(cornerRadius: 18).stroke(Color.rule, lineWidth: 0.7) }
             .accessibilityIdentifier("card.text")

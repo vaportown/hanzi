@@ -12,17 +12,18 @@ enum SignReader {
         let clippings: [String: CGImage]
     }
 
+    typealias Line = (text: String, bounds: CGRect, confidence: Float)
+
     /// Only keep a crop when a whole line contains exactly one reading
     /// and its optional price. A partial line can show a neighboring answer.
-    static func read(_ lines: [(text: String, bounds: CGRect, confidence: Float)],
-                     image: CGImage, library: Library) -> Scan {
+    static func read(_ lines: [Line], image: CGImage, library: Library,
+                     recheck: (CGImage) -> [Line] = { _ in [] }) -> Scan {
         var clippings = [String: CGImage]()
         var used = Set<String>()
         let full = CGRect(x: 0, y: 0, width: image.width, height: image.height)
+        var retries = 4
         for line in lines {
-            // Accurate Chinese recognition can report 0.5 even on clear
-            // print. Also require a complete row, a known term and usable ink.
-            guard line.confidence >= 0.5, line.text.count <= 48 else { continue }
+            guard line.confidence >= 0.3, line.text.count <= 48 else { continue }
             let matches = library.signMatches(library.segments(in: line.text))
             guard matches.count == 1, let match = matches.first, match.key.count > 1,
                   line.text.filter({ !$0.isWhitespace }) == (match.key + (match.price ?? "")).filter({ !$0.isWhitespace })
@@ -36,8 +37,19 @@ enum SignReader {
             rect.origin.y = full.height - rect.maxY
             guard rect.height >= 16, (1.1...13).contains(rect.width / rect.height) else { continue }
             let crop = rect.insetBy(dx: -rect.height * 0.22, dy: -rect.height * 0.13).integral.intersection(full)
-            guard !crop.isEmpty else { continue }
-            clippings[match.key] = image.cropping(to: crop)
+            guard !crop.isEmpty, let clip = image.cropping(to: crop) else { continue }
+            // Some Vision versions give a clean menu row 0.3. Keep the
+            // original confidence floor unless the isolated print produces
+            // one stronger reading of the same characters and price.
+            if line.confidence < 0.5 {
+                guard retries > 0, !Task.isCancelled else { continue }
+                retries -= 1
+                let result = recheck(clip)
+                guard result.count == 1, let other = result.first, other.confidence >= 0.5,
+                      other.text.filter({ !$0.isWhitespace }) == line.text.filter({ !$0.isWhitespace })
+                else { continue }
+            }
+            clippings[match.key] = clip
         }
         return Scan(text: lines.map(\.text).joined(separator: "\n"), clippings: clippings)
     }
@@ -53,18 +65,27 @@ enum SignReader {
               let source = CGImageSourceCreateWithData(data as CFData, nil),
               let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
         else { throw Failure.image }
+        let lines = try detect(image, correcting: true)
+        try Task.checkCancellation()
+        guard !lines.isEmpty else { throw Failure.blank }
+        let scan = read(lines, image: image, library: library) { crop in
+            (try? detect(crop, correcting: false)) ?? []
+        }
+        try Task.checkCancellation()
+        return scan
+    }
+
+    private static func detect(_ image: CGImage, correcting: Bool) throws -> [Line] {
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
         request.recognitionLanguages = ["zh-Hans", "en-US"]
-        request.usesLanguageCorrection = true
+        request.usesLanguageCorrection = correcting
         let handler = VNImageRequestHandler(cgImage: image)
         try handler.perform([request])
         try Task.checkCancellation()
-        let lines = (request.results ?? []).compactMap { observation in
+        return (request.results ?? []).compactMap { observation in
             observation.topCandidates(1).first.map { ($0.string, observation.boundingBox, $0.confidence) }
         }
-        guard !lines.isEmpty else { throw Failure.blank }
-        return read(lines, image: image, library: library)
     }
 }
 
