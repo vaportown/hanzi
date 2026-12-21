@@ -1018,3 +1018,162 @@
 ✅ ❌|A green check and a red cross|是非
 @tag @nosign|Tag beside a prohibition sign|不打折
 @clock @checkmark|Clock and a check|有空
+# >>> figurative expressions
+🤏 💨|A pinch of air|小气
+🫴 🎁|An open hand offering a gift|大方
+🤏 ❤️ 👁️|A small heart and an eye|小心眼
+👁️ 🔴|A red eye|眼红
+🤪|A goofy face|二百五
+🥋 ✌️|A martial arts uniform and two fingers|有两下子
+🐴 😆|A horse laughing|马大哈
+🥖 🛢️|A fried dough stick and a drum of oil|老油条
+🦉 🌙|An owl under the moon|夜猫子
+🐓 🔩|A rooster and an iron bolt|铁公鸡
+📄 🐯|A sheet of paper and a tiger|纸老虎
+🐔 💦|A dripping chicken|落汤鸡
+🥬 🐣|Greens and a newly hatched chick|菜鸟
+🦅|A seasoned eagle|老鸟
+🔺|A pointed tip|尖子
+🧱 🤝|A thick brick and a handshake|厚道
+🟩 🎩|A green square and a top hat|戴绿帽子
+🏋️ 😈|A barbell and a little devil|杠精
+🐴 👋|A hand patting a horse|马屁精
+🧘|A person meditating calmly|佛系
+😋 🍶|Drinking from a bottle of vinegar|吃醋
+😖 🍵|Tasting bitter tea|吃苦
+😋 🌸|Breathing in a fragrant flower|吃香
+😋 📉|Eating a falling chart|吃亏
+🏋️ 😓|Lifting a heavy weight|吃力
+🪙 🍽️|Eating from a plate of old coins|吃老本
+🍽️ 🤢|A plate too much to digest|吃不消
+🚪 🥣|A closed door and a bowl of soup|吃闭门羹
+🫘 🧈|Beans and a block of tofu|吃豆腐
+🧊 🍚|Ice and a bowl of rice|炒冷饭
+🔩 🍚 🥣|An iron bowl of rice|铁饭碗
+🦑 🔥|A squid over fire|炒鱿鱼
+🍚 🪣|A bucket of rice|饭桶
+🌬️ 🥤|Drinking the wind|喝西北风
+🥄 🍲|A spoon dipping into a pot of soup|分一杯羹
+🤮 💧|Spitting out water|吐苦水
+🗣️ 🐖|Talking at a pig trough|吐槽
+🏢 🏷️|A building and a price tag|跳楼价
+🎩 ⬆️|A tall hat going up|戴高帽
+👋 🐎|Patting a horse's rump|拍马屁
+💨 🐂|Blowing up an ox|吹牛
+👟 🤏|A shoe that's too small|穿小鞋
+🪣 🥶|A bucket of icy water|泼冷水
+🤕 📌|Bumping into a pin|碰钉子
+🎒 🍳|Carrying a frying pan on your back|背黑锅
+🚶 🚪 🔙|Walking to the back door|走后门
+🚗 🌃|A car driving at night|开夜车
+🕊️ 💨|A dove flying away|放鸽子
+🥁 🔙|A drum and a back arrow|打退堂鼓
+🎋 🔨|Knocking on bamboo|敲竹杠
+🔄 🚶|Walking in circles|绕圈子
+🐂 🔺|An ox horn narrowing to a tip|钻牛角尖
+😄 🗨️|A laughing face and a speech bubble|打哈哈
+👁️ 📍|A pin in an eye|眼中钉
+🕳️ 🐭|A mouse slipping through a hole|钻空子
+🔧 ⚖️|A wrench and a level balance|摆平
+🥁 🤏|Tapping the edge of a drum|敲边鼓
+🔙 🦷|Turning back to bite|反咬一口
+😬|Gritted teeth|咬牙
+🎒 🥘|A pan carried on the back|背锅
+💪 🏷️|A flexed arm with a price tag|卖力
+🐉 🏃|A dragon costume running across|跑龙套
+🎤 🔀|Singing the opposite way|唱反调
+🌊 🤡|The sea and a clown|出洋相
+🐎 💣|A horse with a cannon behind|马后炮
+⚖️ 🟰|A balance and an equals sign|半斤八两
+🙏 🦶|Praying at a foot|抱佛脚
+🫳 ✨|A hand showing a trick|露一手
+🦚|A peacock showing off|摆架子
+🫙 🚶|A jar of sauce and a passerby|打酱油
+⬇️ 🌊|Going down into the sea|下海
+🐴 ↪️|A horse switching troughs|跳槽
+💥 🪨|An explosion and ash|炮灰
+🙋 📸|Stepping into the picture|露脸
+⭕ 🙌|A circle of cheering fans|圈粉
+❤️ 🎭|A heart and a mask|爱面子
+😳 🫥|A blushing, fading face|丢脸
+😏 🧱|A smug face and a thick wall|厚脸皮
+🎁 🤏|A small gift|小意思
+🙄|Rolling eyes|白眼
+👀 ⬆️ ✋|Eyes up high and a hand down low|眼高手低
+🌟 🧍|A star and a person|红人
+🔥 🤒|Fire and a feverish face|上火
+💔 🌫️|A broken heart in grey haze|灰心
+🕶️ ✨|Stylish sunglasses|洋气
+➡️ ⬅️|Arrows pointing east and west|东西
+⬆️ 🧍|A big standing person|大人
+👍 👀|A thumbs-up and looking eyes|好看
+👎 👀|A thumbs-down and looking eyes|难看
+⏱️ ☝️|A stopwatch and one finger|一会儿
+⚡ 🧠|Lightning and a brain|电脑
+⚡ 👁️|Lightning and an eye|电视
+👓 🔍|Glasses and a magnifier|近视
+🧊 📦|Ice and a box|冰箱
+🌾 〰️|Wheat and a long wavy strip|面条
+🐻 🐱|A bear and a cat|熊猫
+👴 🐀|An old man and a rat|老鼠
+🐭 🎯|A mouse and a target|鼠标
+🔊 🕰️|Loud noise and a clock|闹钟
+🩹|A bandage|受伤
+🦸 🌍|A hero and the globe|英国
+⚖️ 🌍|Scales of law and the globe|法国
+😇 🌍|A virtuous halo and the globe|德国
+🙇 🫖|A polite bow and a teapot|客气
+😤|A face steaming with anger|生气
+😣 💨|A face taking a blast of air|受气
+😟 🎋|A worried face and a carrying pole|担心
+🤗 ❤️|A caring hug and a heart|关心
+💔|A broken heart|伤心
+😢|A crying face|难过
+🎉 🔊|Party poppers and loud sound|热闹
+🌬️ 😌|A cool breeze and a relieved face|凉快
+☀️ 🧣|Sunshine and a scarf|暖和
+🪶 😌|A feather and a relaxed face|轻松
+🛀|Relaxing in a bath|放松
+⛽ 💪|A fuel pump and a flexed arm|加油
+🐴 🐯|A horse and a tiger|马马虎虎
+🚕 ✋|A hand raised for a taxi|打车
+🌐 ⬆️|The web and an up arrow|上网
+🍽️ 💳|A meal and a card paying for it|请客
+💼 🌅|A briefcase in the morning|上班
+🏠 🌆|Home in the evening|下班
+💻 🌙|A laptop late at night|加班
+🍲 🌙|A pot simmering through the night|熬夜
+👋 🚶|Waving goodbye while walking away|拜拜
+🙏 📨|Hands pressed together, handing over a request|拜托
+🧧 🙇|A red envelope and a bow|拜年
+💯 ✅|One hundred percent, checked|绝对
+🧑 🪶|A young person light as a feather|年轻
+👂 👁️ 💡|An ear, an eye and a light bulb|聪明
+🤤 🍔|A drooling face and a burger|吃货
+📚 👑|Books and a crown|学霸
+🦁|A lion|霸气
+📱 🌟|A phone and a star|网红
+👍 📱|A thumbs-up on a phone|点赞
+🤩|A star-struck face|太赞了
+📍 📸|A map pin and a camera|打卡
+🌱 🛍️|A sprout and a shopping bag|种草
+✊ 🌿|Pulling up a plant|拔草
+☕ 🧑|A hot drink and a man|暖男
+🥶|A freezing face|凉了
+🔥 💯|Fire and one hundred|绝了
+🐂 🧑|An ox and a person|牛人
+🐻 🧒|A bear and a child|熊孩子
+🐦 🌅|A bird flying at dawn|笨鸟先飞
+🥚 🤪|An egg and a goofy face|笨蛋
+🤏 💡|A tiny light bulb|小聪明
+🪶 🚫|A feather and a no sign|一毛不拔
+🌱 🍈|A seedling and a melon|种瓜得瓜
+🍲 🙋|A head popping out of a pot|熬出头
+👄 🪨|Lips and a stone|嘴硬
+👄 ➕|Lips and a plus sign|多嘴
+👂 🌬️|Wind blowing past an ear|耳边风
+👻 🤏|A small ghost|小气鬼
+👻 🍺|A ghost and a beer|酒鬼
+🎋 📦|A carrying pole and a load|担子
+🙄 🧍|An eye-roll at a person|德行
+# <<< figurative expressions

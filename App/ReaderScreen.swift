@@ -55,6 +55,7 @@ struct ReaderScreen: View {
                 } else {
                     locationLine(item: item, place: place)
                     study(item)
+                    if item.literal == true { Literally(item: item, guessing: true) }
                     if let place {
                         SceneSlip(place: place, text: text, context: context, position: position)
                     } else if item.kind == .figure {
@@ -130,7 +131,7 @@ struct ReaderScreen: View {
                     }.foregroundStyle(Color.jade).frame(minHeight: 40)
                 }.buttonStyle(.plain).accessibilityIdentifier("open.place")
             } else {
-                LabelLine(item.kind == .idiom ? "成语" : item.kind == .figure ? "Figurative" : "Follow the strokes",
+                LabelLine(item.kind == .idiom ? "成语" : item.kind == .figure ? "Expression" : "Follow the strokes",
                           tint: .jade)
             }
             if !stacked { Spacer(minLength: 6) }
@@ -186,7 +187,7 @@ struct ReaderScreen: View {
         let sense = index.flatMap { i in use.map { model.library.meaning(of: $0, at: i) } } ?? item.meaning
         let differs = reading != item.reading || sense != item.meaning
         VStack(alignment: .leading, spacing: 10) {
-            if item.kind == .figure { Literally(item: item, guessing: false) }
+            if item.readsInPieces { Literally(item: item, guessing: false) }
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 2) {
                     if item.kind == .character {
@@ -222,7 +223,7 @@ struct ReaderScreen: View {
             WordList(terms: common)
         }
         if !figures.isEmpty {
-            LabelLine("Said figuratively")
+            LabelLine("Word by word")
             WordList(terms: figures)
         }
         if !sayings.isEmpty {
@@ -446,7 +447,7 @@ struct Literally: View {
     var body: some View {
         let senses = model.library.literally(item)
         VStack(alignment: .leading, spacing: 6) {
-            LabelLine(guessing ? "Word by word" : "Literally", tint: guessing ? .secondaryInk : .jade)
+            LabelLine(guessing ? "Guess the meaning" : "Literally", tint: guessing ? .secondaryInk : .jade)
             WordFlow(gap: 8) {
                 ForEach(senses.indices, id: \.self) { i in
                     HStack(spacing: 5) {
@@ -458,14 +459,14 @@ struct Literally: View {
                 if guessing { Text("= ?").font(.book(20)).foregroundStyle(Color.vermilion) }
             }
             if guessing {
-                Text("It doesn’t mean what it says. Guess, then show the answer.")
+                Text("Put the pieces together, then show the answer.")
                     .font(.subheadline).foregroundStyle(Color.secondaryInk)
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel((guessing ? "Word by word: " : "Literally: ")
+        .accessibilityLabel((guessing ? "Guess the meaning: " : "Literally: ")
                             + senses.indices.map { item.letters[$0] + " " + senses[$0] }.joined(separator: ", ")
-                            + (guessing ? ". It doesn’t mean what it says. Guess, then show the answer." : ""))
+                            + (guessing ? ". Put the pieces together, then show the answer." : ""))
         .accessibilityIdentifier("literally")
     }
 }

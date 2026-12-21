@@ -1,0 +1,33 @@
+# Scene words that show their literal pieces before the meaning, as in 马上: horse + on.
+# Their glosses are in context.txt.
+马上
+小心
+开心
+放心
+点心
+没关系
+火车
+手机
+电影
+大家
+好久不见
+不客气
+慢走
+白菜
+黄瓜
+西红柿
+土豆
+花生
+番茄
+飞机
+火锅
+买单
+马路
+出租车
+自行车
+宝贝
+再见
+晚安
+中国
+美国
+天气

@@ -61,7 +61,6 @@
 半糖|半|half
 一斤|斤|500 grams
 有空房吗|空|vacant
-好久不见|好|very
 请勿打扰|打|part of 打扰, disturb
 一举两得|举|action
 井底之蛙|之|of
@@ -70,7 +69,6 @@
 对牛弹琴|牛|ox
 刻舟求剑|求|look for
 守株待兔|株|tree stump
-马路|马|part of 马路, road
 一心一意|意|intention
 对牛弹琴|对|toward
 一干二净|干|clean
@@ -88,7 +86,6 @@
 将心比心|心|heart
 同甘共苦|苦|hardship
 老家|家|home
-好久不见|见|see each other
 早上|早|morning
 现在|现|present
 开门|开|open
@@ -159,8 +156,6 @@
 海关|关|customs barrier
 @lǐ|里|inside, in
 点菜|菜|dish
-买单|买|pay
-买单|单|bill
 招牌|招|part of 招牌, shop sign or signature
 招牌|牌|signboard, signature
 来一碗|来|bring, serve
@@ -206,8 +201,6 @@
 卫生|卫|part of 卫生, hygiene
 卫生|生|part of 卫生, hygiene
 服务台|台|counter, desk
-小心|小|part of 小心, be careful
-小心|心|part of 小心, be careful
 包子|包|stuffed bun
 豆腐脑|脑|soft curds
 小米|米|grain
@@ -223,7 +216,6 @@
 冰的还是热的|的|turns a description into a noun
 还是|是|part of 还是, or
 海鲜|鲜|fresh delicacies
-花生|生|part of 花生, peanut
 红烧|烧|braise
 麻婆|麻|part of the name Mapo
 宫保|宫|part of 宫保, official title
@@ -270,8 +262,6 @@
 一楼|楼|floor
 方式|方|method
 放在|放|put, place
-马上|马|part of 马上, immediately
-马上|上|part of 马上, immediately
 下雨|下|fall
 下雪|下|fall
 大雨|大|heavy
@@ -342,15 +332,10 @@
 码头|码|part of 码头, pier
 下水|下|enter, go into
 害怕|害|experience, feel
-电影|影|image
-宝贝|贝|part of 宝贝, darling
 不用|用|need to
-客气|客|part of 客气, politeness
-客气|气|part of 客气, politeness
 关系|关|part of 关系, connection
 不好意思|意|part of 不好意思, excuse me
 不好意思|思|part of 不好意思, excuse me
-晚安|晚|night
 麻烦|麻|part of 麻烦, trouble
 没事|事|matter, problem
 当然|当|part of 当然, of course
@@ -397,8 +382,6 @@
 好好|好|well, properly
 一起|起|part of 一起, together
 一起|一|as one
-大家|大|part of 大家, everyone
-大家|家|part of 大家, everyone
 有人|有|there is
 一样|样|kind, type
 以前|以|part of 以前, before
@@ -408,7 +391,6 @@
 所以|以|part of 所以, so
 但是|是|part of 但是, but
 没见|没|have not
-美国|美|part of 美国, America
 汉语|语|language
 外语|外|foreign
 外语|语|language
@@ -426,14 +408,11 @@
 听懂|听|listen
 煎饼果子|子|noun ending
 上车|上|get on
-土豆|土|earth in 土豆, potato
-土豆|豆|bean in 土豆, potato
 小米|小|part of 小米, millet
 门口|口|entrance
 同学|同|fellow
 牛奶|奶|milk
 奶茶|奶|milk
-中国|中|central
 多少钱|钱|money
 关门时间|关|close
 饭店|店|restaurant
@@ -487,7 +466,6 @@
 深圳|圳|part of 深圳, Shenzhen
 虹桥机场|虹|part of 虹桥, Hongqiao
 虹桥机场|桥|part of 虹桥, Hongqiao
-飞机|机|aircraft
 安检口|口|checkpoint
 上车点|点|designated spot
 下车点|点|designated spot
@@ -508,7 +486,6 @@
 开水|开|boiled
 床单|单|sheet
 无线|线|wire
-上网|上|go on, access
 一间|间|counts rooms
 一条毛巾|条|counts long items
 开空调|开|switch on
@@ -542,7 +519,6 @@
 快递柜|柜|locker, cabinet
 楼下|下|below
 上楼|上|go up
-手机|机|device
 号码|码|number
 登录|录|part of 登录, log in
 照相|相|image
@@ -669,6 +645,7 @@
 有点|点|a little
 叫车|叫|call for
 修理|理|put in order
+加油站|加|add
 加油站|油|fuel
 配钥匙|配|make a matching copy
 理发师|师|skilled professional
@@ -704,7 +681,6 @@
 派对|对|sound in 派对, party
 刚烤好的|好|finished, ready
 来一份|来|bring, I’ll have
-放心|放|put down
 心意|意|intention
 意见|见|view
 意外|意|expectation
@@ -814,7 +790,6 @@
 熟了|熟|cooked, ripe
 回来|回|return
 因为|为|part of 因为, because
-花生|花|part of 花生, peanut
 春节|春|spring
 我给你讲个故事|我|I
 雨天|天|day
@@ -843,7 +818,6 @@
 鱼香|鱼|part of 鱼香, a seasoning style
 花菜|花|part of 花菜, cauliflower
 拍黄瓜|拍|smash
-黄瓜|黄|part of 黄瓜, cucumber
 蛋花|花|wisps, like blossoms
 清淡|清|light, not rich
 道菜|道|measure word for dishes
@@ -963,14 +937,11 @@
 太咸了|了|marks an exclamation
 广式|广|Cantonese here
 粤菜|菜|cuisine
-点心|点|part of 点心, dim sum or snack
-点心|心|part of 点心, dim sum or snack
 叉烧|烧|roast
 叉烧包|包|bun
 肠粉|肠|tube shape of the rice roll
 肠粉|粉|rice noodles
 糯米|米|rice
-请客|请|invite, treat
 茶点|点|snack
 茶位|位|seat, person
 凤梨|凤|part of 凤梨, pineapple
@@ -984,8 +955,6 @@
 点了粥|点|order
 点了粥|了|marks a completed action
 锅底|底|base
-番茄|番|part of 番茄, tomato
-番茄|茄|part of 番茄, tomato
 牛油|油|fat, tallow in hot pot
 鸳鸯锅|鸳|one of a pair of broths
 鸳鸯锅|鸯|the other broth of the pair
@@ -1530,4 +1499,228 @@
 灰心|心|heart
 洋气|洋|foreign
 洋气|气|air
+东西|东|east
+东西|西|west
+大人|大|big
+大人|人|person
+好看|好|good
+好看|看|look
+难看|难|hard
+难看|看|look
+一会儿|一|one
+一会儿|会|moment
+一会儿|儿|(erhua)
+电脑|电|electric
+电脑|脑|brain
+电视|电|electric
+电视|视|sight
+近视|近|near
+近视|视|sight
+冰箱|冰|ice
+冰箱|箱|box
+面条|面|flour
+面条|条|strip
+熊猫|熊|bear
+熊猫|猫|cat
+老鼠|老|old
+老鼠|鼠|rat
+鼠标|鼠|mouse
+鼠标|标|marker
+闹钟|闹|noise
+闹钟|钟|clock
+受伤|受|receive
+受伤|伤|wound
+英国|英|hero
+英国|国|country
+法国|法|law
+法国|国|country
+德国|德|virtue
+德国|国|country
+客气|客|guest
+客气|气|manner
+生气|生|produce
+生气|气|air
+受气|受|receive
+受气|气|air
+担心|担|carry
+担心|心|heart
+关心|关|concern
+关心|心|heart
+伤心|伤|hurt
+伤心|心|heart
+难过|难|hard
+难过|过|pass
+热闹|热|hot
+热闹|闹|noisy
+凉快|凉|cool
+凉快|快|pleasant
+暖和|暖|warm
+暖和|和|gentle
+轻松|轻|light
+轻松|松|loose
+放松|放|let go
+放松|松|loose
+加油|加|add
+加油|油|oil
+马马虎虎|马|horse
+马马虎虎|虎|tiger
+打车|打|hit
+打车|车|car
+上网|上|go onto
+上网|网|net
+请客|请|invite
+请客|客|guest
+上班|上|go up
+上班|班|shift
+下班|下|go down
+下班|班|shift
+加班|加|add
+加班|班|shift
+熬夜|熬|simmer
+熬夜|夜|night
+拜拜|拜|bye (sound)
+拜托|拜|bow
+拜托|托|entrust
+拜年|拜|bow
+拜年|年|year
+绝对|绝|cut off
+绝对|对|pair
+年轻|年|year
+年轻|轻|light
+聪明|聪|sharp-eared
+聪明|明|bright-eyed
+吃货|吃|eat
+吃货|货|goods
+学霸|学|study
+学霸|霸|overlord
+霸气|霸|overlord
+霸气|气|air
+网红|网|net
+网红|红|red
+点赞|点|tap
+点赞|赞|praise
+太赞了|太|too
+太赞了|赞|praise
+太赞了|了|(particle)
+打卡|打|punch
+打卡|卡|card
+种草|种|plant
+种草|草|grass
+拔草|拔|pull up
+拔草|草|grass
+暖男|暖|warm
+暖男|男|man
+凉了|凉|cool
+凉了|了|(particle)
+绝了|绝|cut off
+绝了|了|(particle)
+牛人|牛|cow
+牛人|人|person
+熊孩子|熊|naughty
+熊孩子|孩|child
+熊孩子|子|(noun suffix)
+笨鸟先飞|笨|clumsy
+笨鸟先飞|鸟|bird
+笨鸟先飞|先|first
+笨鸟先飞|飞|fly
+笨蛋|笨|stupid
+笨蛋|蛋|egg
+小聪明|小|small
+小聪明|聪|sharp-eared
+小聪明|明|bright-eyed
+一毛不拔|一|one
+一毛不拔|毛|hair
+一毛不拔|不|not
+一毛不拔|拔|pull
+种瓜得瓜|种|plant
+种瓜得瓜|瓜|melon
+种瓜得瓜|得|get
+熬出头|熬|simmer
+熬出头|出|out
+熬出头|头|head
+嘴硬|嘴|mouth
+嘴硬|硬|hard
+多嘴|多|more
+多嘴|嘴|mouth
+耳边风|耳|ear
+耳边风|边|side
+耳边风|风|wind
+小气鬼|小|small
+小气鬼|气|air
+小气鬼|鬼|ghost
+酒鬼|酒|alcohol
+酒鬼|鬼|ghost
+担子|担|carrying load
+担子|子|(noun suffix)
+德行|德|virtue
+德行|行|conduct
+马上|马|horse
+马上|上|on
+小心|小|small
+小心|心|heart
+开心|开|open
+开心|心|heart
+放心|放|put down
+放心|心|heart
+点心|点|touch lightly
+点心|心|heart
+没关系|没|not have
+没关系|关|connection
+没关系|系|tie
+火车|火|fire
+火车|车|vehicle
+手机|手|hand
+手机|机|machine
+电影|电|electric
+电影|影|shadow
+大家|大|big
+大家|家|family
+好久不见|好|very
+好久不见|久|long
+好久不见|不|not
+好久不见|见|see
+不客气|不|not
+不客气|客|guest
+不客气|气|manner
+慢走|慢|slow
+慢走|走|walk
+白菜|白|white
+白菜|菜|vegetable
+黄瓜|黄|yellow
+黄瓜|瓜|melon
+西红柿|西|Western
+西红柿|红|red
+西红柿|柿|persimmon
+土豆|土|earth
+土豆|豆|bean
+花生|花|flower
+花生|生|grow
+番茄|番|foreign
+番茄|茄|eggplant
+飞机|飞|fly
+飞机|机|machine
+火锅|火|fire
+火锅|锅|pot
+买单|买|buy
+买单|单|bill
+马路|马|horse
+马路|路|road
+出租车|出|out
+出租车|租|rent
+出租车|车|vehicle
+自行车|自|self
+自行车|行|go
+自行车|车|vehicle
+宝贝|宝|treasure
+宝贝|贝|shell
+再见|再|again
+再见|见|see
+晚安|晚|evening
+晚安|安|peace
+中国|中|middle
+中国|国|country
+美国|美|beautiful
+美国|国|country
+天气|天|sky
+天气|气|air
 # <<< figurative expressions

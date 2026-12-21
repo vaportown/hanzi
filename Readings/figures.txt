@@ -5,3 +5,8 @@ eating|Eat, but not about food|吃醋 吃苦 吃香 吃亏 吃力 吃老本 吃�
 doing|What you do to someone|戴高帽 拍马屁 吹牛 穿小鞋 泼冷水 碰钉子 背黑锅 走后门 开夜车 放鸽子 打退堂鼓 敲竹杠 绕圈子 钻牛角尖 打哈哈 眼中钉 钻空子 摆平 敲边鼓 反咬一口 咬牙 背锅 卖力
 stage|From the stage and the board|跑龙套 唱反调 出洋相 马后炮 半斤八两 抱佛脚 露一手 摆架子 打酱油 下海 跳槽 炮灰 露脸 圈粉
 face|Face, eyes and heart|爱面子 丢脸 厚脸皮 小意思 白眼 眼高手低 红人 上火 灰心 洋气
+firstwords|First words in pieces|东西 大人 好看 难看 一会儿 电脑 电视 近视 冰箱 面条 熊猫 老鼠 鼠标 闹钟 受伤 英国 法国 德国
+feelings|Feelings, often with a heart|客气 生气 受气 担心 关心 伤心 难过 热闹 凉快 暖和 轻松 放松
+daily|Getting through the day|加油 马马虎虎 打车 上网 请客 上班 下班 加班 熬夜 拜拜 拜托 拜年 绝对 年轻 聪明
+online|Words from the internet|吃货 学霸 霸气 网红 点赞 太赞了 打卡 种草 拔草 暖男 凉了 绝了 牛人 熊孩子
+intermediate|Older sayings still in use|笨鸟先飞 笨蛋 小聪明 一毛不拔 种瓜得瓜 熬出头 嘴硬 多嘴 耳边风 小气鬼 酒鬼 担子 德行

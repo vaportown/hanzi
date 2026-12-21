@@ -8,7 +8,8 @@ Each edition runs from checked-in files. Normal app builds, tests and reading ne
 | --- | --- |
 | `places.txt` | Ordered scenes, one anchor character and a mix of words and spoken phrases |
 | `sayings.txt` | Five themed collections of common four-character expressions |
-| `figures.txt` | Themed collections of figurative expressions such as 吃醋 and 铁饭碗, which say one thing and mean another |
+| `figures.txt` | Themed collections of expressions that read in pieces, from 东西 and 冰箱 to 吃醋 and 铁饭碗 |
+| `literal.txt` | Scene words that also show their pieces before the meaning, as in 马上: horse + on |
 | `characters.tsv`, `words.tsv` | Written form, pinyin, concise English gloss, usage or memory cue |
 | `atlas-lines.txt` | Optional line breaks for longer expressions on small Atlas tiles |
 | `groups.txt` | Stroke assignments for whole characters and hand-edited groups |
@@ -26,6 +27,8 @@ Use a concrete clue someone can try on a sign or in conversation. If a visual tr
 ### Figurative expressions
 
 A figurative expression shows its literal reading before its meaning: 吃 eat + 醋 vinegar = ?. Give every character a gloss in `context.txt`, preferably keyed by the whole expression so a shorter word can't override it, and give each one an example that contains it unchanged. Put register in the note: say when a word is rude, teasing, regional or dated, and warn about a second meaning a learner could stumble into, as with 下海 and 吃豆腐.
+
+A scene word listed in `literal.txt` keeps its home and shows the same line. Give each figure a picture of the literal scene in `pictures.txt`, such as a horse and a tiger for 马马虎虎, so the hint before pinyin doesn't give the meaning away.
 
 An origin story in `history.tsv` uses the source `zdic`, which links to the 汉典 entry, or `told` for a popular explanation the sources don't establish. The app labels a `told` story "A story people tell". Check a `zdic` story against the text it names, such as 史记, 晋书 or 新五代史, and keep a later retelling apart from the earliest version: the vinegar in 吃醋 is not in 隋唐嘉话. Each new character still needs a second expression, a CUHK-backed form note and its parts.
 
