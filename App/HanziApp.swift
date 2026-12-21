@@ -127,33 +127,39 @@ private struct Opening: View {
     }
     var searchVisible = false
     var issue: String?
-    var profile: String?
     var progressIntact = true
     let sync = NotebookSync()
     private var dirty = false
     @ObservationIgnored private let voice = AVSpeechSynthesizer()
     @ObservationIgnored private let defaults = UserDefaults.standard
 
-    private static func path(for profile: String?, in root: URL) -> URL {
-        let id = profile.map { SHA256.hash(data: Data($0.utf8)).map { String(format: "%02x", $0) }.joined() }
-        return root.appendingPathComponent(id ?? "guest")
+    var directory: URL { root.appendingPathComponent("guest") }
+
+    /// Builds before 8 could switch to a separate notebook signed in with
+    /// Vapor. Fold it into the one notebook and keep its files in place.
+    private static func foldSignedIn(in root: URL) -> Bool {
+        guard !rehearsal, let id = UserDefaults.standard.string(forKey: "profile") else { return true }
+        let name = SHA256.hash(data: Data(id.utf8)).map { String(format: "%02x", $0) }.joined()
+        do {
+            try Notebook.fold(root.appendingPathComponent(name), into: root.appendingPathComponent("guest"))
+            UserDefaults.standard.removeObject(forKey: "profile")
+            return true
+        } catch { return false }
     }
-    var directory: URL { Self.path(for: profile, in: root) }
-    var guest: URL { Self.path(for: nil, in: root) }
 
     init(library: Library, shelf: Shelf, root: URL) {
         self.library = library
         self.shelf = shelf
         self.root = root
-        let profile = Self.rehearsal ? nil : UserDefaults.standard.string(forKey: "profile")
-        self.profile = profile
+        let folded = Self.foldSignedIn(in: root)
         do {
-            self.notebook = try Notebook(directory: Self.path(for: profile, in: root))
+            self.notebook = try Notebook(directory: root.appendingPathComponent("guest"))
         } catch {
             self.notebook = Notebook()
             self.progressIntact = false
             self.issue = "This notebook could not be opened. You can still read. Restore a backup from Notebook settings to resume saving."
         }
+        if !folded { issue = "Couldn’t add your signed-in notes to this notebook. Hanzi will try again next time." }
         loadReading()
         if notebook.recoveredTail { issue = "Recovered your notebook after an interrupted save. The last change may be missing." }
         if let last = notebook.recent(limit: 1, in: library).first {
@@ -231,26 +237,6 @@ private struct Opening: View {
         guard library.items[text] != nil else { return }
         let saved = context == nil ? library.cardContext(Flashcard(text, .read), in: notebook) : nil
         route.append(.read(text, context ?? saved?.word, practice, at: position ?? saved?.index))
-    }
-
-    func changeProfile(_ id: String?, bringNotes: Bool = false) throws {
-        let target = Self.path(for: id, in: root)
-        if dirty && progressIntact { try notebook.write(to: directory) }
-        var next = try Notebook(directory: target)
-        if bringNotes {
-            next = try next.merging(notebook.backup())
-            try next.write(to: target)
-        }
-        defaults.set(id, forKey: "profile")
-        profile = id
-        notebook = next
-        loadReading()
-        if next.recoveredTail { issue = "Recovered your notebook after an interrupted save. The last change may be missing." }
-        progressIntact = true
-        dirty = false
-        if let last = next.recent(limit: 1, in: library).first { showHome(last) }
-        else { showHome("饭", within: "蛋炒饭") }
-        Task { await sync.sync(self) }
     }
 
     func restore(_ bytes: Data) throws {

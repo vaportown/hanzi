@@ -83,7 +83,6 @@ import HanziKit
 
     private func pass(_ model: ReaderModel) async {
         status = .syncing
-        // A profile switch while iCloud is busy must not mix two notebooks.
         let directory = model.directory
         let name = directory.lastPathComponent
         let device = Self.device(in: model.root)
@@ -203,9 +202,7 @@ struct SyncSection: View {
         let sync = model.sync
         VStack(alignment: .leading, spacing: 10) {
             Label("iCloud", systemImage: "icloud").font(.book(21))
-            Text(model.profile == nil ? "Guest notebook" : "Signed-in notebook")
-                .font(.subheadline.weight(.medium))
-            Text("Use the same iCloud account and the same notebook on both devices.")
+            Text("Sign in to the same iCloud account on each device to keep one notebook.")
                 .font(.footnote).foregroundStyle(Color.secondaryInk)
             Toggle("Keep this notebook in sync", isOn: $enabled).tint(.jade)
                 .accessibilityIdentifier("sync.toggle")

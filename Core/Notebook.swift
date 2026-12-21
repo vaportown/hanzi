@@ -222,6 +222,16 @@ public struct Notebook: Sendable {
         return try Notebook(replaying: candidates)
     }
 
+    /// Adds every mark from the notebook in `old` to the one in `directory`.
+    /// Merging by id makes this safe to repeat; `old` is left untouched.
+    public static func fold(_ old: URL, into directory: URL) throws {
+        let source = try Notebook(directory: old)
+        guard !source.marks.isEmpty else { return }
+        let target = try Notebook(directory: directory)
+        let merged = try target.merging(source.backup())
+        if merged.marks.count != target.marks.count { try merged.write(to: directory) }
+    }
+
     public init(directory: URL) throws {
         self.init()
         let file = directory.appendingPathComponent("marks.ndjson")

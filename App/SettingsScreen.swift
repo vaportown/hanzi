@@ -15,7 +15,6 @@ private struct NotebookDocument: FileDocument {
 
 struct SettingsScreen: View {
     @Environment(ReaderModel.self) private var model
-    @State private var signingIn = false
     @State private var exporting = false
     @State private var importing = false
     @State private var document: NotebookDocument?
@@ -36,8 +35,6 @@ struct SettingsScreen: View {
             Rule()
             SyncSection()
             Rule()
-            account
-            Rule()
             library
             Rule()
             backup
@@ -45,7 +42,6 @@ struct SettingsScreen: View {
             about
         }
         .sheet(isPresented: $hints) { HintSettings() }
-        .sheet(isPresented: $signingIn) { VaporProfile() }
         .fileExporter(isPresented: $exporting, document: document, contentType: .json,
                       defaultFilename: "Hanzi Notebook") { result in
             document = nil
@@ -85,26 +81,6 @@ struct SettingsScreen: View {
         }
         .sheet(isPresented: Binding(get: { selected != nil }, set: { if !$0 { selected = nil } })) {
             if let selected { LicenseText(file: selected) }
-        }
-    }
-
-    private var account: some View {
-        VStack(alignment: .leading, spacing: 11) {
-            LabelLine("Notebook", tint: .jade)
-            if model.profile == nil {
-                Text("Guest notebook").font(.book(23))
-                Text("Everything works offline. Sign in with your Vapor email for a separate local notebook.")
-                    .font(.subheadline).foregroundStyle(Color.secondaryInk)
-                row("Sign in with Vapor", "person.crop.circle", "profile") { signingIn = true }
-            } else {
-                Text("Vapor notebook").font(.book(23))
-                Text("Your notes stay on this device. Sign in again to reopen this notebook.")
-                    .font(.subheadline).foregroundStyle(Color.secondaryInk)
-                row("Sign out and return to guest", "rectangle.portrait.and.arrow.right", "profile.leave") {
-                    do { try model.changeProfile(nil) }
-                    catch { model.issue = "Couldn’t switch notebooks. Export a copy before trying again." }
-                }
-            }
         }
     }
 
@@ -160,7 +136,7 @@ struct SettingsScreen: View {
                 Text("The short note is a memory aid or usage tip. A separate form history or story links to a reference. Sound clues can be centuries old. Some parts are only shapes in today’s writing. Pinyin shows dictionary tones. 一 and 不 can change tone in speech. The iPhone voice may choose a different reading for an isolated character.")
                     .frame(maxWidth: .infinity, alignment: .leading).font(.subheadline)
             }
-            Text("Photo recognition runs here. Hanzi saves no photos. With iCloud on, your notebook shares reading history, bookmarks, and review dates across devices. Library updates use GitHub. Sign-in uses vapor.town. Hanzi has no ads or tracking.")
+            Text("Photo recognition runs here. Hanzi saves no photos. With iCloud on, your notebook shares reading history, bookmarks, and review dates across devices. Library updates use GitHub. Hanzi has no ads or tracking.")
                 .font(.subheadline).foregroundStyle(Color.secondaryInk)
             DisclosureGroup("Credits and licenses", isExpanded: $licenses) {
                 VStack(alignment: .leading, spacing: 9) {

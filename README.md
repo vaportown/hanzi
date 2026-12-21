@@ -52,7 +52,7 @@ Once a character settles in reading, it can join listening and writing practice.
 
 Turn on **Notebook → Settings → iCloud** with iCloud Drive enabled. Each device writes a journal to Hanzi’s iCloud folder and merges the others. Bookmarks, explored terms, stamps, and review dates travel with that journal. The sync message distinguishes a local save from a pending transfer. Export a copy whenever you like.
 
-The reading record, personal comparison, and kept excerpts stay on this device, outside notebook sync and exports. Signing in with Vapor switches to a separate notebook.
+The reading record, personal comparison, and kept excerpts stay on this device, outside notebook sync and exports.
 
 ## What you can read
 
@@ -157,6 +157,6 @@ The headless walk uses Node 22.18+ and a dedicated simulator. See [contributor i
 
 ## Data and licensing
 
-Hanzi works as a guest. Optional Vapor sign-in opens a separate notebook on this iPhone. Use Notebook → Settings to export or merge progress with Files. [Privacy and storage](Docs/Privacy.md) describes exactly what leaves the phone.
+Hanzi needs no account. iCloud keeps your notebook on every device signed in to your Apple Account. Use Notebook → Settings to export or merge progress with Files. [Privacy and storage](Docs/Privacy.md) describes exactly what leaves the phone.
 
 The app and original materials use the [Functional Source License 1.1 with Apache 2.0 as the future license](LICENSE). This is source-available. The license grants each version’s Apache 2.0 license on its second anniversary. Separate licenses apply to [stroke outlines, dictionary data and dependencies](Docs/Library.md#sources-and-rights).
