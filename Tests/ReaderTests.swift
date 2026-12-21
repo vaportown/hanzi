@@ -482,6 +482,9 @@ private func remoteFiles(edition: Int, corrupt: Bool = false) throws -> [String:
     #expect(lib.literally(soon) == ["horse", "on"])
     #expect(lib.items["东西"]?.reading == "dōng xi")
     #expect(lib.items["米饭"]?.readsInPieces == false)
+    // The pieces belong to 马上 itself; a longer phrase reads it as a unit.
+    #expect(lib.items["我马上下来"]?.senses?[1] == "part of 马上, right away")
+    #expect(lib.items["加油站"]?.senses?.first == "add")
     for item in lib.items.values where item.literal == true {
         #expect(lib.literally(item).allSatisfy { !$0.isEmpty })
     }

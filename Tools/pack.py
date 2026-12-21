@@ -124,6 +124,12 @@ def compile_reader():
         contexts[token, letter] = gloss
     # Scene words that read in pieces, as in 马上: horse + on. Glosses live in context.txt.
     pieces = {row[0] for row in rows("literal.txt", 1)}
+    # Literal glosses belong to their own word. A longer phrase that contains
+    # it reads the word as a unit, as in 小心台阶: part of 小心, be careful.
+    # Lowercase the meaning unless it starts with a name, as in China.
+    whole = {text: (lambda m: m if text.endswith("国") else m[:1].lower() + m[1:])(re.split(r"[;,]", meaning)[0].strip())
+             for text, _, meaning, _ in rows("words.tsv", 4, "\t")
+             if text in pieces or roles.get(text) == "figure"}
     used = set()
     entries = []
     terms = {}
@@ -159,7 +165,8 @@ def compile_reader():
                         best = [key for key in matching if len(key[0]) == width]
                     else:
                         best = [choices[0]] if choices[0] in contexts else []
-                    values = {contexts[key] for key in best}
+                    values = {f"part of {key[0]}, {whole[key[0]]}" if key[0] in whole and key[0] != text
+                              else contexts[key] for key in best}
                     if len(values) > 1:
                         sys.exit(f"Ambiguous gloss for {letter} at {i + 1} in {text}. Add a longer context.")
                     used.update(best)

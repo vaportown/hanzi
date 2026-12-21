@@ -166,7 +166,7 @@
           "image": "18c-vinegar.png"
         },
         {
-          "action": "Open 马上 from search.",
+          "action": "Open 马上.",
           "expect": "The scene word shows 马 horse + 上 on = ? before the answer, and its scene slip stays below.",
           "image": "18d-soon.png"
         },

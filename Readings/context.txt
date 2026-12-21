@@ -645,6 +645,7 @@
 有点|点|a little
 叫车|叫|call for
 修理|理|put in order
+加油站|加|add
 加油站|油|fuel
 配钥匙|配|make a matching copy
 理发师|师|skilled professional

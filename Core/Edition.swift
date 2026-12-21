@@ -97,6 +97,8 @@ extension Library {
                 guard senses.count == item.text.count, senses.allSatisfy({ $0.count <= 100 })
                 else { throw PackError.incomplete }
             }
+            guard item.literal != true || item.kind == .word || item.kind == .phrase
+            else { throw PackError.incomplete }
             if item.readsInPieces {
                 // Every piece needs a gloss, and a figurative expression also needs a use.
                 guard item.kind != .figure || item.example != nil, let senses = item.senses,
