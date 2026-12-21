@@ -57,6 +57,8 @@ struct ReaderScreen: View {
                     study(item)
                     if let place {
                         SceneSlip(place: place, text: text, context: context, position: position)
+                    } else if item.kind == .figure {
+                        Literally(item: item, guessing: true)
                     } else if item.kind == .idiom {
                         LabelLine("Try reading the four beats aloud")
                         Text("Open the expression for a picture to remember and a moment to use it.")
@@ -128,7 +130,8 @@ struct ReaderScreen: View {
                     }.foregroundStyle(Color.jade).frame(minHeight: 40)
                 }.buttonStyle(.plain).accessibilityIdentifier("open.place")
             } else {
-                LabelLine(item.kind == .idiom ? "成语" : "Follow the strokes", tint: .jade)
+                LabelLine(item.kind == .idiom ? "成语" : item.kind == .figure ? "Figurative" : "Follow the strokes",
+                          tint: .jade)
             }
             if !stacked { Spacer(minLength: 6) }
             if let context, context.contains(text), context != text {
@@ -183,6 +186,7 @@ struct ReaderScreen: View {
         let sense = index.flatMap { i in use.map { model.library.meaning(of: $0, at: i) } } ?? item.meaning
         let differs = reading != item.reading || sense != item.meaning
         VStack(alignment: .leading, spacing: 10) {
+            if item.kind == .figure { Literally(item: item, guessing: false) }
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 2) {
                     if item.kind == .character {
@@ -210,11 +214,16 @@ struct ReaderScreen: View {
     @ViewBuilder private func usesAndFamilies(_ item: Reading, place: Place?) -> some View {
         let related = model.library.uses[text] ?? []
         let sayings = related.filter { model.library.items[$0]?.kind == .idiom }
-        let common = related.filter { model.library.items[$0]?.kind != .idiom }
+        let figures = related.filter { model.library.items[$0]?.kind == .figure }
+        let common = related.filter { ![.idiom, .figure].contains(model.library.items[$0]?.kind) }
         if let place { SceneSlip(place: place, text: text, context: context, position: position) }
         if !common.isEmpty {
             LabelLine("Read it in context")
             WordList(terms: common)
+        }
+        if !figures.isEmpty {
+            LabelLine("Said figuratively")
+            WordList(terms: figures)
         }
         if !sayings.isEmpty {
             LabelLine("In four beats")
@@ -322,11 +331,12 @@ struct Origin: View {
     var body: some View {
         if let note = item.history, let source = item.source {
             VStack(alignment: .leading, spacing: 9) {
-                LabelLine(item.kind == .idiom ? "The story" : "Form history", tint: .jade)
+                LabelLine(title, tint: .jade)
                 Text(note).font(.body).lineSpacing(3)
-                if let link = Self.url(source) {
+                if let link = Self.url(source, term: item.text) {
                     Link(destination: link) {
-                        Label(source.hasPrefix("moe") ? "Dictionary of Chinese Idioms" : "CUHK · \(source)",
+                        Label(source.hasPrefix("moe") ? "Dictionary of Chinese Idioms"
+                              : source == "zdic" ? "汉典 · zdic.net" : "CUHK · \(source)",
                               systemImage: "arrow.up.forward.square")
                             .font(.footnote.weight(.medium)).foregroundStyle(Color.jade)
                     }
@@ -336,7 +346,18 @@ struct Origin: View {
         }
     }
 
-    static func url(_ key: String) -> URL? {
+    private var title: String {
+        switch item.kind {
+        case .idiom: "The story"
+        case .figure: item.told == true ? "A story people tell" : "Where it comes from"
+        default: "Form history"
+        }
+    }
+
+    static func url(_ key: String, term: String = "") -> URL? {
+        if key == "zdic", !term.isEmpty {
+            return URL(string: "https://www.zdic.net/hans/")?.appendingPathComponent(term)
+        }
         if key.hasPrefix("moe"), let n = Int(key.dropFirst(3)) {
             return URL(string: "https://dict.idioms.moe.edu.tw/idiomView.jsp?ID=\(n)&la=0&webMd=2")
         }
@@ -413,5 +434,37 @@ struct Ambient: View {
                 }
             }
         }
+    }
+}
+
+/// The word-by-word reading of a figurative expression: 吃 eat + 醋 vinegar.
+/// Before the answer it asks for a guess; afterwards it sits above the meaning.
+struct Literally: View {
+    @Environment(ReaderModel.self) private var model
+    let item: Reading
+    let guessing: Bool
+    var body: some View {
+        let senses = model.library.literally(item)
+        VStack(alignment: .leading, spacing: 6) {
+            LabelLine(guessing ? "Word by word" : "Literally", tint: guessing ? .secondaryInk : .jade)
+            WordFlow(gap: 8) {
+                ForEach(senses.indices, id: \.self) { i in
+                    HStack(spacing: 5) {
+                        if i > 0 { Text("+").foregroundStyle(Color.secondaryInk) }
+                        Text(item.letters[i]).font(.chinese(guessing ? 22 : 18))
+                        Text(senses[i]).font(.book(guessing ? 20 : 17, .regular))
+                    }
+                }
+                if guessing { Text("= ?").font(.book(20)).foregroundStyle(Color.vermilion) }
+            }
+            if guessing {
+                Text("It doesn’t mean what it says. Guess, then show the answer.")
+                    .font(.subheadline).foregroundStyle(Color.secondaryInk)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel((guessing ? "Word by word: " : "Literally: ") + senses.joined(separator: ", ")
+                            + (guessing ? ". What does it mean?" : ""))
+        .accessibilityIdentifier("literally")
     }
 }

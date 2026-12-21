@@ -1295,3 +1295,239 @@
 还要|还|additionally, more
 还有|还|still, also
 还好|还|fairly
+一角|角|ten fen, 0.1 yuan
+多亏|亏|owing to
+# >>> figurative expressions
+小气|小|small
+小气|气|air
+大方|大|big
+大方|方|square
+小心眼|小|small
+小心眼|心|heart
+小心眼|眼|eye
+眼红|眼|eye
+眼红|红|red
+二百五|二|two
+二百五|百|hundred
+二百五|五|five
+有两下子|有|have
+有两下子|两|two
+有两下子|下|stroke
+有两下子|子|(noun suffix)
+马大哈|马|horse
+马大哈|大|big
+马大哈|哈|ha
+老油条|老|old
+老油条|油|oil
+老油条|条|strip
+夜猫子|夜|night
+夜猫子|猫|cat
+夜猫子|子|(noun suffix)
+铁公鸡|铁|iron
+铁公鸡|公|male
+铁公鸡|鸡|chicken
+纸老虎|纸|paper
+纸老虎|老|old
+纸老虎|虎|tiger
+落汤鸡|落|fall
+落汤鸡|汤|soup
+落汤鸡|鸡|chicken
+菜鸟|菜|vegetable
+菜鸟|鸟|bird
+老鸟|老|old
+老鸟|鸟|bird
+尖子|尖|point
+尖子|子|(noun suffix)
+厚道|厚|thick
+厚道|道|way
+戴绿帽子|戴|wear
+戴绿帽子|绿|green
+戴绿帽子|帽|hat
+戴绿帽子|子|(noun suffix)
+杠精|杠|bar
+杠精|精|spirit
+马屁精|马|horse
+马屁精|屁|bottom
+马屁精|精|spirit
+佛系|佛|Buddha
+佛系|系|type
+吃醋|吃|eat
+吃醋|醋|vinegar
+吃苦|吃|eat
+吃苦|苦|bitter
+吃香|吃|eat
+吃香|香|fragrant
+吃亏|吃|eat
+吃亏|亏|loss
+吃力|吃|eat
+吃力|力|strength
+吃老本|吃|eat
+吃老本|老|old
+吃老本|本|capital
+吃不消|吃|eat
+吃不消|不|not
+吃不消|消|digest
+吃闭门羹|吃|eat
+吃闭门羹|闭|close
+吃闭门羹|门|door
+吃闭门羹|羹|broth
+吃豆腐|吃|eat
+吃豆腐|豆|bean
+吃豆腐|腐|curd
+炒冷饭|炒|fry
+炒冷饭|冷|cold
+炒冷饭|饭|rice
+铁饭碗|铁|iron
+铁饭碗|饭|rice
+铁饭碗|碗|bowl
+炒鱿鱼|炒|fry
+炒鱿鱼|鱿|squid
+炒鱿鱼|鱼|fish
+饭桶|饭|rice
+饭桶|桶|bucket
+喝西北风|喝|drink
+喝西北风|西|west
+喝西北风|北|north
+喝西北风|风|wind
+分一杯羹|分|share
+分一杯羹|一|one
+分一杯羹|杯|cup
+分一杯羹|羹|broth
+吐苦水|吐|spit
+吐苦水|苦|bitter
+吐苦水|水|water
+吐槽|吐|spit
+吐槽|槽|trough
+跳楼价|跳|jump
+跳楼价|楼|building
+跳楼价|价|price
+戴高帽|戴|wear
+戴高帽|高|tall
+戴高帽|帽|hat
+拍马屁|拍|pat
+拍马屁|马|horse
+拍马屁|屁|bottom
+吹牛|吹|blow
+吹牛|牛|cow
+穿小鞋|穿|wear
+穿小鞋|小|small
+穿小鞋|鞋|shoe
+泼冷水|泼|splash
+泼冷水|冷|cold
+泼冷水|水|water
+碰钉子|碰|bump
+碰钉子|钉|nail
+碰钉子|子|(noun suffix)
+背黑锅|背|carry on back
+背黑锅|黑|black
+背黑锅|锅|pot
+走后门|走|walk
+走后门|后|back
+走后门|门|door
+开夜车|开|drive
+开夜车|夜|night
+开夜车|车|vehicle
+放鸽子|放|release
+放鸽子|鸽|dove
+放鸽子|子|(noun suffix)
+打退堂鼓|打|beat
+打退堂鼓|退|retreat
+打退堂鼓|堂|hall
+打退堂鼓|鼓|drum
+敲竹杠|敲|knock
+敲竹杠|竹|bamboo
+敲竹杠|杠|pole
+绕圈子|绕|go around
+绕圈子|圈|circle
+绕圈子|子|(noun suffix)
+钻牛角尖|钻|drill
+钻牛角尖|牛|ox
+钻牛角尖|角|horn
+钻牛角尖|尖|point
+打哈哈|打|do
+打哈哈|哈|ha
+眼中钉|眼|eye
+眼中钉|中|in
+眼中钉|钉|nail
+钻空子|钻|drill
+钻空子|空|gap
+钻空子|子|(noun suffix)
+摆平|摆|set out
+摆平|平|level
+敲边鼓|敲|knock
+敲边鼓|边|side
+敲边鼓|鼓|drum
+反咬一口|反|back
+反咬一口|咬|bite
+反咬一口|一|one
+反咬一口|口|mouth
+咬牙|咬|bite
+咬牙|牙|tooth
+背锅|背|carry on back
+背锅|锅|pot
+卖力|卖|sell
+卖力|力|strength
+跑龙套|跑|run
+跑龙套|龙|dragon
+跑龙套|套|costume
+唱反调|唱|sing
+唱反调|反|opposite
+唱反调|调|tune
+出洋相|出|put out
+出洋相|洋|foreign
+出洋相|相|look
+马后炮|马|horse
+马后炮|后|behind
+马后炮|炮|cannon
+半斤八两|半|half
+半斤八两|斤|catty
+半斤八两|八|eight
+半斤八两|两|tael
+抱佛脚|抱|hug
+抱佛脚|佛|Buddha
+抱佛脚|脚|foot
+露一手|露|show
+露一手|一|one
+露一手|手|hand
+摆架子|摆|set out
+摆架子|架|frame
+摆架子|子|(noun suffix)
+打酱油|打|fetch
+打酱油|酱|sauce
+打酱油|油|oil
+下海|下|go down
+下海|海|sea
+跳槽|跳|jump
+跳槽|槽|trough
+炮灰|炮|cannon
+炮灰|灰|ash
+露脸|露|show
+露脸|脸|face
+圈粉|圈|circle
+圈粉|粉|powder
+爱面子|爱|love
+爱面子|面|face
+爱面子|子|(noun suffix)
+丢脸|丢|lose
+丢脸|脸|face
+厚脸皮|厚|thick
+厚脸皮|脸|face
+厚脸皮|皮|skin
+小意思|小|small
+小意思|意|intent
+小意思|思|thought
+白眼|白|white
+白眼|眼|eye
+眼高手低|眼|eye
+眼高手低|高|high
+眼高手低|手|hand
+眼高手低|低|low
+红人|红|red
+红人|人|person
+上火|上|rise
+上火|火|fire
+灰心|灰|ash
+灰心|心|heart
+洋气|洋|foreign
+洋气|气|air
+# <<< figurative expressions

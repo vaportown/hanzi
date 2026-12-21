@@ -34,7 +34,7 @@ private let atlasLibrary = Result {
     let stops = guide.stops
     #expect(stops.count == 24)
     #expect(Set(stops).isSubset(of: guide.markers))
-    #expect(stops.contains("米饭") && stops.contains("地铁") && stops.contains("双木林"))
+    #expect(stops.contains("米饭") && stops.contains("地铁") && stops.contains("双木林") && stops.contains("面包"))
     #expect(library.picture(for: "双木林")?.glyphs == ["🌳", "🌳"])
     #expect(library.picture(for: "药店")?.glyphs == ["💊", "@storefront.fill"])
     #expect(library.picture(for: "读书")?.glyphs == ["@books.vertical"])

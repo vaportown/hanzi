@@ -547,6 +547,12 @@ enum Walk {
             try await settle()
             perform("cues.Pictures")
             try await capture("18-rebus", in: output)
+            model.route = [.sayings("eating")]
+            try await settle()
+            try await capture("18b-figures", in: output)
+            model.open("吃醋")
+            try await settle()
+            try await capture("18c-vinegar", in: output)
             model.route = [.read("还", "我还没还书", true, at: 3)]
             try await settle()
             perform("picture.hint")

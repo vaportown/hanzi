@@ -37,8 +37,11 @@ def chapters(missing=False):
         for line in (ROOT / "Readings/words.tsv").read_text().splitlines():
             if line and not line.startswith("#"):
                 edited.add(line.split("\t", 1)[0])
-    for file in ("places", "sayings"):
-        for line in (ROOT / f"Readings/{file}.txt").read_text().splitlines():
+    for file in ("places", "sayings", "figures"):
+        path = ROOT / f"Readings/{file}.txt"
+        if file == "figures" and not path.exists():
+            continue
+        for line in path.read_text().splitlines():
             if line and not line.startswith("#"):
                 parts = line.split("|")
                 prompt = WORD if file == "places" else STORY

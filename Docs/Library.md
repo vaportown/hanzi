@@ -8,12 +8,13 @@ Each edition runs from checked-in files. Normal app builds, tests and reading ne
 | --- | --- |
 | `places.txt` | Ordered scenes, one anchor character and a mix of words and spoken phrases |
 | `sayings.txt` | Five themed collections of common four-character expressions |
+| `figures.txt` | Themed collections of figurative expressions such as 吃醋 and 铁饭碗, which say one thing and mean another |
 | `characters.tsv`, `words.tsv` | Written form, pinyin, concise English gloss, usage or memory cue |
 | `atlas-lines.txt` | Optional line breaks for longer expressions on small Atlas tiles |
 | `groups.txt` | Stroke assignments for whole characters and hand-edited groups |
 | `parts.txt`, `components.txt` | Character-specific roles and cues, component pronunciations, glosses and full forms |
 | `context.txt` | Sense overrides within an expression or under a particular pronunciation |
-| `examples.tsv` | An example in conversation and translation for every saying |
+| `examples.tsv` | An example in conversation and translation for every saying and figurative expression |
 | `history.tsv` | Written form, lookup key and an original English historical note |
 | `pictures.txt` | Ordered emoji or SF Symbol names, spoken descriptions and exact targets |
 | `stamps.txt` | Seal, title and story with three expressions and a cue for each |
@@ -21,6 +22,12 @@ Each edition runs from checked-in files. Normal app builds, tests and reading ne
 Each written form has one stable key. Keep expressions within 16 characters. Every character needs its own entry and at least two different expressions you can reach from it. A multi-character expression has one home scene or collection. Other connections are computed across all scenes. Use the underlying tones for 一, 不 and third-tone sequences before tone sandhi. Leave neutral syllables unmarked, including 不 in 看不懂 and 睡不着. Keep one syllable per written character for alignment. The packer starts with a syllable override, then applies matching subwords at the tapped index from shortest to longest. An exact term therefore takes priority. When two equally long matches disagree, add a longer context that disambiguates the occurrence. Remove any clue made redundant by more specific matches. Use a separate final `r` for 儿化 as in `nǎ r`. The line display joins this as *nǎr*.
 
 Use a concrete clue someone can try on a sign or in conversation. If a visual trick is invented, present it as a memory aid. For a historical claim, check the corresponding scholarly entry and supply a reference. Character keys point to [CUHK’s Multi-function Chinese Character Database](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/) using the appropriate older form. A key like `moe380` identifies a numbered entry in the [Ministry of Education Dictionary of Chinese Idioms](https://dict.idioms.moe.edu.tw/idiomView.jsp?ID=380&la=0&webMd=2). Distinguish a traditional explanation from a secure reading. A radical used to index a character can have a different role in its history.
+
+### Figurative expressions
+
+A figurative expression shows its literal reading before its meaning: 吃 eat + 醋 vinegar = ?. Give every character a gloss in `context.txt` keyed by the whole expression, and give each one an example that contains it unchanged. Put register in the note: say when a word is rude, teasing, regional or dated, and warn about a second meaning a learner could stumble into, as with 下海 and 吃豆腐.
+
+An origin story in `history.tsv` uses the source `zdic`, which links to the 汉典 entry, or `told` for a popular explanation the sources don't establish. The app labels a `told` story "A story people tell". Check a `zdic` story against the text it names, such as 史记, 晋书 or 新五代史, and keep a later retelling apart from the earliest version: the vinegar in 吃醋 is not in 隋唐嘉话. Each new character still needs a second expression, a CUHK-backed form note and its parts.
 
 ### Checking an everyday scene
 

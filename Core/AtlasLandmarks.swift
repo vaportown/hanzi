@@ -49,6 +49,8 @@ public struct AtlasLandmarks: Sendable {
         return pins.sorted().map { cells[$0] }
     }
 
+    static let stopCount = 24
+
     // At most six horizontal or just over six vertical gaps fit across
     // the smallest plot. Compare fractions so other grid sizes work too.
     private static func fits(_ index: Int, among pins: [Int], width: Int, height: Int) -> Bool {
@@ -77,11 +79,18 @@ public struct AtlasLandmarks: Sendable {
             "无线网络", "开车时间", "手里", "请走楼梯", "我还没到", "安全检查", "肉串", "还书处"
         ]
         var selected = [Int]()
-        for word in favorites {
-            guard let index = indices[word], let picture = pictures[word], picture.glyphs.count <= 2,
-                  Self.fits(index, among: selected, width: width, height: height),
-                  selected.allSatisfy({ pictures[cells[$0]]?.glyphs != picture.glyphs }) else { continue }
+        func pin(_ word: String) {
+            guard selected.count < Self.stopCount, let index = indices[word], let picture = pictures[word],
+                  picture.glyphs.count <= 2, Self.fits(index, among: selected, width: width, height: height),
+                  selected.allSatisfy({ pictures[cells[$0]]?.glyphs != picture.glyphs }) else { return }
             selected.append(index)
+        }
+        favorites.forEach(pin)
+        // When new expressions move favorites too close together, fill the
+        // remaining stops with other pictured words, shortest labels first.
+        for index in indices.values.sorted(by: { (cells[$0].count, $0) < (cells[$1].count, $1) })
+        where selected.count < Self.stopCount {
+            pin(cells[index])
         }
         stops = selected.sorted().map { cells[$0] }
 
