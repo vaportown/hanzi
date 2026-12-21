@@ -223,13 +223,16 @@ public struct Notebook: Sendable {
     }
 
     /// Adds every mark from the notebook in `old` to the one in `directory`.
-    /// Merging by id makes this safe to repeat; `old` is left untouched.
-    public static func fold(_ old: URL, into directory: URL) throws {
-        let source = try Notebook(directory: old)
-        guard !source.marks.isEmpty else { return }
+    /// Merging by id makes this safe to repeat. `old` keeps its marks; only
+    /// an interrupted last line there is repaired, as on any open. Returns
+    /// whether the target needed that repair, so the caller can say so.
+    @discardableResult
+    public static func fold(_ old: URL, into directory: URL) throws -> Bool {
         let target = try Notebook(directory: directory)
+        let source = try Notebook(directory: old)
         let merged = try target.merging(source.backup())
         if merged.marks.count != target.marks.count { try merged.write(to: directory) }
+        return target.recoveredTail
     }
 
     public init(directory: URL) throws {

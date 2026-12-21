@@ -42,6 +42,21 @@ public struct LocalReading: Codable, Equatable, Sendable {
         clippings.removeAll { $0.id == clipping.id }
     }
 
+    /// Adds kept excerpts from `old` to `directory`. The reading record comes
+    /// along only when `directory` has none of its own, since two records of
+    /// the same passages can't be combined meaningfully.
+    public static func fold(_ old: URL, into directory: URL) throws {
+        let source = try LocalReading(directory: old)
+        var target = try LocalReading(directory: directory)
+        let before = target
+        for clipping in source.clippings
+        where !target.clippings.contains(where: { $0.id == clipping.id || $0.text == clipping.text }) {
+            target.clippings.append(clipping)
+        }
+        if target.progress == ReadingProgress() { target.progress = source.progress }
+        if target != before { try target.write(to: directory) }
+    }
+
     private static func file(_ folder: URL) -> URL {
         folder.appendingPathComponent("OnDevice", isDirectory: true).appendingPathComponent("reading.json")
     }

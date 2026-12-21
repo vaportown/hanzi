@@ -1,7 +1,6 @@
 import SwiftUI
 import HanziKit
 import AVFAudio
-import CryptoKit
 
 @main
 struct HanziApp: App {
@@ -135,23 +134,35 @@ private struct Opening: View {
 
     var directory: URL { root.appendingPathComponent("guest") }
 
-    /// Builds before 8 could switch to a separate notebook signed in with
-    /// Vapor. Fold it into the one notebook and keep its files in place.
-    private static func foldSignedIn(in root: URL) -> Bool {
-        guard !rehearsal, let id = UserDefaults.standard.string(forKey: "profile") else { return true }
-        let name = SHA256.hash(data: Data(id.utf8)).map { String(format: "%02x", $0) }.joined()
-        do {
-            try Notebook.fold(root.appendingPathComponent(name), into: root.appendingPathComponent("guest"))
-            UserDefaults.standard.removeObject(forKey: "profile")
-            return true
-        } catch { return false }
+    /// Builds before 8 could keep separate notebooks signed in with Vapor,
+    /// each in a folder named by a hash of the account. Fold every one into
+    /// the one notebook, including notebooks of people who signed out, and
+    /// keep their files in place. Each folder is folded once.
+    private static func foldSignedIn(in root: URL) -> (failed: Bool, recovered: Bool) {
+        guard !rehearsal else { return (false, false) }
+        let defaults = UserDefaults.standard
+        let guest = root.appendingPathComponent("guest")
+        var done = Set(defaults.stringArray(forKey: "folded") ?? [])
+        let names = (try? FileManager.default.contentsOfDirectory(atPath: root.path)) ?? []
+        var failed = false, recovered = false
+        for name in names.sorted() where name.count == 64 && name.allSatisfy(\.isHexDigit) && !done.contains(name) {
+            let old = root.appendingPathComponent(name)
+            do {
+                recovered = try Notebook.fold(old, into: guest) || recovered
+                try LocalReading.fold(old, into: guest)
+                done.insert(name)
+            } catch { failed = true }
+        }
+        defaults.set(done.sorted(), forKey: "folded")
+        if !failed { defaults.removeObject(forKey: "profile") }
+        return (failed, recovered)
     }
 
     init(library: Library, shelf: Shelf, root: URL) {
         self.library = library
         self.shelf = shelf
         self.root = root
-        let folded = Self.foldSignedIn(in: root)
+        let fold = Self.foldSignedIn(in: root)
         do {
             self.notebook = try Notebook(directory: root.appendingPathComponent("guest"))
         } catch {
@@ -159,9 +170,12 @@ private struct Opening: View {
             self.progressIntact = false
             self.issue = "This notebook could not be opened. You can still read. Restore a backup from Notebook settings to resume saving."
         }
-        if !folded { issue = "Couldn’t add your signed-in notes to this notebook. Hanzi will try again next time." }
+        if fold.failed && issue == nil && !defaults.bool(forKey: "folded.warned") {
+            defaults.set(true, forKey: "folded.warned")
+            issue = "Some notes from an earlier sign-in couldn’t be added yet. They’re safe on this iPhone, and Hanzi will keep trying."
+        }
         loadReading()
-        if notebook.recoveredTail { issue = "Recovered your notebook after an interrupted save. The last change may be missing." }
+        if (notebook.recoveredTail || fold.recovered) && progressIntact { issue = "Recovered your notebook after an interrupted save. The last change may be missing." }
         if let last = notebook.recent(limit: 1, in: library).first {
             showHome(last)
         } else { showHome("饭", within: "蛋炒饭") }
