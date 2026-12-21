@@ -126,8 +126,8 @@ def compile_reader():
     pieces = {row[0] for row in rows("literal.txt", 1)}
     # Literal glosses belong to their own word. A longer phrase that contains
     # it reads the word as a unit, as in 小心台阶: part of 小心, be careful.
-    # Lowercase the meaning unless it starts with a name, as in China.
-    whole = {text: (lambda m: m if text.endswith("国") else m[:1].lower() + m[1:])(re.split(r"[;,]", meaning)[0].strip())
+    # Lowercase the meaning unless it starts with a name, as in China or Chinese cabbage.
+    whole = {text: (lambda m: m if text.endswith("国") or m.startswith("Chinese") else m[:1].lower() + m[1:])(re.split(r"[;,]", meaning)[0].strip())
              for text, _, meaning, _ in rows("words.tsv", 4, "\t")
              if text in pieces or roles.get(text) == "figure"}
     used = set()
