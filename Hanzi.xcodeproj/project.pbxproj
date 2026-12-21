@@ -28,7 +28,6 @@
 		760C8BCD599A82066009AD4E /* PrintedSign.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8FDFBB51682CA3A895273BA /* PrintedSign.swift */; };
 		7B3EDD85F6D1ADA29AE08573 /* Pictures.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCF6FA27E4D9CA72B9267E29 /* Pictures.swift */; };
 		7DA2F3B6B0DD5D8C717314E0 /* NotebookScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5208E6E6E923645532BEB783 /* NotebookScreen.swift */; };
-		88071EF94B46A34928E282C2 /* VaporProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B947C0197CD1F3E3D828FD8 /* VaporProfile.swift */; };
 		8A0A562D5C773350D4D85D40 /* ReadingRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F92433090C3E54C9173A82 /* ReadingRecord.swift */; };
 		8CA1936194CBD26D50FAC2E9 /* Spot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47B51AB87A9438B098CDE89B /* Spot.swift */; };
 		8E9A4423A5CDE7B5A3DB8784 /* Signs.json in Resources */ = {isa = PBXBuildFile; fileRef = 70BB76057BDE1A571FBDC4A4 /* Signs.json */; };
@@ -77,7 +76,6 @@
 		56045EB8BD4D8E7FB1C5FF24 /* ShortPractice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortPractice.swift; sourceTree = "<group>"; };
 		5FA4A8647F7012977428B94F /* HanziUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HanziUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		622C6F32801E4AD2D1585191 /* PassageText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassageText.swift; sourceTree = "<group>"; };
-		6B947C0197CD1F3E3D828FD8 /* VaporProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaporProfile.swift; sourceTree = "<group>"; };
 		6D6D31233BC351B09E3E70A6 /* Hanzi.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Hanzi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		70BB76057BDE1A571FBDC4A4 /* Signs.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Signs.json; sourceTree = "<group>"; };
 		75AD151BAB633F5141DAA981 /* Ink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ink.swift; sourceTree = "<group>"; };
@@ -194,7 +192,6 @@
 				3A91237D6B40DE91DC1097CE /* Street.swift */,
 				E0F13C94FE585C9086DF0AF5 /* Sync.swift */,
 				A6CA96965490C535F08B2C03 /* Type.swift */,
-				6B947C0197CD1F3E3D828FD8 /* VaporProfile.swift */,
 				9D1E19219FBA1CA7514FC256 /* Walk.swift */,
 			);
 			path = App;
@@ -360,7 +357,6 @@
 				F11FFA211CD8C11DF48DC276 /* Street.swift in Sources */,
 				69758341A82586BF8E272A8E /* Sync.swift in Sources */,
 				0E626E284C5A49E9E8DF027E /* Type.swift in Sources */,
-				88071EF94B46A34928E282C2 /* VaporProfile.swift in Sources */,
 				C40FDD72F4621885C0A3AAC1 /* Walk.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -492,7 +488,7 @@
 				CODE_SIGN_ENTITLEMENTS = App/Hanzi.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -519,7 +515,7 @@
 				CODE_SIGN_ENTITLEMENTS = App/Hanzi.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
