@@ -1,4 +1,5 @@
 import SwiftUI
+import CryptoKit
 import HanziKit
 import AVFAudio
 
@@ -145,11 +146,16 @@ private struct Opening: View {
         var done = Set(defaults.stringArray(forKey: "folded") ?? [])
         let names = (try? FileManager.default.contentsOfDirectory(atPath: root.path)) ?? []
         var failed = false, recovered = false
-        for name in names.sorted() where name.count == 64 && name.allSatisfy(\.isHexDigit) && !done.contains(name) {
+        // The notebook in use on the old build goes first, and its reading record wins.
+        let current = defaults.string(forKey: "profile").map {
+            SHA256.hash(data: Data($0.utf8)).map { String(format: "%02x", $0) }.joined()
+        }
+        let order = names.sorted { ($0 == current ? 0 : 1, $0) < ($1 == current ? 0 : 1, $1) }
+        for name in order where name.count == 64 && name.allSatisfy(\.isHexDigit) && !done.contains(name) {
             let old = root.appendingPathComponent(name)
             do {
                 recovered = try Notebook.fold(old, into: guest) || recovered
-                try LocalReading.fold(old, into: guest)
+                try LocalReading.fold(old, into: guest, preferred: name == current)
                 done.insert(name)
             } catch { failed = true }
         }

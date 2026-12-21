@@ -54,3 +54,26 @@ import Testing
     try LocalReading.fold(old, into: fresh)
     #expect(try LocalReading(directory: fresh).progress.keepingAttempts)
 }
+
+@Test func theNotebookInUseKeepsItsRecordAndTheGuestRecordIsSetAside() throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: root) }
+    let old = root.appendingPathComponent("old"), guest = root.appendingPathComponent("guest")
+    let scene = try #require(ReadingRoom.passage(101))
+    var signedIn = LocalReading(); signedIn.progress.keepingAttempts = true
+    try signedIn.write(to: old)
+    var main = LocalReading(); main.progress.begin(scene)
+    try main.write(to: guest)
+
+    // Not the notebook in use: the guest record stays.
+    try LocalReading.fold(old, into: guest)
+    #expect(try LocalReading(directory: guest).progress == main.progress)
+    // The notebook in use wins, and the guest record is kept beside it.
+    try LocalReading.fold(old, into: guest, preferred: true)
+    #expect(try LocalReading(directory: guest).progress == signedIn.progress)
+    let prior = guest.appendingPathComponent("OnDevice/prior-reading.json")
+    #expect(try JSONDecoder().decode(LocalReading.self, from: Data(contentsOf: prior)).progress == main.progress)
+    // Repeating changes nothing.
+    try LocalReading.fold(old, into: guest, preferred: true)
+    #expect(try LocalReading(directory: guest).progress == signedIn.progress)
+}
