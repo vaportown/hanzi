@@ -92,7 +92,7 @@
         },
         {
           "action": "Return to Places.",
-          "expect": "Explore city walks in practical order and see the first character reflected in progress. The City walks, Components and Chengyu options are legible at larger sizes.",
+          "expect": "Explore city walks in practical order and see the first character reflected in progress. The City walks, Components and Expressions options are legible at larger sizes.",
           "image": "06-places.png"
         },
         {
@@ -151,9 +151,19 @@
           "image": "17-pictures.png"
         },
         {
-          "action": "Open Stories in four beats in Chengyu.",
+          "action": "Open Stories in four beats in Expressions.",
           "expect": "The pictorial clues include a brush, snake and foot for 画蛇添足. No pinyin is given away.",
           "image": "18-rebus.png"
+        },
+        {
+          "action": "Open Eat, but not about food in Expressions.",
+          "expect": "The collection lists 吃醋, 吃苦 and 吃香 first with no meanings given away.",
+          "image": "18b-figures.png"
+        },
+        {
+          "action": "Open 吃醋 from the collection.",
+          "expect": "Before the answer, the page reads 吃 eat + 醋 vinegar = ? with a prompt to guess. Neither jealousy nor pinyin is shown.",
+          "image": "18c-vinegar.png"
         },
         {
           "action": "Try the picture for the second 还 in 我还没还书 before reading it.",

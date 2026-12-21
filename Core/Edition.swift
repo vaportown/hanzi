@@ -27,7 +27,7 @@ struct Edition: Decodable, Sendable {
     static func decode(_ bytes: Data) throws -> Self {
         guard bytes.count <= 4096 else { throw PackError.badManifest }
         let manifest = try JSONDecoder().decode(Self.self, from: bytes)
-        guard manifest.schema == 1, manifest.edition > 0,
+        guard (1...2).contains(manifest.schema), manifest.edition > 0,
               Set(manifest.files.keys) == Set(names),
               manifest.files.values.allSatisfy({ file in
                   (1...16_777_216).contains(file.size) && file.sha256.utf8.count == 64 &&
@@ -69,7 +69,11 @@ extension Library {
               Set(places.map(\.id)).count == places.count, Set(guides.map(\.id)).count == guides.count,
               entries.count == Set(entries.map(\.text)).count,
               terms.count == all.count, Set(entries.map(\.text)) == characters.union(terms),
-              Set(entries.filter { $0.kind == .idiom }.map(\.text)) == Set(sayings),
+              Set(entries.filter { $0.kind == .idiom }.map(\.text)) ==
+                Set(guides.filter { $0.kind == nil }.flatMap(\.terms)),
+              Set(entries.filter { $0.kind == .figure }.map(\.text)) ==
+                Set(guides.filter(\.figurative).flatMap(\.terms)),
+              guides.allSatisfy({ $0.kind == nil || $0.kind == .figure }),
               Set(entries.filter { $0.kind == .phrase }.map(\.text)) == Set(phrases),
               Set(entries.filter { $0.kind == .word }.map(\.text)) == Set(words),
               characters == Set(all.joined().map(String.init)),
@@ -83,7 +87,7 @@ extension Library {
                   item.reading.count <= 160, item.meaning.count <= 100, item.note.count <= 400,
                   item.text.unicodeScalars.allSatisfy({ (0x3400...0x9fff).contains($0.value) }),
                   item.text.count == item.syllables.count, (item.kind == .character) == (item.text.count == 1),
-                  (item.history == nil) == (item.source == nil),
+                  (item.history == nil) == (item.source == nil), item.told == nil || item.history != nil,
                   item.history?.count ?? 0 <= 600, item.source?.count ?? 0 <= 24 else { throw PackError.incomplete }
             if let lines = item.atlasLines {
                 guard (2...3).contains(lines.count), lines.allSatisfy({ (1...4).contains($0.count) }),
@@ -91,6 +95,11 @@ extension Library {
             }
             if let senses = item.senses {
                 guard senses.count == item.text.count, senses.allSatisfy({ $0.count <= 100 })
+                else { throw PackError.incomplete }
+            }
+            if item.kind == .figure {
+                // A figurative expression always shows its literal reading and a use.
+                guard item.example != nil, let senses = item.senses, senses.allSatisfy({ !$0.isEmpty })
                 else { throw PackError.incomplete }
             }
             if let example = item.example {

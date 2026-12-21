@@ -10,10 +10,21 @@ public struct Place: Decodable, Identifiable, Sendable {
 public struct CollectionGuide: Decodable, Identifiable, Sendable {
     public let id, title: String
     public let terms: [String]
+    /// Absent for the chengyu collections. Figurative collections say `figure`.
+    public let kind: Kind?
+
+    public var figurative: Bool { kind == .figure }
+
+    public init(id: String, title: String, terms: [String], kind: Kind? = nil) {
+        self.id = id
+        self.title = title
+        self.terms = terms
+        self.kind = kind
+    }
 }
 
 public enum Kind: String, Codable, Sendable {
-    case character, word, phrase, idiom
+    case character, word, phrase, idiom, figure
 
     public var title: String {
         switch self {
@@ -21,6 +32,7 @@ public enum Kind: String, Codable, Sendable {
         case .word: "Word"
         case .phrase: "Phrase"
         case .idiom: "Four-character expression"
+        case .figure: "Figurative expression"
         }
     }
 }
@@ -34,6 +46,8 @@ public struct Reading: Codable, Identifiable, Sendable, Equatable {
     public let kind: Kind
     public let history: String?
     public let source: String?
+    /// The story is a popular explanation rather than an established origin.
+    public let told: Bool?
     public let example: Example?
     public let senses: [String]?
     public let atlasLines: [String]?
@@ -69,8 +83,8 @@ public struct Reading: Codable, Identifiable, Sendable, Equatable {
     }
 
     public init(text: String, reading: String, meaning: String, note: String, kind: Kind,
-                history: String? = nil, source: String? = nil, example: Example? = nil, senses: [String]? = nil,
-                atlasLines: [String]? = nil) {
+                history: String? = nil, source: String? = nil, told: Bool? = nil, example: Example? = nil,
+                senses: [String]? = nil, atlasLines: [String]? = nil) {
         self.text = text
         self.reading = reading
         self.meaning = meaning
@@ -78,6 +92,7 @@ public struct Reading: Codable, Identifiable, Sendable, Equatable {
         self.kind = kind
         self.history = history
         self.source = source
+        self.told = told
         self.example = example
         self.senses = senses
         self.atlasLines = atlasLines
@@ -246,6 +261,11 @@ public struct Library: Sendable {
             return override[index]
         }
         return items[word.letters[index]]?.meaning ?? ""
+    }
+
+    /// Word by word, as in 吃 eat + 醋 vinegar, before the figurative meaning.
+    public func literally(_ word: Reading) -> [String] {
+        word.letters.indices.map { meaning(of: word, at: $0) }
     }
 
     public func near(_ text: String) -> [String] {

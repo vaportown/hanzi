@@ -94,7 +94,7 @@ struct PlacesScreen: View {
                 SearchTool()
             }
         } content: {
-            let sections = ["City walks", "Components", "Chengyu"]
+            let sections = ["City walks", "Components", "Expressions"]
             let stacked = typeSize >= .xxLarge
             let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
                 : AnyLayout(HStackLayout(spacing: 22))
@@ -163,11 +163,21 @@ struct PlacesScreen: View {
                     }
                 }
             } else {
+                let figures = model.library.collections.filter(\.figurative)
+                if !figures.isEmpty {
+                    Text("吃醋").font(.chinese(46)).foregroundStyle(Color.vermilion)
+                    Text("Eat vinegar and you’re jealous. These everyday words say one thing and mean another. Guess from the pieces, then find out why.")
+                        .font(.book(21, .regular)).lineSpacing(3)
+                    VStack(spacing: 0) {
+                        ForEach(figures) { guide in collectionRow(guide) }
+                    }
+                }
                 Text("四个字").font(.chinese(46)).foregroundStyle(Color.vermilion)
+                    .padding(.top, figures.isEmpty ? 0 : 18)
                 Text("Four characters can carry a whole story. Start with a familiar expression, then meet the chengyu behind the fables.")
                     .font(.book(21, .regular)).lineSpacing(3)
                 VStack(spacing: 0) {
-                    ForEach(model.library.collections) { guide in
+                    ForEach(model.library.collections.filter { !$0.figurative }) { guide in
                         Button { model.route.append(.sayings(guide.id)) } label: {
                             HStack {
                                 VStack(alignment: .leading, spacing: 4) {
@@ -184,6 +194,23 @@ struct PlacesScreen: View {
                 }
             }
         }
+    }
+}
+
+extension PlacesScreen {
+    @ViewBuilder func collectionRow(_ guide: CollectionGuide) -> some View {
+        Button { model.route.append(.sayings(guide.id)) } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(guide.title).font(.headline)
+                    Text(guide.terms.prefix(3).joined(separator: "    ")).font(.chinese(18))
+                        .foregroundStyle(Color.secondaryInk)
+                }
+                Spacer()
+                Image(systemName: "arrow.right")
+            }.padding(.vertical, 16).contentShape(Rectangle())
+        }.buttonStyle(.plain).accessibilityIdentifier("sayings." + guide.id)
+        Rule()
     }
 }
 

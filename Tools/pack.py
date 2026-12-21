@@ -93,12 +93,20 @@ def compile_reader():
     for slug, title, terms in rows("sayings.txt", 3):
         collections.append(dict(id=slug, title=title, terms=terms.split()))
         roles.update(dict.fromkeys(terms.split(), "idiom"))
+    for slug, title, terms in rows("figures.txt", 3):
+        if any(c["id"] == slug for c in collections):
+            sys.exit(f"Duplicate collection id {slug}")
+        collections.append(dict(id=slug, title=title, terms=terms.split(), kind="figure"))
+        roles.update(dict.fromkeys(terms.split(), "figure"))
     characters = list(dict.fromkeys("".join(roles)))
     notes = {}
     for text, source, history in rows("history.tsv", 3, "\t"):
         single = text in characters and re.fullmatch(r"[\u3400-\u9fff]", source)
         story = roles.get(text) == "idiom" and re.fullmatch(r"moe[1-9][0-9]{0,6}", source)
-        if text in notes or not (single or story) or len(history) > 600:
+        # A figurative expression links to its 汉典 entry. "told" marks a popular
+        # explanation that the sources don't establish.
+        figure = roles.get(text) == "figure" and source in ("zdic", "told")
+        if text in notes or not (single or story or figure) or len(history) > 600:
             sys.exit(f"Check reference or duplicate history for {text}")
         notes[text] = (source, history)
     examples = {}
@@ -106,8 +114,8 @@ def compile_reader():
         if text in examples or text not in sentence:
             sys.exit(f"Check example for {text}")
         examples[text] = dict(sentence=sentence, translation=translation)
-    if set(examples) != {k for k in roles if roles[k] == "idiom"}:
-        sys.exit("Give every four-character expression a usage example")
+    if set(examples) != {k for k in roles if roles[k] in ("idiom", "figure")}:
+        sys.exit("Give every four-character and figurative expression a usage example")
     contexts = {}
     for token, letter, gloss in rows("context.txt", 3):
         if ((token, letter) in contexts or len(letter) != 1 or len(gloss) > 100 or
@@ -156,8 +164,14 @@ def compile_reader():
                     senses.append(next(iter(values), ""))
                 if any(senses):
                     term["senses"] = senses
+            if roles.get(text) == "figure" and not all(term.get("senses", [""])) or (
+                    roles.get(text) == "figure" and len(term.get("senses", [])) != len(text)):
+                sys.exit(f"Give each character of {text} its literal sense in context.txt")
             if text in notes:
-                term["source"], term["history"] = notes[text]
+                source, term["history"] = notes[text]
+                term["source"] = "zdic" if source == "told" else source
+                if source == "told":
+                    term["told"] = True
             terms[text] = term
             entries.append(term)
     for (row,) in rows("atlas-lines.txt", 1):
@@ -191,7 +205,9 @@ def render(edition, check):
     reader = encode(compile_reader())
     contents = {part: (OUTPUT / f"{part}.json").read_bytes() for part in PARTS[1:]}
     contents["reader"] = reader
-    manifest = encode(dict(schema=1, edition=edition, files={name: dict(sha256=sha256(contents[name]).hexdigest(),
+    # Schema 2 adds the figure kind. Builds that only read schema 1 stop at the
+    # 4 KB manifest instead of downloading a library they can't decode.
+    manifest = encode(dict(schema=2, edition=edition, files={name: dict(sha256=sha256(contents[name]).hexdigest(),
                             size=len(contents[name])) for name in PARTS}))
     for path, new in [("reader.json", reader), ("current.json", manifest)]:
         if check:

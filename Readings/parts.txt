@@ -1885,3 +1885,71 @@
 另|力|shape|The lower part is 力. Compare it with the shorter marks below the box in 只.
 句|勹|shape|Follow the long hook as it wraps around the outside.
 句|口|shape|Find the little mouth inside. Try picturing one line of speech.
+角|⺈|shape|The tip of the horn. The same small hook tops 鱼 and 色.
+角|用|shape|The ridged body of the horn now looks like 用. Treat it as a shape, not as "use".
+桶|木|meaning|Early buckets and barrels were made of wood.
+桶|甬|sound|甬 yǒng rhymes with 桶 tǒng. Look for it in 通 and 痛 too.
+鸽|合|sound|合 hé once sounded close to 鸽. Today the match is loose, so let the bird lead.
+鸽|鸟|meaning|A bird, simplified from 鳥. The same part flies through 鸡 and 鸭.
+亏|亏|whole|Three short strokes: two flat lines and a hook that bends back to the right.
+泼|氵|meaning|Water you can throw. Compare 洗, 汤 and 河.
+泼|发|sound|发 stands for 發 fā, which once began with a p- sound. It's the sound part of 拨 bō too.
+绕|纟|meaning|Thread winds around. The same part is in 线 and 红.
+绕|尧|sound|尧 yáo rhymes with 绕 rào. Compare 烧 shāo.
+鱿|鱼|meaning|Fish and things from the sea. Compare 鲜 and 鲤.
+鱿|尤|sound|尤 yóu sounds exactly like 鱿.
+哈|口|meaning|A mouth making a sound, as in 叫 and 吗.
+哈|合|sound|合 hé was the sound part for an older word written 哈. The laugh "ha" took over the character later, so today just picture a laughing mouth.
+鸟|鸟|whole|The hook at the top is the head with its eye. The long bottom stroke is all that remains of the tail.
+尖|小|meaning|The small top of the shape.
+尖|大|meaning|The wide base it rises from.
+厚|厂|meaning|The cliff or hillside, whose thickness 说文 says the character describes. Compare 原.
+厚|日|shape|A modern piece of the inner shape. A sun isn't meant here.
+厚|子|shape|The base of the inner shape, written like 子.
+戴|十|sound|What's left of 才 cái. With 戈 it makes 𢦏 zāi, the sound part also found in 哉, 栽 and 载.
+戴|異|meaning|A figure holding something on its head, the core of 戴.
+戴|戈|sound|The halberd completes 𢦏 zāi, the sound part. It isn't about a weapon here.
+杠|木|meaning|A wooden pole or bar.
+杠|工|sound|工 gōng gives the g- of 杠 gàng. Compare 江 and 扛.
+精|米|meaning|Carefully chosen rice, the starting point of "refined".
+精|青|sound|青 qīng rhymes with 精 jīng, as in 请, 清 and 情.
+屁|尸|meaning|The body, as in 尾 and 尿.
+屁|比|sound|比 bǐ is a near sound for 屁 pì.
+佛|亻|meaning|A person. Picturing the Buddha as an enlightened human is a handy memory aid, though the character is older than Buddhism in China.
+佛|弗|sound|弗 fú gave the sound fó. Compare 费 and 沸.
+力|力|whole|Two strokes: a hooked stroke and a long falling stroke that crosses it. The shape returns in 男 and 加.
+羹|羔|meaning|A lamb. The meat that makes the broth.
+羹|美|shape|Already there in the small-seal form. "Tasty" is a fair memory aid; the history is uncertain.
+冷|冫|meaning|Two drops of ice. Compare 冰 and 凉.
+冷|令|sound|令 lìng is close to 冷 lěng. Compare 铃 and 零.
+吐|口|meaning|What comes out of the mouth.
+吐|土|sound|土 tǔ sounds the same as 吐 tǔ.
+槽|木|meaning|Troughs were cut from wood.
+槽|曹|sound|曹 cáo sounds exactly like 槽. You may know it as a surname.
+跳|足|meaning|The foot does the jumping, as in 跑 and 跟.
+跳|兆|sound|兆 zhào rhymes with 跳 tiào. Compare 桃 and 逃.
+钉|钅|meaning|Metal, simplified from 金. Compare 钱 and 铁.
+钉|丁|sound|丁 dīng sounds exactly like 钉.
+背|北|sound|Two people back to back. 北 běi also gives the sound.
+背|⺼|meaning|The body. This 月 shape is flesh, as in 脸 and 肚.
+鼓|壴|meaning|A drum on its stand, with ornaments on top.
+鼓|支|meaning|A hand holding a drumstick.
+敲|高|sound|高 gāo rhymes with 敲 qiāo.
+敲|攴|meaning|A hand holding a stick. It usually appears as 攵, as in 教 and 收.
+圈|囗|meaning|The enclosure around the outside, as in 国 and 园.
+圈|卷|sound|卷 juǎn is close to 圈 quān.
+钻|钅|meaning|A metal drill bit.
+钻|占|shape|A simplified stand-in for 贊. It isn't a sound clue here.
+摆|扌|meaning|The hand that arranges things.
+摆|罢|sound|罢 bà is close to 摆 bǎi.
+反|厂|meaning|A cliff or slope above the hand.
+反|又|meaning|A hand, as in 友 and 取.
+咬|口|meaning|The mouth that bites.
+咬|交|sound|交 jiāo rhymes with 咬 yǎo, as in 饺 and 校.
+洋|氵|meaning|Water, as in 海 and 河.
+洋|羊|sound|羊 yáng sounds exactly like 洋.
+炮|火|meaning|Gunpowder and fire.
+炮|包|sound|包 bāo is close to 炮 pào. Compare 跑 and 泡.
+露|雨|meaning|Water from the sky. Compare 雪 and 雷.
+露|路|sound|路 lù sounds exactly like 露 lù.
+灰|灰|whole|The top stroke and the falling stroke are what's left of the hand. The fire 火 is underneath.

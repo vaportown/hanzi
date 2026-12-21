@@ -118,7 +118,7 @@ def check_paths(boards):
 
 def library():
     pack = read("Library/current.json")
-    require(pack["schema"] == 1 and pack["edition"] >= 1, "Unknown schema or edition")
+    require(pack["schema"] == 2 and pack["edition"] >= 1, "Unknown schema or edition")
     for name, item in pack["files"].items():
         data = (ROOT / "Library" / (name + ".json")).read_bytes()
         require(len(data) == item["size"] <= 16_777_216

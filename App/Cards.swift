@@ -793,6 +793,7 @@ struct CardBack: View {
                 letters
             }
             if let example = item.example { InConversation(item: item, example: example) }
+            if item.kind == .figure { Origin(item: item) }
             uses
             if item.text.count <= 9 {
                 DisclosureGroup("Compare lettering") { PrintComparison(text: item.text).padding(.top, 10) }

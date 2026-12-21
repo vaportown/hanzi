@@ -450,3 +450,25 @@ private func remoteFiles(edition: Int, corrupt: Bool = false) throws -> [String:
     #expect(lib.items["陈"]?.source == "陳")
     #expect(lib.items["吴"]?.source == "吳")
 }
+
+@Test func figurativeExpressionsReadWordByWord() throws {
+    let lib = try sample.get()
+    let guides = lib.collections.filter(\.figurative)
+    #expect(guides.count == 5)
+    let vinegar = try #require(lib.items["吃醋"])
+    #expect(vinegar.kind == .figure)
+    #expect(lib.literally(vinegar) == ["eat", "vinegar"])
+    // The vinegar is a later retelling: the earliest version only has poison.
+    #expect(vinegar.told == true && vinegar.source == "zdic")
+    #expect(lib.items["马大哈"]?.told == nil && lib.items["马大哈"]?.history != nil)
+    #expect(lib.items["背黑锅"]?.reading.hasPrefix("bēi") == true)
+    for text in guides.flatMap(\.terms) {
+        let item = try #require(lib.items[text])
+        #expect(item.kind == .figure)
+        #expect(item.example?.sentence.contains(text) == true)
+        #expect(lib.literally(item).allSatisfy { !$0.isEmpty })
+    }
+    // A figure stays out of the chengyu collections and the reverse.
+    #expect(lib.collections.filter { !$0.figurative }.flatMap(\.terms).allSatisfy { lib.items[$0]?.kind == .idiom })
+    #expect(lib.uses["醋"]?.contains("吃醋") == true)
+}

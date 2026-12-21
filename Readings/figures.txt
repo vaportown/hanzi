@@ -1,0 +1,7 @@
+# Figurative expressions: everyday words that say one thing and mean another.
+# Each term needs a literal sense per character in context.txt and an example.
+people|Words to describe people|小气 大方 小心眼 眼红 二百五 有两下子 马大哈 老油条 夜猫子 铁公鸡 纸老虎 落汤鸡 菜鸟 老鸟 尖子 厚道 戴绿帽子 杠精 马屁精 佛系
+eating|Eat, but not about food|吃醋 吃苦 吃香 吃亏 吃力 吃老本 吃不消 吃闭门羹 吃豆腐 炒冷饭 铁饭碗 炒鱿鱼 饭桶 喝西北风 分一杯羹 吐苦水 吐槽 跳楼价
+doing|What you do to someone|戴高帽 拍马屁 吹牛 穿小鞋 泼冷水 碰钉子 背黑锅 走后门 开夜车 放鸽子 打退堂鼓 敲竹杠 绕圈子 钻牛角尖 打哈哈 眼中钉 钻空子 摆平 敲边鼓 反咬一口 咬牙 背锅 卖力
+stage|From the stage and the board|跑龙套 唱反调 出洋相 马后炮 半斤八两 抱佛脚 露一手 摆架子 打酱油 下海 跳槽 炮灰 露脸 圈粉
+face|Face, eyes and heart|爱面子 丢脸 厚脸皮 小意思 白眼 眼高手低 红人 上火 灰心 洋气

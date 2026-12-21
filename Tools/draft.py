@@ -25,6 +25,9 @@ No colon or semicolon, no made-up history, no dictionary filler, no restatement 
 """
 WORD = """Give a real usage, a component contrast, a substitution or a trick for reading a sign.
 Use accurate specific information. The situation is {title}. Items: """
+FIGURE = """For the last field explain why the literal picture means this, then who says it and
+how rude, teasing or regional it is, up to 40 words. Label any origin story as a popular story.
+The theme is {title}. Figurative expressions: """
 STORY = """For the last field give a vivid literal picture or the familiar story then the
 circumstance where someone would say this, up to 32 words. No claimed date or provenance.
 The theme is {title}. Four-character expressions: """
@@ -37,11 +40,14 @@ def chapters(missing=False):
         for line in (ROOT / "Readings/words.tsv").read_text().splitlines():
             if line and not line.startswith("#"):
                 edited.add(line.split("\t", 1)[0])
-    for file in ("places", "sayings"):
-        for line in (ROOT / f"Readings/{file}.txt").read_text().splitlines():
+    for file in ("places", "sayings", "figures"):
+        path = ROOT / f"Readings/{file}.txt"
+        if file == "figures" and not path.exists():
+            continue
+        for line in path.read_text().splitlines():
             if line and not line.startswith("#"):
                 parts = line.split("|")
-                prompt = WORD if file == "places" else STORY
+                prompt = {"places": WORD, "sayings": STORY}.get(file, FIGURE)
                 terms = " ".join(parts[6:]) if file == "places" else parts[2]
                 pending = [term for term in terms.split() if term not in edited]
                 yield parts[0], pending, INSTRUCTIONS + prompt.format(title=parts[1]) + " ".join(pending)
