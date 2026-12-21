@@ -790,7 +790,6 @@ struct CardBack: View {
                     PartsPanel(text: item.text, brush: brush, selected: $selected, step: $step, contextualReading: reading)
                 }
             } else if item.kind != .character {
-                if item.kind == .figure { Literally(item: item, guessing: false) }
                 letters
             }
             if let example = item.example { InConversation(item: item, example: example) }

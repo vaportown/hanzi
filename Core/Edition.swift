@@ -27,7 +27,7 @@ struct Edition: Decodable, Sendable {
     static func decode(_ bytes: Data) throws -> Self {
         guard bytes.count <= 4096 else { throw PackError.badManifest }
         let manifest = try JSONDecoder().decode(Self.self, from: bytes)
-        guard manifest.schema == 1, manifest.edition > 0,
+        guard (1...2).contains(manifest.schema), manifest.edition > 0,
               Set(manifest.files.keys) == Set(names),
               manifest.files.values.allSatisfy({ file in
                   (1...16_777_216).contains(file.size) && file.sha256.utf8.count == 64 &&

@@ -463,8 +463,9 @@ struct Literally: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel((guessing ? "Word by word: " : "Literally: ") + senses.joined(separator: ", ")
-                            + (guessing ? ". What does it mean?" : ""))
+        .accessibilityLabel((guessing ? "Word by word: " : "Literally: ")
+                            + senses.indices.map { item.letters[$0] + " " + senses[$0] }.joined(separator: ", ")
+                            + (guessing ? ". It doesn’t mean what it says. Guess, then show the answer." : ""))
         .accessibilityIdentifier("literally")
     }
 }

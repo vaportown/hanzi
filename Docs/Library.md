@@ -1,6 +1,6 @@
 # Editing the library
 
-Each edition runs from checked-in files. Normal app builds, tests and reading never invoke a model. A content release is a reviewed data change to this repository. A new iOS build is needed for changes to app behavior, schema, the six bundled signs or the initial offline edition.
+Each edition runs from checked-in files. Normal app builds, tests and reading never invoke a model. A content release is a reviewed data change to this repository. A new iOS build is needed for changes to app behavior, schema (raise `schema` in `Tools/pack.py` so older builds stop at the manifest), the six bundled signs or the initial offline edition.
 
 ## Reading sources
 
@@ -25,7 +25,7 @@ Use a concrete clue someone can try on a sign or in conversation. If a visual tr
 
 ### Figurative expressions
 
-A figurative expression shows its literal reading before its meaning: 吃 eat + 醋 vinegar = ?. Give every character a gloss in `context.txt` keyed by the whole expression, and give each one an example that contains it unchanged. Put register in the note: say when a word is rude, teasing, regional or dated, and warn about a second meaning a learner could stumble into, as with 下海 and 吃豆腐.
+A figurative expression shows its literal reading before its meaning: 吃 eat + 醋 vinegar = ?. Give every character a gloss in `context.txt`, preferably keyed by the whole expression so a shorter word can't override it, and give each one an example that contains it unchanged. Put register in the note: say when a word is rude, teasing, regional or dated, and warn about a second meaning a learner could stumble into, as with 下海 and 吃豆腐.
 
 An origin story in `history.tsv` uses the source `zdic`, which links to the 汉典 entry, or `told` for a popular explanation the sources don't establish. The app labels a `told` story "A story people tell". Check a `zdic` story against the text it names, such as 史记, 晋书 or 新五代史, and keep a later retelling apart from the earliest version: the vinegar in 吃醋 is not in 隋唐嘉话. Each new character still needs a second expression, a CUHK-backed form note and its parts.
 

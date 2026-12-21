@@ -205,7 +205,9 @@ def render(edition, check):
     reader = encode(compile_reader())
     contents = {part: (OUTPUT / f"{part}.json").read_bytes() for part in PARTS[1:]}
     contents["reader"] = reader
-    manifest = encode(dict(schema=1, edition=edition, files={name: dict(sha256=sha256(contents[name]).hexdigest(),
+    # Schema 2 adds the figure kind. Builds that only read schema 1 stop at the
+    # 4 KB manifest instead of downloading a library they can't decode.
+    manifest = encode(dict(schema=2, edition=edition, files={name: dict(sha256=sha256(contents[name]).hexdigest(),
                             size=len(contents[name])) for name in PARTS}))
     for path, new in [("reader.json", reader), ("current.json", manifest)]:
         if check:
