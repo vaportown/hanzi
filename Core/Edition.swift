@@ -97,10 +97,10 @@ extension Library {
                 guard senses.count == item.text.count, senses.allSatisfy({ $0.count <= 100 })
                 else { throw PackError.incomplete }
             }
-            if item.kind == .figure {
-                // A figurative expression always shows its literal reading and a use.
-                guard item.example != nil, let senses = item.senses, senses.allSatisfy({ !$0.isEmpty })
-                else { throw PackError.incomplete }
+            if item.readsInPieces {
+                // Every piece needs a gloss, and a figurative expression also needs a use.
+                guard item.kind != .figure || item.example != nil, let senses = item.senses,
+                      senses.allSatisfy({ !$0.isEmpty }) else { throw PackError.incomplete }
             }
             if let example = item.example {
                 guard example.sentence.contains(item.text), example.sentence.count <= 120,

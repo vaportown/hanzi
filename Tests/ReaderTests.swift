@@ -454,7 +454,7 @@ private func remoteFiles(edition: Int, corrupt: Bool = false) throws -> [String:
 @Test func figurativeExpressionsReadWordByWord() throws {
     let lib = try sample.get()
     let guides = lib.collections.filter(\.figurative)
-    #expect(guides.count == 5)
+    #expect(guides.count == 10)
     let vinegar = try #require(lib.items["吃醋"])
     #expect(vinegar.kind == .figure)
     #expect(lib.literally(vinegar) == ["eat", "vinegar"])
@@ -471,4 +471,18 @@ private func remoteFiles(edition: Int, corrupt: Bool = false) throws -> [String:
     // A figure stays out of the chengyu collections and the reverse.
     #expect(lib.collections.filter { !$0.figurative }.flatMap(\.terms).allSatisfy { lib.items[$0]?.kind == .idiom })
     #expect(lib.uses["醋"]?.contains("吃醋") == true)
+    // Every figure has an edited literal picture for the hint before pinyin.
+    #expect(guides.flatMap(\.terms).allSatisfy { lib.picture(for: $0) != nil })
+}
+
+@Test func sceneWordsCanReadInPieces() throws {
+    let lib = try sample.get()
+    let soon = try #require(lib.items["马上"])
+    #expect(soon.kind == .word && soon.literal == true && soon.readsInPieces)
+    #expect(lib.literally(soon) == ["horse", "on"])
+    #expect(lib.items["东西"]?.reading == "dōng xi")
+    #expect(lib.items["米饭"]?.readsInPieces == false)
+    for item in lib.items.values where item.literal == true {
+        #expect(lib.literally(item).allSatisfy { !$0.isEmpty })
+    }
 }

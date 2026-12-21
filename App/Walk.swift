@@ -554,6 +554,9 @@ enum Walk {
             try await settle()
             try await capture("18c-vinegar", in: output)
             guard !model.notebook.seen.contains("吃醋") else { throw Failure.wrongState("figure revealed") }
+            model.open("马上")
+            try await settle()
+            try await capture("18d-soon", in: output)
             model.route = [.read("还", "我还没还书", true, at: 3)]
             try await settle()
             perform("picture.hint")

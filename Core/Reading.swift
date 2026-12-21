@@ -32,7 +32,7 @@ public enum Kind: String, Codable, Sendable {
         case .word: "Word"
         case .phrase: "Phrase"
         case .idiom: "Four-character expression"
-        case .figure: "Figurative expression"
+        case .figure: "Word by word"
         }
     }
 }
@@ -48,10 +48,15 @@ public struct Reading: Codable, Identifiable, Sendable, Equatable {
     public let source: String?
     /// The story is a popular explanation rather than an established origin.
     public let told: Bool?
+    /// A scene word whose parts tell a story, as in 马上: horse + on, right away.
+    public let literal: Bool?
     public let example: Example?
     public let senses: [String]?
     public let atlasLines: [String]?
     public var id: String { text }
+
+    /// Shows the word-by-word line before and above its meaning.
+    public var readsInPieces: Bool { kind == .figure || literal == true }
 
     public var displayReading: String {
         guard reading.contains(" r") else { return reading }
@@ -83,8 +88,8 @@ public struct Reading: Codable, Identifiable, Sendable, Equatable {
     }
 
     public init(text: String, reading: String, meaning: String, note: String, kind: Kind,
-                history: String? = nil, source: String? = nil, told: Bool? = nil, example: Example? = nil,
-                senses: [String]? = nil, atlasLines: [String]? = nil) {
+                history: String? = nil, source: String? = nil, told: Bool? = nil, literal: Bool? = nil,
+                example: Example? = nil, senses: [String]? = nil, atlasLines: [String]? = nil) {
         self.text = text
         self.reading = reading
         self.meaning = meaning
@@ -93,6 +98,7 @@ public struct Reading: Codable, Identifiable, Sendable, Equatable {
         self.history = history
         self.source = source
         self.told = told
+        self.literal = literal
         self.example = example
         self.senses = senses
         self.atlasLines = atlasLines
