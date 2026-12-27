@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 
+from ios_sdk import check_toolchain, read_build_info
 from verify import verify, BUNDLE
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +38,7 @@ def main():
         sys.exit("Use a valid Apple development team and an output directory outside the project.")
     if git("status", "--porcelain"):
         sys.exit("Commit the complete release before archiving.")
+    check_toolchain()
     commit = git("rev-parse", "HEAD")
     run("bash", "Scripts/preflight.sh")
     output.mkdir(mode=0o700, parents=True)
@@ -58,7 +60,7 @@ def main():
         "DEVELOPMENT_TEAM=" + args.team, "CODE_SIGNING_ALLOWED=NO", "ARCHS=arm64", "archive",
         cwd=source, timeout=1400)
     app = archive / "Products/Applications/Hanzi.app"
-    if plistlib.loads((app / "Info.plist").read_bytes()).get("CFBundleIdentifier") != BUNDLE:
+    if read_build_info(app).get("CFBundleIdentifier") != BUNDLE:
         sys.exit("Check the archive bundle identifier.")
     # Xcode replaces this local signature and embeds its distribution profile on export.
     # Keep the iCloud entitlements so the export requests a profile with them.
