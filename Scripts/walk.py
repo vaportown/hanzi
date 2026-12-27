@@ -50,12 +50,13 @@ def runtime():
     return max(available)[1:]
 
 
-def build(derived):
+def build(derived, *, controls=False):
     # Read the same checked-in project we distribute. XcodeGen uses the local
     # checkout directory for a package label, which would dirty a clean walk.
     cmd = ["xcodebuild", "-project", "Hanzi.xcodeproj", "-scheme", "Hanzi", "-configuration", "Debug",
            "-derivedDataPath", derived, "-destination", "generic/platform=iOS Simulator",
-           "-onlyUsePackageVersionsFromResolvedFile", "-jobs", "4", "ARCHS=" + os.uname().machine, "build"]
+           "-onlyUsePackageVersionsFromResolvedFile", "-jobs", "4", "ARCHS=" + os.uname().machine,
+           "build-for-testing" if controls else "build"]
     out = derived / "walk-build.log"
     derived.mkdir(exist_ok=True, parents=True)
     with out.open("w") as log:
@@ -229,13 +230,14 @@ def main():
     try:
         report("Starting the private simulator and compiling during its first boot")
         sim("boot", device, timeout=150)
-        app = build(derived)
+        controls = os.environ.get("HANZI_CI_CONTROLS") == "1"
+        app = build(derived, controls=controls)
         report("Compiled. Waiting for initial migrations and SpringBoard")
         wait_for_phone(device, derived)
         record(device, app, target, fresh_device=True)
-        if os.environ.get("HANZI_CI_CONTROLS") == "1":
+        if controls:
             report("Running the gesture suite on the same dedicated hosted device")
-            subprocess.run([sys.executable, "Scripts/controls.py", device], check=True, timeout=710)
+            subprocess.run([sys.executable, "Scripts/controls.py", device, derived], check=True, timeout=710)
     finally:
         try:
             sim("shutdown", device, timeout=90)
