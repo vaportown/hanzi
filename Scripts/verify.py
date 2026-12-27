@@ -8,6 +8,8 @@ import plistlib
 import subprocess
 import tempfile
 
+from ios_sdk import read_build_info
+
 BUNDLE = "town.vapor.hanzi"
 
 
@@ -24,7 +26,7 @@ def verify(package, team, project):
     with tempfile.TemporaryDirectory(prefix="verify-hanzi-") as root:
         capture("ditto", "-x", "-k", package, root)
         app = Path(root) / "Payload/Hanzi.app"
-        info = plistlib.loads((app / "Info.plist").read_bytes())
+        info = read_build_info(app)
         check(info["CFBundleIdentifier"] == BUNDLE, "Unexpected bundle")
         check(info["UIDeviceFamily"] == [1, 2], "Expected an iPhone and iPad app")
         check(info.get("ITSAppUsesNonExemptEncryption") is False, "Check encryption compliance")

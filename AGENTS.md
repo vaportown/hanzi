@@ -29,6 +29,8 @@ For the reading journey, inspect checkpoints 50–71 as well. Tap the second 还
 
 ## TestFlight
 
+Use Xcode 27 or later with the iOS 27 SDK or later for distribution. Run `source Scripts/env.sh` and `python3 Scripts/ios_sdk.py` to check the selected tools. Hanzi supports iOS 17 and later.
+
 Hanzi is a native iPhone and iPad app, deployed with bundle identifier `town.vapor.hanzi`. Notebook sync uses the iCloud Documents container `iCloud.town.vapor.hanzi`; automatic signing on the release machine must be allowed to add it to the App ID. A signing team is supplied only on an authorized release machine. The local display name is Hanzi. The App Store Connect record is Hanzi by Vapor.
 
 1. Bump `CURRENT_PROJECT_VERSION` in `project.yml` for a new upload, regenerate, test and commit.
