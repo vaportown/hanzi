@@ -1,4 +1,6 @@
 section	traditional	simplified	pinyin	english
+0	我聽不懂。	我听不懂。	wǒ tīng bù dǒng	I don’t understand what I’m hearing.
+0	可以幫我嗎？	可以帮我吗？	kě yǐ bāng wǒ ma	Can you help me?
 0	我沒聽懂，請寫下來。	我没听懂，请写下来。	wǒ méi tīng dǒng qǐng xiě xià lái	I didn’t understand. Please write it down.
 0	請慢一點，再說一次。	请慢一点，再说一次。	qǐng màn yī diǎn zài shuō yī cì	Please slow down and say that again.
 0	可以指給我看嗎？	可以指给我看吗？	kě yǐ zhǐ gěi wǒ kàn ma	Could you point it out to me?
@@ -13,10 +15,26 @@ section	traditional	simplified	pinyin	english
 1	請問洗手間在哪裡？	请问洗手间在哪里？	qǐng wèn xǐ shǒu jiān zài nǎ lǐ	Where is the restroom?
 1	請問可以刷卡嗎？	请问可以刷卡吗？	qǐng wèn kě yǐ shuā kǎ ma	Can I pay by card?
 1	請問這裡面有哪些成分？	请问这里面有哪些成分？	qǐng wèn zhè lǐ miàn yǒu nǎ xiē chéng fèn	What ingredients are in this?
+1	我迷路了。	我迷路了。	wǒ mí lù le	I’m lost.
+1	請問，公車站在哪裡？	请问，公车站在哪里？	qǐng wèn gōng chē zhàn zài nǎ lǐ	Excuse me, where’s the bus stop?
+1	要在哪一站下車？	要在哪一站下车？	yào zài nǎ yī zhàn xià chē	Which stop should I get off at?
+1	到站可以提醒我嗎？	到站可以提醒我吗？	dào zhàn kě yǐ tí xǐng wǒ ma	Could you let me know when we get there?
+1	這是往台北的車嗎？	这是往台北的车吗？	zhè shì wǎng tái běi de chē ma	Is this heading toward Taipei?
+1	我的手機不見了。	我的手机不见了。	wǒ de shǒu jī bù jiàn le	My phone is missing.
 2	請幫我叫救護車。	请帮我叫救护车。	qǐng bāng wǒ jiào jiù hù chē	Please call an ambulance for me.
 2	我需要救護車，請幫我說明這裡的位置。	我需要救护车，请帮我说明这里的位置。	wǒ xū yào jiù hù chē qǐng bāng wǒ shuō míng zhè lǐ de wèi zhì	I need an ambulance. Please help explain where we are.
 2	請問急診在哪裡？	请问急诊在哪里？	qǐng wèn jí zhěn zài nǎ lǐ	Where is the emergency department?
 2	需要幫忙，請找醫護人員。	需要帮忙，请找医护人员。	xū yào bāng máng qǐng zhǎo yī hù rén yuán	We need help. Please get a doctor or nurse.
+2	我需要幫忙。	我需要帮忙。	wǒ xū yào bāng máng	I need help.
+2	請幫我報警。	请帮我报警。	qǐng bāng wǒ bào jǐng	Please call the police for me.
+3	請問，在哪裡掛號？	请问，在哪里挂号？	qǐng wèn zài nǎ lǐ guà hào	Excuse me, where do I register?
+3	我想看醫生。	我想看医生。	wǒ xiǎng kàn yī shēng	I’d like to see a doctor.
+3	我沒有健保卡。	我没有健保卡。	wǒ méi yǒu jiàn bǎo kǎ	I don’t have a National Health Insurance card.
+3	請問，在哪裡等？	请问，在哪里等？	qǐng wèn zài nǎ lǐ děng	Excuse me, where should I wait?
+3	現在叫到幾號了？	现在叫到几号了？	xiàn zài jiào dào jǐ hào le	What number is being called now?
+3	請問，要等多久？	请问，要等多久？	qǐng wèn yào děng duō jiǔ	How long is the wait?
+3	不好意思，我過號了，請問怎麼辦？	不好意思，我过号了，请问怎么办？	bù hǎo yì si wǒ guò hào le qǐng wèn zěn me bàn	I missed my number. What should I do?
+3	請問，在哪裡繳費？	请问，在哪里缴费？	qǐng wèn zài nǎ lǐ jiǎo fèi	Where can I pay?
 3	可以幫我安排英文醫療口譯嗎？	可以帮我安排英文医疗口译吗？	kě yǐ bāng wǒ ān pái yīng wén yī liáo kǒu yì ma	Could you arrange an English medical interpreter for me?
 3	這是我第一次來，請問要先去哪裡？	这是我第一次来，请问要先去哪里？	zhè shì wǒ dì yī cì lái qǐng wèn yào xiān qù nǎ lǐ	This is my first visit. Where should I go first?
 3	我已經掛號了，還要報到嗎？	我已经挂号了，还要报到吗？	wǒ yǐ jīng guà hào le hái yào bào dào ma	I’ve registered. Do I also need to check in?
@@ -49,3 +67,30 @@ section	traditional	simplified	pinyin	english
 5	請問課後照顧要怎麼報名？	请问课后照顾要怎么报名？	qǐng wèn kè hòu zhào gù yào zěn me bào míng	How do we sign up for after-school care?
 5	這張回條需要家長簽名嗎？	这张回条需要家长签名吗？	zhè zhāng huí tiáo xū yào jiā zhǎng qiān míng ma	Does this slip need a parent’s signature?
 5	我想跟導師約個時間談談。	我想跟导师约个时间谈谈。	wǒ xiǎng gēn dǎo shī yuē ge shí jiān tán tán	I’d like to schedule a conversation with the homeroom teacher.
+6	請給我一杯水。	请给我一杯水。	qǐng gěi wǒ yī bēi shuǐ	A glass of water, please.
+6	可以看一下菜單嗎？	可以看一下菜单吗？	kě yǐ kàn yī xià cài dān ma	Could I see the menu?
+6	我想內用。	我想内用。	wǒ xiǎng nèi yòng	I’d like to eat here.
+6	我要外帶。	我要外带。	wǒ yào wài dài	I’d like it to go.
+6	請不要加辣。	请不要加辣。	qǐng bù yào jiā là	Please leave out the chili.
+6	這裡面有花生嗎？	这里面有花生吗？	zhè lǐ miàn yǒu huā shēng ma	Does this contain peanuts?
+6	我不吃肉。	我不吃肉。	wǒ bù chī ròu	I don’t eat meat.
+6	請問，一共多少錢？	请问，一共多少钱？	qǐng wèn yī gòng duō shǎo qián	How much is it altogether?
+6	我要結帳，謝謝。	我要结账，谢谢。	wǒ yào jié zhàng xiè xie	I’d like to pay, please.
+7	我不舒服。	我不舒服。	wǒ bù shū fú	I don’t feel well.
+7	我這裡痛。	我这里痛。	wǒ zhè lǐ tòng	It hurts here.
+7	我頭痛。	我头痛。	wǒ tóu tòng	I have a headache.
+7	我肚子痛。	我肚子痛。	wǒ dù zi tòng	My stomach hurts.
+7	我喉嚨痛。	我喉咙痛。	wǒ hóu lóng tòng	I have a sore throat.
+7	我發燒了。	我发烧了。	wǒ fā shāo le	I have a fever.
+7	我一直咳嗽。	我一直咳嗽。	wǒ yī zhí ké sòu	I keep coughing.
+7	我頭暈，想吐。	我头晕，想吐。	wǒ tóu yūn xiǎng tù	I feel dizzy and nauseous.
+7	今天早上開始的。	今天早上开始的。	jīn tiān zǎo shàng kāi shǐ de	It started this morning.
+7	從昨天到現在。	从昨天到现在。	cóng zuó tiān dào xiàn zài	It’s been going on since yesterday.
+8	請問，在哪裡領藥？	请问，在哪里领药？	qǐng wèn zài nǎ lǐ lǐng yào	Where do I pick up the medicine?
+8	我想問藥師。	我想问药师。	wǒ xiǎng wèn yào shī	I’d like to ask the pharmacist.
+8	我看不懂藥袋。	我看不懂药袋。	wǒ kàn bù dǒng yào dài	I can’t read the medicine label.
+8	可以請藥師說明嗎？	可以请药师说明吗？	kě yǐ qǐng yào shī shuō míng ma	Could the pharmacist explain?
+8	請問，這個藥怎麼用？	请问，这个药怎么用？	qǐng wèn zhè ge yào zěn me yòng	How do I use this medicine?
+8	可以寫下來嗎？	可以写下来吗？	kě yǐ xiě xià lái ma	Could you write that down?
+8	我對這個藥過敏。	我对这个药过敏。	wǒ duì zhè ge yào guò mǐn	I’m allergic to this medicine.
+8	有英文說明嗎？	有英文说明吗？	yǒu yīng wén shuō míng ma	Are instructions available in English?

@@ -8,6 +8,7 @@ struct CardPreferences {
     var listening = true
     var writing = false
     var words = true
+    var everyday = true
     var speak = true
     var savedFirst = true
     var topic = -1
@@ -19,6 +20,7 @@ struct CardPreferences {
         if let b = defaults.object(forKey: "cards.listen") as? Bool { value.listening = b }
         if let b = defaults.object(forKey: "cards.write") as? Bool { value.writing = b }
         if let b = defaults.object(forKey: "cards.words") as? Bool { value.words = b }
+        if let b = defaults.object(forKey: "cards.everyday") as? Bool { value.everyday = b }
         if let b = defaults.object(forKey: "cards.speak") as? Bool { value.speak = b }
         if let b = defaults.object(forKey: "cards.savedFirst") as? Bool { value.savedFirst = b }
         if let n = defaults.object(forKey: "cards.topic") as? Int { value.topic = n }
@@ -31,7 +33,7 @@ struct CardPreferences {
         if !writingOnly && writing { skills.insert(.write) }
         let focus = ReadingRoom.starters(for: topic).flatMap { [$0.focus, $0.related].compactMap { $0 } }
         return DeckOptions(newPerDay: newPerDay, skills: skills, words: words, source: source,
-                           prioritizeSaved: savedFirst, startingWords: focus)
+                           prioritizeSaved: savedFirst, startingWords: focus, everyday: everyday)
     }
 }
 
@@ -59,11 +61,12 @@ struct CardsScreen: View {
     @AppStorage("cards.listen") private var listening = true
     @AppStorage("cards.write") private var writing = false
     @AppStorage("cards.words") private var words = true
+    @AppStorage("cards.everyday") private var everyday = true
     @AppStorage("cards.savedFirst") private var savedFirst = true
     @AppStorage("cards.topic") private var topic = -1
     @AppStorage("cards.minutes") private var minutes = 0
     private var preferences: CardPreferences {
-        CardPreferences(newPerDay: newPerDay, listening: listening, writing: writing, words: words, savedFirst: savedFirst, topic: topic)
+        CardPreferences(newPerDay: newPerDay, listening: listening, writing: writing, words: words, everyday: everyday, savedFirst: savedFirst, topic: topic)
     }
 
     var body: some View {
@@ -121,7 +124,7 @@ struct CardsScreen: View {
                     }
                     StudyLink(title: "Taiwan", detail: "Practice both scripts in a 5, 30, or 60 minute conversation session.",
                               symbol: "tram", id: "cards.taiwan") { model.route.append(.taiwan) }
-                    StudyLink(title: "Phrasebooks", detail: "A wedding in Harbin, software, and AI. Hear a line and practice your reply.",
+                    StudyLink(title: "Phrasebooks", detail: "Practice short replies for meals, directions, shopping, and a wedding in Harbin.",
                               symbol: "books.vertical", id: "cards.phrases") { model.route.append(.phrasebooks) }
                     ReadingTeaser(now: clock.date)
                     shortcut("Everyday practice", detail: "Try a quiz, set quiet times, or add a widget.",
@@ -186,8 +189,13 @@ struct CardsScreen: View {
     }
 
     private func upcoming(_ book: Notebook, now: Date) -> String {
-        let next = preferences.options().skills.flatMap { book.practicing($0).values }.filter { $0 > now }.min()
-        guard let next else { return "Start the walk to add new cards, or raise the daily amount in settings." }
+        let options = preferences.options()
+        let next = options.skills.flatMap { skill in
+            book.practicing(skill).compactMap { key, date in
+                date > now && options.includes(key, saved: book.saved) ? date : nil
+            }
+        }.min()
+        guard let next else { return "Choose a topic, save a word, or adjust your deck in Card settings." }
         let formatter = RelativeDateTimeFormatter()
         formatter.unitsStyle = .full
         return "The next card returns " + formatter.localizedString(for: next, relativeTo: now) + "."
@@ -234,6 +242,7 @@ struct CardSettings: View {
     @AppStorage("cards.listen") private var listening = true
     @AppStorage("cards.write") private var writing = false
     @AppStorage("cards.words") private var words = true
+    @AppStorage("cards.everyday") private var everyday = true
     @AppStorage("cards.savedFirst") private var savedFirst = true
     @AppStorage("cards.topic") private var topic = -1
     @AppStorage("cards.minutes") private var minutes = 0
@@ -247,8 +256,10 @@ struct CardSettings: View {
                     Picker("New cards a day", selection: $newPerDay) {
                         ForEach([0, 3, 5, 8, 12, 20], id: \.self) { Text("\($0)").tag($0) }
                     }
+                    Toggle("Everyday basics", isOn: $everyday)
+                        .accessibilityIdentifier("cards.everyday")
                     Picker("Start with", selection: $topic) {
-                        Text("The walk").tag(-1)
+                        Text(everyday ? "Everyday basics" : "The walk").tag(-1)
                         ForEach(ReadingRoom.topics.indices, id: \.self) { i in
                             Text(ReadingRoom.topics[i]).tag(i)
                         }
@@ -257,10 +268,13 @@ struct CardSettings: View {
                         Text("No reminder").tag(0)
                         ForEach([3, 5, 10, 15, 20], id: \.self) { n in Text("\(n) min").tag(n) }
                     }
-                    Toggle("Add words after their characters", isOn: $words)
+                    Toggle(everyday ? "Include words and phrases" : "Add words after their characters", isOn: $words)
                     Toggle("Prioritize bookmarks", isOn: $savedFirst)
                 } footer: {
-                    Text("One allowance covers new reading, listening, and writing cards. Due reviews come first. Bookmarks and words in your chosen setting can come before individual characters. The reminder gives you a stopping point without grading the current card.")
+                    Text(everyday
+                        ? "Practice \(Deck.everyday.count) everyday cards, your bookmarks and your chosen topic. Other cards keep their dates. Turn off Everyday basics to include the full walk."
+                        : "Add words once you know their characters. Turn on Everyday basics for short, useful expressions from day one.")
+                    Text("Due reviews come first. Reading, listening, and writing share one daily allowance.")
                 }
                 Section {
                     Toggle("Listening cards", isOn: $listening)
@@ -444,7 +458,8 @@ struct StudyScreen: View {
     }
 
     private func mayStudy(_ card: Flashcard) -> Bool {
-        guard let turn, turn.card == card, !kind.savedOnly || model.notebook.saved.contains(card.text) else { return false }
+        guard let turn, turn.card == card,
+              options.includes(card.text, saved: model.notebook.saved) else { return false }
         let last = model.notebook.lastReview(of: card.text, skill: card.skill)
         return last == turn.lastReview && !waiting(card) && (!card.isNew || last == nil)
     }
@@ -924,8 +939,10 @@ struct CardBack: View {
     }
 
     @ViewBuilder private var uses: some View {
-        let related = (item.kind == .character ? model.library.uses[item.text] ?? [] : model.library.inside(item.text))
-            .filter { $0 != item.text }.prefix(4)
+        let words = item.kind == .character
+            ? model.library.teachingUses(of: item.text, basicsOnly: CardPreferences.current.everyday)
+            : model.library.inside(item.text)
+        let related = words.filter { $0 != item.text }.prefix(4)
         if !related.isEmpty {
             VStack(alignment: .leading, spacing: 4) {
                 LabelLine(item.kind == .character ? "In words" : "Words inside")

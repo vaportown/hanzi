@@ -23,24 +23,91 @@ public struct DeckOptions: Sendable, Equatable {
     /// One limit shared by every skill and source. Due reviews do not spend it.
     public var newPerDay: Int
     public var skills: Set<Skill>
-    /// Add words once each of their characters is in practice.
+    /// Include useful whole expressions in the beginner sequence. On the
+    /// full walk, words wait until their individual characters have settled.
     public var words: Bool
+    public var everyday: Bool
     public var source: Source
     public var prioritizeSaved: Bool
     public var startingWords: [String]
 
     public init(newPerDay: Int = 8, skills: Set<Skill> = [.read, .listen], words: Bool = true,
-                source: Source = .walk, prioritizeSaved: Bool = true, startingWords: [String] = []) {
+                source: Source = .walk, prioritizeSaved: Bool = true, startingWords: [String] = [],
+                everyday: Bool = true) {
         self.newPerDay = newPerDay
         self.skills = skills
         self.words = words
+        self.everyday = everyday
         self.source = source
         self.prioritizeSaved = prioritizeSaved
         self.startingWords = startingWords
     }
+
+    /// A filter on the session only. Switching back to the full walk must
+    /// restore the very same review dates. Explicit saves always stay in scope.
+    public func includes(_ text: String, saved: Set<String>) -> Bool {
+        if saved.contains(text) { return true }
+        return source == .walk && (!everyday || Deck.members.contains(text) || startingWords.contains(text))
+    }
 }
 
 public enum Deck {
+    /// Learn useful chunks directly. A rider can learn 行李 without first
+    /// studying 行 as a trade and 李 as a plum. Only keys in the reader belong here.
+    public static let everyday: [String] = """
+    米 饭 你 好 你好 水 一 车
+    我 要 不 是 请 问 请问 谢谢
+    这 这里 哪 哪里 有 没 没有 吗
+    人 个 一个 吃 米饭 去 在 车站
+    二 两 两个 多 少 钱 多少钱 不要
+    到 上 下 上车 下车 左 右 走
+    三 四 五 六 七 八 九 十
+    来 回 路 口 路口 直走 左转 右转
+    看 听 说 什么 听不懂 再 慢 可以吗
+    杯 一杯 茶 热 冰 冰水 热水 不用
+    出 进 出口 入口 这边 那 那边 里
+    大 小 份 一份 面 碗 一碗 牛肉面
+    点 分 半 现在 今天 明天 早上 晚上
+    等 等一下 会 能 用 可以 不用了 再见
+    买 票 买票 车票 地铁 地铁站 公交车 站
+    菜 菜单 鸡蛋 牛肉 猪肉 鱼 汤 水饺
+    零 百 千 元 块 现金 付 找 零钱
+    前 后 前面 后面 左边 右边 对面 旁边
+    叫 谁 他 她 我们 他们 名字 认识
+    想 喝 奶 牛奶 咖啡 奶茶 糖 两杯
+    门 开 关 楼 电梯 楼梯 厕所 洗手间
+    医院 医生 诊所 挂号 药店 急诊 头痛 痛
+    帮 怎么 中文 英文 写 写下来 看不懂 对不起
+    没关系 不客气 不好意思 没事 对啊 错 懂 知道
+    坐 换 换乘 下一站 进站 出站 我还没到
+    好吃 好喝 辣 不辣 少辣 加 饱 吃饭
+    家 回家 外 里面 外面 过 走路 过马路
+    几 号 早 晚 昨天 上午 中午 下午
+    时间 什么时候 小时 分钟 周末 早安 晚安 每
+    手机 电话 打车 出租车 地址 司机 远 近
+    打包 结账 买单 信用卡 太贵了 超市 商店 袋
+    火车 火车站 高铁 站台 飞机 机场 行李 护照
+    做 工作 上班 下班 公司 同学 朋友 老师
+    很 也 真 太 还 还有 还是 的 了
+    蛋炒饭 炒饭 加饭 找零 发票 卡 还没 晚点
+    早餐 午饭 晚饭 餐厅 包子 面包 面条 筷子
+    药 药房 门诊 护士 头 手 疼 头疼
+    南 北 东 西 地图 马路 红绿灯 小心
+    先 先别 给 让 一起 次 以后
+    爸爸 妈妈 孩子 家人 生日 生日快乐 喜欢 爱
+    快 停 往 从 向 带 接 送
+    水果 苹果 香蕉 豆浆 果汁 绿茶 鸡肉 甜
+    天 年 月 日 长 久 最 第 以前
+    红 绿 白 黑 高 低 新 干净 纸巾
+    学 学生 书 读 字 笔 纸 电脑 上网
+    天气 雨 下雨 雨伞 冷 风 晴天
+    旅馆 房间 公园 市场 银行 书店 东西 丢 报警
+    山 木 树 花 海 河 桥
+    女儿 儿子 小孩 快乐 高兴 真的 一样 说中文
+    """.split(whereSeparator: \.isWhitespace).map(String.init)
+    fileprivate static let members = Set(everyday)
+    public static let everydayCharacters = everyday.filter { $0.count == 1 }
+
     /// Due reviews first, oldest due date first across skills, then new cards.
     public static func queue(_ notebook: Notebook, in library: Library, options: DeckOptions,
                              at now: Date = .now, calendar: Calendar = .current) -> [Flashcard] {
@@ -48,7 +115,7 @@ public enum Deck {
         for skill in Skill.allCases where options.skills.contains(skill) {
             let dates = notebook.practicing(skill)
             for text in notebook.due(at: now, in: library, skill: skill) {
-                guard options.source == .walk || notebook.saved.contains(text) else { continue }
+                guard options.includes(text, saved: notebook.saved) else { continue }
                 due.append((dates[text] ?? now, Flashcard(text, skill)))
             }
         }
@@ -79,29 +146,40 @@ public enum Deck {
                     picks.append(key)
                 }
                 let priority = Set(picks)
-                let characters = library.characters.lazy.filter { reading[$0] == nil && !priority.contains($0) }
-                let candidates = options.words && graduated ? library.order : []
-                let words = candidates.lazy.filter { text in
-                    guard text.count > 1, reading[text] == nil,
-                          !priority.contains(text), library.items[text]?.kind == .word else { return false }
-                    return text.allSatisfy { notebook.settled(String($0)) }
-                }
-                var c = characters.makeIterator(), w = words.makeIterator()
-                while picks.count < budget {
-                    let a = c.next(), b = w.next()
-                    if a == nil && b == nil { break }
-                    if let a { picks.append(a) }
-                    if let b { picks.append(b) }
+                if options.everyday {
+                    for key in everyday {
+                        if picks.count >= budget { break }
+                        guard (options.words || key.count == 1), library.items[key] != nil,
+                              reading[key] == nil, !priority.contains(key) else { continue }
+                        picks.append(key)
+                    }
+                } else {
+                    let characters = library.characters.lazy.filter { reading[$0] == nil && !priority.contains($0) }
+                    let candidates = options.words && graduated ? library.order : []
+                    let words = candidates.lazy.filter { text in
+                        guard text.count > 1, reading[text] == nil,
+                              !priority.contains(text), library.items[text]?.kind == .word else { return false }
+                        return text.allSatisfy { notebook.settled(String($0)) }
+                    }
+                    var c = characters.makeIterator(), w = words.makeIterator()
+                    while picks.count < budget {
+                        let a = c.next(), b = w.next()
+                        if a == nil && b == nil { break }
+                        if let a { picks.append(a) }
+                        if let b { picks.append(b) }
+                    }
                 }
             }
             piles[.read] = picks
         }
         for skill in [Skill.listen, .write] where graduated && options.skills.contains(skill) {
             let known = notebook.practicing(skill)
+            let pool = options.everyday ? everyday : library.order
             let source = options.source == .saved ? bookmarks :
-                (bookmarks.isEmpty ? library.order : bookmarks + library.order.filter { !saved.contains($0) })
+                (bookmarks.isEmpty ? pool : bookmarks + pool.filter { !saved.contains($0) })
             piles[skill] = Array(source.lazy.filter { text in
-                known[text] == nil && notebook.settled(text) && (skill != .write || text.count == 1)
+                known[text] == nil && notebook.settled(text) && library.items[text] != nil &&
+                (text.count == 1 || (skill != .write && (options.words || !options.everyday || saved.contains(text))))
             }.prefix(budget))
         }
         // Take turns. Reverse the secondary skills on alternate rounds so
@@ -133,7 +211,7 @@ public enum Deck {
         let used = Skill.allCases.reduce(0) { $0 + notebook.introducedToday($1, at: now, calendar: calendar) }
         var left = max(0, min(100, options.newPerDay) - used)
         return pending.filter { card in
-            if options.source == .saved && !notebook.saved.contains(card.text) { return false }
+            guard options.includes(card.text, saved: notebook.saved) else { return false }
             let due = notebook.nextReview(of: card.text, skill: card.skill)
             if !card.isNew { return due.map { $0 <= now.addingTimeInterval(20 * 60) } ?? false }
             guard due == nil else { return false }

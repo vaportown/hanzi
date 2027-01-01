@@ -4,6 +4,7 @@ import HanziKit
 struct NotebookScreen: View {
     @Environment(ReaderModel.self) private var model
     @AppStorage("pace") private var pace = 8
+    @AppStorage("cards.everyday") private var everyday = true
     @State private var showPace = false
     @State private var allSaved = false
     @State private var allRecent = false
@@ -21,18 +22,19 @@ struct NotebookScreen: View {
             }
         } content: {
             TimelineView(.periodic(from: .now, by: 60)) { clock in
-                let due = book.due(at: clock.date, in: library)
+                let options = CardPreferences.current.options()
+                let due = book.due(at: clock.date, in: library).filter { options.includes($0, saved: book.saved) }
                 let today = book.today(at: clock.date)
                 VStack(alignment: .leading, spacing: 19) {
                     progress(count: encountered, today: today)
                     if !due.isEmpty {
                         LabelLine("\(due.count) ready to revisit", tint: .vermilion)
                         WordList(terms: Array(due.prefix(6)), mode: .hanzi, practice: true)
-                    } else if let next = library.characters.first(where: { !book.seen.contains($0) }) {
+                    } else if let next = (everyday ? Deck.everydayCharacters : library.characters).first(where: { library.items[$0] != nil && !book.seen.contains($0) }) {
                         VStack(alignment: .leading, spacing: 6) {
-                            LabelLine("Next on the walk", tint: .jade)
+                            LabelLine(everyday ? "Next in everyday basics" : "Next on the walk", tint: .jade)
                             Button {
-                                model.open(next, within: library.uses[next]?.first)
+                                model.open(next, within: everyday ? nil : library.uses[next]?.first)
                             } label: {
                                 HStack(spacing: 14) {
                                     Text(model.spelling(next)).font(model.hanFont(42))

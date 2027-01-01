@@ -116,6 +116,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		110E4E0CADC26ECE5260C9A6 /* hanzi-beginner.pp9SNoHv */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "hanzi-beginner.pp9SNoHv"; path = .; sourceTree = SOURCE_ROOT; };
 		1FD996077D0BDA33F595D77B /* airport.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = airport.png; sourceTree = "<group>"; };
 		212E64BF4981EBEEAF059E74 /* HanziQuiz.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = HanziQuiz.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		217A764AAAAF845251F01A26 /* HintSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HintSettings.swift; sourceTree = "<group>"; };
@@ -166,7 +167,6 @@
 		B4052F1756647B516EEA68E2 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		B5C24A52CEE1F6855DAE87D9 /* Listen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Listen.swift; sourceTree = "<group>"; };
 		B8FDFBB51682CA3A895273BA /* PrintedSign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintedSign.swift; sourceTree = "<group>"; };
-		C520D24B8001BDE39AEC151D /* hanzi */ = {isa = PBXFileReference; lastKnownFileType = folder; name = hanzi; path = .; sourceTree = SOURCE_ROOT; };
 		C5D31B84F41C07122EF5F2F7 /* HanziApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HanziApp.swift; sourceTree = "<group>"; };
 		C604F0CA1F7E359D5DE8E819 /* Excerpts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Excerpts.swift; sourceTree = "<group>"; };
 		CF06D44C877078C2FE020AD1 /* Cards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cards.swift; sourceTree = "<group>"; };
@@ -318,7 +318,7 @@
 		4EEBEE08962514C154C23EC1 /* Packages */ = {
 			isa = PBXGroup;
 			children = (
-				C520D24B8001BDE39AEC151D /* hanzi */,
+				110E4E0CADC26ECE5260C9A6 /* hanzi-beginner.pp9SNoHv */,
 			);
 			name = Packages;
 			sourceTree = "<group>";
@@ -728,7 +728,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -902,7 +902,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;

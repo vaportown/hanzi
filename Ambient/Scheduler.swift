@@ -40,7 +40,8 @@ public struct PracticeLedger: Codable, Equatable, Sendable {
         var recent = Set<Int>()
         for receipt in receipts.reversed() {
             guard let id = receipt.quizID, recent.insert(id).inserted else { continue }
-            if receipt.outcome == .missed || receipt.outcome == .unsure { return PublicQuiz.find(id) }
+            if receipt.outcome == .missed || receipt.outcome == .unsure,
+               let quiz = PublicQuiz.find(id) { return quiz }
         }
         return nil
     }

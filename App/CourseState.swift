@@ -77,7 +77,7 @@ import HanziKit
 extension Destination {
     var sensitive: Bool {
         switch self {
-        case .personal, .help: return true
+        case .personal, .help, .clinicHelp: return true
         case .topic(let topic), .vocabulary(let topic): return topic.isPrivate
         case .conversation(_, let personal), .immersion(_, _, let personal): return personal
         default: return false
@@ -131,6 +131,7 @@ struct SpeakLine: View {
                 Label(label, systemImage: "speaker.wave.2.fill").frame(minHeight: 44)
             }
             .accessibilityLabel(audioLabel(label))
+            .walk("line.play") { model.play(line, other: other) }
             Button { model.play(line, slowly: true, other: other) } label: {
                 Label("Slower", systemImage: "tortoise").frame(minHeight: 44)
             }

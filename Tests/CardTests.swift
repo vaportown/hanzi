@@ -72,7 +72,7 @@ private func trace(_ glyph: Brush, in rect: CGRect) -> [[CGPoint]] { glyph.sketc
 
 @Test func deckStartsWithDueCardsThenTheWalk() throws {
     let lib = try sample.get()
-    var options = DeckOptions(newPerDay: 3, skills: [.read], words: false)
+    var options = DeckOptions(newPerDay: 3, skills: [.read], words: false, everyday: false)
     var book = Notebook()
     let first = Deck.queue(book, in: lib, options: options, at: start)
     #expect(first.map(\.text) == Array(lib.characters.prefix(3)))
@@ -94,7 +94,7 @@ private func trace(_ glyph: Brush, in rect: CGRect) -> [[CGPoint]] { glyph.sketc
 
 @Test func listeningAndWritingFollowSettledReading() throws {
     let lib = try sample.get()
-    let options = DeckOptions(newPerDay: 5, skills: [.read, .listen, .write], words: true)
+    let options = DeckOptions(newPerDay: 5, skills: [.read, .listen, .write], words: true, everyday: false)
     var book = Notebook()
     var now = start
     for text in ["米", "饭"] {

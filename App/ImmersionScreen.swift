@@ -78,7 +78,9 @@ private struct ActiveSession: View {
     private func prepare() {
         let already = session.reviewed
         session.prepareReview(in: record) {
-            let options = DeckOptions(newPerDay: 0, skills: [.read])
+            var options = CardPreferences.current.options()
+            options.newPerDay = 0
+            options.skills = [.read]
             let cards = Deck.queue(model.notebook, in: model.library, options: options)
             guard let card = cards.first(where: { !already.contains("read." + $0.text) }) else { return nil }
             let turn = StudyPrompt(card, in: model.library, notebook: model.notebook)
@@ -194,7 +196,7 @@ private struct ActiveSession: View {
                 if let word = focus.activeWord(in: record) {
                     Text("What does this mean?").font(.book(24))
                     if session.revealed {
-                        PhrasePanel(line: word.line, heading: "Word bank")
+                        WordPanel(word: word, heading: "Word bank")
                         CourseRatings { choice in
                             guard focus.activeWord(in: record) != nil else { return }
                             if model.course.submit(personal, { $0.rate(word, choice) }) { nextReview() }

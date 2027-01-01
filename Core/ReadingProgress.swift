@@ -347,10 +347,14 @@ public struct ReadingProgress: Codable, Equatable, Sendable {
         }.sorted { ($0.0, $0.1.id) < ($1.0, $1.1.id) }.map { $0.1 }
     }
 
-    public func suggestion(at date: Date, topic: Int? = nil) -> Passage? {
+    public func suggestion(at date: Date, topic: Int? = nil, everyday: Bool = true) -> Passage? {
         if let current, let scene = ReadingRoom.passage(current), !scene.heldOut { return scene }
         if let next = ready(at: date).first { return next }
         if let topic, let next = ReadingRoom.starters(for: topic).first(where: { completed[$0.id] == nil }) { return next }
+        if everyday {
+            let order = [101, 102, 103, 2001, 2002, 1010, 1030, 1080, 1020, 1040, 1090, 1060, 1160]
+            return order.lazy.compactMap(ReadingRoom.passage).first { completed[$0.id] == nil && !$0.heldOut }
+        }
         return (ReadingRoom.wayHome + ReadingRoom.stories.prefix(1) +
                 ReadingRoom.passages.filter { $0.family != nil && $0.parent == nil && !$0.heldOut } +
                 ReadingRoom.stories.dropFirst() + ReadingRoom.comparisons)

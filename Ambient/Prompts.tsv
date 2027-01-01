@@ -1,41 +1,65 @@
 id	key	traditional	simplified	question	a	b	answer	feedback	reply	english	lesson
 1	先别	先別出站，在站裡等我。	先别出站，在站里等我。	Where will you wait?	Inside	Outside	0	先別 says to hold off. 站裡 means inside the station.	好，我在站裡等你。	Okay, I’ll wait inside.	先別 · hold off
-2	出口	二號出口暫停開放，請走三號出口。	二号出口暂停开放，请走三号出口。	Which exit is open?	Exit 2	Exit 3	1	暫停開放 means temporarily closed. 請走 points you to exit 3.	我走三號出口。	I’ll use exit 3.	出口 · exit
-3	还没	公車還沒來，我先去買水。	公车还没来，我先去买水。	Has the bus arrived?	Not yet	Yes	0	還沒來 means it hasn’t arrived yet.	我再等五分鐘。	I’ll wait another five minutes.	還沒 · not yet
-4	下车	先別下車，下一站才到。	先别下车，下一站才到。	When do you get off?	At the next stop	Right here	0	下一站才到 means you arrive only at the next stop.	我下一站下車。	I’ll get off at the next stop.	下車 · get off
+41	两	兩杯茶，一杯水。	两杯茶，一杯水。	How many cups of tea?	One	Two	1	兩杯 goes with 茶. 一杯 goes with 水.	茶要兩杯。	Two cups of tea, please.	兩 · two of something
+43	现金	只收現金，不能刷卡。	只收现金，不能刷卡。	How can you pay?	By card	In cash	1	只收 means only this is accepted. 不能 rules out cards.	我有現金。	I have cash.	現金 · cash
 5	前面	我在書店前面，沒進去。	我在书店前面，没进去。	Where are they?	In front	Inside	0	前面 puts them in front. 沒進去 rules out going in.	我看到你了。	I see you.	前面 · in front
-6	对面	咖啡店在銀行對面。	咖啡店在银行对面。	Where is the café?	Across from the bank	Inside the bank	0	對面 is the facing side, often across a street.	我過馬路去找你。	I’ll cross the street to meet you.	對面 · across from
-7	左转	過了書店再左轉。	过了书店再左转。	When do you turn left?	Before the shop	After the shop	1	過了 marks passing the shop. 再 introduces the turn.	我過了書店再轉。	I’ll turn after the bookshop.	再 · then
-8	右转	請在紅色郵筒前右轉，別直走。	请在红色邮筒前右转，别直走。	What do you do at the red mailbox?	Turn right	Go straight	0	右轉 means turn right. 別直走 rules out going straight.	好，我看見郵筒了。	Okay, I see the mailbox.	右轉 · turn right
-9	车票	車票在包包裡，手機在桌上。	车票在包包里，手机在桌上。	Where is the ticket?	In the bag	On the table	0	票 goes with 包包裡. The phone is the thing on the table.	我去拿包包。	I’ll get the bag.	票 · ticket
-10	晚点	車子會晚點，八點半才到。	车子会晚点，八点半才到。	When does it arrive?	Half past eight	Eight sharp	0	半 adds half an hour. 才 signals that it will be late.	那我八點半去接你。	I’ll meet you at eight thirty.	半 · half
-11	车站	我在車站等公車，還沒到飯店。	我在车站等公车，还没到饭店。	Where are they?	At the station	At the hotel	0	在 names the current place. 還沒到 rules out arrival at the hotel.	我去車站找你。	I’ll meet you at the station.	公車 · bus
+25	打包	這個吃不完，可以打包嗎？	这个吃不完，可以打包吗？	What is the request?	Bring more	Pack the rest	1	吃不完 means I can’t finish it. 打包 asks to take the rest away.	可以給我一個盒子嗎？	Could I have a box?	打包 · pack to go
+44	半	下午兩點半見。	下午两点半见。	When will you meet?	2:30 p.m.	2 p.m.	0	半 after 點 adds half an hour.	好，兩點半見。	Okay, see you at two thirty.	半 · half
+2	出口	二號出口暫停開放，請走三號出口。	二号出口暂停开放，请走三号出口。	Which exit is open?	Exit 2	Exit 3	1	暫停開放 means temporarily closed. 請走 points you to exit 3.	我走三號出口。	I’ll use exit 3.	出口 · exit
+31	水	我要溫水，不要冰水。	我要温水，不要冰水。	Which water should you bring?	Warm	Iced	0	溫 means warm. 不要 rules out the iced water.	好，溫水，對嗎？	Okay, warm water, right?	溫水 · warm water
+50	不辣	牛肉麵辣，水餃不辣。	牛肉面辣，水饺不辣。	Which dish isn’t spicy?	The noodles	The dumplings	1	不辣 describes the dumplings. 辣 by itself means spicy.	我要水餃。	I’ll have dumplings.	不辣 · not spicy
 12	行李	先拿行李，再去搭車。	先拿行李，再去搭车。	What comes first?	Catch a ride	Collect the bags	1	先 starts the sequence and 再 gives the next step.	我先去拿行李。	I’ll get the bags first.	先 · first
-13	今天	今天只開到下午四點。	今天只开到下午四点。	When does it close today?	Four in the morning	Four in the afternoon	1	下午 is the afternoon. 開到 sets a closing time.	我三點前到。	I’ll get there before three.	下午 · afternoon
-14	明天	今天休息，明天照常營業。	今天休息，明天照常营业。	When can you shop?	Tomorrow	Today	0	今天休息 means closed today. 照常 means as usual.	明天再來吧。	Let’s come back tomorrow.	明天 · tomorrow
-15	里面	外面太熱，我們到裡面坐吧。	外面太热，我们到里面坐吧。	Where should you sit?	Outside	Inside	1	外面 is where it is too hot. 裡面 is where they suggest sitting.	好，我們進去吧。	Okay, let’s go in.	裡面 · inside
-16	一起	這兩杯一起算，其他的分開。	这两杯一起算，其他的分开。	Which drinks go on one bill?	These two	All of them	0	一起算 means add together. 分開 says to split the rest.	這兩杯我付。	I’ll pay for these two.	一起 · together
-17	哪里	不好意思，電梯在哪裡？	不好意思，电梯在哪里？	What does the speaker need?	An exit	An elevator	1	電梯 is an elevator. 哪裡 asks for a location.	電梯在右邊。	The elevator is on the right.	電梯 · elevator
-18	出站	要先出站，再換公車。	要先出站，再换公车。	Which comes first?	Switch to a bus	Leave the station	1	出站 means to leave the station. 先 puts it first.	公車站在哪裡？	Where is the bus stop?	出站 · leave the station
-19	饭	飯少一點，青菜多一點。	饭少一点，青菜多一点。	What should there be less of?	Rice	Vegetables	0	少 goes with 飯. 多 asks for more vegetables.	飯少一點就好。	A little less rice is fine.	少一點 · a little less
-20	米	這包米兩公斤，那包五公斤。	这包米两公斤，那包五公斤。	How heavy is this bag?	Five kilograms	Two kilograms	1	這 points to this bag. 那 refers to the other one.	我要兩公斤的。	I’ll take the two-kilo one.	這 · this
-21	米饭	今天沒有米飯，只有麵。	今天没有米饭，只有面。	What is available?	Rice	Noodles	1	沒有 rules out the rice. 只有 means only.	那我點麵。	Then I’ll have noodles.	只有 · only have
-22	牛肉面	牛肉麵內用，水餃外帶。	牛肉面内用，水饺外带。	What goes in the bag?	Dumplings	Beef noodles	0	內用 is to eat here. The dumplings are 外帶, to go.	水餃請幫我打包。	Please pack up the dumplings.	外帶 · to go
-23	蛋炒饭	一份蛋炒飯，兩碗湯。	一份蛋炒饭，两碗汤。	How many orders of fried rice?	One	Two	0	一份 counts the rice order. 兩碗 counts bowls of soup.	炒飯一份就好。	One order of fried rice is enough.	一份 · one portion
-24	炒饭	炒飯不要加辣，湯可以。	炒饭不要加辣，汤可以。	What should stay mild?	Fried rice	Soup	0	不要加辣 applies to the fried rice. 湯 starts a new clause.	炒飯不要辣，謝謝。	No spice in the rice, thanks.	不要加辣 · add no spice
-25	打包	這個吃不完，可以打包嗎？	这个吃不完，可以打包吗？	What is the request?	Bring more	Pack the rest	1	吃不完 means more than one can finish. 打包 asks to take it away.	可以給我一個盒子嗎？	Could I have a box?	打包 · pack to go
-26	卡	我要結帳，可以刷卡嗎？	我要结账，可以刷卡吗？	What does the speaker want to use?	Cash	A card	1	刷卡 means to pay by card. 結帳 is settling a bill.	我想刷卡。	I’d like to use a card.	結帳 · settle the bill
-27	发票	發票要印出來嗎？	发票要印出来吗？	What is being offered?	A bag	A printed invoice	1	印出來 is to print something out. 發票 is the invoice.	請幫我印出來。	Please print it for me.	發票 · invoice
-28	找零	這是找零，請收好。	这是找零，请收好。	What is being handed back?	A ticket	Change	1	找零 refers to the change after payment.	謝謝，我收到了。	Thanks, I’ve got it.	找零 · change
-29	加饭	加飯不用錢，加麵要十元。	加饭不用钱，加面要十元。	What costs extra?	More noodles	More rice	0	不用錢 makes the extra rice free. 加麵 has a price.	那我要加飯。	Then I’ll have more rice.	不用錢 · free
-30	面	麵在桌上，我在店門口。	面在桌上，我在店门口。	Where are the noodles?	On the table	By the entrance	0	麵 is the food. 我 introduces the speaker’s own location.	我先去拿麵。	I’ll get the noodles first.	麵 · noodles
-31	水	我要溫水，不要冰水。	我要温水，不要冰水。	Which water should you bring?	Warm	Iced	0	溫 means warm. 不要 rules out the iced water.	溫水可以嗎？	Would warm water be okay?	溫水 · warm water
-32	茶	茶不用加糖，咖啡加一點。	茶不用加糖，咖啡加一点。	Which drink gets sugar?	Tea	Coffee	1	不用 says to skip sugar in tea. 加一點 asks for a little in coffee.	咖啡加一點糖。	A little sugar in the coffee.	加一點 · add a little
-33	咖啡	熱咖啡賣完了，還有冰的。	热咖啡卖完了，还有冰的。	Can you get iced coffee?	No	Yes	1	賣完 applies to hot coffee. 還有 says the iced kind remains.	冰的也可以。	Iced is fine too.	賣完 · sold out
-34	豆浆	豆漿有糖嗎？我要無糖的。	豆浆有糖吗？我要无糖的。	Which soy milk should you choose?	Sweetened	Unsweetened	1	嗎 marks the question. 無糖 asks for no sugar.	無糖的，對嗎？	Unsweetened, right?	無糖 · unsweetened
-35	汤	湯等一下再上，其他的先上。	汤等一下再上，其他的先上。	What comes later?	Soup	Everything else	0	等一下再上 asks them to serve it a little later.	湯晚一點上。	Bring the soup a bit later.	等一下 · wait a moment
-36	鸡蛋	一盒有六顆雞蛋，我要兩盒。	一盒有六颗鸡蛋，我要两盒。	How many boxes?	Six	Two	1	顆 counts individual eggs. 盒 counts boxes.	兩盒就好。	Two boxes are enough.	盒 · box
-37	包子	包子剩最後一個了。	包子剩最后一个了。	How many buns are left?	None	One	1	剩 means remain. 最後一個 is the last one.	那個我要了。	I’ll take that one.	剩 · remain
+47	八	一共八十元。	一共八十元。	How much is the total?	18	80	1	八十 is eight tens. 十八 would be eighteen.	八十元，對嗎？	Eighty, right?	一共 · in total
 38	水饺	水餃要十顆，湯只要一碗。	水饺要十颗，汤只要一碗。	How many dumplings?	Ten	One	0	十顆 counts the dumplings. 一碗 refers to soup.	十顆，謝謝。	Ten, thank you.	顆 · counter for small round things
-39	面包	這個麵包明天才有。	这个面包明天才有。	Can you buy this bread today?	No	Yes	0	明天才有 means it won’t be available until tomorrow.	我明天再來。	I’ll come back tomorrow.	才有 · only available then
+58	请问	請問，可以再說一次嗎？	请问，可以再说一次吗？	What is the speaker asking for?	A written copy	A repeat	1	請問 starts a polite request. 再說一次 asks someone to say it again.	好，我再說一次。	Sure, I’ll say it again.	請問 · may I ask
+11	车站	我在車站等公車，還沒到飯店。	我在车站等公车，还没到饭店。	Where are they?	At the station	At the hotel	0	在 names the current place. 還沒到 rules out arrival at the hotel.	我去車站找你。	I’ll meet you at the station.	公車 · bus
+36	鸡蛋	一盒有六顆雞蛋，我要兩盒。	一盒有六颗鸡蛋，我要两盒。	How many boxes?	Six	Two	1	顆 counts individual eggs. 盒 counts boxes.	兩盒就好。	Two boxes are enough.	盒 · box
+52	电梯	電梯在右邊，樓梯在左邊。	电梯在右边，楼梯在左边。	Where’s the elevator?	On the left	On the right	1	電梯 means elevator. 樓梯 means stairs.	好，我往右走。	Okay, I’ll go right.	電梯 · elevator
+23	蛋炒饭	一份蛋炒飯，兩碗湯。	一份蛋炒饭，两碗汤。	How many orders of fried rice?	One	Two	0	一份 counts the rice order. 兩碗 counts bowls of soup.	炒飯一份就好。	One order of fried rice is enough.	一份 · one portion
+48	等一下	請等一下，我還沒好。	请等一下，我还没好。	What should you do?	Wait	Leave now	0	等一下 asks for a moment. 還沒好 means the speaker isn’t ready yet.	好，我等你。	Okay, I’ll wait for you.	等一下 · wait a moment
+34	豆浆	豆漿有糖嗎？我要無糖的。	豆浆有糖吗？我要无糖的。	Which soy milk should you choose?	Sweetened	Unsweetened	1	嗎 marks the question. 無糖 asks for no sugar.	無糖的，對嗎？	Unsweetened, right?	無糖 · unsweetened
+3	还没	公車還沒來，我先去買水。	公车还没来，我先去买水。	Has the bus arrived?	Not yet	Yes	0	還沒來 means it hasn’t arrived yet.	我再等五分鐘。	I’ll wait another five minutes.	還沒 · not yet
+51	分钟	還要等五分鐘。	还要等五分钟。	How much longer is the wait?	Five minutes	Fifty minutes	0	五 is five. 五十 would mean fifty.	我等五分鐘。	I’ll wait five minutes.	分鐘 · minute
+20	米	這包米兩公斤，那包五公斤。	这包米两公斤，那包五公斤。	How heavy is this bag?	Five kilograms	Two kilograms	1	這 points to this bag. 那 refers to the other one.	我要兩公斤的。	I’ll take the two-kilo one.	這 · this
+56	热水	一杯熱水，不要茶。	一杯热水，不要茶。	Which drink are they asking for?	Hot water	Tea	0	熱水 is hot water. 不要茶 rules out tea.	好，一杯熱水。	Okay, one cup of hot water.	熱水 · hot water
+6	对面	咖啡店在銀行對面。	咖啡店在银行对面。	Where is the café?	Across from the bank	Inside the bank	0	對面 is the facing side, often across a street.	我過馬路去找你。	I’ll cross the street to meet you.	對面 · across from
+64	上车	先讓人下車，再上車。	先让人下车，再上车。	Who goes first?	People getting off	People getting on	0	先 marks the first action. 再上車 means get on afterward.	先下後上。	Off first, then on.	上車 · get on
+27	发票	發票要印出來嗎？	发票要印出来吗？	What is being offered?	A bag	A printed invoice	1	印出來 is to print something out. 發票 is the invoice.	請幫我印出來。	Please print it for me.	發票 · invoice
+18	出站	要先出站，再換公車。	要先出站，再换公车。	Which comes first?	Switch to a bus	Leave the station	1	出站 means to leave the station. 先 puts it first.	公車站在哪裡？	Where is the bus stop?	出站 · leave the station
+32	茶	茶不用加糖，咖啡加一點。	茶不用加糖，咖啡加一点。	Which drink gets sugar?	Tea	Coffee	1	不用 says to skip sugar in tea. 加一點 asks for a little in coffee.	咖啡加一點糖。	A little sugar in the coffee.	加一點 · add a little
+53	两个	我要兩個，不是一個。	我要两个，不是一个。	How many should you give them?	Two	One	0	兩個 asks for two items. 不是 corrects the quantity that follows.	好，兩個。	Okay, two.	兩個 · two items
+8	右转	到路口右轉，別直走。	到路口右转，别直走。	What do you do at the intersection?	Turn right	Go straight	0	右轉 tells you to turn right. 別 says to avoid going straight.	好，路口右轉。	Okay, turn right at the intersection.	右轉 · turn right
+21	米饭	今天沒有米飯，只有麵。	今天没有米饭，只有面。	What is available?	Rice	Noodles	1	沒有 rules out the rice. 只有 means only.	那我點麵。	Then I’ll have noodles.	只有 · only have
+57	手机	手機在家，不在包包裡。	手机在家，不在包包里。	Where is the phone?	In the bag	At home	1	在家 means at home. 不在 tells you where it isn’t.	我回家拿。	I’ll go home and get it.	手機 · mobile phone
+14	明天	今天休息，明天照常營業。	今天休息，明天照常营业。	When can you shop?	Tomorrow	Today	0	今天休息 means closed today. 照常 means as usual.	明天再來吧。	Let’s come back tomorrow.	明天 · tomorrow
+33	咖啡	熱咖啡賣完了，還有冰的。	热咖啡卖完了，还有冰的。	Can you get iced coffee?	No	Yes	1	賣完 applies to hot coffee. 還有 says the iced kind remains.	冰的也可以。	Iced is fine too.	賣完 · sold out
+46	不要	不要冰，要熱的。	不要冰，要热的。	Which drink did they ask for?	Hot	Iced	0	不要 rules out ice. 熱的 is the hot one.	熱的，對嗎？	Hot, right?	不要 · don’t want
+9	车票	車票在包包裡，手機在桌上。	车票在包包里，手机在桌上。	Where is the ticket?	In the bag	On the table	0	票 goes with 包包裡. The phone is the thing on the table.	我去拿包包。	I’ll get the bag.	票 · ticket
+24	炒饭	炒飯不要加辣，湯可以。	炒饭不要加辣，汤可以。	What should stay mild?	Fried rice	Soup	0	不要加辣 applies to the fried rice. 湯 starts a new clause.	炒飯不要辣，謝謝。	No spice in the rice, thanks.	不要加辣 · add no spice
+42	直走	先直走，再左轉。	先直走，再左转。	What comes first?	Turn left	Go straight	1	先 introduces the first step. 再 gives the next one.	好，先直走。	Okay, straight ahead first.	直走 · go straight
+54	上午	上午有空，下午沒空。	上午有空，下午没空。	When are they free?	In the morning	In the afternoon	0	有空 means available. 沒空 means busy.	那我們早上見。	Then let’s meet in the morning.	上午 · morning
+22	牛肉面	牛肉麵內用，水餃外帶。	牛肉面内用，水饺外带。	What goes in the bag?	Dumplings	Beef noodles	0	內用 is to eat here. The dumplings are 外帶, to go.	水餃請幫我打包。	Please pack up the dumplings.	外帶 · to go
+13	今天	今天只開到下午四點。	今天只开到下午四点。	When does it close today?	Four in the morning	Four in the afternoon	1	下午 is the afternoon. 開到 sets a closing time.	我三點前到。	I’ll get there before three.	下午 · afternoon
+55	超市	超市在公園旁邊。	超市在公园旁边。	Where is the supermarket?	Inside the park	Beside the park	1	旁邊 means beside. 裡面 would mean inside.	我先去超市。	I’ll go to the supermarket first.	超市 · supermarket
+28	找零	這是找零，請收好。	这是找零，请收好。	What is being handed back?	A ticket	Change	1	找零 refers to the change after payment.	好，謝謝。	Okay, thanks.	找零 · change
+17	哪里	不好意思，電梯在哪裡？	不好意思，电梯在哪里？	What does the speaker need?	An exit	An elevator	1	電梯 is an elevator. 哪裡 asks for a location.	電梯在右邊。	The elevator is on the right.	電梯 · elevator
+62	一碗	我要一碗湯，兩碗飯。	我要一碗汤，两碗饭。	How many bowls of soup?	Two	One	1	一碗 goes with 湯. 兩碗 goes with 飯.	一碗湯，對嗎？	One bowl of soup, right?	一碗 · one bowl
+4	下车	先別下車，下一站才到。	先别下车，下一站才到。	When do you get off?	At the next stop	Right here	0	下一站才到 means you arrive only at the next stop.	我下一站下車。	I’ll get off at the next stop.	下車 · get off
+35	汤	湯等一下再上，其他的先上。	汤等一下再上，其他的先上。	What comes later?	Soup	Everything else	0	等一下再上 asks them to serve it a little later.	湯晚一點上。	Bring the soup a bit later.	等一下 · wait a moment
+26	卡	我要結帳，可以刷卡嗎？	我要结账，可以刷卡吗？	What does the speaker want to use?	Cash	A card	1	刷卡 means to pay by card. 結帳 is settling a bill.	我想刷卡。	I’d like to use a card.	結帳 · settle the bill
+49	后面	我在車站後面。	我在车站后面。	Where should you look?	Behind the station	In front of it	0	後面 means behind. 前面 would put the person in front.	我去找你。	I’ll come find you.	後面 · behind
+37	包子	包子剩最後一個了。	包子剩最后一个了。	How many buns are left?	None	One	1	剩 means remain. 最後一個 is the last one.	那個我要了。	I’ll take that one.	剩 · remain
+59	洗手间	洗手間在二樓。	洗手间在二楼。	Which floor is the restroom on?	Second	First	0	二 before 樓 labels the second floor.	二樓，謝謝。	Second floor, thanks.	洗手間 · restroom
+16	一起	這兩杯一起算，其他的分開。	这两杯一起算，其他的分开。	Which drinks go on one bill?	These two	All of them	0	一起算 means add together. 分開 says to split the rest.	這兩杯我付。	I’ll pay for these two.	一起 · together
 40	辣	這碗微辣，那碗完全不辣。	这碗微辣，那碗完全不辣。	Which bowl has no spice?	This one	That one	1	微辣 is mildly spicy. 完全不辣 means no spice at all.	我要那碗。	I’ll take that bowl.	微辣 · mildly spicy
+61	听不懂	我聽不懂，請寫下來。	我听不懂，请写下来。	What help do they want?	Write it down	Speak louder	0	聽不懂 signals difficulty following speech. 寫下來 asks for writing.	好，我寫給你看。	Okay, I’ll write it down for you.	寫下來 · write it down
+15	里面	外面太熱，我們到裡面坐吧。	外面太热，我们到里面坐吧。	Where should you sit?	Outside	Inside	1	外面 is where it is too hot. 裡面 is where they suggest sitting.	好，我們進去吧。	Okay, let’s go in.	裡面 · inside
+60	一份	一份六十元。	一份六十元。	How much is one serving?	Sixteen	Sixty	1	一份 is one serving. 六十 is six tens.	我要一份。	One serving, please.	一份 · one serving
+7	左转	過了書店再左轉。	过了书店再左转。	When do you turn left?	Before the shop	After the shop	1	過了 marks passing the shop. 再 introduces the turn.	我過了書店再轉。	I’ll turn after the bookshop.	再 · then
+39	面包	這個麵包明天才有。	这个面包明天才有。	Can you buy this bread today?	No	Yes	0	明天才有 means it won’t be available until tomorrow.	我明天再來。	I’ll come back tomorrow.	才有 · only available then
+10	晚点	車子會晚點，八點半才到。	车子会晚点，八点半才到。	When does it arrive?	Half past eight	Eight sharp	0	八點半 is 8:30. 才到 means it won’t arrive until then. 晚點 signals a delay.	那我八點半去接你。	I’ll meet you at eight thirty.	半 · half
+45	下一站	這一站不下，下一站下。	这一站不下，下一站下。	When do you get off?	At this stop	At the next stop	1	不下 means stay on. 下一站 is the stop after this one.	下一站下車。	Get off at the next stop.	下一站 · next stop
+30	面	麵在桌上，我在店門口。	面在桌上，我在店门口。	Where are the noodles?	On the table	By the entrance	0	麵 is the food. 我 introduces the speaker’s own location.	我先去拿麵。	I’ll get the noodles first.	麵 · noodles
+63	下雨	外面下雨了，記得帶傘。	外面下雨了，记得带伞。	What should you take?	A bag	An umbrella	1	下雨 means it’s raining. 傘 is an umbrella.	好，我帶傘。	Okay, I’ll take an umbrella.	下雨 · rain
+29	加饭	加飯不用錢，加麵要十元。	加饭不用钱，加面要十元。	What costs extra?	More noodles	More rice	0	不用錢 makes the extra rice free. 加麵 has a price.	那我要加飯。	Then I’ll have more rice.	不用錢 · free
+19	饭	飯少一點，青菜多一點。	饭少一点，青菜多一点。	What should there be less of?	Rice	Vegetables	0	少 goes with 飯. 多 asks for more vegetables.	飯少一點就好。	A little less rice is fine.	少一點 · a little less

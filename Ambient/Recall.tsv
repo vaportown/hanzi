@@ -1,503 +1,425 @@
 id	key	traditional	simplified	reading	meaning
-10003	炒	炒	炒	chǎo	stir-fry
-10026	卖	賣	卖	mài	sell
-10027	买	買	买	mǎi	buy
-10037	餐	餐	餐	cān	meal
-10050	铁	鐵	铁	tiě	iron
-10055	入	入	入	rù	enter
-10116	厅	廳	厅	tīng	hall
+14005	你好	你好	你好	nǐ hǎo	Hello
+14007	一	一	一	yī	one
+14013	请	請	请	qǐng	please
+14016	谢谢	謝謝	谢谢	xiè xie	Thank you
+14018	这里	這裡	这里	zhè lǐ	here, this place
+14027	一个	一個	一个	yī ge	one, a single item
+14028	吃	吃	吃	chī	eat
+14033	二	二	二	èr	two
+14037	少	少	少	shǎo	less
+14038	钱	錢	钱	qián	money
+14039	多少钱	多少錢	多少钱	duō shǎo qián	how much does it cost?
+14041	到	到	到	dào	arrive
+14049	三	三	三	sān	three
 10133	四	四	四	sì	four
-10137	街	街	街	jiē	street
-10141	灯	燈	灯	dēng	lamp
-10145	桥	橋	桥	qiáo	bridge
-10165	问	問	问	wèn	ask
-10181	售	售	售	shòu	offer for sale
-10194	窗	窗	窗	chuāng	window
-10196	飞	飛	飞	fēi	fly
-10217	海	海	海	hǎi	sea
 10228	五	五	五	wǔ	five
-10235	千	千	千	qiān	thousand
-10236	万	萬	万	wàn	ten thousand
-10245	零	零	零	líng	zero
-10252	推	推	推	tuī	push
-10253	拉	拉	拉	lā	pull
-10281	煎	煎	煎	jiān	pan-fry
-10283	油	油	油	yóu	oil
-10298	葱	蔥	葱	cōng	scallion
-10319	冰	冰	冰	bīng	ice
-10325	杯	杯	杯	bēi	cup
-10331	鱼	魚	鱼	yú	fish
-10337	柿	柿	柿	shì	persimmon
-10345	蒸	蒸	蒸	zhēng	steam food
-10349	锅	鍋	锅	guō	cooking pot
-10362	梨	梨	梨	lí	pear
-10363	桃	桃	桃	táo	peach
-10370	蒜	蒜	蒜	suàn	garlic
-10373	袋	袋	袋	dài	bag
-10374	盒	盒	盒	hé	small box
-10375	新	新	新	xīn	new
-10460	返	返	返	fǎn	return
-10462	页	頁	页	yè	page
+14052	六	六	六	liù	six
+14053	七	七	七	qī	seven
+14055	九	九	九	jiǔ	nine
+14056	十	十	十	shí	ten
+14061	路口	路口	路口	lù kǒu	intersection
+14068	什么	什麼	什么	shén me	what
 10510	慢	慢	慢	màn	slow
-10512	晴	晴	晴	qíng	sunny
-10514	云	雲	云	yún	cloud
-10517	雪	雪	雪	xuě	snow
-10525	河	河	河	hé	river
-10527	湖	湖	湖	hú	lake
-10542	古	古	古	gǔ	ancient
-10543	城	城	城	chéng	city
-10549	裤	褲	裤	kù	pants
-10550	鞋	鞋	鞋	xié	shoes
-10551	帽	帽	帽	mào	hat
-10584	懂	懂	懂	dǒng	understand
-10586	春	春	春	chūn	spring
-10587	年	年	年	nián	year
-10593	夜	夜	夜	yè	night
-10596	粽	粽	粽	zòng	sticky rice dumpling
-10597	秋	秋	秋	qiū	autumn
-10650	巷	巷	巷	xiàng	alley
-10663	兔	兔	兔	tù	rabbit
-10664	井	井	井	jǐng	water well
-10667	蛙	蛙	蛙	wā	frog
-10675	狐	狐	狐	hú	fox
-10684	铃	鈴	铃	líng	bell
-10720	树	樹	树	shù	tree
-10723	陡	陡	陡	dǒu	steep
-10724	坡	坡	坡	pō	slope
-10726	船	船	船	chuán	boat
-10729	稻	稻	稻	dào	rice plant
-10730	田	田	田	tián	field
-10732	竹	竹	竹	zhú	bamboo
-10735	步	步	步	bù	step
-10746	唱	唱	唱	chàng	sing
-10747	歌	歌	歌	gē	song
-10752	篮	籃	篮	lán	basket
-10753	球	球	球	qiú	ball
-10754	猫	貓	猫	māo	cat
-10756	裙	裙	裙	qún	skirt
-10761	糕	糕	糕	gāo	cake
-10775	瓶	瓶	瓶	píng	bottle
-10779	酱	醬	酱	jiàng	sauce
-10781	盐	鹽	盐	yán	salt
-10782	筷	筷	筷	kuài	chopsticks
-10784	纸	紙	纸	zhǐ	paper
-10786	烤	烤	烤	kǎo	roast
-10794	馅	餡	馅	xiàn	food filling
-10806	虹	虹	虹	hóng	rainbow
-10842	煮	煮	煮	zhǔ	cook in liquid
-10846	甜	甜	甜	tián	sweet
-10857	箱	箱	箱	xiāng	storage box
-10881	菇	菇	菇	gū	mushroom
-10897	蘸	蘸	蘸	zhàn	dip in sauce
-10939	桶	桶	桶	tǒng	bucket
-10955	羹	羹	羹	gēng	thick soup
-10962	鼓	鼓	鼓	gǔ	drum
-11001	菜单	菜單	菜单	cài dān	menu
-11002	点菜	點菜	点菜	diǎn cài	to order dishes
-11037	终点站	終點站	终点站	zhōng diǎn zhàn	final stop
-11049	商店	商店	商店	shāng diàn	shop
-11051	超市	超市	超市	chāo shì	supermarket
-11058	面包店	麵包店	面包店	miàn bāo diàn	bakery
-11059	水果店	水果店	水果店	shuǐ guǒ diàn	fruit shop
-11061	洗衣店	洗衣店	洗衣店	xǐ yī diàn	laundry shop
-11064	服装店	服裝店	服装店	fú zhuāng diàn	clothing store
-11067	餐厅	餐廳	餐厅	cān tīng	restaurant
-11069	照相馆	照相館	照相馆	zhào xiàng guǎn	photo studio
-11076	街道	街道	街道	jiē dào	street
-11078	红绿灯	紅綠燈	红绿灯	hóng lǜ dēng	traffic light
-11080	人行道	人行道	人行道	rén xíng dào	sidewalk
-11082	广场	廣場	广场	guǎng chǎng	public square
-11094	地图	地圖	地图	dì tú	map
-11101	火车	火車	火车	huǒ chē	train
-11102	高铁	高鐵	高铁	gāo tiě	high-speed rail
-11106	座位	座位	座位	zuò wèi	seat
-11112	进站口	進站口	进站口	jìn zhàn kǒu	station entrance
-11113	检票口	檢票口	检票口	jiǎn piào kǒu	ticket gate
-11114	售票处	售票處	售票处	shòu piào chù	ticket office
-11115	自动售票机	自動售票機	自动售票机	zì dòng shòu piào jī	ticket machine
-11127	飞机	飛機	飞机	fēi jī	airplane
-11129	航班	航班	航班	háng bān	flight
-11180	正门	正門	正门	zhèng mén	main entrance
-11186	自动门	自動門	自动门	zì dòng mén	automatic door
-11195	楼梯	樓梯	楼梯	lóu tī	stairs
-11197	地下室	地下室	地下室	dì xià shì	basement
-11205	早餐	早餐	早餐	zǎo cān	breakfast
-11214	白粥	白粥	白粥	bái zhōu	plain rice porridge
-11215	小米粥	小米粥	小米粥	xiǎo mǐ zhōu	millet porridge
-11217	茶叶蛋	茶葉蛋	茶叶蛋	chá yè dàn	tea egg
-11220	小笼包	小籠包	小笼包	xiǎo lóng bāo	small steamed buns
-11221	烧卖	燒賣	烧卖	shāo mài	shumai dumplings
-11222	馄饨	餛飩	馄饨	hún dùn	wonton
-11223	葱油饼	蔥油餅	葱油饼	cōng yóu bǐng	scallion pancake
-11225	牛奶	牛奶	牛奶	niú nǎi	milk
-11226	早餐店	早餐店	早餐店	zǎo cān diàn	breakfast shop
-11231	茶叶	茶葉	茶叶	chá yè	tea leaves
-11233	红茶	紅茶	红茶	hóng chá	black tea
-11234	乌龙茶	烏龍茶	乌龙茶	wū lóng chá	oolong tea
-11235	奶茶	奶茶	奶茶	nǎi chá	milk tea
-11236	茉莉花茶	茉莉花茶	茉莉花茶	mò lì huā chá	jasmine tea
-11238	拿铁	拿鐵	拿铁	ná tiě	latte
-11240	果汁	果汁	果汁	guǒ zhī	fruit juice
-11241	矿泉水	礦泉水	矿泉水	kuàng quán shuǐ	mineral water
-11242	热水	熱水	热水	rè shuǐ	hot water
+14072	可以吗	可以嗎	可以吗	kě yǐ ma	is that okay?
+10325	杯	杯	杯	bēi	cup
+14074	一杯	一杯	一杯	yī bēi	one cup
+10319	冰	冰	冰	bīng	ice
 11243	冰水	冰水	冰水	bīng shuǐ	iced water
-11244	常温	常溫	常温	cháng wēn	room temperature
-11252	吸管	吸管	吸管	xī guǎn	drinking straw
+14080	不用	不用	不用	bù yòng	No need
+14084	入口	入口	入口	rù kǒu	entrance
+14085	这边	這邊	这边	zhè biān	this way
+14087	那边	那邊	那边	nà biān	over there
+14089	大	大	大	dà	large
+14090	小	小	小	xiǎo	small
+14094	碗	碗	碗	wǎn	bowl
+14100	现在	現在	现在	xiàn zài	now
+14103	早上	早上	早上	zǎo shàng	early morning
+11372	晚上	晚上	晚上	wǎn shàng	evening
+14111	不用了	不用了	不用了	bù yòng le	no need, thanks
+14112	再见	再見	再见	zài jiàn	Goodbye
+10027	买	買	买	mǎi	buy
+14114	票	票	票	piào	ticket
+14115	买票	買票	买票	mǎi piào	buy a ticket
+14117	地铁	地鐵	地铁	dì tiě	metro, often 捷運 in Taiwan
+14118	地铁站	地鐵站	地铁站	dì tiě zhàn	metro station, often 捷運站 in Taiwan
+14119	公交车	公交車	公交车	gōng jiāo chē	bus, often 公車 in Taiwan
+11001	菜单	菜單	菜单	cài dān	menu
 11257	牛肉	牛肉	牛肉	niú ròu	beef
 11259	猪肉	豬肉	猪肉	zhū ròu	pork
-11260	鸡肉	雞肉	鸡肉	jī ròu	chicken meat
-11261	鸭肉	鴨肉	鸭肉	yā ròu	duck meat
-11263	虾仁	蝦仁	虾仁	xiā rén	peeled shrimp
-11264	海鲜	海鮮	海鲜	hǎi xiān	seafood
-11269	豆腐	豆腐	豆腐	dòu fǔ	tofu
-11272	红烧肉	紅燒肉	红烧肉	hóng shāo ròu	red-braised pork
-11274	宫保鸡丁	宮保雞丁	宫保鸡丁	gōng bǎo jī dīng	kung pao chicken
-11275	清蒸鱼	清蒸魚	清蒸鱼	qīng zhēng yú	steamed fish
-11277	酸辣汤	酸辣湯	酸辣汤	suān là tāng	hot and sour soup
-11278	火锅	火鍋	火锅	huǒ guō	hot pot
+10331	鱼	魚	鱼	yú	fish
+10245	零	零	零	líng	zero
+14130	百	百	百	bǎi	hundred
+10235	千	千	千	qiān	thousand
+14132	元	元	元	yuán	unit of money
+14133	块	塊	块	kuài	unit of money in speech
+14135	付	付	付	fù	pay
+14137	零钱	零錢	零钱	líng qián	small change
+14138	前	前	前	qián	ahead
+14142	左边	左邊	左边	zuǒ biān	on the left
+14143	右边	右邊	右边	yòu biān	on the right
+14145	旁边	旁邊	旁边	páng biān	next to
+14153	认识	認識	认识	rèn shì	know or recognize
+14155	喝	喝	喝	hē	drink
+14156	奶	奶	奶	nǎi	milk
+11225	牛奶	牛奶	牛奶	niú nǎi	milk
+11235	奶茶	奶茶	奶茶	nǎi chá	milk tea
+14160	糖	糖	糖	táng	sugar
+14161	两杯	兩杯	两杯	liǎng bēi	two cups
+14165	楼	樓	楼	lóu	building
+11195	楼梯	樓梯	楼梯	lóu tī	stairs
+14168	厕所	廁所	厕所	cè suǒ	toilet
+14178	帮	幫	帮	bāng	help
+14179	怎么	怎麼	怎么	zěn me	how
+14180	中文	中文	中文	zhōng wén	Chinese language
+14181	英文	英文	英文	yīng wén	English
+14182	写	寫	写	xiě	write
+14183	写下来	寫下來	写下来	xiě xià lái	write it down
+14184	看不懂	看不懂	看不懂	kàn bù dǒng	can’t make sense of what you see
+14185	对不起	對不起	对不起	duì bù qǐ	I'm sorry
+14186	没关系	沒關係	没关系	méi guān xì	It's okay
+14187	不客气	不客氣	不客气	bù kè qì	You're welcome
+14188	不好意思	不好意思	不好意思	bù hǎo yì si	Excuse me
+14189	没事	沒事	没事	méi shì	It's fine
+10584	懂	懂	懂	dǒng	understand
+14195	换	換	换	huàn	change
+14198	进站	進站	进站	jìn zhàn	enter the station
+14200	我还没到	我還沒到	我还没到	wǒ hái méi dào	I’m not there yet
+14201	好吃	好吃	好吃	hǎo chī	tasty
+14202	好喝	好喝	好喝	hǎo hē	tasty to drink
+14206	加	加	加	jiā	add
+14207	饱	飽	饱	bǎo	full after eating
+14208	吃饭	吃飯	吃饭	chī fàn	Eat a meal
+14211	外	外	外	wài	outside
+14213	外面	外面	外面	wài miàn	outside
+14215	走路	走路	走路	zǒu lù	walk
+14217	几	幾	几	jǐ	how many
+14218	号	號	号	hào	number
+11366	昨天	昨天	昨天	zuó tiān	yesterday
+11370	中午	中午	中午	zhōng wǔ	noon
+14224	下午	下午	下午	xià wǔ	afternoon
+14225	时间	時間	时间	shí jiān	time
+14226	什么时候	什麼時候	什么时候	shén me shí hòu	when
+11362	小时	小時	小时	xiǎo shí	hour
+14230	早安	早安	早安	zǎo ān	Good morning
+14231	晚安	晚安	晚安	wǎn ān	Good night
+14232	每	每	每	měi	every
+14235	打车	打車	打车	dǎ chē	take a taxi, often 搭計程車 in Taiwan
+14236	出租车	出租車	出租车	chū zū chē	taxi, often 計程車 in Taiwan
+14238	司机	司機	司机	sī jī	driver
+14239	远	遠	远	yuǎn	far
+14242	结账	結帳	结账	jié zhàng	settle the bill
+14243	买单	買單	买单	mǎi dān	pay the bill
+14244	信用卡	信用卡	信用卡	xìn yòng kǎ	credit card
+14245	太贵了	太貴了	太贵了	tài guì le	That's too expensive.
+11049	商店	商店	商店	shāng diàn	shop
+11101	火车	火車	火车	huǒ chē	train
+11882	火车站	火車站	火车站	huǒ chē zhàn	railway station
+11102	高铁	高鐵	高铁	gāo tiě	high-speed rail
+14252	站台	站臺	站台	zhàn tái	platform, often 月臺 in Taiwan
+11127	飞机	飛機	飞机	fēi jī	airplane
+14254	机场	機場	机场	jī chǎng	airport
+14270	还有	還有	还有	hái yǒu	still have, there is also
+14271	还是	還是	还是	hái shì	or, still, had better
+11205	早餐	早餐	早餐	zǎo cān	breakfast
+12902	午饭	午飯	午饭	wǔ fàn	lunch
+12903	晚饭	晚飯	晚饭	wǎn fàn	dinner
+11067	餐厅	餐廳	餐厅	cān tīng	restaurant
+13733	面条	麵條	面条	miàn tiáo	noodles
+11806	筷子	筷子	筷子	kuài zi	chopsticks
+14290	南	南	南	nán	south
+14291	北	北	北	běi	north
+14292	东	東	东	dōng	east
+14293	西	西	西	xī	west
+11094	地图	地圖	地图	dì tú	map
+14295	马路	馬路	马路	mǎ lù	road
+11078	红绿灯	紅綠燈	红绿灯	hóng lǜ dēng	traffic light
+14297	小心	小心	小心	xiǎo xīn	be careful
+14304	以后	以後	以后	yǐ hòu	afterwards
+14311	喜欢	喜歡	喜欢	xǐ huān	like
+14314	停	停	停	tíng	stop
+14315	往	往	往	wǎng	toward
+14318	带	帶	带	dài	take
 11284	水果	水果	水果	shuǐ guǒ	fruit
 11285	苹果	蘋果	苹果	píng guǒ	apple
 11286	香蕉	香蕉	香蕉	xiāng jiāo	banana
-11288	草莓	草莓	草莓	cǎo méi	strawberry
-11289	西瓜	西瓜	西瓜	xī guā	watermelon
-11290	葡萄	葡萄	葡萄	pú táo	grapes
-11291	梨子	梨子	梨子	lí zi	pear
-11292	桃子	桃子	桃子	táo zi	peach
-11293	蔬菜	蔬菜	蔬菜	shū cài	vegetables
-11296	生姜	生薑	生姜	shēng jiāng	fresh ginger
-11297	大蒜	大蒜	大蒜	dà suàn	garlic
-11298	葱花	蔥花	葱花	cōng huā	chopped scallions
-11301	公斤	公斤	公斤	gōng jīn	kilogram
-11311	公共汽车	公共汽車	公共汽车	gōng gòng qì chē	public bus
-11326	单行道	單行道	单行道	dān xíng dào	one-way street
-11351	热水器	熱水器	热水器	rè shuǐ qì	water heater
-11354	吹风机	吹風機	吹风机	chuī fēng jī	hair dryer
-11362	小时	小時	小时	xiǎo shí	hour
-11363	分钟	分鐘	分钟	fēn zhōng	minute
-11366	昨天	昨天	昨天	zuó tiān	yesterday
-11370	中午	中午	中午	zhōng wǔ	noon
-11372	晚上	晚上	晚上	wǎn shàng	evening
-11375	周三	週三	周三	zhōu sān	Wednesday
-11376	周四	週四	周四	zhōu sì	Thursday
-11377	周五	週五	周五	zhōu wǔ	Friday
-11378	周六	週六	周六	zhōu liù	Saturday
-11379	周日	週日	周日	zhōu rì	Sunday
-11380	周末	週末	周末	zhōu mò	weekend
-11381	每天	每天	每天	měi tiān	every day
-11442	邮局	郵局	邮局	yóu jú	post office
-11491	天气	天氣	天气	tiān qì	weather
-11492	晴天	晴天	晴天	qíng tiān	sunny day
-11493	阴天	陰天	阴天	yīn tiān	overcast day
-11494	多云	多雲	多云	duō yún	cloudy
-11501	气温	氣溫	气温	qì wēn	air temperature
-11504	摄氏度	攝氏度	摄氏度	shè shì dù	degrees Celsius
-11505	雨伞	雨傘	雨伞	yǔ sǎn	umbrella
-11506	公园	公園	公园	gōng yuán	public park
-11507	花园	花園	花园	huā yuán	garden
-11508	河边	河邊	河边	hé biān	riverside
-11509	湖边	湖邊	湖边	hú biān	lakeside
-11511	日出	日出	日出	rì chū	sunrise
-11512	日落	日落	日落	rì luò	sunset
-11517	景点	景點	景点	jǐng diǎn	tourist attraction
-11519	博物馆	博物館	博物馆	bó wù guǎn	museum
-11520	美术馆	美術館	美术馆	měi shù guǎn	art museum
-11521	动物园	動物園	动物园	dòng wù yuán	zoo
-11526	游客中心	遊客中心	游客中心	yóu kè zhōng xīn	visitor center
-11527	门票	門票	门票	mén piào	admission ticket
-11543	衣服	衣服	衣服	yī fú	clothes
-11544	上衣	上衣	上衣	shàng yī	top (clothing)
-11545	裤子	褲子	裤子	kù zi	pants
-11546	鞋子	鞋子	鞋子	xié zi	shoes
-11547	帽子	帽子	帽子	mào zi	hat
-11552	颜色	顏色	颜色	yán sè	color
-11553	白色	白色	白色	bái sè	white
-11554	黑色	黑色	黑色	hēi sè	black
-11555	红色	紅色	红色	hóng sè	red
-11556	蓝色	藍色	蓝色	lán sè	blue
-11557	绿色	綠色	绿色	lǜ sè	green
-11559	洗衣机	洗衣機	洗衣机	xǐ yī jī	washing machine
-11560	干洗	乾洗	干洗	gān xǐ	dry cleaning
-11602	灯笼	燈籠	灯笼	dēng lóng	lantern
-11605	汤圆	湯圓	汤圆	tāng yuán	sticky rice balls
-11608	粽子	粽子	粽子	zòng zi	sticky rice dumpling
-11610	月饼	月餅	月饼	yuè bǐng	mooncake
-11707	森林	森林	森林	sēn lín	forest
-11708	树木	樹木	树木	shù mù	trees
-11711	山峰	山峰	山峰	shān fēng	mountain peak
-11713	陡坡	陡坡	陡坡	dǒu pō	steep slope
-11715	河流	河流	河流	hé liú	river
-11716	河水	河水	河水	hé shuǐ	river water
-11717	河口	河口	河口	hé kǒu	river mouth
-11718	小船	小船	小船	xiǎo chuán	small boat
-11719	轮船	輪船	轮船	lún chuán	ship
-11720	码头	碼頭	码头	mǎ tou	pier
-11722	渡口	渡口	渡口	dù kǒu	ferry crossing
-11723	稻田	稻田	稻田	dào tián	rice paddy
-11724	农田	農田	农田	nóng tián	farmland
-11725	竹林	竹林	竹林	zhú lín	bamboo grove
-11726	爬山	爬山	爬山	pá shān	to climb a mountain
-11728	跑步	跑步	跑步	pǎo bù	to run
-11735	唱歌	唱歌	唱歌	chàng gē	to sing
-11738	篮球	籃球	篮球	lán qiú	basketball
-11741	裙子	裙子	裙子	qún zi	skirt
-11746	电影	電影	电影	diàn yǐng	movie
-11747	音乐	音樂	音乐	yīn yuè	music
-11800	香菜	香菜	香菜	xiāng cài	cilantro
-11801	辣椒	辣椒	辣椒	là jiāo	chili pepper
-11802	花椒	花椒	花椒	huā jiāo	Sichuan peppercorn
-11803	酱油	醬油	酱油	jiàng yóu	soy sauce
-11804	白醋	白醋	白醋	bái cù	white vinegar
-11805	食盐	食鹽	食盐	shí yán	table salt
-11806	筷子	筷子	筷子	kuài zi	chopsticks
-11815	夜市	夜市	夜市	yè shì	night market
-11820	烤鸭	烤鴨	烤鸭	kǎo yā	roast duck
-11823	炸鸡	炸雞	炸鸡	zhá jī	fried chicken
-11824	炸酱面	炸醬麵	炸酱面	zhá jiàng miàn	fried bean paste noodles
-11828	汤面	湯麵	汤面	tāng miàn	noodle soup
-11831	馄饨汤	餛飩湯	馄饨汤	hún dùn tāng	wonton soup
-11832	肉夹馍	肉夾饃	肉夹馍	ròu jiá mó	meat-filled flatbread
-11835	臭豆腐	臭豆腐	臭豆腐	chòu dòu fǔ	stinky tofu
-11856	出站口	出站口	出站口	chū zhàn kǒu	station exit
-11882	火车站	火車站	火车站	huǒ chē zhàn	railway station
-11883	高铁站	高鐵站	高铁站	gāo tiě zhàn	high-speed rail station
-12002	车门	車門	车门	chē mén	vehicle door
-12005	市区	市區	市区	shì qū	urban area
-12021	猪肉馅	豬肉餡	猪肉馅	zhū ròu xiàn	pork filling
-12024	蒸蛋	蒸蛋	蒸蛋	zhēng dàn	steamed egg custard
-12028	牛肉汤	牛肉湯	牛肉汤	niú ròu tāng	beef soup
-12029	鸡丝面	雞絲麵	鸡丝面	jī sī miàn	shredded chicken noodles
-12030	猪肉包	豬肉包	猪肉包	zhū ròu bāo	steamed pork bun
-12035	白米饭	白米飯	白米饭	bái mǐ fàn	plain white rice
-12038	招牌菜	招牌菜	招牌菜	zhāo pái cài	house specialty
-12047	苹果汁	蘋果汁	苹果汁	píng guǒ zhī	apple juice
-12048	西瓜汁	西瓜汁	西瓜汁	xī guā zhī	watermelon juice
-12050	葡萄汁	葡萄汁	葡萄汁	pú táo zhī	grape juice
-12051	梨汁	梨汁	梨汁	lí zhī	pear juice
-12052	桃汁	桃汁	桃汁	táo zhī	peach juice
-12053	香蕉牛奶	香蕉牛奶	香蕉牛奶	xiāng jiāo niú nǎi	banana milk
-12054	草莓牛奶	草莓牛奶	草莓牛奶	cǎo méi niú nǎi	strawberry milk
-12055	草莓蛋糕	草莓蛋糕	草莓蛋糕	cǎo méi dàn gāo	strawberry cake
-12057	水果茶	水果茶	水果茶	shuǐ guǒ chá	fruit tea
-12058	绿豆	綠豆	绿豆	lǜ dòu	mung bean
-12060	红豆包	紅豆包	红豆包	hóng dòu bāo	red bean bun
-12062	薯条	薯條	薯条	shǔ tiáo	french fries
-12064	蛋糕	蛋糕	蛋糕	dàn gāo	cake
-12066	鲜奶	鮮奶	鲜奶	xiān nǎi	fresh milk
-12067	茉莉花	茉莉花	茉莉花	mò lì huā	jasmine flower
-12068	乌龙奶茶	烏龍奶茶	乌龙奶茶	wū lóng nǎi chá	oolong milk tea
-12069	冰拿铁	冰拿鐵	冰拿铁	bīng ná tiě	iced latte
-12075	菜市场	菜市場	菜市场	cài shì chǎng	food market
-12076	大白菜	大白菜	大白菜	dà bái cài	napa cabbage
-12077	姜丝	薑絲	姜丝	jiāng sī	shredded ginger
-12080	黄豆	黃豆	黄豆	huáng dòu	soybeans
-12081	青椒	青椒	青椒	qīng jiāo	green bell pepper
-12086	蔬菜汤	蔬菜湯	蔬菜汤	shū cài tāng	vegetable soup
-12087	绿豆汤	綠豆湯	绿豆汤	lǜ dòu tāng	mung bean soup
-12089	鲜虾	鮮蝦	鲜虾	xiān xiā	fresh shrimp
-12095	纸袋	紙袋	纸袋	zhǐ dài	paper bag
-12105	点餐	點餐	点餐	diǎn cān	to order food
-12124	白糖	白糖	白糖	bái táng	white sugar
-12125	米醋	米醋	米醋	mǐ cù	rice vinegar
-12126	麻辣锅	麻辣鍋	麻辣锅	má là guō	spicy, numbing hot pot
-12127	火锅店	火鍋店	火锅店	huǒ guō diàn	hot pot restaurant
-12145	电扶梯	電扶梯	电扶梯	diàn fú tī	escalator
-12166	时刻表	時刻表	时刻表	shí kè biǎo	timetable
-12209	公路	公路	公路	gōng lù	highway
-12211	市中心	市中心	市中心	shì zhōng xīn	city center
-12256	鞋店	鞋店	鞋店	xié diàn	shoe store
-12257	运动鞋	運動鞋	运动鞋	yùn dòng xié	athletic shoes
-12262	帽子店	帽子店	帽子店	mào zi diàn	hat shop
-12269	蓝色的裙子	藍色的裙子	蓝色的裙子	lán sè de qún zi	blue skirt
-12270	黑色的鞋子	黑色的鞋子	黑色的鞋子	hēi sè de xié zi	black shoes
-12349	网页	網頁	网页	wǎng yè	web page
-12352	充电器	充電器	充电器	chōng diàn qì	charger
-12425	雨天	雨天	雨天	yǔ tiān	rainy day
-12437	日光	日光	日光	rì guāng	sunlight
-12439	湖水	湖水	湖水	hú shuǐ	lake water
-12440	海边	海邊	海边	hǎi biān	seaside
-12443	踏青	踏青	踏青	tà qīng	spring outing
-12451	船票	船票	船票	chuán piào	boat ticket
-12452	渡船	渡船	渡船	dù chuán	ferry
-12458	湖面	湖面	湖面	hú miàn	lake surface
-12459	河边小路	河邊小路	河边小路	hé biān xiǎo lù	riverside path
-12460	竹子	竹子	竹子	zhú zi	bamboo
-12462	山坡	山坡	山坡	shān pō	hillside
-12463	山脚	山腳	山脚	shān jiǎo	foot of a mountain
-12465	稻米	稻米	稻米	dào mǐ	rice grain
-12472	徒步旅行	徒步旅行	徒步旅行	tú bù lǚ xíng	hiking
-12512	打篮球	打籃球	打篮球	dǎ lán qiú	to play basketball
-12516	听歌	聽歌	听歌	tīng gē	to listen to songs
-12518	看电影	看電影	看电影	kàn diàn yǐng	to watch a movie
-12519	电影院	電影院	电影院	diàn yǐng yuàn	movie theater
-12525	大象	大象	大象	dà xiàng	elephant
-12528	白猫	白貓	白猫	bái māo	white cat
-12604	自行车	自行車	自行车	zì xíng chē	bicycle
-12606	加油站	加油站	加油站	jiā yóu zhàn	gas station
-12608	照相机	照相機	照相机	zhào xiàng jī	camera
-12619	明信片	明信片	明信片	míng xìn piàn	postcard
-12631	小巷	小巷	小巷	xiǎo xiàng	narrow alley
-12632	城门	城門	城门	chéng mén	city gate
-12637	纪念品	紀念品	纪念品	jì niàn pǐn	souvenir
-12644	城市	城市	城市	chéng shì	city
-12647	市区地图	市區地圖	市区地图	shì qū dì tú	city map
-12661	小吃店	小吃店	小吃店	xiǎo chī diàn	snack shop
-12662	小吃街	小吃街	小吃街	xiǎo chī jiē	street food area
-12664	肉串	肉串	肉串	ròu chuàn	meat skewers
-12667	鸡丁	雞丁	鸡丁	jī dīng	diced chicken
-12668	烤肉店	烤肉店	烤肉店	kǎo ròu diàn	barbecue restaurant
-12676	饮品	飲品	饮品	yǐn pǐn	beverage
-12677	热饮	熱飲	热饮	rè yǐn	hot drink
-12678	泉水	泉水	泉水	quán shuǐ	spring water
-12679	饮用水	飲用水	饮用水	yǐn yòng shuǐ	drinking water
-12680	矿泉水瓶	礦泉水瓶	矿泉水瓶	kuàng quán shuǐ píng	mineral water bottle
-12682	夜景	夜景	夜景	yè jǐng	night view
-12738	森林公园	森林公園	森林公园	sēn lín gōng yuán	forest park
-12739	水井	水井	水井	shuǐ jǐng	water well
-12740	井水	井水	井水	jǐng shuǐ	well water
-12742	水渠	水渠	水渠	shuǐ qú	water channel
-12746	青蛙	青蛙	青蛙	qīng wā	frog
-12749	龙舟	龍舟	龙舟	lóng zhōu	dragon boat
-12766	耳机	耳機	耳机	ěr jī	headphones
-12776	老虎	老虎	老虎	lǎo hǔ	tiger
-12783	电影票	電影票	电影票	diàn yǐng piào	movie ticket
-12846	苦瓜	苦瓜	苦瓜	kǔ guā	bitter melon
-12856	川菜	川菜	川菜	chuān cài	Sichuan cuisine
-12859	回锅肉	回鍋肉	回锅肉	huí guō ròu	twice-cooked pork
-12862	水煮蛋	水煮蛋	水煮蛋	shuǐ zhǔ dàn	boiled egg
-12865	红烧鱼	紅燒魚	红烧鱼	hóng shāo yú	red-braised fish
-12868	糖醋排骨	糖醋排骨	糖醋排骨	táng cù pái gǔ	sweet and sour pork ribs
-12869	红烧排骨	紅燒排骨	红烧排骨	hóng shāo pái gǔ	red-braised pork ribs
-12870	糖醋鱼	糖醋魚	糖醋鱼	táng cù yú	sweet and sour fish
-12879	蛋花汤	蛋花湯	蛋花汤	dàn huā tāng	egg drop soup
-12880	酸辣粉	酸辣粉	酸辣粉	suān là fěn	hot and sour noodles
-12890	甜味	甜味	甜味	tián wèi	sweet taste
-12891	咸味	鹹味	咸味	xián wèi	salty taste
-12892	甜点	甜點	甜点	tián diǎn	dessert
-12902	午饭	午飯	午饭	wǔ fàn	lunch
-12903	晚饭	晚飯	晚饭	wǎn fàn	dinner
-12949	步行	步行	步行	bù xíng	to go on foot
-12950	人行天桥	人行天橋	人行天桥	rén xíng tiān qiáo	pedestrian overpass
-13063	音乐会	音樂會	音乐会	yīn yuè huì	concert
-13064	音乐厅	音樂廳	音乐厅	yīn yuè tīng	concert hall
-13066	乐器	樂器	乐器	yuè qì	musical instrument
-13069	游乐园	遊樂園	游乐园	yóu lè yuán	amusement park
-13074	老歌	老歌	老歌	lǎo gē	old song
-13075	歌曲	歌曲	歌曲	gē qǔ	song
-13077	歌词	歌詞	歌词	gē cí	song lyrics
-13116	粤菜	粵菜	粤菜	yuè cài	Cantonese cuisine
-13119	虾饺	蝦餃	虾饺	xiā jiǎo	shrimp dumpling
-13120	鲜虾饺	鮮蝦餃	鲜虾饺	xiān xiā jiǎo	fresh shrimp dumpling
-13121	叉烧	叉燒	叉烧	chā shāo	barbecued pork
-13122	叉烧包	叉燒包	叉烧包	chā shāo bāo	barbecued pork bun
-13123	肠粉	腸粉	肠粉	cháng fěn	rice noodle roll
-13124	叉烧肠粉	叉燒腸粉	叉烧肠粉	chā shāo cháng fěn	pork rice noodle roll
-13125	鲜虾肠粉	鮮蝦腸粉	鲜虾肠粉	xiān xiā cháng fěn	shrimp rice noodle roll
-13129	糯米	糯米	糯米	nuò mǐ	sticky rice
-13130	糯米鸡	糯米雞	糯米鸡	nuò mǐ jī	sticky rice with chicken
-13136	蒸笼	蒸籠	蒸笼	zhēng lóng	steamer basket
-13139	茶点	茶點	茶点	chá diǎn	tea snacks
-13142	茶杯	茶杯	茶杯	chá bēi	teacup
-13144	凤梨	鳳梨	凤梨	fèng lí	pineapple
-13145	叉烧饭	叉燒飯	叉烧饭	chā shāo fàn	barbecued pork on rice
-13148	皮蛋瘦肉粥	皮蛋瘦肉粥	皮蛋瘦肉粥	pí dàn shòu ròu zhōu	century egg and pork congee
-13149	皮蛋粥	皮蛋粥	皮蛋粥	pí dàn zhōu	century egg congee
-13150	咸蛋	鹹蛋	咸蛋	xián dàn	salted egg
-13151	蛋黄	蛋黃	蛋黄	dàn huáng	egg yolk
-13154	糯米饭	糯米飯	糯米饭	nuò mǐ fàn	cooked sticky rice
-13155	牛肉肠粉	牛肉腸粉	牛肉肠粉	niú ròu cháng fěn	beef rice noodle roll
-13163	清汤	清湯	清汤	qīng tāng	clear broth
-13164	清汤锅	清湯鍋	清汤锅	qīng tāng guō	clear-broth hot pot
-13165	番茄	番茄	番茄	fān qié	tomato
-13166	番茄锅	番茄鍋	番茄锅	fān qié guō	tomato hot pot
-13167	番茄汤	番茄湯	番茄汤	fān qié tāng	tomato soup
-13168	番茄炒蛋	番茄炒蛋	番茄炒蛋	fān qié chǎo dàn	tomato and egg stir-fry
-13174	鸳鸯锅	鴛鴦鍋	鸳鸯锅	yuān yāng guō	two-broth hot pot
-13201	鱼丸	魚丸	鱼丸	yú wán	fish balls
-13202	牛肉丸	牛肉丸	牛肉丸	niú ròu wán	beef meatballs
-13205	金针菜	金針菜	金针菜	jīn zhēn cài	daylily buds
-13237	航空	航空	航空	háng kōng	aviation
-13238	航空公司	航空公司	航空公司	háng kōng gōng sī	airline
-13291	接驳车	接駁車	接驳车	jiē bó chē	shuttle bus
-13579	五十	五十	五十	wǔ shí	fifty
-13583	前天	前天	前天	qián tiān	the day before yesterday
-13622	二十五	二十五	二十五	èr shí wǔ	twenty-five
+11240	果汁	果汁	果汁	guǒ zhī	fruit juice
+14326	绿茶	綠茶	绿茶	lǜ chá	green tea
+11260	鸡肉	雞肉	鸡肉	jī ròu	chicken meat
+10846	甜	甜	甜	tián	sweet
+10587	年	年	年	nián	year
+14331	月	月	月	yuè	moon, month
+14334	久	久	久	jiǔ	a long time
+14337	以前	以前	以前	yǐ qián	before
+14338	红	紅	红	hóng	red
+14339	绿	綠	绿	lǜ	green
+14341	黑	黑	黑	hēi	black
+10375	新	新	新	xīn	new
+14345	干净	乾淨	干净	gān jìng	clean
+14346	纸巾	紙巾	纸巾	zhǐ jīn	tissues, napkin
+14349	书	書	书	shū	book
+14350	读	讀	读	dú	read
+14351	字	字	字	zì	written character
+10784	纸	紙	纸	zhǐ	paper
 13729	电脑	電腦	电脑	diàn nǎo	computer
-13730	电视	電視	电视	diàn shì	television
-13732	冰箱	冰箱	冰箱	bīng xiāng	refrigerator
-13733	面条	麵條	面条	miàn tiáo	noodles
-13737	闹钟	鬧鐘	闹钟	nào zhōng	alarm clock
-20001	word.0.請問	請問	请问	qǐng wèn	excuse me, may I ask
-20002	word.0.謝謝	謝謝	谢谢	xiè xie	thank you
-20004	word.0.那裡	那裡	那里	nà lǐ	there
-20007	word.0.但是	但是	但是	dàn shì	but
-20008	word.0.聽不懂	聽不懂	听不懂	tīng bu dǒng	cannot understand by listening
-20009	word.0.看不懂	看不懂	看不懂	kàn bu dǒng	cannot understand by reading
-20010	word.0.再說一次	再說一次	再说一次	zài shuō yī cì	say it once more
-20011	word.0.寫下來	寫下來	写下来	xiě xià lái	write it down
-20012	word.0.什麼時候	什麼時候	什么时候	shén me shí hòu	when
-20013	word.0.提早	提早	提早	tí zǎo	earlier, ahead of time
-20014	word.0.請稍等	請稍等	请稍等	qǐng shāo děng	please wait a moment
+14355	上网	上網	上网	shàng wǎng	to go online
+11491	天气	天氣	天气	tiān qì	weather
+14357	雨	雨	雨	yǔ	rain
+11505	雨伞	雨傘	雨伞	yǔ sǎn	umbrella
+11492	晴天	晴天	晴天	qíng tiān	sunny day
+14901	旅馆	旅館	旅馆	lǚ guǎn	inn, hotel
+11506	公园	公園	公园	gōng yuán	public park
+14366	市场	市場	市场	shì chǎng	market
+14367	银行	銀行	银行	yín háng	bank
+14368	书店	書店	书店	shū diàn	bookstore
+14369	东西	東西	东西	dōng xi	thing, stuff
+14372	山	山	山	shān	mountain
+10720	树	樹	树	shù	tree
+14375	花	花	花	huā	flower
+10217	海	海	海	hǎi	sea
+10525	河	河	河	hé	river
+10145	桥	橋	桥	qiáo	bridge
+14382	快乐	快樂	快乐	kuài lè	happy
+14383	高兴	高興	高兴	gāo xìng	happy
+14384	真的	真的	真的	zhēn de	Really
+14385	一样	一樣	一样	yī yàng	the same
+14386	说中文	說中文	说中文	shuō zhōng wén	to speak Chinese
+21001	word.0.你好	你好	你好	nǐ hǎo	hello
 20015	word.1.捷運	捷運	捷运	jié yùn	MRT, metro
+21003	word.2.水	水	水	shuǐ	water
+21004	word.8.手機	手機	手机	shǒu jī	mobile phone
+21005	word.9.一	一	一	yī	one
+20001	word.0.請問	請問	请问	qǐng wèn	excuse me, may I ask
 20016	word.1.公車	公車	公车	gōng chē	bus
-20017	word.1.計程車	計程車	计程车	jì chéng chē	taxi
-20018	word.1.轉乘	轉乘	转乘	zhuǎn chéng	transfer to another service
-20019	word.1.月臺	月臺	月台	yuè tái	train platform, also written 月台
+21008	word.2.多少錢	多少錢	多少钱	duō shǎo qián	how much does it cost
+21010	word.9.二	二	二	èr	two, as in a number or label
+20002	word.0.謝謝	謝謝	谢谢	xiè xie	thank you
 20021	word.1.車站	車站	车站	chē zhàn	station
-20022	word.1.高鐵	高鐵	高铁	gāo tiě	high-speed rail, THSR
-20023	word.1.台鐵	台鐵	台铁	tái tiě	Taiwan Railway, also written 臺鐵
-20024	word.1.行李提領	行李提領	行李提领	xíng lǐ tí lǐng	baggage claim
-20025	word.1.行李轉盤	行李轉盤	行李转盘	xíng lǐ zhuǎn pán	luggage carousel
-20026	word.1.登機門	登機門	登机门	dēng jī mén	boarding gate
-20028	word.1.航廈	航廈	航厦	háng xià	terminal building
-20029	word.1.自由座	自由座	自由座	zì yóu zuò	unreserved seating
-20030	word.1.對號座	對號座	对号座	duì hào zuò	reserved seating
-20031	word.1.車次	車次	车次	chē cì	train or service number
-20032	word.1.車廂	車廂	车厢	chē xiāng	train car
-20033	word.1.末班車	末班車	末班车	mò bān chē	last service
-20034	word.1.站牌	站牌	站牌	zhàn pái	bus stop sign
-20035	word.1.下車鈴	下車鈴	下车铃	xià chē líng	stop-request bell
-20036	word.1.單程票	單程票	单程票	dān chéng piào	one-way ticket
-20037	word.1.來回票	來回票	来回票	lái huí piào	round-trip ticket
-20038	word.1.售票機	售票機	售票机	shòu piào jī	ticket machine
-20040	word.1.旁邊	旁邊	旁边	páng biān	beside
-20041	word.1.紅綠燈	紅綠燈	红绿灯	hóng lǜ dēng	traffic light
-20042	word.1.人行道	人行道	人行道	rén xíng dào	sidewalk
-20043	word.1.斑馬線	斑馬線	斑马线	bān mǎ xiàn	crosswalk
-20044	word.1.樓梯	樓梯	楼梯	lóu tī	stairs
-20045	word.1.手扶梯	手扶梯	手扶梯	shǒu fú tī	escalator, also called 電扶梯
-20046	word.2.內用	內用	内用	nèi yòng	eat or drink here
-20047	word.2.外帶	外帶	外带	wài dài	to go, takeout
-20048	word.2.半糖	半糖	半糖	bàn táng	half sugar
-20049	word.2.少冰	少冰	少冰	shǎo bīng	less ice
-20050	word.2.無糖	無糖	无糖	wú táng	unsweetened
-20051	word.2.馬鈴薯	馬鈴薯	马铃薯	mǎ líng shǔ	potato
-20052	word.2.去冰	去冰	去冰	qù bīng	without ice
-20053	word.2.微糖	微糖	微糖	wéi táng	lightly sweetened
-20054	word.2.甜度	甜度	甜度	tián dù	sweetness level
-20055	word.2.冰塊	冰塊	冰块	bīng kuài	ice cubes
-20056	word.2.珍珠奶茶	珍珠奶茶	珍珠奶茶	zhēn zhū nǎi chá	bubble milk tea
-20057	word.2.豆漿	豆漿	豆浆	dòu jiāng	soy milk
-20058	word.2.蛋餅	蛋餅	蛋饼	dàn bǐng	egg pancake
-20059	word.2.飯糰	飯糰	饭团	fàn tuán	rice ball
-20060	word.2.豆花	豆花	豆花	dòu huā	tofu pudding
-20061	word.2.滷肉飯	滷肉飯	卤肉饭	lǔ ròu fàn	braised pork rice
-20062	word.2.牛肉麵	牛肉麵	牛肉面	niú ròu miàn	beef noodles
-20063	word.2.水餃	水餃	水饺	shuǐ jiǎo	boiled dumplings
 20064	word.2.菜單	菜單	菜单	cài dān	restaurant menu
+21015	word.9.兩	兩	两	liǎng	two, when counting things
+21016	word.0.不好意思	不好意思	不好意思	bù hǎo yì si	excuse me, sorry
+21017	word.0.怎麼走	怎麼走	怎么走	zěn me zǒu	how do I get there
+20046	word.2.內用	內用	内用	nèi yòng	eat or drink here
+21020	word.9.三	三	三	sān	three
+20008	word.0.聽不懂	聽不懂	听不懂	tīng bù dǒng	cannot understand by listening
+21022	word.1.出口	出口	出口	chū kǒu	exit
+20047	word.2.外帶	外帶	外带	wài dài	to go, takeout
+21024	word.8.飯店	飯店	饭店	fàn diàn	hotel in Taiwan
+21025	word.9.四	四	四	sì	four
+21026	word.0.慢一點	慢一點	慢一点	màn yī diǎn	a little slower
+21027	word.1.下車	下車	下车	xià chē	get off a vehicle
+21028	word.2.現金	現金	现金	xiàn jīn	cash
+21030	word.9.五	五	五	wǔ	five
+20010	word.0.再說一次	再說一次	再说一次	zài shuō yī cì	say it once more
+21032	word.1.直走	直走	直走	zhí zǒu	go straight
+21033	word.2.一杯	一杯	一杯	yī bēi	one cup of a drink
+21034	word.8.鑰匙	鑰匙	钥匙	yào shi	key
+21035	word.9.六	六	六	liù	six
+21037	word.1.左轉	左轉	左转	zuǒ zhuǎn	turn left
+21038	word.2.一碗	一碗	一碗	yī wǎn	one bowl of food
+21039	word.8.公園	公園	公园	gōng yuán	park
+21040	word.9.七	七	七	qī	seven
+21043	word.2.一份	一份	一份	yī fèn	one serving
+21044	word.8.銀行	銀行	银行	yín háng	bank
+21045	word.9.八	八	八	bā	eight
+21047	word.1.路口	路口	路口	lù kǒu	intersection
+21048	word.2.幾位	幾位	几位	jǐ wèi	how many people in your party
+21049	word.8.提款機	提款機	提款机	tí kuǎn jī	ATM
+21050	word.9.九	九	九	jiǔ	nine
+21051	word.0.這裡	這裡	这里	zhè lǐ	here
+21052	word.1.左邊	左邊	左边	zuǒ biān	on the left
+21053	word.2.兩位	兩位	两位	liǎng wèi	two people, for seating
+20080	word.8.郵局	郵局	邮局	yóu jú	post office
+21055	word.9.十	十	十	shí	ten
+20004	word.0.那裡	那裡	那里	nà lǐ	there
+21057	word.1.右邊	右邊	右边	yòu biān	on the right
+21058	word.2.吃	吃	吃	chī	eat
+21060	word.9.零	零	零	líng	zero
+21061	word.0.可以嗎	可以嗎	可以吗	kě yǐ ma	is that okay
+21062	word.1.前面	前面	前面	qián miàn	in front, ahead
+21063	word.2.喝	喝	喝	hē	to drink
+21065	word.9.百	百	百	bǎi	hundred
+21066	word.0.不要	不要	不要	bù yào	do not, don’t want
+21067	word.1.後面	後面	后面	hòu miàn	behind
+21068	word.2.好吃	好吃	好吃	hǎo chī	delicious
+21070	word.9.千	千	千	qiān	thousand
+21071	word.0.不用	不用	不用	bù yòng	no need
+21072	word.1.對面	對面	对面	duì miàn	opposite, across from
+21073	word.2.好喝	好喝	好喝	hǎo hē	tasty, for a drink
+21075	word.9.元	元	元	yuán	unit of money
+21076	word.0.有沒有	有沒有	有没有	yǒu méi yǒu	is there, do you have
+20040	word.1.旁邊	旁邊	旁边	páng biān	beside
+21078	word.2.餓	餓	饿	è	hungry
+21079	word.8.見面	見面	见面	jiàn miàn	meet in person
+21080	word.9.塊	塊	块	kuài	unit of money in speech
+21082	word.1.裡面	裡面	里面	lǐ miàn	inside
+21083	word.2.飽	飽	饱	bǎo	full after eating
+21084	word.8.忙	忙	忙	máng	busy
+21085	word.9.錢	錢	钱	qián	money
+21087	word.1.外面	外面	外面	wài miàn	outside
+21088	word.2.早餐	早餐	早餐	zǎo cān	breakfast
+21089	word.8.有空	有空	有空	yǒu kòng	have time, be available
+21090	word.9.一共	一共	一共	yī gòng	in total
+21092	word.1.這邊	這邊	这边	zhè biān	this way, this side
+21093	word.2.午餐	午餐	午餐	wǔ cān	lunch
+21094	word.8.開門	開門	开门	kāi mén	open the door, open for business
+21095	word.9.幾	幾	几	jǐ	how many
+21096	word.0.不用了	不用了	不用了	bù yòng le	no thanks
+21097	word.1.那邊	那邊	那边	nà biān	that way, that side
+21098	word.2.晚餐	晚餐	晚餐	wǎn cān	dinner
+21099	word.8.關門	關門	关门	guān mén	close the door, close for business
+21100	word.9.多少	多少	多少	duō shǎo	how many, how much
+21101	word.0.不客氣	不客氣	不客气	bù kè qì	you’re welcome
+21102	word.1.附近	附近	附近	fù jìn	nearby
+21103	word.2.餐廳	餐廳	餐厅	cān tīng	restaurant
+21104	word.8.休息	休息	休息	xiū xí	take a break, be closed
+21105	word.9.兩個	兩個	两个	liǎng ge	two of something
+21106	word.0.對不起	對不起	对不起	duì bù qǐ	I’m sorry
+21107	word.1.遠	遠	远	yuǎn	far
 20065	word.2.點餐	點餐	点餐	diǎn cān	order food
-20066	word.2.取餐	取餐	取餐	qǔ cān	collect an order
-20067	word.2.辣椒	辣椒	辣椒	là jiāo	chili pepper
-20068	word.2.香菜	香菜	香菜	xiāng cài	cilantro
+21109	word.8.東西	東西	东西	dōng xi	things, stuff
+21110	word.9.一張	一張	一张	yī zhāng	one flat item, such as a ticket
+21111	word.0.沒關係	沒關係	没关系	méi guān xì	it’s okay
+21113	word.2.結帳	結帳	结账	jié zhàng	pay at checkout
+21115	word.0.幾點	幾點	几点	jǐ diǎn	what time
+21116	word.0.再見	再見	再见	zài jiàn	goodbye
+21118	word.2.買單	買單	买单	mǎi dān	settle a restaurant bill
+21120	word.9.現在	現在	现在	xiàn zài	now
+20041	word.1.紅綠燈	紅綠燈	红绿灯	hóng lǜ dēng	traffic light
+21124	word.8.天氣	天氣	天气	tiān qì	weather
+21130	word.9.半	半	半	bàn	half, as in half past
+21132	word.1.走路	走路	走路	zǒu lù	walk, go on foot
+21133	word.2.白飯	白飯	白饭	bái fàn	plain cooked rice
+21139	word.8.下雨	下雨	下雨	xià yǔ	rain, be raining
+21140	word.9.小時	小時	小时	xiǎo shí	hour
+21142	word.1.到	到	到	dào	arrive, to
+20062	word.2.牛肉麵	牛肉麵	牛肉面	niú ròu miàn	beef noodles
+21144	word.8.雨傘	雨傘	雨伞	yǔ sǎn	umbrella
+21145	word.9.多久	多久	多久	duō jiǔ	how long
+20063	word.2.水餃	水餃	水饺	shuǐ jiǎo	boiled dumplings
+21149	word.8.小心	小心	小心	xiǎo xīn	be careful
+21150	word.9.時間	時間	时间	shí jiān	time
+21152	word.1.回去	回去	回去	huí qù	go back
+21153	word.2.便當	便當	便当	biàn dāng	boxed meal
+21154	word.9.今天	今天	今天	jīn tiān	today
+21156	word.1.地圖	地圖	地图	dì tú	map
+21157	word.2.蛋	蛋	蛋	dàn	egg
+21158	word.9.明天	明天	明天	míng tiān	tomorrow
+21161	word.2.雞肉	雞肉	鸡肉	jī ròu	chicken
+21162	word.9.昨天	昨天	昨天	zuó tiān	yesterday
+21164	word.1.號	號	号	hào	number
+21165	word.2.牛肉	牛肉	牛肉	niú ròu	beef
+21166	word.9.早上	早上	早上	zǎo shàng	morning
+21168	word.1.樓	樓	楼	lóu	floor, building
 20069	word.2.豬肉	豬肉	猪肉	zhū ròu	pork
-20070	word.2.袋子	袋子	袋子	dài zi	bag
+21170	word.9.上午	上午	上午	shàng wǔ	morning, before noon
+20036	word.1.單程票	單程票	单程票	dān chéng piào	one-way ticket
+21173	word.2.魚	魚	鱼	yú	fish
+21174	word.9.中午	中午	中午	zhōng wǔ	noon
+20037	word.1.來回票	來回票	来回票	lái huí piào	round-trip ticket
+21177	word.2.湯	湯	汤	tāng	soup
+21178	word.9.下午	下午	下午	xià wǔ	afternoon
+21180	word.1.幾樓	幾樓	几楼	jǐ lóu	which floor
+21181	word.2.青菜	青菜	青菜	qīng cài	leafy vegetables
+21182	word.9.晚上	晚上	晚上	wǎn shàng	evening
+21183	word.0.什麼	什麼	什么	shén me	what
+21185	word.2.素食	素食	素食	sù shí	vegetarian food
+21186	word.0.幾號	幾號	几号	jǐ hào	what number or day of the month
+21187	word.0.怎麼	怎麼	怎么	zěn me	how
+21188	word.1.入口	入口	入口	rù kǒu	entrance
+21189	word.2.水果	水果	水果	shuǐ guǒ	fruit
+21190	word.9.星期幾	星期幾	星期几	xīng qí jǐ	which day of the week
+21192	word.1.電梯	電梯	电梯	diàn tī	elevator
+21193	word.2.蘋果	蘋果	苹果	píng guǒ	apple
+21195	word.0.為什麼	為什麼	为什么	wèi shén me	why
+20044	word.1.樓梯	樓梯	楼梯	lóu tī	stairs
+21197	word.2.香蕉	香蕉	香蕉	xiāng jiāo	banana
+20012	word.0.什麼時候	什麼時候	什么时候	shén me shí hòu	when
+21200	word.1.上車	上車	上车	shàng chē	get on or in
+21201	word.2.麵包	麵包	面包	miàn bāo	bread
+21202	word.0.怎麼辦	怎麼辦	怎么办	zěn me bàn	what can I do
+21203	word.1.下一站	下一站	下一站	xià yī zhàn	next stop
+20058	word.2.蛋餅	蛋餅	蛋饼	dàn bǐng	egg pancake
+20009	word.0.看不懂	看不懂	看不懂	kàn bù dǒng	cannot understand by reading
+20034	word.1.站牌	站牌	站牌	zhàn pái	bus stop sign
+20059	word.2.飯糰	飯糰	饭团	fàn tuán	rice ball
+20011	word.0.寫下來	寫下來	写下来	xiě xià lái	write it down
+21209	word.1.方向	方向	方向	fāng xiàng	direction
+20061	word.2.滷肉飯	滷肉飯	卤肉饭	lǔ ròu fàn	braised pork rice
+21212	word.1.往	往	往	wǎng	toward, bound for
+21213	word.2.花生	花生	花生	huā shēng	peanut
+21214	word.0.中文	中文	中文	zhōng wén	Chinese
+21215	word.1.搭車	搭車	搭车	dā chē	take a ride
+21216	word.2.牛奶	牛奶	牛奶	niú nǎi	milk
+21217	word.0.英文	英文	英文	yīng wén	English
+20018	word.1.轉乘	轉乘	转乘	zhuǎn chéng	transfer to another service
+21219	word.2.茶	茶	茶	chá	tea
+21220	word.0.一點	一點	一点	yī diǎn	a little
+20017	word.1.計程車	計程車	计程车	jì chéng chē	taxi
+21222	word.2.咖啡	咖啡	咖啡	kā fēi	coffee
+21224	word.1.司機	司機	司机	sī jī	driver
+21225	word.2.奶茶	奶茶	奶茶	nǎi chá	milk tea
+21226	word.0.不知道	不知道	不知道	bù zhī dào	don’t know
+21227	word.1.叫車	叫車	叫车	jiào chē	call a car
+20057	word.2.豆漿	豆漿	豆浆	dòu jiāng	soy milk
+21229	word.0.懂了	懂了	懂了	dǒng le	I understand now
+21230	word.1.停	停	停	tíng	stop
+21231	word.2.飲料	飲料	饮料	yǐn liào	a beverage
+21232	word.0.幫忙	幫忙	帮忙	bāng máng	help out
+21233	word.1.捷運站	捷運站	捷运站	jié yùn zhàn	metro station
+21234	word.2.溫水	溫水	温水	wēn shuǐ	warm water
+21235	word.0.麻煩您	麻煩您	麻烦您	má fán nín	could I trouble you to…
+21236	word.1.悠遊卡	悠遊卡	悠游卡	yōu yóu kǎ	EasyCard
+21237	word.2.冰水	冰水	冰水	bīng shuǐ	ice water
+21238	word.0.等一下	等一下	等一下	děng yī xià	wait a moment
+21239	word.1.加值	加值	加值	jiā zhí	top up stored value
+21240	word.2.熱的	熱的	热的	rè de	a hot one, for a drink
+20014	word.0.請稍等	請稍等	请稍等	qǐng shāo děng	please wait a moment
+21242	word.1.車票	車票	车票	chē piào	ticket for a ride
+21243	word.2.冰的	冰的	冰的	bīng de	iced
+21244	word.0.請	請	请	qǐng	please, invite
+21245	word.1.買票	買票	买票	mǎi piào	buy a ticket
+20049	word.2.少冰	少冰	少冰	shǎo bīng	less ice
+21248	word.1.火車	火車	火车	huǒ chē	train
+20052	word.2.去冰	去冰	去冰	qù bīng	without ice
+20022	word.1.高鐵	高鐵	高铁	gāo tiě	high-speed rail, THSR
+20050	word.2.無糖	無糖	无糖	wú táng	unsweetened
+20023	word.1.台鐵	台鐵	台铁	tái tiě	Taiwan Railway, also written 臺鐵
+20048	word.2.半糖	半糖	半糖	bàn táng	half sugar
+20019	word.1.月臺	月臺	月台	yuè tái	train platform, also written 月台
+21258	word.2.辣	辣	辣	là	spicy
+21259	word.0.沒事	沒事	没事	méi shì	it’s fine
+21260	word.1.進站	進站	进站	jìn zhàn	enter the station
+21261	word.2.不辣	不辣	不辣	bù là	not spicy
+21263	word.1.出站	出站	出站	chū zhàn	exit the station
+21264	word.2.少一點	少一點	少一点	shǎo yī diǎn	a little less
+21266	word.1.機場	機場	机场	jī chǎng	airport
+21267	word.2.多一點	多一點	多一点	duō yī diǎn	a little more
+21268	word.0.還是	還是	还是	hái shì	or, in a choice question
+21269	word.1.行李	行李	行李	xíng lǐ	luggage
 20071	word.2.筷子	筷子	筷子	kuài zi	chopsticks
+21272	word.1.飛機	飛機	飞机	fēi jī	airplane
 20072	word.2.湯匙	湯匙	汤匙	tāng chí	spoon
-20073	word.2.台斤	台斤	台斤	tái jīn	Taiwan unit of weight, 600 grams
-20074	word.2.公斤	公斤	公斤	gōng jīn	kilogram
-20075	word.2.公克	公克	公克	gōng kè	gram
+21275	word.2.洗手間	洗手間	洗手间	xǐ shǒu jiān	restroom
+20070	word.2.袋子	袋子	袋子	dài zi	bag
+21279	word.2.買	買	买	mǎi	buy
+21281	word.2.賣完了	賣完了	卖完了	mài wán le	sold out
+21282	word.0.取消	取消	取消	qǔ xiāo	cancel
+21283	word.2.大	大	大	dà	large, big
+21284	word.0.確認	確認	确认	què rèn	confirm
+21285	word.2.小	小	小	xiǎo	small
+21286	word.2.貴	貴	贵	guì	expensive
+21287	word.2.便宜	便宜	便宜	pián yí	inexpensive
+21288	word.2.一起	一起	一起	yī qǐ	together
+21289	word.2.分開	分開	分开	fēn kāi	separately
+21290	word.2.付錢	付錢	付钱	fù qián	pay
+21291	word.2.信用卡	信用卡	信用卡	xìn yòng kǎ	credit card
+21292	word.1.刷卡	刷卡	刷卡	shuā kǎ	tap or swipe a card
+21293	word.2.發票	發票	发票	fā piào	invoice, a sales receipt in Taiwan
+21294	word.2.收據	收據	收据	shōu jù	receipt
+21295	word.2.找零	找零	找零	zhǎo líng	give change
 20076	word.2.便利商店	便利商店	便利商店	biàn lì shāng diàn	convenience store
 20077	word.2.超商	超商	超商	chāo shāng	convenience store, abbreviated
+21298	word.2.超市	超市	超市	chāo shì	supermarket
+21299	word.2.市場	市場	市场	shì chǎng	market
 20078	word.2.夜市	夜市	夜市	yè shì	night market
-20079	word.8.垃圾車	垃圾車	垃圾车	lè sè chē	garbage truck
-20080	word.8.郵局	郵局	邮局	yóu jú	post office
-20081	word.8.辦公時間	辦公時間	办公时间	bàn gōng shí jiān	office hours

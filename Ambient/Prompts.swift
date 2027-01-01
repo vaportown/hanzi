@@ -22,7 +22,7 @@ public struct PublicQuiz: Identifiable, Equatable, Sendable {
     public var rotation: String { recallOnly ? simplified : target }
     public func prompt(traditional: Bool) -> String { traditional ? self.traditional : simplified }
 
-    public static let version = 1
+    public static let version = 2
     public static let all: [PublicQuiz] = {
         guard let url = Bundle.module.url(forResource: "Prompts", withExtension: "tsv"),
               let data = try? String(contentsOf: url, encoding: .utf8) else { return [] }

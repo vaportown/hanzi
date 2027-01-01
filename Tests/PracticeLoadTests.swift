@@ -11,7 +11,7 @@ private let start = Date(timeIntervalSince1970: 1_780_000_000)
     let lib = try sample.get()
     var book = Notebook()
     let day = start.addingTimeInterval(86_400)
-    for key in lib.characters.prefix(8) {
+    for key in Deck.everydayCharacters.prefix(8) {
         try book.apply(Mark(key, "rate", value: Recall.easy.rawValue, at: start))
     }
     for skills: Set<Skill> in [[.read, .listen], [.read, .listen, .write]] {
@@ -20,7 +20,7 @@ private let start = Date(timeIntervalSince1970: 1_780_000_000)
         #expect(Set(cards.map(\.skill)) == skills)
         #expect(Set(cards.map(\.id)).count == 8)
     }
-    for key in lib.characters.prefix(5) {
+    for key in Deck.everydayCharacters.prefix(5) {
         try book.apply(Mark(key, "rate.listen", value: Recall.good.rawValue, at: day))
     }
     let queue = Deck.queue(book, in: lib, options: DeckOptions(), at: day.addingTimeInterval(700))
@@ -156,7 +156,7 @@ private let start = Date(timeIntervalSince1970: 1_780_000_000)
     let trimmed = Deck.remaining(queue, notebook: book, options: options, at: now)
     #expect(trimmed.map(\.text) == ["饭"])
     let bonus = Deck.remaining(queue, notebook: book, options: options, extra: Set(queue.map(\.id)), at: now)
-    #expect(bonus.map(\.text) == ["饭", "炒"])
+    #expect(bonus.map(\.text) == ["饭", "你"])
     let mixed = queue + [Flashcard("水", .listen), Flashcard("米", .read)]
     let adjusted = Deck.remaining(mixed, notebook: book, options: options, at: now)
     #expect(adjusted == [queue[1], Flashcard("水", .listen)])
@@ -375,4 +375,62 @@ private let start = Date(timeIntervalSince1970: 1_780_000_000)
     }
     #expect(cases > 50)
     #expect(ListeningPrompt.meaningClue("sound in 咖啡, coffee", hiding: "咖") == "sound in 〇啡, coffee")
+}
+
+@Test func everydayBasicsStartsSmallAndKeepsTheFullWalkIntact() throws {
+    let lib = try sample.get()
+    let cards = Deck.everyday
+    #expect(cards.count == 394)
+    #expect(cards.count == Set(cards).count)
+    #expect(cards.allSatisfy { key in
+        guard let entry = lib.items[key] else { return false }
+        return entry.kind != .idiom && key.count <= 4
+    })
+    #expect(["多少钱", "地铁", "下一站", "洗手间", "挂号", "医院", "现金", "牛肉面"].allSatisfy(cards.contains))
+    #expect(!cards.contains("都")) // The standalone card teaches dū, capital city.
+    var book = Notebook()
+    var options = DeckOptions(skills: [.read])
+    #expect(Deck.fresh(book, in: lib, options: options, at: start).map(\.text)
+            == ["米", "饭", "你", "好", "你好", "水", "一", "车"])
+    options.words = false
+    #expect(Deck.fresh(book, in: lib, options: options, at: start).map(\.text)
+            == Array(Deck.everydayCharacters.prefix(8)))
+    options.words = true
+    let other = "画蛇添足"
+    try book.apply(Mark(other, "rate", value: Recall.easy.rawValue, at: start))
+    let due = try #require(book.nextReview(of: other))
+    #expect(!Deck.queue(book, in: lib, options: options, at: due).contains { $0.text == other })
+    #expect(Deck.fresh(book, in: lib, options: .init(skills: [.listen]), at: due, extra: 5).isEmpty)
+    options.everyday = false
+    #expect(Deck.queue(book, in: lib, options: options, at: due).first == Flashcard(other, .read))
+    options.everyday = true
+    try book.apply(Mark(other, "save", at: due))
+    #expect(Deck.queue(book, in: lib, options: options, at: due).first == Flashcard(other, .read))
+    #expect(book.nextReview(of: other) == due)
+    let pending = [Flashcard(other, .read), Flashcard(other, .listen, isNew: true)]
+    let extra = Set(pending.map(\.id))
+    #expect(Deck.remaining(pending, notebook: book, options: options, extra: extra, at: due) == pending)
+    try book.apply(Mark(other, "remove", at: due.addingTimeInterval(1)))
+    #expect(Deck.remaining(pending, notebook: book, options: options, extra: extra, at: due).isEmpty)
+    #expect(book.nextReview(of: other) == due)
+    for text in cards {
+        try book.apply(Mark(text, "rate", value: Recall.good.rawValue, at: due))
+    }
+    #expect(Deck.fresh(book, in: lib, options: options, at: due, extra: 5).isEmpty)
+    options.everyday = false
+    #expect(Deck.fresh(book, in: lib, options: options, at: due, extra: 5).count == 5)
+}
+
+@Test func hintsPreferEverydayMeaningsWithoutChangingTheReaderIndex() throws {
+    let lib = try sample.get()
+    for (key, term) in Library.preferredUses {
+        #expect(lib.uses[key]?.contains(term) == true, "\(term) missing for \(key)")
+        #expect(lib.example(for: key)?.text == term, "Example for \(key)")
+    }
+    for (key, term) in ["等": "等一下", "份": "一份", "东": "东门", "去": "我也想去", "小": "小碗",
+                        "冷": "今天很冷", "远": "有点远", "关": "关门", "停": "停车", "开": "开门"] {
+        #expect(lib.listeningPrompt(for: key).spoken == term)
+    }
+    #expect(!lib.teachingUses(of: "等", basicsOnly: true).contains("二等座"))
+    #expect(lib.teachingUses(of: "等").contains("二等座"))
 }

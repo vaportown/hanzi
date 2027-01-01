@@ -22,15 +22,15 @@ private let folder = URL(fileURLWithPath: #filePath)
     #expect(essentials.count == 108)
     let terms = Set(Taiwan.words.map(\.line.traditional))
     #expect(Set(essentials).subtracting(terms).isEmpty)
-    #expect(Taiwan.words.count == 493)
+    #expect(Taiwan.words.count == 720)
     #expect(Set(Taiwan.words.map(\.id)).count == Taiwan.words.count)
-    #expect(Taiwan.phrases.count == 50)
+    #expect(Taiwan.phrases.count == 95)
     #expect(Set(Taiwan.phrases.map(\.id)).count == Taiwan.phrases.count)
-    #expect(Set(Taiwan.phrases.map(\.section)) == Set(0...5))
+    #expect(Set(Taiwan.phrases.map(\.section)) == Set(0...8))
     #expect(Taiwan.stories.count == 6)
     #expect(Taiwan.stories.values.allSatisfy { $0.count == 2 })
-    #expect(Taiwan.conversations.count == 60)
-    #expect(Set(Taiwan.conversations.map(\.id)) == Set(1...60))
+    #expect(Taiwan.conversations.count == 84)
+    #expect(Set(Taiwan.conversations.map(\.id)) == Set(1...84))
     #expect(Taiwan.visuals.count == Taiwan.conversations.count)
     for topic in Topic.allCases {
         #expect(Taiwan.scenes(in: topic).count >= 6)
@@ -45,7 +45,8 @@ private let folder = URL(fileURLWithPath: #filePath)
 }
 
 @Test func everyNewUtteranceHasAlignedReadingsAndAReviewedDecision() throws {
-    let answers = Array("100101100111010100101110101101001100010001011001110010100101")
+    let answers = Array("100101100111010100101110101101001100010001011001110010100101010110101001101001011001")
+    #expect(answers.count == Taiwan.conversations.count)
     for scene in Taiwan.conversations {
         #expect(scene.choices.count == 2)
         #expect(scene.choices[0] != scene.choices[1])
@@ -57,7 +58,7 @@ private let folder = URL(fileURLWithPath: #filePath)
     }
     let lines = Taiwan.conversations.flatMap(\.turns) + Taiwan.phrases.map(\.line)
         + Taiwan.words.map(\.line) + Taiwan.stories.values.flatMap { $0 }
-    #expect(lines.count == 795)
+    #expect(lines.count == 1163)
     var glyphs = Set<Character>()
     for line in lines {
         let text = line.traditional
@@ -116,7 +117,7 @@ private let folder = URL(fileURLWithPath: #filePath)
     local.attempted(care, correct: false, spoke: true)
     local.save(term)
     #expect(local.vocabulary(at: day, in: care.topic).first?.id == term.id)
-    #expect(local.suggestions(at: day).first?.id == care.id)
+    #expect(local.suggestions(at: day, in: care.topic).first?.id == care.id)
     let firstReview = local.rate(care, .good, at: day)
     #expect(firstReview)
     let due = try #require(local.due(care.key))
@@ -289,4 +290,103 @@ private let folder = URL(fileURLWithPath: #filePath)
     }
     #expect(Taiwan.signTerms(in: "生殖醫學中心　胚胎植入").allSatisfy { !$0.word.topic.isPrivate })
     #expect(Taiwan.signTerms(in: String(repeating: " ", count: 1200) + "捷運").isEmpty)
+}
+
+@Test func theBankStartsWithBasicsAndKeepsTheReferenceShelfAvailable() throws {
+    var record = CourseRecord(privateStudy: false)
+    let daily = record.terms()
+    #expect(daily.count == 320)
+    #expect(record.vocabulary(at: day).prefix(5).map(\.line.traditional) == ["你好", "捷運", "水", "手機", "一"])
+    let fuller = record.terms(includeMore: true)
+    let reference = try #require(fuller.first { $0.line.traditional == "統編" })
+    #expect(record.terms(search: "统编").first?.id == reference.id)
+    #expect(record.terms(search: "    ").count == daily.count)
+    #expect(!record.terms().contains { $0.id == reference.id })
+    #expect(record.terms(search: "急診").isEmpty)
+    record.save(reference)
+    #expect(record.terms(savedOnly: true).map(\.id) == [reference.id])
+    let accepted = record.rate(reference, .easy, at: day)
+    #expect(accepted)
+    let due = try #require(record.due(reference.id))
+    #expect(record.vocabulary(at: due).allSatisfy { $0.id != reference.id })
+    #expect(record.vocabulary(at: due, includeMore: true).first?.id == reference.id)
+    let first = try #require(record.terms(in: .numbers).first { $0.line.traditional == "幾點" })
+    let second = try #require(record.terms(in: .repair).first { $0.line.traditional == "幾點" })
+    #expect(first.id == "word.0.幾點" && first.id == second.id)
+    #expect(Set(daily.map(\.id)).count == daily.count)
+    let numbers = record.terms(in: .numbers).map(\.line.traditional)
+    #expect(["二", "兩", "半", "分鐘", "幾號", "多少錢"].allSatisfy(numbers.contains))
+    #expect(record.terms(in: .meals).contains { $0.line.traditional == "刷卡" })
+}
+
+@Test func aShortSessionStartsFromAWordTheSpeakerActuallyUses() throws {
+    let everyday = CourseRecord(privateStudy: false)
+    var local = CourseRecord(privateStudy: true)
+    #expect(everyday.suggestions().prefix(4).map(\.id) == [1, 67, 68, 61])
+    #expect(everyday.suggestions().count == 34)
+    #expect(local.suggestions().count == 10)
+    #expect(local.suggestions().first?.id == 79 && local.terms().count == 50)
+    #expect(local.suggestions().allSatisfy { $0.topic == .care })
+    #expect(Set(Taiwan.conversations.compactMap(\.priority)) == Set(1...44))
+    #expect(Set(Taiwan.words.map(\.line.traditional)).count == Taiwan.words.count)
+    for scene in Taiwan.conversations {
+        let owner = scene.topic.isPrivate ? local : everyday
+        #expect(!scene.focus.isEmpty)
+        for target in scene.focus {
+            let word = try #require(Taiwan.words.first { $0.line.traditional == target })
+            #expect(word.topic.isPrivate == scene.topic.isPrivate)
+            #expect(scene.turns.contains { $0.traditional.contains(target) })
+            #expect(scene.priority == nil || word.basic)
+            #expect(owner.example(for: word) != nil)
+        }
+        var session = StudySession(minutes: 5, scene: scene.id)
+        session.prepareReview(in: owner, at: day)
+        let picked = try #require(session.focus?.activeWord(in: owner, at: day))
+        #expect(picked.line.traditional == scene.focus.first)
+    }
+    let number = try #require(Taiwan.word("word.1.號", privateStudy: false))
+    #expect(everyday.example(for: number)?.id != 56)
+    let interpreter = try #require(Taiwan.word("word.3.口譯", privateStudy: true))
+    local.toggle(.care)
+    #expect(local.suggestions().isEmpty && local.terms().isEmpty)
+    #expect(local.example(for: interpreter) == nil)
+    #expect(!local.suggestions(in: .fertility).isEmpty)
+    #expect(local.suggestions(in: .fertility).allSatisfy { $0.topic == .fertility })
+    var session = StudySession(minutes: 5, scene: 34)
+    session.prepareReview(in: local, at: day)
+    #expect(session.focus?.activeWord(in: local, at: day)?.topic == .pregnancy)
+}
+
+@Test func sentencesUseEveryBeginnerWordWithItsOwnScriptAndSound() throws {
+    let rows = TaiwanFiles.rows("Examples")
+    let basics = Taiwan.words.filter(\.basic)
+    let targets = rows.flatMap { $0[0].split(separator: " ").map(String.init) }
+    #expect(rows.count == 237)
+    #expect(basics.count == 418)
+    #expect(targets.sorted() == basics.map(\.line.traditional).sorted())
+    #expect(Taiwan.words.allSatisfy { ($0.sentence != nil) == $0.basic })
+    let library = try Library.bundled(at: folder)
+    var glyphs = Set<Character>()
+    var domains = [MandarinLine: Set<Int>]()
+    for word in basics {
+        let example = try #require(word.sentence)
+        let sample = try #require(example.writing)
+        let term = try #require(word.line.writing)
+        let key = term.traditional
+        domains[example, default: []].insert(word.topic.isPrivate ? word.topic.id : -1)
+        #expect(example.zhuyin != nil && !example.english.isEmpty)
+        #expect(sample.readings.count <= 12)
+        let matched = sample.readings.indices.contains { i in
+            sample.traditional.dropFirst(i).hasPrefix(key) &&
+                sample.simplified.dropFirst(i).hasPrefix(term.simplified) &&
+                sample.readings.dropFirst(i).starts(with: term.readings)
+        }
+        #expect(matched, "\(word.line.traditional) in \(example.traditional)")
+        glyphs.formUnion(sample.simplified)
+        glyphs.formUnion(sample.traditional)
+    }
+    #expect(domains.count == rows.count && domains.values.allSatisfy { $0.count == 1 })
+    for glyph in glyphs {
+        #expect(library.writingModel(String(glyph)) != nil, "\(glyph)")
+    }
 }
