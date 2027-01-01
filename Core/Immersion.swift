@@ -3,12 +3,12 @@ import FSRS
 import AmbientKit
 
 public enum Topic: Int, CaseIterable, Codable, Identifiable, Sendable {
-    case repair, travel, meals, care, fertility, pregnancy, earlyYears, school, neighborhood
+    case repair, travel, meals, care, fertility, pregnancy, earlyYears, school, neighborhood, numbers
 
     public var id: Int { rawValue }
     public var isPrivate: Bool {
         switch self {
-        case .repair, .travel, .meals, .neighborhood: false
+        case .repair, .travel, .meals, .neighborhood, .numbers: false
         default: true
         }
     }
@@ -24,6 +24,7 @@ public enum Topic: Int, CaseIterable, Codable, Identifiable, Sendable {
         case .earlyYears: "The early years"
         case .school: "Elementary school"
         case .neighborhood: "Home and neighborhood"
+        case .numbers: "Numbers and time"
         }
     }
 
@@ -38,6 +39,7 @@ public enum Topic: Int, CaseIterable, Codable, Identifiable, Sendable {
         case .earlyYears: "托育"
         case .school: "國小"
         case .neighborhood: "生活"
+        case .numbers: "幾點"
         }
     }
 
@@ -52,6 +54,7 @@ public enum Topic: Int, CaseIterable, Codable, Identifiable, Sendable {
         case .earlyYears: "figure.and.child.holdinghands"
         case .school: "backpack"
         case .neighborhood: "house"
+        case .numbers: "clock"
         }
     }
 }
@@ -120,7 +123,39 @@ public struct MandarinLine: Decodable, Hashable, Sendable {
 public struct CourseWord: Identifiable, Sendable {
     public let topic: Topic
     public let line: MandarinLine
+    public let basic: Bool
+    let position: Int
+    let related: Topic?
+
+    /// The same word can appear in two topic lists without a second grade.
+    public func belongs(to subject: Topic) -> Bool {
+        topic == subject || related == subject
+    }
+
     public var id: String { "word.\(topic.rawValue).\(line.traditional)" }
+
+    /// Hide a spelling or usage note in the English-to-Mandarin direction.
+    /// Keep the complete gloss, including other names, on the answer.
+    public var speakingPrompt: String {
+        let text = line.english
+        guard text.unicodeScalars.contains(where: { $0.properties.isIdeographic }),
+              let comma = text.firstIndex(of: ",") else { return text }
+        return String(text[..<comma])
+    }
+
+    /// Examples are optional context for a word, never another scheduled item.
+    public var sentence: MandarinLine? { Self.examples[line.traditional] }
+
+    private static let examples: [String: MandarinLine] = {
+        var result = [String: MandarinLine]()
+        for row in TaiwanFiles.rows("Examples") where row.count == 5 {
+            let sentence = MandarinLine(row)
+            for target in row[0].split(separator: " ") {
+                result[String(target)] = sentence
+            }
+        }
+        return result
+    }()
 }
 
 public struct HelpPhrase: Identifiable, Sendable {
@@ -138,6 +173,8 @@ public struct Conversation: Decodable, Identifiable, Sendable {
     public let choices: [String]
     public let answer: Int
     public var key: String { "talk.\(id)" }
+    public var priority: Int? { Taiwan.visuals[id]?.priority }
+    public var focus: [String] { Taiwan.visuals[id]?.focus ?? [] }
     public var opening: MandarinLine { turns[0] }
     public var reply: MandarinLine { turns[1] }
     public var response: MandarinLine { turns[2] }
@@ -151,21 +188,27 @@ public struct Contrast: Sendable {
 
 public struct SceneCard: Sendable {
     public let first, firstImage, changed, changedImage: String
+    public let priority: Int?
+    public let focus: [String]
 }
 
 public enum Taiwan {
     public static let visuals: [Int: SceneCard] = {
         var result = [Int: SceneCard]()
-        for row in TaiwanFiles.rows("Scenes") where row.count == 5 {
+        for row in TaiwanFiles.rows("Scenes") where row.count == 7 {
             if let id = Int(row[0]) {
-                result[id] = SceneCard(first: row[1], firstImage: row[2], changed: row[3], changedImage: row[4])
+                result[id] = SceneCard(first: row[1], firstImage: row[2], changed: row[3], changedImage: row[4],
+                                       priority: Int(row[5]), focus: row[6].split(separator: " ").map(String.init))
             }
         }
         return result
     }()
-    public static let words: [CourseWord] = TaiwanFiles.rows("Words").compactMap { row in
-        guard row.count == 5, let id = Int(row[0]), let topic = Topic(rawValue: id) else { return nil }
-        return CourseWord(topic: topic, line: MandarinLine(row))
+    public static let words: [CourseWord] = TaiwanFiles.rows("Words").enumerated().compactMap { index, row in
+        guard row.count == 7, let id = Int(row[0]), let topic = Topic(rawValue: id),
+              row[5] == "core" || row[5] == "more" else { return nil }
+        let related = Int(row[6]).flatMap(Topic.init(rawValue:))
+        guard row[6] == "-" || related?.isPrivate == topic.isPrivate else { return nil }
+        return CourseWord(topic: topic, line: MandarinLine(row), basic: row[5] == "core", position: index, related: related)
     }
     public static let stories: [Int: [MandarinLine]] = {
         var chapters = [Int: [MandarinLine]]()
@@ -191,8 +234,12 @@ public enum Taiwan {
         }
         return lookup
     }()
-    public static func terms(in topic: Topic) -> [CourseWord] { words.filter { $0.topic == topic } }
-    public static func scenes(in topic: Topic) -> [Conversation] { conversations.filter { $0.topic == topic } }
+    public static func terms(in topic: Topic) -> [CourseWord] { words.filter { $0.belongs(to: topic) } }
+    public static func scenes(in topic: Topic) -> [Conversation] {
+        conversations.filter { $0.topic == topic }.sorted {
+            ($0.priority ?? .max, $0.id) < ($1.priority ?? .max, $1.id)
+        }
+    }
 
     public static func word(_ key: String, privateStudy: Bool) -> CourseWord? {
         words.first { $0.id == key && $0.topic.isPrivate == privateStudy }
@@ -296,27 +343,67 @@ public struct CourseRecord: Codable, Sendable {
         decisions[scene.id] = correct
     }
 
-    public func suggestions(at date: Date = .now, in topic: Topic? = nil) -> [Conversation] {
-        Taiwan.conversations.filter { permits($0.topic) && (topic == nil || topic == $0.topic) }
-            .sorted { left, right in
-                func order(_ scene: Conversation) -> (Int, Date, Int) {
-                    if let review = cards[scene.key]?.due { return (review <= date ? 0 : 4, review, scene.id) }
-                    if decisions[scene.id] == false { return (1, .distantPast, scene.id) }
-                    return (decisions[scene.id] == nil ? 2 : 3, .distantPast, scene.id)
-                }
-                return order(left) < order(right)
-            }
+    /// General sessions cover everyday conversations or clinic basics.
+    /// Private family topics and more detailed lessons require a deliberate choice.
+    public func suggestions(at date: Date = .now, in topic: Topic? = nil,
+                            includeMore: Bool = false) -> [Conversation] {
+        let pool = Taiwan.conversations.filter { permits($0.topic) && (topic == nil || topic == $0.topic) }
+        let basics = pool.filter { $0.priority != nil }
+        let selected = topic != nil && (includeMore || basics.isEmpty) ? pool : basics
+        func order(_ scene: Conversation) -> (Int, Date, Int, Int) {
+            let rank = scene.priority ?? .max
+            if let review = cards[scene.key]?.due { return (review <= date ? 0 : 4, review, rank, scene.id) }
+            if decisions[scene.id] == false { return (1, .distantPast, rank, scene.id) }
+            return (decisions[scene.id] == nil ? 2 : 3, .distantPast, rank, scene.id)
+        }
+        return selected.sorted { order($0) < order($1) }
     }
 
-    public func vocabulary(at date: Date = .now, in topic: Topic? = nil) -> [CourseWord] {
-        Taiwan.words.filter { permits($0.topic) && (topic == nil || topic == $0.topic) && isDue($0.id, at: date) }
-            .sorted { left, right in
-                func order(_ word: CourseWord) -> (Int, Date, String) {
-                    if let due = cards[word.id]?.due { return (0, due, word.id) }
-                    return (savedWords.contains(word.id) ? 1 : 2, .distantPast, word.id)
-                }
-                return order(left) < order(right)
-            }
+    public func terms(in topic: Topic? = nil, search: String = "", savedOnly: Bool = false,
+                      includeMore: Bool = false) -> [CourseWord] {
+        let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
+        let expanded = includeMore || savedOnly || !query.isEmpty
+        return Taiwan.words.filter { word in
+            guard permits(word.topic), expanded || word.basic,
+                  !savedOnly || savedWords.contains(word.id) else { return false }
+            if let topic {
+                guard permits(topic), word.belongs(to: topic) else { return false }
+            } else if privateStudy && word.topic != .care { return false }
+            return query.isEmpty || word.line.matches(query)
+        }
+    }
+
+    public func vocabulary(at date: Date = .now, in topic: Topic? = nil,
+                           includeMore: Bool = false) -> [CourseWord] {
+        ready(terms(in: topic, includeMore: includeMore), at: date)
+    }
+
+    public func ready(_ terms: [CourseWord], at date: Date = .now) -> [CourseWord] {
+        func order(_ word: CourseWord) -> (Int, Date, Int) {
+            if let due = cards[word.id]?.due { return (0, due, word.position) }
+            return (savedWords.contains(word.id) ? 1 : 2, .distantPast, word.position)
+        }
+        return terms.filter { permits($0.topic) && isDue($0.id, at: date) }
+            .sorted { order($0) < order($1) }
+    }
+
+    /// Only link an example when the speaker uses this word in its intended
+    /// sense. For example, 號 in 對號座 doesn't teach an address number.
+    public func example(for word: CourseWord) -> Conversation? {
+        guard permits(word.topic) else { return nil }
+        return Taiwan.conversations.filter {
+            permits($0.topic) && $0.focus.contains(word.line.traditional)
+        }.min { ($0.priority ?? .max, $0.id) < ($1.priority ?? .max, $1.id) }
+    }
+
+    fileprivate func reviewWords(for scene: Conversation, at date: Date) -> [CourseWord] {
+        guard permits(scene.topic) else { return [] }
+        let targets = Set(scene.focus)
+        let pool = Taiwan.words.filter { word in
+            (word.basic || scene.priority == nil && targets.contains(word.line.traditional)) &&
+            (word.belongs(to: scene.topic) || targets.contains(word.line.traditional))
+        }
+        return ready(pool, at: date)
     }
 
     public mutating func checkpoint(_ session: StudySession?) {
@@ -392,8 +479,10 @@ public enum ReviewFocus: Codable, Sendable, Equatable {
         return word
     }
 
-    public func available(in notebook: Notebook, library: Library, at now: Date = .now) -> Bool {
+    public func available(in notebook: Notebook, library: Library, options: DeckOptions = DeckOptions(),
+                          at now: Date = .now) -> Bool {
         guard case let .reading(key, last, word, index, face, _, printedWord) = self,
+              options.includes(key, saved: notebook.saved),
               let due = notebook.nextReview(of: key), due <= now, library.items[key] != nil else { return false }
         let current = StudyPrompt(Flashcard(key, .read), in: library, notebook: notebook)
         return current.lastReview == last && current.context?.word == word && current.context?.index == index
@@ -454,10 +543,12 @@ public struct StudySession: Codable, Sendable, Equatable {
             focus = card
             return
         }
-        let words = record.vocabulary(at: now, in: current.topic).filter { !reviewed.contains($0.id) }
+        let words = record.reviewWords(for: current, at: now).filter { !reviewed.contains($0.id) }
+        let match = current.focus.lazy.compactMap { target in
+            words.first { $0.line.traditional == target }
+        }.first
         let choice = words.first { record.due($0.id) != nil || record.savedWords.contains($0.id) }
-            ?? words.first { word in current.turns.contains { $0.traditional.contains(word.line.traditional) } }
-            ?? words.first
+            ?? match ?? words.first
         focus = choice.map { .word($0.id, prior: record.revision($0.id)) }
     }
 

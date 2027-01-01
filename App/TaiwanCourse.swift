@@ -18,7 +18,8 @@ struct TaiwanCourse: View {
         } content: {
             let record = model.course.everyday
             SessionPicker(record: record)
-            PracticeWeek(record: record)
+            StudyLink(title: "Everyday word bank", detail: "Start with basics, or search all public terms.",
+                      symbol: "text.magnifyingglass", id: "course.words") { model.route.append(.wordBank("")) }
             if let question = model.ambient.lastMiss {
                 Button { retry = question } label: {
                     Label("Try a recent question again", systemImage: "arrow.clockwise")
@@ -34,17 +35,16 @@ struct TaiwanCourse: View {
                         .frame(minHeight: 44)
                 }.foregroundStyle(Color.jade).accessibilityIdentifier("course.chooseTaiwan")
             }
-            StudyLink(title: "Help me say it", detail: "Large print, English, and optional audio. No history.",
+            StudyLink(title: "Help me say it", detail: "Find food, transit, clinic, and pharmacy phrases. Large print, no history.",
                       symbol: "text.bubble", id: "course.help") { model.route.append(.help) }
-            StudyLink(title: "Private lessons", detail: "Open a separate space for care, family, and school.",
+            StudyLink(title: "Private lessons", detail: "Practice at the hospital, or choose a family or school topic.",
                       symbol: "lock", id: "course.private") { model.route.append(.personal) }
             Rule()
             LabelLine("Everyday conversations", tint: .jade)
             TopicTiles(personal: false)
             StudyLink(title: "Follow a story", detail: "A lunch in the rain or a delivery mix-up.",
                       symbol: "books.vertical", id: "course.stories") { model.route.append(.stories) }
-            StudyLink(title: "Everyday word bank", detail: "Find a local phrase, save a word, or review what’s due.",
-                      symbol: "text.magnifyingglass", id: "course.words") { model.route.append(.wordBank("")) }
+            PracticeWeek(record: record)
             StudyLink(title: "Read a sign", detail: "Choose a photo or type either script.",
                       symbol: "text.viewfinder", id: "course.sign") { model.route.append(.camera) }
             StudyLink(title: "Everyday practice", detail: "Try a notification quiz or add the widget.",
@@ -136,16 +136,17 @@ struct SessionPicker: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     let record: CourseRecord
     var topic: Topic?
+    var includeMore = false
     @State private var minutes = 30
     @State private var confirmReplacement = false
 
     private func start() {
-        guard let first = record.suggestions(in: topic).first else { return }
+        guard let first = record.suggestions(in: topic, includeMore: includeMore).first else { return }
         model.route.append(.immersion(minutes, first.id, record.privateStudy))
     }
 
     var body: some View {
-        if let next = record.suggestions(in: topic).first {
+        if let next = record.suggestions(in: topic, includeMore: includeMore).first {
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
                     LabelLine(record.due(next.key) == nil ? "Your next conversation" : "Practice again", tint: .jade)
@@ -184,14 +185,7 @@ struct SessionPicker: View {
                         }
                     }
                 }
-                if let session = record.resume, let scene = Taiwan.scene(session.scene, privateStudy: record.privateStudy) {
-                    Button {
-                        model.route.append(.immersion(0, scene.id, record.privateStudy))
-                    } label: {
-                        Label("Resume \(session.block.title.lowercased()) · \(scene.title)", systemImage: "play.fill")
-                    }.buttonStyle(ReadingAction(fill: .jade)).accessibilityIdentifier("course.resume")
-                    .walk("course.resume") { model.route.append(.immersion(0, scene.id, record.privateStudy)) }
-                }
+                resume
                 Button {
                     if record.resume == nil { start() } else { confirmReplacement = true }
                 } label: {
@@ -209,6 +203,19 @@ struct SessionPicker: View {
                 Text(record.privateStudy && !model.course.saving ?
                      "Ratings last until you close private lessons." : "Completed practice and card ratings stay saved.")
             }
+        } else {
+            resume
+        }
+    }
+
+    @ViewBuilder private var resume: some View {
+        if let session = record.resume, let scene = Taiwan.scene(session.scene, privateStudy: record.privateStudy) {
+            Button {
+                model.route.append(.immersion(0, scene.id, record.privateStudy))
+            } label: {
+                Label("Resume \(session.block.title.lowercased()) · \(scene.title)", systemImage: "play.fill")
+            }.buttonStyle(ReadingAction(fill: .jade)).accessibilityIdentifier("course.resume")
+            .walk("course.resume") { model.route.append(.immersion(0, scene.id, record.privateStudy)) }
         }
     }
 }
@@ -259,7 +266,7 @@ struct PrivateCourse: View {
             if !course.opened {
                 Label("On this device", systemImage: "lock").foregroundStyle(Color.jade).font(.headline)
                 Text("Choose what to keep").font(.book(28))
-                Text("Practice appointments, reproductive care, pregnancy, family routines, and school conversations. Choose any topic in any order.")
+                Text("Start at a hospital desk, describe a symptom, or ask a pharmacist for help. Choose any family or school topic when you need it.")
                 Text("These fictional examples teach language. Ask your care team to confirm instructions and arrange qualified interpretation for decisions, consent, or results.")
                     .font(.subheadline).foregroundStyle(Color.secondaryInk)
                 Button { course.enter(remember: false) } label: { Text("Practice without history") }
@@ -306,9 +313,13 @@ struct TopicScreen: View {
     @Environment(ReaderModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     let topic: Topic
+    @State private var includeMore = false
 
     var body: some View {
         let state = model.course.record(topic.isPrivate)
+        let all = Taiwan.scenes(in: topic)
+        let basics = all.filter { $0.priority != nil }
+        let choices = includeMore || basics.isEmpty ? all : basics
         Page(gap: 17) {
             TopBar(topic.title) {}
         } content: {
@@ -316,11 +327,17 @@ struct TopicScreen: View {
                 .foregroundStyle(Color.jade)
             StudyLink(title: "Word bank", detail: "\(Taiwan.terms(in: topic).count) terms in both scripts",
                       symbol: "character.book.closed", id: "topic.vocabulary") { model.route.append(.vocabulary(topic)) }
+            if !basics.isEmpty && basics.count < all.count {
+                Picker("Conversations", selection: $includeMore) {
+                    Text("Basics").tag(false)
+                    Text("All scenes").tag(true)
+                }.pickerStyle(.segmented)
+            }
             DisclosureGroup("Start a timed session here") {
-                SessionPicker(record: state, topic: topic).padding(.top, 12)
+                SessionPicker(record: state, topic: topic, includeMore: includeMore).padding(.top, 12)
             }.tint(.jade)
             LabelLine("You start, they reply", tint: .jade)
-            ForEach(Taiwan.scenes(in: topic)) { scene in
+            ForEach(choices) { scene in
                 let due = state.due(scene.key)
                 let detail = due.map { $0 <= Date() ? "Due for practice" : "Next review " + $0.formatted(date: .abbreviated, time: .shortened) }
                 StudyLink(title: scene.title, detail: detail ?? scene.situation,
@@ -341,13 +358,13 @@ struct TopicScreen: View {
 
 private struct WeekPlan: View {
     private let stages = [
-        ("First two days", "Confirm a time, ask for slower speech, and get an address in writing."),
-        ("Weeks 1 and 2", "Follow a changed exit, order two meals, and correct the order."),
-        ("Weeks 3 and 4", "Ask which desk, document, and fee the speaker means. Read back the next appointment."),
-        ("Weeks 5 and 6", "Ask for the full name of a test, who it concerns, and what its limits are."),
-        ("Weeks 7 and 8", "Compare check-in and exam times. Ask someone to explain directly to the patient."),
-        ("Weeks 9 and 10", "Practice a childcare handoff. Tell a picture-book story in three sentences."),
-        ("Weeks 11 and 12", "Read a teacher’s note, check the pickup gate, and ask for a meeting.")
+        ("First two days", "Ask for slower speech, order water, and say thank you."),
+        ("Weeks 1 and 2", "Count to ten. Check the price, ask for two tickets, and agree on a time."),
+        ("Weeks 3 and 4", "Find a restroom, name a metro exit, and check where to get off a bus."),
+        ("Weeks 5 and 6", "Order lunch, change a drink, and ask whether you can pay by card."),
+        ("Weeks 7 and 8", "Find a room, ask for help with a lost phone, and meet someone across town."),
+        ("Weeks 9 and 10", "Practice registration, describing pain, and asking for an interpreter in private lessons."),
+        ("Weeks 11 and 12", "Try a whole outing. Follow directions, buy lunch, and tell a friend how it went.")
     ]
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {

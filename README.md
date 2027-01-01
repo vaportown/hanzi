@@ -22,15 +22,17 @@ Hanzi helps you read Mandarin you recognize by ear. On iPhone or iPad, open **Ca
 
 Open **Cards → Taiwan → Scripts and sound** and choose **Use Taiwan Mandarin**. Read 我還沒還書. Tap the second 還 to hear *huán*, then compare it with 还. A saved word keeps its place and its review date when you switch. Turn on Zhuyin or practice handwriting separately. Try 頭髮 for hair and 發票 for a receipt. Both use 发 in Simplified Chinese.
 
-Pick 5, 30, or 60 minutes in **Taiwan**. Listen to a question, answer out loud, and catch the change when the reply comes back. Explore **60 conversations**, **493 terms**, two stories, and **50 phrases** in large print. Private lessons cover clinics, reproductive health, pregnancy, childcare, and school. They offer language practice with fictional scenes. Ask a qualified interpreter for help with care decisions.
+Pick 5, 30, or 60 minutes in **Taiwan**. Check a price, listen for the next stop, or order lunch. Open **Everyday word bank → Basics** for 320 words and short expressions. After you reveal a word, tap **In a sentence** to hear it in context. **All terms** includes the reference vocabulary.
+
+Hanzi has **84 conversations**, **720 terms**, two stories, and **95 large-print phrases**. **Private lessons** starts with clinic visits. Choose fertility, pregnancy, childcare, or school when you want to practice that topic. The situations are fictional. Use a qualified interpreter for care decisions.
 
 ## Practice a reply
 
-Open **Cards → Phrasebooks**. Hear a wedding wish, answer it, or read a toast from a cue card. Choose **Software and AI** to describe your work, review a change, or ask where a model found an answer. Switch between mainland and Taiwan wording. Try **Listen first** to hide the incoming line while you practice. See the [phrasebook guide](Docs/Phrasebooks.md).
+Open **Cards → Phrasebooks → Everyday**. Try five short replies. Ask someone to slow down, order noodles, find the station, take the metro, and pay by card. Switch between 我要搭捷運 and 我要坐地铁. **Wedding** starts with short replies, wishes, and a toast you can read from a cue card. See the [phrasebook guide](Docs/Phrasebooks.md).
 
 ## Answer from a notification
 
-Go to **Cards → Everyday practice → Try a quiz**. Try 先別出站，在站裡等我。Where will you wait? Pick an answer to see why it works, or say it aloud and reveal the answer. The preview needs no permission. To try it on a busy week, choose **Set up a week of questions**, check the days and quiet hours, then save.
+Go to **Cards → Everyday practice → Try a quiz**. Try 先別出站，在站裡等我。Where will you wait? Ask for a **Hint** on a short lesson or try an answer first. The preview needs no permission. For a busy week, choose **Set up a week of questions**, check the days and quiet hours, then save.
 
 Press and hold an alert to practice without opening Hanzi. Opening it takes you to the same question. Hanzi offers eligible reviews when they are due, with optional short lessons for other days. Reopen the app to refresh the queue. iOS and Focus control delivery. Your choice counts as practice. Only your ratings in Hanzi change review dates.
 
@@ -64,7 +66,9 @@ The palette button opens **Hints & touch**. Tap **Try your hints** to test the o
 
 Once a character settles in reading, it can join listening and writing practice. Each skill has its own FSRS-6 schedule. Writing in daily cards is optional. You can also try **Write from memory** or use the practice grid on a character’s answer.
 
-**Card settings** shares one daily limit across all new cards, including bookmarks. Reviews come first. Choose a setting to start with words from those readings, prioritize saved words, or set a time reminder. **Learn 5 more** asks for an extra set when you want one. On iPad, the answer can sit beside the prompt. Expand **Original line** to see the saved position. On either device, **Back to the line** opens the reading. Press Space to reveal the answer and 1–4 to grade.
+**Everyday basics** starts with 394 reading cards, including whole expressions such as 多少錢. Saved items and a topic you choose can join the set. To bring the full library back into daily practice, turn off **Card settings → Everyday basics**. Cards outside the set keep their review dates.
+
+**Card settings** shares one daily limit across all new cards, including bookmarks. Reviews come first. Choose a topic, prioritize saved words, or set a time reminder. **Learn 5 more** asks for an extra set when you want one. On iPad, the answer can sit beside the prompt. Expand **Original line** to see the saved position. On either device, **Back to the line** opens the reading. Press Space to reveal the answer and 1–4 to grade.
 
 ## Your notebook on every device
 

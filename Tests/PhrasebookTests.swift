@@ -9,14 +9,14 @@ private let phraseDay = Date(timeIntervalSince1970: 1_800_000_000)
     let sections = PhraseSection.all
     let turns = sections.flatMap(\.turns)
     #expect(sections.count == TaiwanFiles.rows("PhraseSections").count)
-    #expect(Set(sections.map(\.id)).count == 37)
+    #expect(Set(sections.map(\.id)).count == 36)
     #expect(Set(turns.map(\.id)).count == turns.count)
-    #expect(Phrasebook.wedding.sections.flatMap(\.turns).count == 119)
-    #expect(Phrasebook.engineering.sections.flatMap(\.turns).count == 110)
+    #expect(Phrasebook.wedding.sections.flatMap(\.turns).count == 125)
+    #expect(Phrasebook.everyday.sections.flatMap(\.turns).count == 95)
     #expect(sections.filter(\.isSpeech).map(\.id) == ["toast", "vows"])
     #expect(sections.allSatisfy { !$0.title.isEmpty && !$0.detail.isEmpty && $0.turns.count >= 5 })
     #expect(Phrasebook.wedding.speech(.taiwan) == .mainland)
-    #expect(Phrasebook.engineering.speech(.taiwan) == .taiwan)
+    #expect(Phrasebook.everyday.speech(.taiwan) == .taiwan)
     for section in sections {
         for turn in section.turns {
             #expect(turn.id.hasPrefix(section.id + "."))
@@ -28,8 +28,8 @@ private let phraseDay = Date(timeIntervalSince1970: 1_800_000_000)
         }
     }
     let lines = turns.flatMap { [$0.cue, $0.reply].compactMap { $0 } }
-    #expect(lines.count == 445 && lines.count == TaiwanFiles.rows("Phrases").count)
-    #expect(lines.compactMap(\.taiwan).count == 100)
+    #expect(lines.count == 427 && lines.count == TaiwanFiles.rows("Phrases").count)
+    #expect(lines.compactMap(\.taiwan).count == 30)
     let taiwan = lines.compactMap(\.taiwan)
     let all = lines.map(\.mainland) + taiwan
     var glyphs = Set<Character>()
@@ -73,48 +73,47 @@ private let phraseDay = Date(timeIntervalSince1970: 1_800_000_000)
 }
 
 @Test func regionalLessonsKeepWordingVoiceAndPrintedCharactersTogether() throws {
-    let intro = try #require(PhraseTurn.find("intro.role"))
-    #expect(intro.reply.line(.mainland).traditional == "我是軟件工程師，主要做人工智能方面的工作。")
-    #expect(intro.reply.line(.taiwan).traditional == "我是軟體工程師，主要做人工智慧方面的工作。")
-    #expect(intro.reply.line(.taiwan).simplified == "我是软体工程师，主要做人工智慧方面的工作。")
+    let intro = try #require(PhraseTurn.find("job.role"))
+    #expect(intro.reply.line(.mainland).traditional == "我是軟件工程師。")
+    #expect(intro.reply.line(.taiwan).traditional == "我是軟體工程師。")
+    #expect(intro.reply.line(.taiwan).simplified == "我是软体工程师。")
     #expect(intro.reply.line(.taiwan).pinyin.contains("ruǎn tǐ"))
-    let confirm = try #require(PhraseTurn.find("scope.confirm"))
-    #expect(confirm.reply.line(.taiwan).traditional.contains("只儲存"))
-    #expect(confirm.reply.line(.taiwan).pinyin.contains("zhǐ chú cún"))
-    #expect(confirm.reply.line(.mainland).traditional.contains("只保存"))
-    let conflict = try #require(PhraseTurn.find("review.conflict")?.cue)
-    #expect(conflict.line(.mainland).pinyin.contains("chōng tū"))
-    #expect(conflict.line(.taiwan).pinyin.contains("chōng tú"))
-    let api = try #require(PhraseTurn.find("systems.api")?.cue?.line(.taiwan))
-    let writing = try #require(api.writing)
-    #expect(writing.traditional == "這個會回傳什麼")
-    #expect(writing.readings[2] == "huì")
-    #expect(api.zhuyin?.contains(" API ") == true)
-    #expect(PhraseTurn.find("bugs.logs")?.reply.taiwan?.pinyin.contains("sì fú qì") == true)
+    let metro = try #require(PhraseTurn.find("metro.station")?.reply)
+    #expect(metro.line(.taiwan).traditional == "我要搭捷運。")
+    #expect(metro.line(.taiwan).pinyin.contains("dā jié yùn"))
+    #expect(metro.line(.mainland).simplified == "我要坐地铁。")
+    let ai = try #require(PhraseTurn.find("job.ai")?.reply.line(.taiwan))
+    let writing = try #require(ai.writing)
+    #expect(writing.traditional == "我做相關的工作")
+    #expect(writing.readings[2] == "xiāng")
+    #expect(ai.zhuyin?.contains(" AI ") == true)
 }
 
 @Test func phraseSearchFindsEitherSideAndOpensTheMatchingRegionalWording() throws {
     for term in ["bainianhaohe", "bǎi nián hǎo hé", "百年好合", "ㄅㄞˇ ㄋㄧㄢˊ ㄏㄠˇ ㄏㄜˊ", "lifetime"] {
         #expect(PhraseSearch.results(term, speech: .taiwan).contains { $0.id == "wishes.hundred" && $0.region == .mainland })
     }
-    for query in ["軟體工程師", "软体工程师", "ruǎn tǐ gōng chéng shī", "人工智慧"] {
-        #expect(PhraseSearch.results(query, speech: .mainland).contains { $0.id == "intro.role" && $0.region == .taiwan })
+    for query in ["軟體工程師", "软体工程师", "ruǎn tǐ gōng chéng shī"] {
+        #expect(PhraseSearch.results(query, speech: .mainland).contains { $0.id == "job.role" && $0.region == .taiwan })
     }
     #expect(PhraseSearch.results("软件工程师", speech: .taiwan).first?.region == .mainland)
-    // 衝突 has the same printed characters in each region.
-    func conflict(_ term: String, _ voice: StudyPreferences.Speech) -> StudyPreferences.Speech? {
-        PhraseSearch.results(term, speech: voice).first { $0.id == "review.conflict" }?.region
+    // 星期 has the same printed characters in each region.
+    func friday(_ term: String, _ voice: StudyPreferences.Speech) -> StudyPreferences.Speech? {
+        PhraseSearch.results(term, speech: voice).first { $0.id == "time.friday" }?.region
     }
-    #expect(conflict("chōng tú", .mainland) == .taiwan)
-    #expect(conflict("CHŌNGTŪ", .taiwan) == .mainland)
-    #expect(conflict("chong tu", .taiwan) == .taiwan)
-    #expect(conflict("衝突", .mainland) == .mainland)
-    #expect(PhraseSearch.results("PR", speech: .taiwan).contains { $0.id == "review.open" })
+    #expect(friday("xīng qí", .mainland) == .taiwan)
+    #expect(friday("XĪNGQĪ", .taiwan) == .mainland)
+    #expect(friday("xing qi", .taiwan) == .taiwan)
+    #expect(friday("星期", .mainland) == .mainland)
+    #expect(PhraseSearch.results("捷运", speech: .mainland).first?.region == .taiwan)
+    #expect(PhraseSearch.results("地铁", speech: .taiwan).first?.region == .mainland)
     #expect(!PhraseSearch.results("AI", speech: .taiwan).contains { $0.turn.book == .wedding })
-    #expect(PhraseSearch.results("llm", speech: .taiwan).contains { $0.id == "models.goal" })
+    #expect(PhraseSearch.results("AI", speech: .taiwan).map(\.id) == ["job.ai", "job.use"])
     #expect(PhraseSearch.results("ai", speech: .mainland).map(\.id) == PhraseSearch.results("AI", speech: .mainland).map(\.id))
     #expect(PhraseSearch.results("ài", speech: .mainland).contains { $0.turn.book == .wedding })
-    #expect(PhraseSearch.results("RAG", speech: .mainland).contains { $0.id == "retrieval.rag" })
+    for query in ["language model", "retrieval", "code review", "debugging", "模型", "程式碼", "隱私", "評估"] {
+        #expect(PhraseSearch.results(query, speech: .mainland).isEmpty)
+    }
     #expect(PhraseSearch.results("zzzzzz", speech: .mainland).isEmpty)
     #expect(PhraseSearch.results("", speech: .mainland, saved: []).isEmpty)
 }
@@ -132,7 +131,7 @@ private let phraseDay = Date(timeIntervalSince1970: 1_800_000_000)
 }
 
 @Test func phraseReviewPreservesOtherQueuesAndRejectsStaleAndEarlyAnswers() throws {
-    let turn = try #require(PhraseTurn.find("bugs.logs"))
+    let turn = try #require(PhraseTurn.find("metro.station"))
     let word = try #require(Taiwan.terms(in: .travel).first)
     var record = CourseRecord(privateStudy: false)
     let recordedWord = record.rate(word, .good, at: phraseDay)
@@ -140,9 +139,9 @@ private let phraseDay = Date(timeIntervalSince1970: 1_800_000_000)
     let originalDue = record.due(word.id)
     let originalRevision = record.vocabularyRevision
     let key = turn.key(.taiwan)
-    #expect(record.phraseQueue(.engineering, speech: .taiwan, at: phraseDay, dueOnly: true).isEmpty)
+    #expect(record.phraseQueue(.everyday, speech: .taiwan, at: phraseDay, dueOnly: true).isEmpty)
     record.save(turn)
-    #expect(record.phraseQueue(.engineering, speech: .taiwan, at: phraseDay).first?.id == turn.id)
+    #expect(record.phraseQueue(.everyday, speech: .taiwan, at: phraseDay).first?.id == turn.id)
     #expect(record.due(key) == nil)
     let first = record.rate(turn, speech: .taiwan, prior: nil, .good, at: phraseDay)
     #expect(first)
@@ -150,9 +149,9 @@ private let phraseDay = Date(timeIntervalSince1970: 1_800_000_000)
     let prior = try #require(record.revision(key))
     let early = record.rate(turn, speech: .taiwan, prior: prior, .again, at: phraseDay)
     #expect(!early)
-    #expect(record.phraseQueue(.engineering, speech: .taiwan, at: review, dueOnly: true).map(\.id) == [turn.id])
+    #expect(record.phraseQueue(.everyday, speech: .taiwan, at: review, dueOnly: true).map(\.id) == [turn.id])
     #expect(record.due(turn.key(.mainland)) == nil)
-    #expect(record.phraseQueue(.engineering, speech: .mainland, at: review, dueOnly: true).isEmpty)
+    #expect(record.phraseQueue(.everyday, speech: .mainland, at: review, dueOnly: true).isEmpty)
     #expect(record.phraseQueue(.wedding, speech: .mainland, at: review, dueOnly: true).isEmpty)
     let stale = record.rate(turn, speech: .taiwan, prior: nil, .easy, at: review)
     #expect(!stale)
@@ -172,7 +171,27 @@ private let phraseDay = Date(timeIntervalSince1970: 1_800_000_000)
     let invalid = personal.rate(turn, speech: .mainland, prior: nil, .good, at: phraseDay)
     #expect(!invalid)
     #expect(personal.savedWords.isEmpty && personal.practicing.isEmpty)
-    #expect(personal.phraseQueue(.engineering, speech: .mainland).isEmpty)
+    #expect(personal.phraseQueue(.everyday, speech: .mainland).isEmpty)
     let shared = try #require(PhraseTurn.find("wishes.happy"))
     #expect(shared.key(.mainland) == shared.key(.taiwan))
+}
+
+@Test func firstRepliesAreShortVariedAndSafeForReturningLearners() throws {
+    var book = CourseRecord(privateStudy: false)
+    let everyday = book.phraseQueue(.everyday, speech: .taiwan)
+    #expect(everyday.map(\.id).prefix(5) == ["understand.slow", "order.meal", "street.way", "metro.station", "checkout.card"])
+    #expect(everyday.count == 95)
+    #expect(everyday.filter { $0.section == "job" }.count == 5)
+    let essentials = book.phraseQueue(.wedding, speech: .mainland)
+    #expect(essentials.count == 6 && essentials.allSatisfy { $0.section == "welcome" })
+    for turn in everyday + essentials {
+        for region in StudyPreferences.Speech.allCases {
+            #expect(turn.reply.line(region).traditional.filter(\.isLetter).count <= 9)
+        }
+    }
+    let classic = try #require(PhraseTurn.find("wishes.hundred"))
+    book.save(classic)
+    #expect(book.phraseQueue(.wedding, speech: .mainland).first?.id == classic.id)
+    #expect(PhraseTurn.find("intro.role") == nil)
+    #expect(PhraseSearch.results("", speech: .taiwan, saved: ["phrase.intro.role"]).isEmpty)
 }

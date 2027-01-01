@@ -596,6 +596,31 @@
           "image": "92-search.png"
         },
         {
+          "action": "Open the everyday word bank from Taiwan.",
+          "expect": "Basics offers a short set drawn from 320 everyday terms.",
+          "image": "92a-basics.png"
+        },
+        {
+          "action": "Choose All terms.",
+          "expect": "The complete public bank appears with additional reference terms.",
+          "image": "92b-all.png"
+        },
+        {
+          "action": "Return to Basics and start a short set.",
+          "expect": "The first prompt is 你好. Its answer stays hidden.",
+          "image": "92c-word.png"
+        },
+        {
+          "action": "Show the answer without rating it.",
+          "expect": "The pronunciation, meaning, and rating controls appear. This leaves the word unscheduled.",
+          "image": "92d-reveal.png"
+        },
+        {
+          "action": "Choose In a sentence, listen, then return to 你好.",
+          "expect": "The greeting opens a polite question about the restroom. Listening waits for a tap. Returning stops audio and leaves the word ungraded.",
+          "image": "92e-sentence.png"
+        },
+        {
           "action": "Enter Private lessons.",
           "expect": "The learner chooses between no history and protected local history.",
           "image": "93-choice.png"
@@ -627,8 +652,38 @@
         },
         {
           "action": "Open Cards and choose Phrasebooks.",
-          "expect": "The wedding book offers a short practice, guest wishes, and a toast. The search field covers both books.",
+          "expect": "Everyday opens with short practice in Taiwan Mandarin and a search field for both books.",
           "image": "99-phrasebooks.png"
+        },
+        {
+          "action": "Choose Clinic and pharmacy.",
+          "expect": "Clinic opens directly in the protected large-print list with no study history.",
+          "image": "99a-clinic.png"
+        },
+        {
+          "action": "Choose Pharmacy.",
+          "expect": "The list offers requests for a pharmacist and help with labels.",
+          "image": "99a-pharmacy.png"
+        },
+        {
+          "action": "Show the sentence about reading a medicine label.",
+          "expect": "我看不懂藥袋 is visible in large type. The app waits for a tap before speaking.",
+          "image": "99a-label.png"
+        },
+        {
+          "action": "Open Take the metro and listen to the first reply.",
+          "expect": "The passenger says 我要搭捷運 in the Taiwan voice.",
+          "image": "99a-metro.png"
+        },
+        {
+          "action": "Change the region and play the same reply.",
+          "expect": "Playback stops when the wording changes. The passenger says 我要坐地铁 in mainland Mandarin.",
+          "image": "99b-subway.png"
+        },
+        {
+          "action": "Return to the phrasebooks and choose Wedding.",
+          "expect": "Short replies come before guest wishes and the toast.",
+          "image": "99c-wedding.png"
         },
         {
           "action": "Open Wedding wishes, save the first exchange, and play the guest’s greeting slowly.",
@@ -686,13 +741,13 @@
           "image": "105d-done.png"
         },
         {
-          "action": "Switch to Software and AI and open What I do in mainland Mandarin.",
-          "expect": "The voice and first spelling use mainland Mandarin. The job description uses 软件工程师 and 人工智能.",
-          "image": "106-engineering.png"
+          "action": "Switch to Everyday and open What I do in mainland Mandarin.",
+          "expect": "The voice and first spelling use mainland Mandarin. The job description uses 软件工程师.",
+          "image": "106-job.png"
         },
         {
           "action": "Choose Taiwan and listen to the same answer.",
-          "expect": "The answer changes to 軟體工程師 and 人工智慧, with aligned pinyin. Playback requests the Taiwan voice without changing global preferences.",
+          "expect": "The answer changes to 軟體工程師, with aligned pinyin. Playback requests the Taiwan voice without changing global preferences.",
           "image": "107-taiwan-work.png"
         },
         {
@@ -811,6 +866,7 @@
         "Core/Taiwan/Sentences.tsv",
         "Core/Taiwan/Stories.tsv",
         "Core/Taiwan/Words.tsv",
+        "Core/Taiwan/Examples.tsv",
         "App/Phrasebooks.swift",
         "Core/Phrasebooks.swift",
         "Tests/PhrasebookTests.swift",

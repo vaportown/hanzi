@@ -23,7 +23,7 @@ enum Destination: Hashable {
     case phraseSection(String, StudyPreferences.Speech, start: String?)
     case replyPractice([PhrasePrompt])
     case personal
-    case help
+    case help, clinicHelp
     case topic(Topic)
     case vocabulary(Topic)
     case conversation(Int, Bool)
@@ -416,6 +416,7 @@ struct Home: View {
                     ReplyPractice(items: items)
                 case .personal: PrivateCourse()
                 case .help: HelpPhrases()
+                case .clinicHelp: HelpPhrases(section: 3)
                 case .topic(let topic):
                     if !topic.isPrivate || model.course.opened { TopicScreen(topic: topic) }
                 case .vocabulary(let topic):

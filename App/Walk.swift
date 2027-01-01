@@ -500,6 +500,29 @@ enum Walk {
         try await capture("91-model", in: output, changedFrom: "90-story")
         model.route = [.wordBank("jieyun")]
         try await capture("92-search", in: output)
+        model.route = [.taiwan]
+        try await settle()
+        perform("course.words")
+        try await capture("92a-basics", in: output)
+        guard model.route.last == .wordBank("") else { throw Failure.wrongState("word bank link") }
+        perform("bank.expand")
+        try await capture("92b-all", in: output, changedFrom: "92a-basics")
+        perform("bank.basics")
+        try await settle()
+        perform("bank.practice")
+        try await capture("92c-word", in: output, changedFrom: "92a-basics")
+        perform("bank.reveal")
+        try await capture("92d-reveal", in: output, changedFrom: "92c-word")
+        perform("bank.sentence")
+        try await capture("92e-sentence", in: output, changedFrom: "92d-reveal")
+        guard playback == nil else { throw Failure.wrongState("sentence played before a request") }
+        perform("line.play")
+        try heard("你好，請問廁所在哪裡？")
+        perform("bank.sentence")
+        try await settle()
+        guard playback == nil, model.course.everyday.due("word.0.你好") == nil else {
+            throw Failure.wrongState("a word preview scheduled a review")
+        }
 
         let marks = model.notebook.marks
         let daily = model.course.everyday
@@ -586,6 +609,33 @@ enum Walk {
         perform("cards.phrases")
         try await capture("99-phrasebooks", in: output)
         guard model.route.last == .phrasebooks else { throw Failure.wrongState("missing phrasebooks") }
+        perform("phrases.help")
+        try await capture("99a-clinic", in: output)
+        guard model.route.last == .clinicHelp && model.protectedStudy && !model.course.opened else {
+            throw Failure.wrongState("private clinic shortcut")
+        }
+        perform("help.section.8")
+        try await capture("99a-pharmacy", in: output, changedFrom: "99a-clinic")
+        perform("help.show.我看不懂藥袋。")
+        try await capture("99a-label", in: output, changedFrom: "99a-pharmacy")
+        guard !model.course.opened && playback == nil else { throw Failure.wrongState("reading a label opened history or spoke") }
+        model.route = [.phrasebooks]
+        try await settle()
+        perform("phrases.metro")
+        try await settle()
+        perform("metro.station.say.play")
+        try await capture("99a-metro", in: output)
+        try heard("我要搭捷運。")
+        guard playback?.region == .taiwan else { throw Failure.wrongState("default metro voice") }
+        perform("phrase.mainland")
+        try await capture("99b-subway", in: output, changedFrom: "99a-metro")
+        guard playback == nil else { throw Failure.wrongState("switching wording kept playing") }
+        perform("metro.station.say.play")
+        try heard("我要坐地铁。")
+        model.route = [.phrasebooks]
+        try await settle()
+        perform("phrases.wedding")
+        try await capture("99c-wedding", in: output)
         perform("phrases.wishes")
         try await settle()
         perform("phrase.save.wishes.happy")
@@ -630,6 +680,8 @@ enum Walk {
         }
         perform("phrases.saved")
         try await settle()
+        perform("phrases.wedding")
+        try await settle()
         perform("phrases.toast")
         try await settle()
         perform("phrase.card")
@@ -667,22 +719,22 @@ enum Walk {
 
         model.route = [.phrasebooks]
         try await settle()
-        perform("phrases.work")
+        perform("phrases.everyday")
         try await settle()
         perform("phrase.mainland")
         try await settle()
-        perform("phrases.intro")
-        try await capture("106-engineering", in: output)
-        perform("intro.role.say.play")
-        try heard("我是软件工程师，主要做人工智能方面的工作。")
+        perform("phrases.job")
+        try await capture("106-job", in: output)
+        perform("job.role.say.play")
+        try heard("我是软件工程师。")
         guard playback?.region == .mainland else { throw Failure.wrongState("mainland introduction") }
         perform("phrase.taiwan")
-        try await capture("107-taiwan-work", in: output, changedFrom: "106-engineering")
+        try await capture("107-taiwan-work", in: output, changedFrom: "106-job")
         guard playback == nil else { throw Failure.wrongState("language change did not stop speech") }
-        perform("intro.role.say.play")
-        try heard("我是軟體工程師，主要做人工智慧方面的工作。")
+        perform("job.role.say.play")
+        try heard("我是軟體工程師。")
         guard playback?.region == .taiwan else { throw Failure.wrongState("Taiwan introduction") }
-        perform("intro.role.say.write")
+        perform("job.role.say.write")
         try await capture("108-work-forms", in: output, changedFrom: "107-taiwan-work")
         let log = try Notebook(directory: model.directory)
         guard playback == nil, model.preferences.speech == accent, model.notebook.marks == before, log.marks == before,

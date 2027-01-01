@@ -4,7 +4,7 @@ import HanziKit
 private typealias Region = StudyPreferences.Speech
 
 private extension Phrasebook {
-    var title: String { self == .wedding ? "A wedding in Harbin" : "Software and AI" }
+    var title: String { self == .wedding ? "A wedding in Harbin" : "Everyday Mandarin" }
 }
 
 private extension Region {
@@ -30,14 +30,15 @@ private struct RegionChoice: View {
 
 struct Phrasebooks: View {
     @Environment(ReaderModel.self) private var model
-    @State private var book = Phrasebook.wedding
+    @State private var book = Phrasebook.everyday
+    @State private var moreWedding = false
     @State private var query = ""
     @State private var savedOnly = false
     @FocusState private var searching: Bool
-    @AppStorage("phrases.workVoice") private var choice = ""
+    @AppStorage("phrases.everydayVoice") private var choice = ""
 
-    private var workVoice: Region { Region(rawValue: choice) ?? model.preferences.speech }
-    private var region: Region { book.speech(workVoice) }
+    private var everydayVoice: Region { Region(rawValue: choice) ?? .taiwan }
+    private var region: Region { book.speech(everydayVoice) }
     private var record: CourseRecord { model.course.everyday }
 
     var body: some View {
@@ -65,31 +66,34 @@ struct Phrasebooks: View {
                 results
             } else {
                 Picker("Phrasebook", selection: $book) {
+                    Text("Everyday").tag(Phrasebook.everyday)
                     Text("Wedding").tag(Phrasebook.wedding)
-                    Text("Software and AI").tag(Phrasebook.engineering)
                 }
                 .pickerStyle(.segmented).accessibilityIdentifier("phrases.book")
-                .walk("phrases.work") { book = .engineering }
+                .walk("phrases.everyday") { book = .everyday }
                 .walk("phrases.wedding") { book = .wedding }
                 Text(book.title).font(.book(27)).accessibilityAddTraits(.isHeader)
-                if book == .engineering {
-                    RegionChoice(region: Binding(get: { workVoice }, set: { choice = $0.rawValue }))
+                if book == .everyday {
+                    RegionChoice(region: Binding(get: { everydayVoice }, set: { choice = $0.rawValue }))
                 }
                 TimelineView(.periodic(from: .now, by: 60)) { clock in
                     quickPractice(at: clock.date)
                 }
-                ForEach(book.sections) { section in
-                    StudyLink(title: section.title, detail: preview(section), symbol: section.symbol,
-                              id: "phrases." + section.id) {
-                        searching = false
-                        model.route.append(.phraseSection(section.id, region, start: nil))
-                    }
-                    if section.id == "local" {
-                        StudyLink(title: "When relatives ask about work", detail: "Introduce yourself as an engineer in Mandarin.",
-                                  symbol: "laptopcomputer", id: "phrases.familyWork") {
-                            model.route.append(.phraseSection("intro", .mainland, start: nil))
-                        }
-                    }
+                if book == .everyday {
+                    sections(Array(book.sections.prefix(5)))
+                    StudyLink(title: "Clinic and pharmacy", detail: "Show a phrase in large type without saving it.",
+                              symbol: "cross.case", id: "phrases.help") { model.route.append(.clinicHelp) }
+                    sections(Array(book.sections.dropFirst(5)))
+                } else {
+                    sections(Array(book.sections.prefix(3)))
+                    Button {
+                        moreWedding.toggle()
+                    } label: {
+                        Label(moreWedding ? "Show fewer situations" : "More wedding situations",
+                              systemImage: moreWedding ? "chevron.up" : "chevron.down")
+                            .frame(minHeight: 44)
+                    }.foregroundStyle(Color.jade).accessibilityIdentifier("phrases.moreWedding")
+                    if moreWedding { sections(Array(book.sections.dropFirst(3))) }
                 }
                 Rule()
                 Text("Search by Chinese, English, pinyin, or Zhuyin. Bookmarks and ratings stay on this device. These lines stay out of notifications and widgets.")
@@ -97,6 +101,22 @@ struct Phrasebooks: View {
             }
         }
         .scrollDismissesKeyboard(.interactively)
+    }
+
+    @ViewBuilder private func sections(_ list: [PhraseSection]) -> some View {
+        ForEach(list) { section in
+            StudyLink(title: section.title, detail: preview(section), symbol: section.symbol,
+                      id: "phrases." + section.id) {
+                searching = false
+                model.route.append(.phraseSection(section.id, region, start: nil))
+            }
+            if section.id == "local" {
+                StudyLink(title: "When relatives ask about work", detail: "Describe your job in one sentence.",
+                          symbol: "laptopcomputer", id: "phrases.familyWork") {
+                    model.route.append(.phraseSection("job", .mainland, start: nil))
+                }
+            }
+        }
     }
 
     private func preview(_ section: PhraseSection) -> String {
@@ -126,7 +146,7 @@ struct Phrasebooks: View {
     }
 
     @ViewBuilder private var results: some View {
-        let hits = PhraseSearch.results(query, speech: workVoice, saved: savedOnly ? record.savedWords : nil)
+        let hits = PhraseSearch.results(query, speech: everydayVoice, saved: savedOnly ? record.savedWords : nil)
         if savedOnly { LabelLine("Saved phrases", tint: .jade) }
         if hits.isEmpty {
             Text(savedOnly ? "No matches in saved phrases. Use the bookmark beside a line to keep it here." :
@@ -152,7 +172,7 @@ struct Phrasebooks: View {
                         model.route.append(.phraseSection(turn.section, region, start: turn.id))
                     } label: {
                         VStack(alignment: .leading, spacing: 6) {
-                            LabelLine(turn.book == .wedding ? "Wedding" : "Software and AI · " + region.name, tint: .jade)
+                            LabelLine(turn.book == .wedding ? "Wedding" : "Everyday · " + region.name, tint: .jade)
                             if let cue {
                                 Text(cue.face(region.order)).font(.headline)
                                 Text(cue.english).font(.subheadline).foregroundStyle(Color.secondaryInk)
@@ -288,7 +308,7 @@ private extension MandarinLine {
 struct PhraseLesson: View {
     @Environment(ReaderModel.self) private var model
     @State private var region: Region
-    @AppStorage("phrases.workVoice") private var workVoice = ""
+    @AppStorage("phrases.everydayVoice") private var everydayVoice = ""
     @State private var reading = false
     @State private var silent = false
     @State private var pronounce = true
@@ -305,7 +325,7 @@ struct PhraseLesson: View {
     var body: some View {
         ScrollViewReader { proxy in
             Page(gap: 15) {
-                TopBar(section.book == .wedding ? "Wedding" : "Software and AI") {
+                TopBar(section.book == .wedding ? "Wedding" : "Everyday") {
                     if section.isSpeech {
                         Tool(reading ? "list.bullet" : "textformat.size.larger", reading ? "Study lines" : "Open cue card",
                              "phrase.card", action: switchMode).walk("phrase.card", switchMode)
@@ -339,9 +359,9 @@ struct PhraseLesson: View {
     }
 
     @ViewBuilder private var transcript: some View {
-        if section.book == .engineering {
+        if section.book == .everyday {
             RegionChoice(region: $region)
-                .onChange(of: region) { workVoice = region.rawValue }
+                .onChange(of: region) { everydayVoice = region.rawValue }
         }
         Text(section.detail).font(.subheadline).foregroundStyle(Color.secondaryInk)
         if section.isSpeech {
@@ -373,12 +393,6 @@ struct PhraseLesson: View {
             .padding(.horizontal, 15).padding(.vertical, 12)
             .background(Color.slip, in: RoundedRectangle(cornerRadius: 16))
             .id(turn.id)
-        }
-        if section.id == "intro" {
-            StudyLink(title: "Talking about AI over dinner", detail: "Try a follow-up question about learning, jobs, or translation.",
-                      symbol: "bubble.left.and.bubble.right", id: "phrases.nextDinner") {
-                model.route.append(.phraseSection("dinner", region, start: nil))
-            }
         }
     }
 

@@ -490,7 +490,11 @@ struct Ambient: View {
     let excluding: String
     var body: some View {
         TimelineView(.periodic(from: .now, by: 60)) { timeline in
-            if let key = model.notebook.due(at: timeline.date, in: model.library).first(where: { $0 != excluding }) {
+            let options = CardPreferences.current.options()
+            let book = model.notebook
+            if let key = book.due(at: timeline.date, in: model.library).first(where: {
+                $0 != excluding && options.includes($0, saved: book.saved)
+            }) {
                 VStack(alignment: .leading, spacing: 1) {
                     LabelLine("You’ve met this one")
                     RowLink(text: key, mode: .hanzi, practice: true)

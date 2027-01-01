@@ -51,8 +51,8 @@ struct SessionExchange: View {
     }
 
     private var another: Conversation? {
-        let same = record.suggestions(in: scene.topic)
-        let options = same + record.suggestions()
+        let same = record.suggestions(in: scene.topic, includeMore: scene.priority == nil)
+        let options = scene.priority == nil ? same : same + record.suggestions()
         return options.first { $0.id != scene.id && !session.practiced.contains($0.id) }
     }
 

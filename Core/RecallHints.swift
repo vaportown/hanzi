@@ -22,6 +22,45 @@ public struct ListeningPrompt: Equatable, Sendable {
 }
 
 extension Library {
+    /// A dictionary's first example can teach the wrong use of a familiar
+    /// character, such as 去 in 去冰. Prefer a short phrase in its everyday
+    /// sense, then the starter words in study order. Leave the full index
+    /// intact for saved contexts, other readings, and deliberate browsing.
+    static let preferredUses = [
+        "是": "这是谁", "去": "我也想去", "在": "我在路上", "吃": "吃饭", "二": "二十块", "三": "三元",
+        "四": "四元", "五": "五元", "六": "六元", "七": "七元", "八": "八元", "九": "九元",
+        "十": "十元", "来": "请进来", "慢": "请说慢一点", "大": "大碗", "小": "小碗", "点": "点菜",
+        "半": "七点半", "会": "我会说一点中文", "能": "能便宜点吗", "鱼": "鱼肉", "汤": "鸡汤", "百": "一百",
+        "千": "一千", "元": "一元", "块": "十五块", "付": "付款", "叫": "你叫什么名字", "谁": "这是谁",
+        "想": "你想喝什么", "糖": "无糖", "门": "大门", "开": "开门", "关": "关门", "帮": "请帮我一下",
+        "错": "走错了", "坐": "这里可以坐吗", "饱": "吃饱", "几": "现在几点", "号": "一号线", "每": "每天",
+        "近": "附近", "袋": "一袋", "做": "做饭", "很": "很好", "也": "我也想去", "的": "谁的",
+        "还": "还没", "南": "南门", "北": "北门", "东": "东门", "西": "西门", "给": "请给我一杯水",
+        "让": "让一让", "次": "下次再见", "爱": "爱好", "快": "机场快线", "停": "停车", "往": "一直往前走",
+        "从": "从哪里上车", "向": "方向", "带": "带走", "接": "接人", "送": "送到", "甜": "甜点",
+        "年": "新年", "长": "很长", "久": "好久不见", "最": "最高", "第": "第一笔", "白": "白色",
+        "黑": "黑色", "低": "最低", "新": "新年", "学": "学生", "读": "读书", "字": "汉字",
+        "笔": "毛笔", "风": "大风", "丢": "我的包丢了", "山": "山上", "木": "树木", "树": "树木",
+        "花": "花店", "海": "海边", "河": "河边", "桥": "天桥"
+    ]
+
+    private static let starterUses: [String: [String]] = {
+        var uses = preferredUses.mapValues { [$0] }
+        for term in Deck.everyday where term.count > 1 {
+            for glyph in Set(term.map(String.init)) where preferredUses[glyph] != term {
+                uses[glyph, default: []].append(term)
+            }
+        }
+        return uses
+    }()
+
+    public func teachingUses(of key: String, basicsOnly: Bool = false) -> [String] {
+        let list = uses[key] ?? []
+        let first = (Self.starterUses[key] ?? []).filter { list.contains($0) }
+        if basicsOnly && Deck.everydayCharacters.contains(key) { return first }
+        return first + list.filter { !first.contains($0) }
+    }
+
     /// Prefer short words in the library's teaching order. An optional
     /// headword example must use the reading we are actually practicing.
     public func example(for letter: String, reading: String? = nil, meaning: String? = nil,
@@ -29,8 +68,10 @@ extension Library {
                         taiwanVoice: Bool = false) -> WordOccurrence? {
         guard let base = items[letter] else { return nil }
         let target = reading ?? (taiwanVoice ? base.taiwanReading : base.reading)
-        for key in uses[letter] ?? [] where key != excluding && (2...6).contains(key.count) {
+        for key in teachingUses(of: letter) where key != excluding {
+            guard (2...6).contains(key.count) || key == Self.preferredUses[letter] else { continue }
             guard let item = items[key] else { continue }
+            if excluding == nil, item.kind == .idiom, Deck.everydayCharacters.contains(letter) { continue }
             let sounds = taiwanVoice ? item.taiwanReading.split(separator: " ").map(String.init) : item.syllables
             let shown = traditional ? item.traditional : item.text
             if let i = item.letters.indices.first(where: { i in
@@ -59,11 +100,15 @@ extension Library {
             return ListeningPrompt(spoken: spoken, focus: spoken == key ? "What did you hear?" : "Which word fits the line?",
                                    occurrence: nil)
         }
+        if let phrase = ["冷": "今天很冷", "远": "有点远", "快": "他走得很快"][key] {
+            return ListeningPrompt(spoken: phrase, focus: "Listen for the last character.",
+                                   occurrence: WordOccurrence(text: phrase, index: phrase.count - 1))
+        }
         if let phrase = ["它": "它是一只猫。", "他": "他是我哥哥。", "她": "她是我姐姐。"][key] {
             return ListeningPrompt(spoken: phrase, focus: "Listen for the first character.",
                                    occurrence: WordOccurrence(text: phrase, index: 0))
         }
-        let options = (uses[key] ?? []).compactMap { items[$0] }.filter {
+        let options = teachingUses(of: key).compactMap { items[$0] }.filter {
             $0.text.count <= 7 && Self.spokenContexts[$0.text] == nil
         }
         for matchReading in [true, false] {

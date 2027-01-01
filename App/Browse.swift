@@ -8,7 +8,7 @@ struct Lookup: View {
     @State private var mode = CueMode.preferred
     @FocusState private var focused: Bool
     var body: some View {
-        let results = query.isEmpty ? ["饭", "地铁", "请", "药店", "画蛇添足", "银行", "汉字"] : model.library.search(query)
+        let results = query.isEmpty ? ["饭", "地铁", "请", "药店", "多少钱", "银行", "汉字"] : model.library.search(query)
         VStack(spacing: 0) {
             HStack {
                 Text("Look up").font(.book(28))

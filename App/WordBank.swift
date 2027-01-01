@@ -1,6 +1,38 @@
 import SwiftUI
 import HanziKit
 
+/// A word and its sentence share a single answer area. Keep the target in
+/// the heading while reading an example and reset to the word on each turn.
+struct WordPanel: View {
+    @Environment(ReaderModel.self) private var model
+    let word: CourseWord
+    var heading: String?
+    @State private var expanded: String?
+
+    var body: some View {
+        if let example = word.sentence {
+            let showing = expanded == word.id
+            let label = word.line.face(model.preferences.order)
+            let toggle = {
+                model.stopSpeaking()
+                expanded = showing ? nil : word.id
+            }
+            Button(action: toggle) {
+                Label(showing ? "Back to " + label : "In a sentence",
+                      systemImage: showing ? "arrow.uturn.backward" : "text.bubble")
+                    .frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("bank.sentence").foregroundStyle(Color.jade)
+            .walk("bank.sentence", toggle)
+            PhrasePanel(line: showing ? example : word.line,
+                        heading: showing ? label + " · " + word.line.english : heading)
+                .id(showing)
+        } else {
+            PhrasePanel(line: word.line, heading: heading)
+        }
+    }
+}
+
 struct WordBank: View {
     @Environment(ReaderModel.self) private var model
     let topic: Topic?
@@ -12,6 +44,7 @@ struct WordBank: View {
     @State private var search = ""
     @State private var selected: String?
     @State private var savedOnly = false
+    @State private var includeMore = false
     @State private var queue = [String]()
     @State private var position = 0
     @State private var revealed = false
@@ -22,11 +55,7 @@ struct WordBank: View {
     private var record: CourseRecord { model.course.record(personal) }
 
     private var results: [CourseWord] {
-        let scoped = Taiwan.words.filter {
-            $0.topic.isPrivate == personal && (topic == nil || $0.topic == topic)
-                && (!savedOnly || record.savedWords.contains($0.id))
-        }
-        return search.isEmpty ? scoped : scoped.filter { $0.line.matches(search) }
+        record.terms(in: topic, search: search, savedOnly: savedOnly, includeMore: includeMore)
     }
 
     var body: some View {
@@ -37,8 +66,7 @@ struct WordBank: View {
                 review
             } else {
                 let words = results
-                let scope = Set(words.map(\.id))
-                let due = record.vocabulary(in: topic).filter { scope.contains($0.id) }
+                let due = record.ready(words)
                 HStack {
                     Image(systemName: "magnifyingglass").foregroundStyle(Color.secondaryInk)
                     TextField("Either script, English, pinyin, or Zhuyin", text: $search)
@@ -46,6 +74,14 @@ struct WordBank: View {
                         .privacySensitive(personal).accessibilityIdentifier("bank.search")
                     if !search.isEmpty { Tool("xmark.circle.fill", "Clear", "bank.clear") { search = "" } }
                 }.padding(.horizontal, 13).frame(minHeight: 50).background(Color.wash, in: RoundedRectangle(cornerRadius: 12))
+                if !savedOnly && search.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    Picker("Vocabulary", selection: $includeMore) {
+                        Text("Basics").tag(false)
+                        Text("All terms").tag(true)
+                    }.pickerStyle(.segmented).accessibilityIdentifier("bank.range")
+                        .walk("bank.expand") { includeMore = true }
+                        .walk("bank.basics") { includeMore = false }
+                }
                 Toggle("Saved terms only", isOn: $savedOnly).tint(.jade)
                 if !due.isEmpty {
                     Picker("Direction", selection: $promptEnglish) {
@@ -55,7 +91,8 @@ struct WordBank: View {
                     Button { begin(due) } label: {
                         Label(due.count == 1 ? "Practice 1 term" : "Practice \(min(10, due.count)) terms", systemImage: "rectangle.on.rectangle.angled")
                     }.buttonStyle(ReadingAction(fill: .jade)).accessibilityIdentifier("bank.practice")
-                    Text("Due terms first, then saved or new words. This word bank has its own review dates.")
+                        .walk("bank.practice") { begin(due) }
+                    Text("Due terms come first. Search and saved lists include all terms in this bank.")
                         .font(.footnote).foregroundStyle(Color.secondaryInk)
                 } else if !words.isEmpty {
                     Text("These terms are all caught up. Tap any word to compare and listen.").foregroundStyle(Color.secondaryInk)
@@ -74,6 +111,8 @@ struct WordBank: View {
             }
         }
         .onChange(of: search) { selected = nil; model.stopSpeaking() }
+        .onChange(of: includeMore) { selected = nil; model.stopSpeaking() }
+        .onChange(of: savedOnly) { selected = nil; model.stopSpeaking() }
         .onDisappear { model.stopSpeaking() }
     }
 
@@ -101,15 +140,12 @@ struct WordBank: View {
             }.foregroundStyle(Color.jade)
         }
         if selected == word.id {
-            PhrasePanel(line: line, heading: word.topic.title)
+            WordPanel(word: word, heading: word.topic.title)
             if let date = record.due(word.id) {
                 Text("Review \(date.formatted(date: .abbreviated, time: .shortened))")
                     .font(.footnote).foregroundStyle(Color.secondaryInk)
             }
-            let scenes = Taiwan.scenes(in: word.topic).filter { scene in
-                scene.turns.contains { $0.traditional.contains(line.traditional) }
-            }
-            if let scene = scenes.first {
+            if let scene = record.example(for: word) {
                 Button {
                     model.route.append(.conversation(scene.id, personal))
                 } label: { Label(scene.title, systemImage: "bubble.left.and.bubble.right").frame(minHeight: 44) }
@@ -131,15 +167,16 @@ struct WordBank: View {
             let line = word.line
             LabelLine("\(position + 1) of \(queue.count)", tint: .jade)
             if !revealed {
-                Text(promptEnglish ? line.english : line.face(model.preferences.order))
+                Text(promptEnglish ? word.speakingPrompt : line.face(model.preferences.order))
                     .font(promptEnglish ? .book(31) : model.hanFont(47))
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity, minHeight: 190)
                     .padding(16).background(Color.slip, in: RoundedRectangle(cornerRadius: 18))
                 Button("Show answer") { revealed = true }.buttonStyle(ReadingAction(fill: .jade))
                     .accessibilityIdentifier("bank.reveal")
+                    .walk("bank.reveal") { revealed = true }
             } else {
-                PhrasePanel(line: line)
+                WordPanel(word: word)
                 if record.isDue(word.id) {
                     CourseRatings { choice in
                         if model.course.submit(personal, { $0.rate(word, choice) }) { next() }
@@ -190,7 +227,11 @@ struct HelpPhrases: View {
     @Environment(ReaderModel.self) private var model
     @State private var section = 0
     @State private var line: MandarinLine?
-    private let sections = ["Understand", "Getting around", "Urgent help", "Clinic", "Appointments", "Family"]
+    init(section: Int = 0) { _section = State(initialValue: section) }
+
+    private let sections = ["Understand", "Getting around", "Urgent help", "Clinic", "Appointments", "Family",
+                            "Food", "Symptoms", "Pharmacy"]
+    private let order = [0, 1, 6, 2, 3, 7, 8, 4, 5]
 
     var body: some View {
         Page(gap: 15) {
@@ -200,13 +241,13 @@ struct HelpPhrases: View {
                 PhrasePanel(line: line, large: true, pronunciation: false)
                 Button("Choose another phrase") { model.stopSpeaking(); self.line = nil }
                     .buttonStyle(ReadingAction(fill: .jade))
-                if section >= 2 {
+                if section >= 2 && section != 6 {
                     Text("Ask staff for qualified interpretation before decisions, test results, or consent.")
                         .font(.footnote).foregroundStyle(Color.secondaryInk)
                 }
             } else {
                 WordFlow(gap: 7, lineGap: 5) {
-                    ForEach(sections.indices, id: \.self) { i in
+                    ForEach(order, id: \.self) { i in
                         Button {
                             model.stopSpeaking()
                             section = i
@@ -216,6 +257,8 @@ struct HelpPhrases: View {
                                 .foregroundStyle(section == i ? Color.paper : Color.ink)
                                 .background(section == i ? Color.jade : Color.wash, in: Capsule())
                         }.buttonStyle(.plain).accessibilityAddTraits(section == i ? .isSelected : [])
+                            .accessibilityIdentifier("help.section.\(i)")
+                            .walk("help.section.\(i)") { model.stopSpeaking(); section = i }
                     }
                 }
                 if section == 2 {
@@ -233,6 +276,7 @@ struct HelpPhrases: View {
                         }.multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 54, alignment: .leading)
                             .contentShape(Rectangle())
                     }.buttonStyle(.plain)
+                        .walk("help.show." + phrase.id) { line = phrase.line }
                     Rule()
                 }
             }

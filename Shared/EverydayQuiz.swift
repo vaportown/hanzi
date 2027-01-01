@@ -13,6 +13,7 @@ struct EverydayQuiz: View {
     var onSaved: (() -> Void)?
     @State private var answer: Int?
     @State private var revealed = false
+    @State private var showHint = false
     @State private var result: PracticeSave?
     @State private var skipped = false
     @State private var retry = false
@@ -33,13 +34,14 @@ struct EverydayQuiz: View {
                     Label("Skipped. No review changed.", systemImage: "checkmark")
                         .foregroundStyle(.secondary)
                 } else {
-                    if invitation?.due == nil, let lesson = quiz.lesson, !finished {
-                        Text(lesson).font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
-                    }
                     Text(line).font(.system(.title2, design: .serif, weight: .medium)).lineSpacing(4)
                         .environment(\.locale, Locale(identifier: traditional ? "zh-Hant-TW" : "zh-Hans"))
                     if !finished || retry {
                         Text(quiz.question).font(.headline)
+                        if showHint, !finished, let lesson = quiz.lesson {
+                            Text(lesson).font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+                                .accessibilityIdentifier("quiz.lesson")
+                        }
                         let row = size.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 8)) :
                             AnyLayout(HStackLayout(spacing: 8))
                         row {
@@ -56,6 +58,12 @@ struct EverydayQuiz: View {
                         let tools = size.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) :
                             AnyLayout(HStackLayout())
                         tools {
+                            if invitation?.due == nil, quiz.lesson != nil, !finished, !showHint {
+                                Button { showHint = true } label: {
+                                    Text("Hint").frame(minWidth: 44, minHeight: 44)
+                                }
+                                .accessibilityIdentifier("quiz.hint")
+                            }
                             Button { revealed = true; retry = false; feedback = true } label: {
                                 Text(quiz.recallOnly ? "Reveal answer" : "Show me").frame(minHeight: 44)
                             }

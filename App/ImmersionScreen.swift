@@ -78,7 +78,9 @@ private struct ActiveSession: View {
     private func prepare() {
         let already = session.reviewed
         session.prepareReview(in: record) {
-            let options = DeckOptions(newPerDay: 0, skills: [.read])
+            var options = CardPreferences.current.options()
+            options.newPerDay = 0
+            options.skills = [.read]
             let cards = Deck.queue(model.notebook, in: model.library, options: options)
             guard let card = cards.first(where: { !already.contains("read." + $0.text) }) else { return nil }
             let turn = StudyPrompt(card, in: model.library, notebook: model.notebook)
@@ -187,6 +189,10 @@ private struct ActiveSession: View {
         }
     }
 
+    private func mayReview(_ focus: ReviewFocus) -> Bool {
+        focus.available(in: model.notebook, library: model.library, options: CardPreferences.current.options())
+    }
+
     @ViewBuilder private var recall: some View {
         if let focus = session.focus {
             switch focus {
@@ -194,7 +200,7 @@ private struct ActiveSession: View {
                 if let word = focus.activeWord(in: record) {
                     Text("What does this mean?").font(.book(24))
                     if session.revealed {
-                        PhrasePanel(line: word.line, heading: "Word bank")
+                        WordPanel(word: word, heading: "Word bank")
                         CourseRatings { choice in
                             guard focus.activeWord(in: record) != nil else { return }
                             if model.course.submit(personal, { $0.rate(word, choice) }) { nextReview() }
@@ -203,7 +209,7 @@ private struct ActiveSession: View {
                 } else { changed }
             case let .reading(key, _, word, index, face, preview, printedWord):
                 if !personal, let item = model.library.items[key],
-                   focus.available(in: model.notebook, library: model.library) {
+                   mayReview(focus) {
                     let turn = StudyPrompt(Flashcard(key, .read), in: model.library, notebook: model.notebook)
                     Text(preview ? "Meet the other form" : "Due in Cards").font(.book(24))
                     if let printedWord, let index {
@@ -219,12 +225,13 @@ private struct ActiveSession: View {
                         if preview {
                             Text("A first comparison leaves your review date alone.").font(.subheadline)
                             Button("Keep practicing") {
+                                guard mayReview(focus) else { nextReview(); return }
                                 model.rememberForm(key, shown: face, result: nil, assisted: true)
                                 nextReview()
                             }.buttonStyle(ReadingAction())
                         } else {
                             CourseRatings { score in
-                                guard focus.available(in: model.notebook, library: model.library),
+                                guard mayReview(focus),
                                       model.record(Mark(key, "rate", value: score.rawValue)) else { return }
                                 model.rememberForm(key, shown: face, result: score, assisted: false)
                                 nextReview()
@@ -240,7 +247,7 @@ private struct ActiveSession: View {
     }
 
     private var changed: some View {
-        Text("This card changed while you were away. Skip it to continue.").foregroundStyle(Color.secondaryInk)
+        Text("This card changed or left the set. Skip it to continue.").foregroundStyle(Color.secondaryInk)
     }
 
     @ViewBuilder private func prompt(_ face: String) -> some View {

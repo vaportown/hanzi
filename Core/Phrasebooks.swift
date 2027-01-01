@@ -3,7 +3,7 @@ import Foundation
 /// A script change preserves the words. A regional choice can also change the
 /// vocabulary, its length and pronunciation, and the voice used to read it.
 public enum Phrasebook: String, CaseIterable, Sendable {
-    case wedding, engineering
+    case everyday, wedding
 
     public var sections: [PhraseSection] { PhraseSection.all.filter { $0.book == self } }
 
@@ -162,7 +162,7 @@ public enum PhraseSearch {
                 } else if !primary && !alternate && !entry.shared.contains(term) { return nil }
                 if alternate && !primary { region = .taiwan }
                 if primary && !alternate { region = .mainland }
-                // 衝突 is chōng tū or chōng tú. Only an explicit tone breaks a tie.
+                // 星期 is xīng qī or xīng qí. Only an explicit tone breaks a tie.
                 if primary && alternate, marked != term, let readings = entry.readings {
                     let cn = readings.mainland.contains(marked)
                     let tw = readings.taiwan.contains(marked)
@@ -180,7 +180,13 @@ extension CourseRecord {
     public func phraseQueue(_ book: Phrasebook, speech: StudyPreferences.Speech,
                             at date: Date = .now, dueOnly: Bool = false) -> [PhraseTurn] {
         guard !privateStudy else { return [] }
-        let turns = book.sections.flatMap(\.turns)
+        // Mix one situation per section before returning to the same task.
+        // Longer wedding readings only enter if deliberately saved or studied.
+        let sections = book.sections
+        let rounds = sections.map { $0.turns.count }.max() ?? 0
+        let turns = (0..<rounds).flatMap { index in
+            sections.compactMap { $0.turns.indices.contains(index) ? $0.turns[index] : nil }
+        }
         var dueTurns = [(Date, PhraseTurn)]()
         var saved = [PhraseTurn]()
         var fresh = [PhraseTurn]()
@@ -189,7 +195,7 @@ extension CourseRecord {
                 if review <= date { dueTurns.append((review, turn)) }
             } else if !dueOnly {
                 if savedWords.contains(turn.bookmark) { saved.append(turn) }
-                else { fresh.append(turn) }
+                else if book == .everyday || turn.section == "welcome" { fresh.append(turn) }
             }
         }
         return dueTurns.sorted { $0.0 < $1.0 }.map(\.1) + saved + fresh

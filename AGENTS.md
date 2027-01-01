@@ -19,6 +19,8 @@ Keep the desktop undisturbed. Never launch Simulator.app for agent tests. Run XC
 
 For the reading journey, inspect checkpoints 50–71 as well. Tap the second 还, save it from 还书, and follow the saved card back to that exact position. Try the listening comparison and the water strokes of 清. Confirm that help and comparisons leave the original card ungraded. An excerpt stays local only after confirmation. Test the day 7 prompt with the synthetic notebook and check the saved outcome after reopening. On a compact phone with large text, inspect the new clue after each step in 05b–05c.
 
+For the Taiwan and phrasebook flows, compare 72–108 at both text sizes. At 92a–92e switch between Basics and All terms, reveal 你好, open its sentence, and return to the same ungraded term. Check that playback starts on request and stops when the example closes. At 99–99c compare the clinic shortcut, the pharmacy label, the two metro replies, and the short wedding practice. The clinic link must leave private history closed. At 106–108 compare 软件工程师 with 軟體工程師.
+
 ## Verification
 
 - Use XcodeGen 2.46+ to run `bash Scripts/generate.sh` after changing target membership, assets or project settings. Check in the generated project and keep its Swift package pins aligned.

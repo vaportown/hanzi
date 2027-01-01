@@ -68,11 +68,12 @@ struct ReadingTeaser: View {
     @Environment(ReaderModel.self) private var model
     @Environment(\.dynamicTypeSize) private var type
     @AppStorage("reading.topic") private var topic = -1
+    @AppStorage("cards.everyday") private var everyday = true
     let now: Date
 
     var body: some View {
         let progress = model.local.progress
-        let next = progress.suggestion(at: now, topic: topic)
+        let next = progress.suggestion(at: now, topic: topic, everyday: everyday)
         VStack(alignment: .leading, spacing: 7) {
             if let next {
                 Button { model.route.append(.passage(next.id)) } label: {

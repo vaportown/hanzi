@@ -219,12 +219,16 @@ def record(device, app, target, *, fresh_device=False):
                           ("64a-water", "64b-compare"),
                           ("63-contrast", "64-family"), ("67-personal", "68-excerpt"),
                           ("69-unseen", "70-practice"), ("70-practice", "71-results"),
-                          ("99-phrasebooks", "100-wishes"), ("100-wishes", "101-listen"),
+                          ("92a-basics", "92b-all"), ("92c-word", "92d-reveal"),
+                          ("92d-reveal", "92e-sentence"),
+                          ("99-phrasebooks", "99a-clinic"), ("99a-clinic", "99a-pharmacy"),
+                          ("99a-pharmacy", "99a-label"), ("99a-label", "99a-metro"), ("99a-metro", "99b-subway"),
+                          ("99b-subway", "99c-wedding"), ("99c-wedding", "100-wishes"), ("100-wishes", "101-listen"),
                           ("101-listen", "102-reply"), ("102a-ratings", "103-next"),
                           ("103-next", "104-saved"), ("104-saved", "105-toast"),
                           ("105-toast", "105a-silent"), ("105a-silent", "105b-line"),
                           ("105b-line", "105c-thanks"), ("105c-thanks", "105d-done"),
-                          ("105d-done", "106-engineering"), ("106-engineering", "107-taiwan-work"),
+                          ("105d-done", "106-job"), ("106-job", "107-taiwan-work"),
                           ("107-taiwan-work", "108-work-forms")]:
         if (target / (before + ".png")).read_bytes() == (target / (after + ".png")).read_bytes():
             raise SystemExit(f"Reading view did not change from {before} to {after}")
