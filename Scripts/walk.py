@@ -31,7 +31,7 @@ def sim(*args, timeout=80):
 def runtime():
     available = []
     # A cold hosted Mac may be starting CoreSimulator on the first list.
-    # Only this read is retried. Creating or installing twice could leave
+    # Only read operations get a retry. Creating or installing twice could leave
     # the walkthrough pointed at the wrong simulator.
     try:
         catalog = sim("list", "runtimes", "-j")
@@ -111,13 +111,29 @@ def wait_for_phone(device, derived):
                 child.wait(timeout=10)
 
 
+def app_container(device):
+    # Even after a successful install, a cold simulator may stall on the
+    # data directory query. Retry the read on the same phone, never install.
+    query = ("get_app_container", device, "town.vapor.hanzi", "data")
+    try:
+        path = sim(*query)
+    except subprocess.TimeoutExpired:
+        report("The data directory lookup timed out. Retrying once on the same phone.")
+        path = sim(*query, timeout=160)
+    container = Path(path)
+    if not container.is_absolute() or not container.is_dir():
+        raise SystemExit("The simulator did not return an accessible Hanzi data directory.")
+    return container
+
+
 def record(device, app, target, *, fresh_device=False):
     if os.environ.get("HANZI_LARGE_TEXT") == "1":
         report("Checking the reader at accessibility-large")
         sim("ui", device, "content_size", "accessibility-large")
     report("Installing Hanzi")
     sim("install", device, app, timeout=240)
-    container = Path(sim("get_app_container", device, "town.vapor.hanzi", "data"))
+    report("Locating Hanzi's data directory")
+    container = app_container(device)
     proof = container / "Library/Application Support/Rehearsal/Checkpoints"
     photo = ["-check-photo"] if os.environ.get("HANZI_CHECK_PHOTO") == "1" else []
     started = time.time_ns()

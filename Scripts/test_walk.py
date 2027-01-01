@@ -12,6 +12,10 @@ from unittest.mock import patch
 import walk
 
 
+class LaunchReached(Exception):
+    """Stop at the boundary before starting a simulator process."""
+
+
 class WalkTests(unittest.TestCase):
     def setUp(self):
         folder = TemporaryDirectory()
@@ -24,6 +28,45 @@ class WalkTests(unittest.TestCase):
         with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0)) as run:
             walk.build(self.derived)
         self.assertEqual(run.call_args.args[0][-1], "build")
+
+    def record_to_launch(self, replies, failure):
+        with patch.dict(os.environ, HANZI_LARGE_TEXT="0", HANZI_CHECK_PHOTO="0"), \
+                patch.object(walk, "report"), patch("subprocess.run", side_effect=replies) as run, \
+                patch("subprocess.Popen", side_effect=LaunchReached) as launch:
+            with self.assertRaises(failure):
+                walk.record("phone", self.derived / "Hanzi.app", self.derived, fresh_device=True)
+        return [(call.args[0][2:], call.kwargs["timeout"]) for call in run.call_args_list], launch
+
+    def test_slow_container_lookup_retries_only_the_read(self):
+        installed = subprocess.CompletedProcess([], 0, "")
+        timeout = subprocess.TimeoutExpired("get_app_container", 80)
+        found = subprocess.CompletedProcess([], 0, str(self.derived) + "\n")
+        lookup = ("get_app_container", "phone", "town.vapor.hanzi", "data")
+        install = ("install", "phone", self.derived / "Hanzi.app")
+        for replies, expected in [([installed, found], [(install, 240), (lookup, 80)]),
+                                  ([installed, timeout, found], [(install, 240), (lookup, 80), (lookup, 160)])]:
+            with self.subTest(expected=expected):
+                commands, launch = self.record_to_launch(replies, LaunchReached)
+                self.assertEqual(commands, expected)
+                launch.assert_called_once()
+                self.assertEqual(launch.call_args.args[0][:5],
+                                 ["xcrun", "simctl", "launch", "phone", "town.vapor.hanzi"])
+
+    def test_failed_install_or_lookup_never_launches(self):
+        installed = subprocess.CompletedProcess([], 0, "")
+        timeout = subprocess.TimeoutExpired("get_app_container", 80)
+        failed = subprocess.CalledProcessError(1, "get_app_container")
+        cases = [([subprocess.TimeoutExpired("install", 240)], subprocess.TimeoutExpired),
+                 ([installed, timeout, subprocess.TimeoutExpired("get_app_container", 160)], subprocess.TimeoutExpired),
+                 ([installed, failed], subprocess.CalledProcessError),
+                 ([installed, subprocess.CompletedProcess([], 0, "")], SystemExit),
+                 ([installed, subprocess.CompletedProcess([], 0, "no path")], SystemExit),
+                 ([installed, subprocess.CompletedProcess([], 0, str(self.derived / "missing"))], SystemExit)]
+        for replies, failure in cases:
+            with self.subTest(replies=replies):
+                commands, launch = self.record_to_launch(replies, failure)
+                self.assertEqual(len(commands), len(replies))
+                launch.assert_not_called()
 
     def controls(self):
         with patch.dict(os.environ, GITHUB_ACTIONS="true", RUNNER_ENVIRONMENT="github-hosted"), \
