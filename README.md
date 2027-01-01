@@ -18,6 +18,20 @@ Hanzi helps you read Mandarin you recognize by ear. On iPhone or iPad, open **Ca
 4. **Turn a card.** On **Cards**, tap **Start**. Try remembering the sound and meaning before asking for help. **Show answer** lets you compare your guess. Only a grade changes the review date.
 5. **Look inside 饭.** In **Explore**, tap **Picture** for a clue, then tap the three strokes on the left of 饭. They form 饣, the short form of 食. On the right, compare 反 *fǎn* with 饭 *fàn*. Follow 火 into 炒饭 for a cooking clue.
 
+## Learn both scripts
+
+Open **Cards → Taiwan → Scripts and sound** and choose **Use Taiwan Mandarin**. Read 我還沒還書. Tap the second 還 to hear *huán*, then compare it with 还. A saved word keeps its place and its review date when you switch. Turn on Zhuyin or practice handwriting separately. Try 頭髮 for hair and 發票 for a receipt. Both use 发 in Simplified Chinese.
+
+Pick 5, 30, or 60 minutes in **Taiwan**. Listen to a question, answer out loud, and catch the change when the reply comes back. Explore **60 conversations**, **493 terms**, two stories, and **50 phrases** in large print. Private lessons cover clinics, reproductive health, pregnancy, childcare, and school. They offer language practice with fictional scenes. Ask a qualified interpreter for help with care decisions.
+
+## Answer from a notification
+
+Go to **Cards → Everyday practice → Try a quiz**. Try 先別出站，在站裡等我。Where will you wait? Pick an answer to see why it works, or say it aloud and reveal the answer. The preview needs no permission. To try it on a busy week, choose **Set up a week of questions**, check the days and quiet hours, then save.
+
+Press and hold an alert to practice without opening Hanzi. Opening it takes you to the same question. Hanzi offers eligible reviews when they are due, with optional short lessons for other days. Reopen the app to refresh the queue. iOS and Focus control delivery. Your choice counts as practice. Only your ratings in Hanzi change review dates.
+
+See the [Taiwan study guide](Docs/Taiwan.md) for the 12-week route, widget, Shortcuts, privacy options, and the limits of offline practice.
+
 ## Choose how much to reveal
 
 On a card or inside a reading, **Hint** adds one clue at a time. Tap **Choose** to pick one directly. Try **Shape** on 清 and follow the left strokes into related characters. Ask for **Lettering** to put the sign, book, and brush forms side by side. **Tones** draws the dictionary contours and can tap out the pattern on a supported phone. **Pinyin** and **Meaning** open separately, by request.
@@ -56,7 +70,7 @@ The reading record, personal comparison, and kept excerpts stay on this device, 
 
 ## What you can read
 
-Edition 11 includes **937 simplified characters, 2,010 words, 550 practical phrases, and 75 four-character expressions**. Each character appears in at least two distinct expressions. Try 井 in 水井 (a well), reverse it to get 井水 (well water), then look up 井底之蛙, the frog at the bottom of a well.
+Edition 14 pairs both scripts for **996 characters, 2,017 words, 550 practical phrases, 157 figurative expressions, and 75 sayings**. Each character appears in at least two distinct expressions. Try 井 in 水井 (a well), reverse it to get 井水 (well water), then look up 井底之蛙, the frog at the bottom of a well.
 
 ## Follow the ink
 
@@ -70,9 +84,9 @@ Open **Notebook → Ink stamps**. Start with 饭. Which dish has an egg in it? W
 
 There are **72 stamps and 216 scenes**. In one, the same 还 appears twice in 我还没还书. A picture of an hourglass hints at the first 还. A return arrow helps with the second. In another, the eye that completes a dragon and the feet that spoil a snake tell you when an extra detail helps.
 
-Pictures are optional. Edition 11 has clues for 366 standalone characters, 1,409 expressions, and 349 specific character positions. Each one is chosen for its meaning in context. A hint for the whole word is labeled. Some meanings are better left without a picture.
+Pictures are optional. Edition 14 has clues for 366 standalone characters, 1,566 expressions, and 349 specific character positions. Each one is chosen for its meaning in context. A hint for the whole word is labeled. Some meanings are better left without a picture.
 
-**Build 6** includes the readings, hint controls, and edition 11. The bundled library works offline. **Notebook → Settings → Check for updates** downloads new dictionary editions. Install the app update for the new reading screens and exercises.
+**Build 9** includes edition 14, paired forms, and the Taiwan course. The bundled library works offline. **Notebook → Settings → Check for updates** downloads new dictionary editions. Install the app update for the new reading screens and exercises.
 
 Try **铁** at the station. Two expressions will get you somewhere. The third will get you a latte. On the way up to the café, look for **梯**. Can you pick out the stairs that move?
 
@@ -106,27 +120,27 @@ Now paste **还没吃 还书**. This time the first character looks identical. L
 
 ## Where to go next
 
-Each of the 937 characters has a linked history note. Tap any part for a short clue about that particular shape. The same three strokes appear beside water in 汤 (soup), earth in 场 (a place) and flesh in 肠 (intestine). The note shows where the longer 昜 went. You can trace 849 characters in parts. The other 88 stay whole, with individual strokes available in both views.
+Each of the 996 characters has a linked history note. Tap any part for a short clue about that particular shape. The same three strokes appear beside water in 汤 (soup), earth in 场 (a place) and flesh in 肠 (intestine). The note shows where the longer 昜 went. You can trace 901 characters in parts. The other 95 stay whole, with individual strokes available in both views.
 
 Every saying has an example and translation. The five collections include chengyu and everyday four-character expressions. Open 画蛇添足 to read why giving a snake legs can ruin a good thing. There are 72 source links for the sayings. Common wishes like 心想事成 have a usage note without an origin story.
 
 | Try these walks | Distinct characters encountered so far |
 | --- | ---: |
-| 1–8 · menus, metro, shops, streets, rail, airports, prices and signs | 275 |
-| 9–16 · breakfast, tea, markets, taxis, hotels, time and payments | 448 |
-| 17–24 · deliveries, family, weather, sightseeing, errands and celebrations | 607 |
-| 25–36 · reading, conversation, visiting relatives and changing trains | 759 |
-| 37–48 · dish names, transit changes, shopping, receipts and deliveries | 765 |
-| 49–56 · family messages, weather, studying together and appointments | 778 |
-| 57–64 · repairs, street food, old towns, stories and everyday warnings | 837 |
-| 65–72 · Sichuan menus, library returns, station boards, family photos and songs | 861 |
-| 73–76 · Guangzhou morning tea, sharing dishes and ordering hot pot | 885 |
-| 77–80 · airport names, flight displays, self-service screens and pickups | 896 |
-| 81–84 · hearing and reading, family names, components and writing by hand | 910 |
-| 85–91 · changes of plan, dinner, returns, decisions, and timing | 934 |
-| Add the five collections of sayings | 937 |
+| 1–8 · menus, metro, shops, streets, rail, airports, prices and signs | 277 |
+| 9–16 · breakfast, tea, markets, taxis, hotels, time and payments | 450 |
+| 17–24 · deliveries, family, weather, sightseeing, errands and celebrations | 612 |
+| 25–36 · reading, conversation, visiting relatives and changing trains | 765 |
+| 37–48 · dish names, transit changes, shopping, receipts and deliveries | 771 |
+| 49–56 · family messages, weather, studying together and appointments | 784 |
+| 57–64 · repairs, street food, old towns, stories and everyday warnings | 843 |
+| 65–72 · Sichuan menus, library returns, station boards, family photos and songs | 867 |
+| 73–76 · Guangzhou morning tea, sharing dishes and ordering hot pot | 892 |
+| 77–80 · airport names, flight displays, self-service screens and pickups | 903 |
+| 81–84 · hearing and reading, family names, components and writing by hand | 917 |
+| 85–91 · changes of plan, dinner, returns, decisions, and timing | 941 |
+| Add the 15 collections of sayings and figurative expressions | 996 |
 
-Explore any character from day one. A first pass takes about 79, 118, or 188 days at 12, 8, or 5 new characters a day. The exploration goal in Notebook is separate from the daily card limit. Remembering them takes further encounters.
+Explore any character from day one. A first pass takes about 83, 125, or 200 days at 12, 8, or 5 new characters a day. The exploration goal in Notebook is separate from the daily card limit. Remembering them takes further encounters.
 
 **I know it by ear** starts with 我听得懂但是看不懂, “I can follow it by ear, but I can’t read it.” Find the two 懂 characters. Tap the syllable before each one. Open 听得懂 and look under Nearby meanings for 听得见, “can hear.” Try saying both when you imagine a noisy phone call.
 
@@ -144,7 +158,7 @@ Under Places, the viewfinder accepts a photo from Photos or text you paste. You 
 
 ## Run on a Mac
 
-Use Xcode 26 or later with an iPhone simulator runtime. The app targets iOS 17 and later. Open `Hanzi.xcodeproj`, select the **Hanzi** scheme and run on an iPhone or simulator. For a physical device, select your signing team and a bundle identifier you control. The project includes the offline edition and a pinned Swift package dependency. A first build needs network access to resolve SwiftFSRS.
+Use Xcode 26 or later with an iPhone simulator runtime. The app targets iOS 17 and later. Open `Hanzi.xcodeproj`, select the **Hanzi** scheme and run on an iPhone or simulator. For a physical device, select your signing team, set bundle identifiers for the app and both extensions, and configure matching App Group and iCloud capabilities. The project includes the offline edition and a pinned Swift package dependency. A first build needs network access to resolve SwiftFSRS.
 
 ```sh
 bash Scripts/preflight.sh

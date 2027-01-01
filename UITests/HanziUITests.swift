@@ -262,3 +262,48 @@ extension HanziUITests {
         XCTAssertFalse(find("card.rate.Good").exists)
     }
 }
+
+extension HanziUITests {
+    @MainActor
+    func testTaiwanFormsAndUnrecordedPreview() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-hanzi-walk", "-clear-example", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        func find(_ id: String) -> XCUIElement {
+            app.descendants(matching: .any).matching(identifier: id).firstMatch
+        }
+        func tap(_ id: String) {
+            let target = find(id)
+            XCTAssertTrue(target.waitForExistence(timeout: 12), id)
+            for _ in 0..<5 where !target.isHittable {
+                if target.frame.midY > 0 && target.frame.midY < app.frame.midY { app.swipeDown(velocity: .slow) }
+                else { app.swipeUp(velocity: .slow) }
+            }
+            XCTAssertTrue(target.isHittable, id)
+            target.tap()
+        }
+        XCTAssertTrue(find("tab.Cards").waitForExistence(timeout: 25))
+        tap("tab.Cards")
+        tap("cards.taiwan")
+        tap("course.language")
+        tap("language.taiwan")
+        tap("back")
+        tap("course.alerts")
+        tap("alerts.preview")
+        XCTAssertFalse(find("quiz.answer").exists)
+        tap("quiz.choice.1")
+        XCTAssertTrue(find("quiz.answer").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Preview only. No practice recorded."].exists)
+        tap("preview.close")
+        tap("back")
+        tap("back")
+        tap("tab.Explore")
+        XCTAssertFalse(find("form.simplified").exists)
+        tap("reveal")
+        XCTAssertTrue(find("form.simplified").waitForExistence(timeout: 5))
+        tap("form.simplified")
+        XCTAssertTrue(find("forms.close").waitForExistence(timeout: 5))
+        tap("forms.close")
+    }
+}

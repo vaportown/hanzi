@@ -59,7 +59,7 @@
 美式|美|American
 三分糖|分|one tenth
 半糖|半|half
-一斤|斤|500 grams
+一斤|斤|unit of weight
 有空房吗|空|vacant
 请勿打扰|打|part of 打扰, disturb
 一举两得|举|action
@@ -586,6 +586,8 @@
 轮渡|轮|boat
 湖面|面|surface
 台阶|阶|step
+台阶|台|part of 台阶, steps
+柜台|台|counter, desk
 稻米|米|rice
 远足|足|foot
 脚下|下|under
@@ -1078,8 +1080,8 @@
 立早章|早|early, the bottom shape
 立早章|章|surname Zhang
 古月胡|月|moon shape on the right
-口天吴|天|sky shape underneath
-言午许|言|speech sign, written 讠
+口天吴|天|sky shape in simplified 吴
+言午许|言|speech sign, 言 or 讠
 言午许|午|noon shape on the right
 言午许|许|surname Xu
 双木林|林|surname Lin
@@ -1111,7 +1113,7 @@
 部分|分|part, share
 三点水|点|dot stroke
 两点水|点|dot stroke
-言字旁|言|speech, written 讠
+言字旁|言|speech, 言 or 讠
 竖心旁|心|heart, written 忄
 木字旁|木|tree, wood
 单人旁|单|single

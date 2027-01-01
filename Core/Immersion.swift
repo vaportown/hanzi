@@ -1,0 +1,454 @@
+import Foundation
+import FSRS
+import AmbientKit
+
+public enum Topic: Int, CaseIterable, Codable, Identifiable, Sendable {
+    case repair, travel, meals, care, fertility, pregnancy, earlyYears, school, neighborhood
+
+    public var id: Int { rawValue }
+    public var isPrivate: Bool {
+        switch self {
+        case .repair, .travel, .meals, .neighborhood: false
+        default: true
+        }
+    }
+
+    public var title: String {
+        switch self {
+        case .repair: "Making yourself understood"
+        case .travel: "Getting around"
+        case .meals: "Food and shops"
+        case .care: "Clinics and hospitals"
+        case .fertility: "Fertility and genetics"
+        case .pregnancy: "Pregnancy, birth, and recovery"
+        case .earlyYears: "The early years"
+        case .school: "Elementary school"
+        case .neighborhood: "Home and neighborhood"
+        }
+    }
+
+    public var script: String {
+        switch self {
+        case .repair: "請問"
+        case .travel: "捷運"
+        case .meals: "外帶"
+        case .care: "掛號"
+        case .fertility: "諮詢"
+        case .pregnancy: "產檢"
+        case .earlyYears: "托育"
+        case .school: "國小"
+        case .neighborhood: "生活"
+        }
+    }
+
+    public var symbol: String {
+        switch self {
+        case .repair: "bubble.left.and.bubble.right"
+        case .travel: "tram"
+        case .meals: "takeoutbag.and.cup.and.straw"
+        case .care: "cross.case"
+        case .fertility: "list.clipboard"
+        case .pregnancy: "heart.text.clipboard"
+        case .earlyYears: "figure.and.child.holdinghands"
+        case .school: "backpack"
+        case .neighborhood: "house"
+        }
+    }
+}
+
+public struct MandarinLine: Decodable, Hashable, Sendable {
+    public let traditional: String
+    public let simplified: String
+    public let pinyin: String
+    public let english: String
+
+    public var zhuyin: String? { Zhuyin.line(pinyin) }
+
+    public struct Writing: Sendable {
+        public let simplified: String
+        public let traditional: String
+        public let readings: [String]
+    }
+
+    /// Index the printed Han characters only. Punctuation, prices and
+    /// Latin abbreviations should never shift the reading onto another glyph.
+    public var writing: Writing? {
+        let keep: (Character) -> Bool = { letter in
+            letter.unicodeScalars.count == 1 && letter.unicodeScalars.first?.properties.isIdeographic == true
+        }
+        let sc = simplified.filter(keep)
+        let tc = traditional.filter(keep)
+        let readings = pinyin.split(separator: " ").map(String.init)
+        guard !tc.isEmpty, sc.count == readings.count, sc.count == tc.count else { return nil }
+        return Writing(simplified: sc, traditional: tc, readings: readings)
+    }
+    public func face(_ order: ReadingOrder) -> String { order.traditional ? traditional : simplified }
+
+    init(_ row: [String]) {
+        traditional = row[1]
+        simplified = row[2]
+        pinyin = row[3]
+        english = row[4]
+    }
+
+    public func matches(_ term: String) -> Bool {
+        let string = term.trimmingCharacters(in: .whitespacesAndNewlines)
+        if string.isEmpty { return true }
+        let token = Self.fold(string)
+        guard !token.isEmpty else { return false }
+        return [traditional, simplified, pinyin, english, zhuyin ?? ""].contains { Self.fold($0).contains(token) }
+    }
+
+    private static func fold(_ text: String) -> String {
+        text.folding(options: [.diacriticInsensitive, .caseInsensitive, .widthInsensitive],
+                     locale: Locale(identifier: "en_US_POSIX")).filter { !$0.isWhitespace }
+    }
+}
+
+public struct CourseWord: Identifiable, Sendable {
+    public let topic: Topic
+    public let line: MandarinLine
+    public var id: String { "word.\(topic.rawValue).\(line.traditional)" }
+}
+
+public struct HelpPhrase: Identifiable, Sendable {
+    public let section: Int
+    public let line: MandarinLine
+    public var id: String { line.traditional }
+}
+
+public struct Conversation: Decodable, Identifiable, Sendable {
+    public let id: Int
+    public let topic: Topic
+    public let title, situation, goal, feedback: String
+    public let turns: [MandarinLine]
+    public let question: String
+    public let choices: [String]
+    public let answer: Int
+    public var key: String { "talk.\(id)" }
+    public var opening: MandarinLine { turns[0] }
+    public var reply: MandarinLine { turns[1] }
+    public var response: MandarinLine { turns[2] }
+    public var change: MandarinLine { turns[3] }
+}
+
+public struct Contrast: Sendable {
+    public let title, cue, task, answer: String
+    public let source: URL?
+}
+
+public struct SceneCard: Sendable {
+    public let first, firstImage, changed, changedImage: String
+}
+
+public enum Taiwan {
+    public static let visuals: [Int: SceneCard] = {
+        var result = [Int: SceneCard]()
+        for row in TaiwanFiles.rows("Scenes") where row.count == 5 {
+            if let id = Int(row[0]) {
+                result[id] = SceneCard(first: row[1], firstImage: row[2], changed: row[3], changedImage: row[4])
+            }
+        }
+        return result
+    }()
+    public static let words: [CourseWord] = TaiwanFiles.rows("Words").compactMap { row in
+        guard row.count == 5, let id = Int(row[0]), let topic = Topic(rawValue: id) else { return nil }
+        return CourseWord(topic: topic, line: MandarinLine(row))
+    }
+    public static let stories: [Int: [MandarinLine]] = {
+        var chapters = [Int: [MandarinLine]]()
+        for row in TaiwanFiles.rows("Stories") where row.count == 5 {
+            if let stage = Int(row[0]) { chapters[stage, default: []].append(MandarinLine(row)) }
+        }
+        return chapters
+    }()
+    public static let phrases: [HelpPhrase] = TaiwanFiles.rows("Help").compactMap { row in
+        guard row.count == 5, let id = Int(row[0]) else { return nil }
+        return HelpPhrase(section: id, line: MandarinLine(row))
+    }
+    public static let conversations: [Conversation] = {
+        guard let url = TaiwanFiles.resource("Conversations", type: "json"), let data = try? Data(contentsOf: url),
+              let conversations = try? JSONDecoder().decode([Conversation].self, from: data) else { return [] }
+        return conversations.filter { $0.turns.count == 4 && $0.choices.count == 2 && $0.choices.indices.contains($0.answer) }
+    }()
+    public static let contrasts: [String: Contrast] = {
+        var lookup = [String: Contrast]()
+        for row in TaiwanFiles.rows("Cues") where row.count == 6 {
+            lookup[row[0]] = Contrast(title: row[1], cue: row[2], task: row[3], answer: row[4],
+                                      source: URL(string: row[5]))
+        }
+        return lookup
+    }()
+    public static func terms(in topic: Topic) -> [CourseWord] { words.filter { $0.topic == topic } }
+    public static func scenes(in topic: Topic) -> [Conversation] { conversations.filter { $0.topic == topic } }
+
+    public static func word(_ key: String, privateStudy: Bool) -> CourseWord? {
+        words.first { $0.id == key && $0.topic.isPrivate == privateStudy }
+    }
+
+    public static func scene(_ id: Int, privateStudy: Bool) -> Conversation? {
+        conversations.first { $0.id == id && $0.topic.isPrivate == privateStudy }
+    }
+}
+
+/// Keeps explicit learner ratings separate from the notebook. Public and
+/// private course records are never merged, exported, or passed to extensions.
+public struct CourseRecord: Codable, Sendable {
+    public let privateStudy: Bool
+    private var cards = [String: Card]()
+    private var grades = [String: UUID]()
+    public private(set) var vocabularyRevision = UUID()
+    public private(set) var hidden = Set<Topic>()
+    public private(set) var replies = [Int: Int]()
+    public private(set) var decisions = [Int: Bool]()
+    public private(set) var savedWords = Set<String>()
+    public private(set) var recentSeconds = [String: Int]()
+    public private(set) var resume: StudySession?
+    public private(set) var practicing = Set<String>()
+    public private(set) var story = 0
+    public var filename: String { privateStudy ? "local.json" : "everyday.json" }
+
+    public init(privateStudy: Bool) { self.privateStudy = privateStudy }
+
+    private func permits(_ topic: Topic) -> Bool {
+        privateStudy == topic.isPrivate && !hidden.contains(topic)
+    }
+
+    public mutating func toggle(_ topic: Topic) {
+        guard privateStudy, topic.isPrivate else { return }
+        if !hidden.insert(topic).inserted { hidden.remove(topic) }
+        if let resume, let scene = Taiwan.scene(resume.scene, privateStudy: privateStudy),
+           scene.topic == topic { self.resume = nil }
+    }
+
+    public func due(_ key: String) -> Date? { cards[key]?.due }
+    public func isDue(_ key: String, at date: Date = .now) -> Bool { (cards[key]?.due ?? .distantPast) <= date }
+
+    @discardableResult public mutating func rate(_ word: CourseWord, _ score: Recall, at date: Date = .now) -> Bool {
+        guard permits(word.topic) else { return false }
+        return grade(word.id, score, at: date)
+    }
+
+    @discardableResult public mutating func rate(_ scene: Conversation, _ score: Recall, at date: Date = .now) -> Bool {
+        guard permits(scene.topic) else { return false }
+        return grade(scene.key, score, at: date)
+    }
+
+    private mutating func grade(_ key: String, _ score: Recall, at date: Date) -> Bool {
+        guard isDue(key, at: date),
+              let response = try? Notebook.fsrs.next(card: cards[key] ?? Card(due: date), now: date, grade: score.rating)
+        else { return false }
+        cards[key] = response.card
+        if !privateStudy, key.hasPrefix("word.") {
+            grades[key] = UUID()
+            vocabularyRevision = UUID()
+        }
+        practicing.insert(key)
+        return true
+    }
+
+    public mutating func save(_ word: CourseWord) {
+        guard permits(word.topic) else { return }
+        if !savedWords.insert(word.id).inserted { savedWords.remove(word.id) }
+        if !privateStudy { vocabularyRevision = UUID() }
+    }
+
+    public func ambientWords(savedOnly: Bool) -> [DueReading] {
+        guard !privateStudy else { return [] }
+        return Taiwan.words.compactMap { word in
+            guard !word.topic.isPrivate, let card = cards[word.id], card.state == .review,
+                  let last = card.lastReview, let grade = grades[word.id],
+                  !savedOnly || savedWords.contains(word.id),
+                  let quiz = PublicQuiz.byTarget[word.id]?.first,
+                  quiz.traditional == word.line.traditional && quiz.simplified == word.line.simplified else { return nil }
+            return DueReading(target: word.id, due: card.due, grade: grade, reviewed: last)
+        }
+    }
+
+    public mutating func attempted(_ scene: Conversation, correct: Bool, spoke: Bool) {
+        guard permits(scene.topic) else { return }
+        if spoke { replies[scene.id, default: 0] += 1 }
+        decisions[scene.id] = correct
+    }
+
+    public func suggestions(at date: Date = .now, in topic: Topic? = nil) -> [Conversation] {
+        Taiwan.conversations.filter { permits($0.topic) && (topic == nil || topic == $0.topic) }
+            .sorted { left, right in
+                func order(_ scene: Conversation) -> (Int, Date, Int) {
+                    if let review = cards[scene.key]?.due { return (review <= date ? 0 : 4, review, scene.id) }
+                    if decisions[scene.id] == false { return (1, .distantPast, scene.id) }
+                    return (decisions[scene.id] == nil ? 2 : 3, .distantPast, scene.id)
+                }
+                return order(left) < order(right)
+            }
+    }
+
+    public func vocabulary(at date: Date = .now, in topic: Topic? = nil) -> [CourseWord] {
+        Taiwan.words.filter { permits($0.topic) && (topic == nil || topic == $0.topic) && isDue($0.id, at: date) }
+            .sorted { left, right in
+                func order(_ word: CourseWord) -> (Int, Date, String) {
+                    if let due = cards[word.id]?.due { return (0, due, word.id) }
+                    return (savedWords.contains(word.id) ? 1 : 2, .distantPast, word.id)
+                }
+                return order(left) < order(right)
+            }
+    }
+
+    public mutating func checkpoint(_ session: StudySession?) {
+        if let session {
+            guard let scene = Taiwan.scene(session.scene, privateStudy: privateStudy), permits(scene.topic) else { return }
+        }
+        resume = session
+    }
+
+    public func minutes(on date: Date, calendar: Calendar = .current) -> Int {
+        recentSeconds[PracticeLedger.day(date, calendar: calendar), default: 0] / 60
+    }
+
+    public func week(answers: [String: Int] = [:], ending date: Date = .now, calendar: Calendar = .current) -> [StudyDay] {
+        (-6...0).compactMap { n in
+            guard let day = calendar.date(byAdding: .day, value: n, to: date) else { return nil }
+            let key = PracticeLedger.day(day, calendar: calendar)
+            return StudyDay(date: day, minutes: minutes(on: day, calendar: calendar),
+                            answers: privateStudy ? 0 : answers[key, default: 0])
+        }
+    }
+
+    public mutating func finish(_ session: StudySession, at date: Date = .now, calendar: Calendar = .current) {
+        guard let scene = Taiwan.scene(session.scene, privateStudy: privateStudy), permits(scene.topic) else { return }
+        if session.elapsed >= 1 {
+            let day = PracticeLedger.day(date, calendar: calendar)
+            recentSeconds[day, default: 0] += Int(session.elapsed.rounded())
+        }
+        let cutoff = calendar.date(byAdding: .day, value: -27, to: date) ?? date
+        let oldest = PracticeLedger.day(cutoff, calendar: calendar)
+        recentSeconds = recentSeconds.filter { $0.key >= oldest }
+        resume = nil
+        story += 1
+    }
+}
+
+public struct StudyDay: Identifiable, Sendable {
+    public let date: Date
+    public var id: Date { date }
+    public let minutes: Int
+    public let answers: Int
+}
+
+public enum StudyBlock: Int, CaseIterable, Codable, Sendable {
+    case review, listen, respond, read, retell
+    public var title: String {
+        switch self {
+        case .review: "Recall"
+        case .listen: "Listen"
+        case .respond: "Speak"
+        case .read: "Read"
+        case .retell: "Retell"
+        }
+    }
+}
+
+public enum ReviewFocus: Codable, Sendable, Equatable {
+    case reading(key: String, lastReview: Date, word: String?, index: Int?, face: String, preview: Bool)
+    case word(String)
+
+    public var key: String {
+        switch self {
+        case .reading(let key, _, _, _, _, _): "read." + key
+        case .word(let id): id
+        }
+    }
+
+    public func available(in notebook: Notebook, library: Library, at now: Date = .now) -> Bool {
+        guard case let .reading(key, last, word, index, face, _) = self,
+              let due = notebook.nextReview(of: key), due <= now, library.items[key] != nil else { return false }
+        let current = StudyPrompt(Flashcard(key, .read), in: library, notebook: notebook)
+        return current.lastReview == last && current.context?.word == word && current.context?.index == index
+            && (key == face || (library.supportsForms && current.traditional == face))
+    }
+}
+
+public struct StudySession: Codable, Sendable, Equatable {
+    public let minutes: Int
+    public private(set) var block = StudyBlock.review
+    public private(set) var scene: Int
+    public private(set) var elapsed: TimeInterval = 0
+    public private(set) var blockSeconds: TimeInterval = 0
+    public var step = 0
+    public var decision: Int?
+    public var spoke = false
+    public var revealed = false
+    public var reviewed = [String]()
+    public var focus: ReviewFocus?
+    public var practiced = [Int]()
+    public var helped = false
+    public var listeningText = false
+
+    public init(minutes: Int, scene: Int) {
+        self.minutes = [5, 30, 60].contains(minutes) ? minutes : 5
+        self.scene = scene
+    }
+
+    public var seconds: [Int] {
+        switch minutes {
+        case 60: [600, 600, 900, 900, 600]
+        case 30: [420, 360, 420, 360, 240]
+        default: [60, 60, 60, 60, 60]
+        }
+    }
+    public var remaining: Int { max(0, seconds[block.rawValue] - Int(blockSeconds)) }
+    public var isLast: Bool { block == .retell }
+
+    public mutating func study(for delta: TimeInterval) {
+        guard delta.isFinite, delta > 0 else { return }
+        // A block waits at its boundary. Leaving the screen awake after
+        // one prompt cannot complete the other four blocks.
+        let budget = TimeInterval(seconds[block.rawValue])
+        let credited = min(delta, max(0, budget - blockSeconds))
+        elapsed += credited
+        blockSeconds += credited
+    }
+
+    public mutating func prepareReview(in record: CourseRecord, at now: Date = .now,
+                                       cards: () -> ReviewFocus? = { nil }) {
+        guard block == .review, focus == nil,
+              let current = Taiwan.scene(scene, privateStudy: record.privateStudy) else { return }
+        if !record.privateStudy, let card = cards(), !reviewed.contains(card.key) {
+            focus = card
+            return
+        }
+        let words = record.vocabulary(at: now, in: current.topic).filter { !reviewed.contains($0.id) }
+        let choice = words.first { record.due($0.id) != nil || record.savedWords.contains($0.id) }
+            ?? words.first { word in current.turns.contains { $0.traditional.contains(word.line.traditional) } }
+            ?? words.first
+        focus = choice.map { .word($0.id) }
+    }
+
+    public mutating func finishReview() {
+        guard block == .review, let focus else { return }
+        reviewed.append(focus.key)
+        self.focus = nil
+        revealed = false
+    }
+
+    public mutating func advance() {
+        guard let next = StudyBlock(rawValue: block.rawValue + 1) else { return }
+        block = next
+        blockSeconds = 0
+        focus = nil
+        step = 0
+        revealed = false
+        listeningText = false
+        if next == .listen { decision = nil; spoke = false }
+    }
+
+    public mutating func change(to id: Int) {
+        scene = id
+        helped = false
+        decision = nil
+        spoke = false
+        revealed = false
+        step = 0
+        listeningText = false
+    }
+}

@@ -484,6 +484,141 @@
           "action": "Turn the practice card, finish early, and inspect results.",
           "expect": "The earlier decision and the practice time persist on this device. No additional grades or private text appear in the journal.",
           "image": "71-results.png"
+        },
+        {
+          "action": "Open Taiwan from Cards.",
+          "expect": "The next conversation, time budget, and private study entrance are separate.",
+          "image": "72-taiwan.png"
+        },
+        {
+          "action": "Open Scripts and sound and use Taiwan Mandarin.",
+          "expect": "Traditional leads, the Taiwan voice is selected, and handwriting stays independent.",
+          "image": "73-language.png"
+        },
+        {
+          "action": "Open 飯 from the example 蛋炒飯.",
+          "expect": "The Traditional drawing appears before either the reading or the Simplified answer.",
+          "image": "74-traditional.png"
+        },
+        {
+          "action": "Reveal the answer.",
+          "expect": "飯 has the pronunciation fàn, an optional Zhuyin line, and a button for 饭.",
+          "image": "75-compare.png"
+        },
+        {
+          "action": "Tap the Simplified form.",
+          "expect": "The compare sheet offers a separate drawing for each shape.",
+          "image": "76-shapes.png"
+        },
+        {
+          "action": "Return to the earlier bookmark in 我還沒還書.",
+          "expect": "The fourth character stays selected with the reading huán and the same saved position.",
+          "image": "77-position.png"
+        },
+        {
+          "action": "Open Getting around.",
+          "expect": "A list of everyday scenes offers a word bank and travel conversations.",
+          "image": "78-travel.png"
+        },
+        {
+          "action": "Choose the bus transfer.",
+          "expect": "Try the question before seeing a model. No voice starts on entry.",
+          "image": "79-ask.png"
+        },
+        {
+          "action": "Compare your question and ask for the next turn.",
+          "expect": "Playback and silent reading are available. The speaker’s words stay hidden.",
+          "image": "80-listen.png"
+        },
+        {
+          "action": "Read the reply without sound.",
+          "expect": "The first message appears before pinyin or translation.",
+          "image": "81-read.png"
+        },
+        {
+          "action": "Ask for help replying.",
+          "expect": "The speaker’s meaning and a possible reply appear in both scripts.",
+          "image": "82-reply.png"
+        },
+        {
+          "action": "Try a change and read the new message.",
+          "expect": "The open exit changes. Both choices appear without the answer.",
+          "image": "83-change.png"
+        },
+        {
+          "action": "Choose exit 2.",
+          "expect": "The correction points to the changed exit.",
+          "image": "84-feedback.png"
+        },
+        {
+          "action": "Open the recap.",
+          "expect": "A switch compares both versions of the exit sign. Assistance leaves the scene ungraded.",
+          "image": "85-visual.png"
+        },
+        {
+          "action": "Return to Taiwan and start a half-hour session.",
+          "expect": "The first prompt hides the answer. Only a previous rating can make an ordinary card due.",
+          "image": "86-session.png"
+        },
+        {
+          "action": "Reveal a prompt and pause the session.",
+          "expect": "The clock stops and the unfinished prompt stays ungraded.",
+          "image": "87-pause.png"
+        },
+        {
+          "action": "Leave the page and resume.",
+          "expect": "The same prompt and its revealed state survive a fresh read of the progress file.",
+          "image": "88-return.png"
+        },
+        {
+          "action": "Continue to listening.",
+          "expect": "The speaker offers playback only on request.",
+          "image": "89-ear.png"
+        },
+        {
+          "action": "Open the lunch story.",
+          "expect": "Try the first message by ear or read it.",
+          "image": "90-story.png"
+        },
+        {
+          "action": "Compare a spoken reply.",
+          "expect": "A possible reply mentions both bags.",
+          "image": "91-model.png"
+        },
+        {
+          "action": "Search the everyday word bank for jieyun.",
+          "expect": "The query finds 捷運 without tone marks.",
+          "image": "92-search.png"
+        },
+        {
+          "action": "Enter Private lessons.",
+          "expect": "The learner chooses between no history and protected local history.",
+          "image": "93-choice.png"
+        },
+        {
+          "action": "Practice without history.",
+          "expect": "Private topics become available without creating a history file.",
+          "image": "94-private.png"
+        },
+        {
+          "action": "Visit a fictional clinic conversation and try a local term.",
+          "expect": "No private exercise, grade, or test marker reaches the everyday notebook, forms, or public history.",
+          "image": "95-example.png"
+        },
+        {
+          "action": "Leave private lessons and open Help me say it.",
+          "expect": "The unrecorded session is discarded and a large-print phrase list appears.",
+          "image": "96-help.png"
+        },
+        {
+          "action": "Open Everyday practice.",
+          "expect": "A preview is available before asking for notification permission.",
+          "image": "97-setup.png"
+        },
+        {
+          "action": "Preview an expanded quiz.",
+          "expect": "A correction is available inside the quiz. The preview neither schedules a request nor records an answer.",
+          "image": "98-notification.png"
         }
       ],
       "run": [
@@ -557,7 +692,45 @@
         "Library/HanziBook.otf",
         "App/ShortPractice.swift",
         "Core/CueFamilies.swift",
-        "Tools/print.py"
+        "Tools/print.py",
+        "App/Language.swift",
+        "App/TaiwanCourse.swift",
+        "App/CluePanels.swift",
+        "App/Stories.swift",
+        "App/ConversationLesson.swift",
+        "App/CourseState.swift",
+        "App/ImmersionScreen.swift",
+        "App/SessionExchange.swift",
+        "App/WordBank.swift",
+        "App/QuestionSettings.swift",
+        "App/Notifications.swift",
+        "Shared/EverydayQuiz.swift",
+        "Shared/StudyIntent.swift",
+        "Alerts/NotificationViewController.swift",
+        "Widgets/QuizWidget.swift",
+        "Ambient/Prompts.swift",
+        "Ambient/Scheduler.swift",
+        "Ambient/Store.swift",
+        "Ambient/Prompts.tsv",
+        "Ambient/Recall.tsv",
+        "Core/Immersion.swift",
+        "Core/Scripts.swift",
+        "Core/TraditionalBrush.swift",
+        "Core/StudyPreferences.swift",
+        "Core/AmbientReadings.swift",
+        "Core/Zhuyin.swift",
+        "Tests/ScriptTests.swift",
+        "Tests/ImmersionTests.swift",
+        "Tests/AmbientTests.swift",
+        "Core/Taiwan/Conversations.json",
+        "Core/Taiwan/Cues.tsv",
+        "Core/Taiwan/Forms.tsv",
+        "Core/Taiwan/Help.tsv",
+        "Core/Taiwan/Models.json",
+        "Core/Taiwan/Scenes.tsv",
+        "Core/Taiwan/Sentences.tsv",
+        "Core/Taiwan/Stories.tsv",
+        "Core/Taiwan/Words.tsv"
       ]
     }
   }

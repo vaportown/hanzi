@@ -67,10 +67,11 @@ struct SceneSlip: View {
                             Image(systemName: index == 0 ? "arrow.up" : (index == 1 ? "arrow.right" : "arrow.turn.up.left"))
                         }
                         if transit {
-                            Text(term).font(.chinese(22))
+                            Text(model.spelling(term)).font(model.hanFont(22))
                         } else {
-                            Highlight(term, match: text, at: term == context ? position : nil)
-                                .font(.chinese(22)).multilineTextAlignment(.leading)
+                            let location = term == context ? position : model.library.items[term]?.position(of: text, at: nil)
+                            Highlight(model.spelling(term), match: model.spelling(text, within: term, at: location), at: location)
+                                .font(model.hanFont(22)).multilineTextAlignment(.leading)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         if place.id == "menu", let price = ["蛋炒饭": "16", "牛肉面": "26", "米饭": "3"][term] {
@@ -136,7 +137,7 @@ struct GlyphStrip: View {
                 let seen = model.notebook.seen.contains(ch)
                 Button { model.open(ch) } label: {
                     VStack(spacing: 4) {
-                        Text(ch).font(.chinese(32)).foregroundStyle(seen ? Color.jade : .ink)
+                        Text(model.spelling(ch)).font(model.hanFont(32)).foregroundStyle(seen ? Color.jade : .ink)
                         if seen { Circle().fill(Color.jade).frame(width: 4, height: 4) }
                     }
                     .frame(maxWidth: .infinity, minHeight: 65)

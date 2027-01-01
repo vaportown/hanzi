@@ -47,7 +47,7 @@ struct Edition: Decodable, Sendable {
             return try decoder.decode(T.self, from: part)
         }
         return try Library(edition: edition, reader: decode("reader"), dictionary: decode("dictionary"),
-                           ink: decode("ink"), atlas: decode("atlas"))
+                           ink: decode("ink"), atlas: decode("atlas"), readerDigest: files["reader"]?.sha256)
     }
 }
 

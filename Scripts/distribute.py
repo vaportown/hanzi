@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 from ios_sdk import check_toolchain, read_build_info
-from verify import verify, BUNDLE
+from verify import verify, BUNDLE, EXTENSIONS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -62,8 +62,14 @@ def main():
     app = archive / "Products/Applications/Hanzi.app"
     if read_build_info(app).get("CFBundleIdentifier") != BUNDLE:
         sys.exit("Check the archive bundle identifier.")
-    # Xcode replaces this local signature and embeds its distribution profile on export.
-    # Keep the iCloud entitlements so the export requests a profile with them.
+    # Sign from the inside out. Xcode replaces every ad hoc signature and
+    # embeds each target's App Store provisioning profile during export.
+    for target, (bundle, _) in EXTENSIONS.items():
+        plugin = app / "PlugIns" / target
+        if read_build_info(plugin).get("CFBundleIdentifier") != bundle:
+            sys.exit("Check the archive extension identity.")
+        run("codesign", "--force", "--sign", "-", "--entitlements", source / "Shared/Everyday.entitlements", plugin)
+        run("codesign", "--verify", "--strict", plugin)
     run("codesign", "--force", "--sign", "-", "--entitlements", source / "App/Hanzi.entitlements", app)
     run("codesign", "--verify", "--deep", "--strict", app)
 

@@ -5,6 +5,7 @@ import Foundation
 public struct WordOccurrence: Equatable, Sendable {
     public let text: String
     public let index: Int
+    public init(text: String, index: Int) { self.text = text; self.index = index }
 }
 
 public struct ListeningPrompt: Equatable, Sendable {
@@ -293,6 +294,10 @@ public struct StudyPrompt: Equatable, Sendable {
     public let source: BookmarkSource?
     public let context: CardContext?
     public let lastReview: Date?
+
+    public var traditional: String {
+        Scripts.glyph(card.text, within: context.map { WordOccurrence(text: $0.word, index: $0.index) })
+    }
 
     public init(_ card: Flashcard, in library: Library, notebook: Notebook) {
         self.card = card

@@ -16,6 +16,11 @@ struct ReaderScreen: View {
     @State private var grade: Recall?
     @State private var brush: Brush?
 
+    private var occurrence: Int? {
+        context.flatMap { model.library.items[$0]?.position(of: text, at: position) }
+    }
+    private var printed: String { model.spelling(text, within: context, at: occurrence) }
+
     var body: some View {
         let library = model.library
         let location = context.flatMap { library.placeFor[$0] } ?? library.placeFor[text]
@@ -81,14 +86,19 @@ struct ReaderScreen: View {
         .onAppear {
             // Every page starts as a flashcard. Pinyin, meaning and parts
             // appear only after a tap.
-            if brush == nil { brush = library.brush(for: text) }
+            brush = library.writingModel(printed)
+        }
+        .onChange(of: printed) {
+            selected = nil
+            step = nil
+            brush = library.writingModel(printed)
         }
         .onDisappear { model.stopSpeaking() }
     }
 
     @ViewBuilder private var parts: some View {
         if let brush {
-            PartsPanel(text: text, brush: brush, selected: $selected, step: $step,
+            PartsPanel(text: printed, brush: brush, selected: $selected, step: $step,
                        contextualReading: contextualReading)
         }
     }
@@ -96,6 +106,7 @@ struct ReaderScreen: View {
     @ViewBuilder private func story(_ item: Reading) -> some View {
         if let example = item.example { InConversation(item: item, example: example) }
         Origin(item: item)
+        ContrastExercise(key: item.text)
     }
 
     @ViewBuilder private func connections(_ item: Reading, place: Place?) -> some View {
@@ -137,7 +148,7 @@ struct ReaderScreen: View {
             if !stacked { Spacer(minLength: 6) }
             if let context, context.contains(text), context != text {
                 Button { model.open(context) } label: {
-                    Highlight(context, match: text, at: position).font(.chinese(19))
+                    Highlight(model.spelling(context), match: printed, at: position).font(model.hanFont(19))
                         .lineLimit(stacked ? nil : 1).minimumScaleFactor(0.72)
                         .frame(minHeight: 40)
                 }.buttonStyle(.plain)
@@ -151,10 +162,10 @@ struct ReaderScreen: View {
         VStack(spacing: 11) {
             if entry.kind == .character {
                 if let brush {
-                    InkStudy(text: text, brush: brush, selected: $selected, step: $step, reveal: reveal)
+                    InkStudy(text: printed, brush: brush, selected: $selected, step: $step, reveal: reveal)
                         .frame(maxWidth: width == .regular ? 330 : 240)
                 } else {
-                    Button(action: reveal) { Text(text).font(.chinese(150)) }.frame(height: 248)
+                    Button(action: reveal) { Text(printed).font(model.hanFont(150)) }.frame(height: 248)
                 }
             } else {
                 WordStudy(item: entry, revealed: revealed, reveal: reveal)
@@ -177,15 +188,16 @@ struct ReaderScreen: View {
     private var contextualReading: String? {
         guard let context, let word = model.library.items[context],
               let index = word.position(of: text, at: position) else { return nil }
-        return word.syllables[index]
+        return model.useLocalReading ? String(word.taiwanReading.split(separator: " ")[index]) : word.syllables[index]
     }
 
     @ViewBuilder private func meaning(_ item: Reading) -> some View {
         let use = context.flatMap { model.library.items[$0] }
         let index = use?.position(of: text, at: position)
-        let reading = contextualReading ?? item.reading
+        let base = model.pronunciation(item)
+        let reading = contextualReading ?? base
         let sense = index.flatMap { i in use.map { model.library.meaning(of: $0, at: i) } } ?? item.meaning
-        let differs = reading != item.reading || sense != item.meaning
+        let differs = reading != base || sense != item.meaning
         VStack(alignment: .leading, spacing: 10) {
             if item.readsInPieces { Literally(item: item, guessing: false) }
             HStack(alignment: .center) {
@@ -203,10 +215,12 @@ struct ReaderScreen: View {
                     .foregroundStyle(Color.jade)
                     .background(Color.jade.opacity(0.1), in: Circle())
             }
-            if reading != item.reading, let context, item.kind == .character {
-                Text("In \(context) you hear \(reading). Another reading is \(item.reading), “\(item.meaning).”")
+            ScriptPair(item: item, word: context, index: index)
+            if reading != base, let context, item.kind == .character {
+                Text("In \(model.spelling(context)) you hear \(reading). On its own, \(model.spelling(text)) reads \(base), “\(item.meaning).”")
                     .font(.subheadline.weight(.medium)).foregroundStyle(Color.secondaryInk)
             }
+            if model.order.traditional && item.text != item.traditional { LabelLine("Simplified reading tip") }
             Text(item.note).font(.body).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
                     .accessibilityLabel("Reading tip. " + item.note)
         }.padding(.bottom, 2)
@@ -320,7 +334,8 @@ struct InConversation: View {
                 Tool("speaker.wave.2", "Hear example", "example.audio") { model.say(example.sentence) }
                     .foregroundStyle(Color.jade)
             }
-            Highlight(example.sentence, match: item.text).font(.chinese(22)).lineSpacing(5)
+            let sentence = model.order.traditional ? Scripts.sentence(example.sentence) ?? example.sentence : example.sentence
+            Highlight(sentence, match: model.spelling(item.text)).font(model.hanFont(22)).lineSpacing(5)
                 .fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
             Text(example.translation).font(.subheadline).lineSpacing(3).foregroundStyle(Color.secondaryInk)
         }
@@ -328,11 +343,16 @@ struct InConversation: View {
 }
 
 struct Origin: View {
+    @Environment(ReaderModel.self) private var model
     let item: Reading
     var body: some View {
         if let note = item.history, let source = item.source {
             VStack(alignment: .leading, spacing: 9) {
                 LabelLine(title, tint: .jade)
+                if model.library.supportsForms, item.kind == .character, item.traditional != item.text {
+                    Text("The note follows \(item.text) and its earlier forms. The reference uses \(source).")
+                        .font(.footnote).foregroundStyle(Color.secondaryInk)
+                }
                 Text(note).font(.body).lineSpacing(3)
                 if let link = Self.url(source, term: item.text) {
                     Link(destination: link) {

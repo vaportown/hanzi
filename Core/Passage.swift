@@ -26,13 +26,18 @@ public struct PassageLine: Decodable, Hashable, Sendable {
         literal = nil
     }
 
+    public func shown(_ order: ReadingOrder) -> String {
+        guard literal != true, order.traditional else { return text }
+        return Scripts.sentence(text) ?? text
+    }
+
     public func spans(in library: Library) -> [WordSpan] {
         var offset = 0
         var spans = [WordSpan]()
         let groups = literal == true ? [words[...]] : words.split(separator: "|")
         for group in groups {
             for span in library.segments(in: String(group)) {
-                spans.append(WordSpan(text: span.text, first: offset, known: span.known))
+                spans.append(WordSpan(text: span.text, key: span.key, first: offset, known: span.known))
                 offset += span.text.count
             }
         }
@@ -49,11 +54,10 @@ public struct PassageLine: Decodable, Hashable, Sendable {
             let low = max(0, offset + 1 - width)
             let high = min(offset, letters.count - width)
             for start in low...high {
-                let key = String(letters[start..<(start + width)])
-                if key == "从前", start + 2 < letters.count, letters[start + 2] == "门" { continue }
-                if library.items[key] != nil {
-                    return WordOccurrence(text: key, index: offset - start)
-                }
+                guard let key = library.key(for: String(letters[start..<(start + width)])) else { continue }
+                if key == "从前", start + 2 < letters.count,
+                   library.key(for: String(letters[start + 2])) == "门" { continue }
+                return WordOccurrence(text: key, index: offset - start)
             }
         }
         return nil
@@ -62,6 +66,7 @@ public struct PassageLine: Decodable, Hashable, Sendable {
 
 public struct WordSpan: Identifiable, Hashable, Sendable {
     public let text: String
+    public let key: String
     public let first: Int
     public let known: Bool
     public var id: Int { first }
@@ -101,7 +106,7 @@ public struct Passage: Decodable, Hashable, Identifiable, Sendable {
     public var text: String { lines.map(\.text).joined(separator: "\n") }
     /// Previously opened terms describe overlap without predicting mastery.
     public func distinctTerms(in library: Library) -> Set<String> {
-        Set(lines.flatMap { $0.spans(in: library) }.filter(\.known).map(\.text))
+        Set(lines.flatMap { $0.spans(in: library) }.filter(\.known).map(\.key))
     }
 
     public var heldOut: Bool { day != nil }

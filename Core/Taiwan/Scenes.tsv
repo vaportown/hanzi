@@ -1,0 +1,61 @@
+id	first	picture	changed	picture
+1	寫給你看	square.and.pencil	再說慢一點	tortoise
+2	巷子裡	house.and.flag	大馬路上	road.lanes
+3	兩點半 · 提早十分鐘	clock	三點半 · 提早五分鐘	clock.arrow.circlepath
+4	地點不變	mappin.and.ellipse	時間不變 · 改在一樓	1.square
+5	左邊第二個 · 先別按	hand.raised	右邊第二個 · 可以按	hand.tap
+6	問同事	person.2	先寫下來	square.and.pencil
+7	過馬路 → 右轉	arrow.turn.up.right	左轉 → 過馬路	arrow.turn.up.left
+8	這裡可以加值	creditcard	旁邊的機器	rectangle.and.hand.point.up.left
+9	樓下	arrow.down	這一層	building
+10	三號出口	3.square	二號出口	2.square
+11	站裡面	tram	站外面	door.left.hand.open
+12	便利商店旁邊	storefront	郵局旁邊	envelope
+13	分開裝？	bag.badge.plus	裝在一起？	bag
+14	兩份都外帶？	bag	炒飯也外帶？	takeoutbag.and.cup.and.straw
+15	只有無糖	waterbottle	半糖 · 沒有冰塊	cup.and.saucer
+16	花生	leaf	馬鈴薯 · 再確認	questionmark.circle
+17	載具	barcode	統編	number
+18	電梯旁邊	building	樓上	arrow.up
+19	初診先到櫃檯	person.crop.rectangle	已掛號 · 到診間報到	door.left.hand.open
+20	掛號櫃檯確認	bubble.left	有照片的證件 · 正本	person.text.rectangle
+21	部分負擔 ／ 自費	list.bullet.rectangle	掛號費 ／ 部分負擔	doc.text
+22	婦產科	doc.text	兒科	doc.text
+23	先確認	person.2	另外預約 · 時間待確認	calendar.badge.plus
+24	先繳費 → 再領藥	creditcard	領藥一樓 · 批價二樓	building.2
+25	另一棟 · 三樓	building.2	這一棟 · 四樓	building
+26	卵子還是胚胎？	questionmark.folder	已有胚胎紀錄 · 再找卵子紀錄	folder
+27	請醫師說明	bubble.left.and.bubble.right	人工授精	doc.text
+28	植入日期	calendar	預計植入日期	calendar.badge.clock
+29	帶因者篩檢	doc.text	胚胎的檢測	doc.richtext
+30	另外預約	calendar.badge.plus	上午掛號 · 下午諮詢	sun.max
+31	五月六號 · 上午九點半	calendar	九點報到 · 九點半檢查	clock
+32	篩檢	doc.text	① 收據　② 篩檢報告	doc.on.doc
+33	二樓檢查室	2.square	報到二樓 · 檢查三樓	3.square
+34	需要口譯嗎？	bubble.left	先問她	person.bubble
+35	右邊 · 五樓	arrow.right	左邊 · 只到三樓	arrow.left
+36	單子背面	doc.on.doc	晚上看背面	moon
+37	包包裡	bag	抽屜裡	archivebox
+38	昨天那本	book	小貓的故事	cat
+39	昨天早上？	sunrise	昨晚還是今天早上？	moon
+40	兒童健康手冊	book.closed	手冊後面	book
+41	睡了半個小時	bed.double	沒睡午覺	eye
+42	東門有電梯	door.left.hand.open	南門電梯修好 · 東門施工	wrench.and.screwdriver
+43	入學通知單	doc.text	帶影本 · 出示正本	doc.on.doc
+44	今天簽 · 明天交	pencil	昨天簽 · 今天交	tray.and.arrow.up
+45	南門 · 時間不變	mappin.and.ellipse	地點不變 · 提早半小時	clock.arrow.circlepath
+46	通知導師	person.bubble	寫在聯絡簿	book
+47	作業在聯絡簿 · 帶課外書	books.vertical	作業在黑板 · 聯絡簿簽名	signature
+48	星期三放學後？	calendar	星期四早上？	sunrise
+49	管理室	building	超商	storefront
+50	明天下午兩點？	clock	明天六點	clock.arrow.circlepath
+51	含管理費 · 水電另計	bolt	只含水費	drop
+52	西元年	calendar	民國年	calendar
+53	大門旁邊	door.left.hand.open	後門	arrow.uturn.backward
+54	幾號公車？	bus	哪一站下車？	mappin
+55	改到四號月臺	4.square	月臺不變 · 誤點十分鐘	clock
+56	對號座	ticket	自由座	chair
+57	五號轉盤	5.square	六號轉盤	6.square
+58	打電話預約	phone	只能線上預約	globe
+59	記得帶水壺	waterbottle	明天照常上課 · 校外教學改下週	calendar
+60	下課比較安靜	ear	下課一起看書	book

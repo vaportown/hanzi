@@ -28,6 +28,10 @@ struct PassageText: View {
         var id: Int { span.first }
     }
 
+    private func spelling(_ span: WordSpan) -> String {
+        String(content.shown(model.order).dropFirst(span.first).prefix(span.text.count))
+    }
+
     private func groups(_ spans: [WordSpan]) -> [GroupedWord] {
         var result = [GroupedWord]()
         for span in spans {
@@ -51,7 +55,7 @@ struct PassageText: View {
                         if span.known {
                             HStack(spacing: 0) {
                                 Button { select(SelectedWord(line: line, span: span)) } label: {
-                                    Text(span.text)
+                                    Text(spelling(span))
                                         .fixedSize(horizontal: false, vertical: true)
                                         .padding(.horizontal, 6)
                                         .frame(minWidth: 44, minHeight: 44)
@@ -59,7 +63,7 @@ struct PassageText: View {
                                         .foregroundStyle(highlight?.overlaps(span.range) == true ? Color.vermilion : tint)
                                 }
                                 .buttonStyle(.plain)
-                                .accessibilityLabel("\(span.text), position \(span.first + 1)")
+                                .accessibilityLabel("\(spelling(span)), position \(span.first + 1)")
                                 .accessibilityIdentifier("word.\(line).\(span.first)")
                                 // A flexible punctuation label otherwise takes
                                 // half the line and squeezes the word into “…”.
@@ -86,8 +90,9 @@ struct PassageText: View {
                     .accessibilityIdentifier("line.\(line)")
             }
         }
-        .font(.custom(book ? "HanziBook-Regular" : "PingFangSC-Regular", size: size, relativeTo: .body))
-        .environment(\.locale, Locale(identifier: "zh-Hans"))
+        .font(.custom(model.order.traditional ? (book ? "Songti TC" : "PingFangTC-Regular") :
+                          (book ? "HanziBook-Regular" : "PingFangSC-Regular"), size: size, relativeTo: .body))
+        .environment(\.locale, model.hanLocale)
         .environment(\.layoutDirection, .leftToRight)
         .fixedSize(horizontal: false, vertical: true)
         .walk("line.\(line).first") {
@@ -101,7 +106,7 @@ struct PassageText: View {
     private func links(_ spans: [WordSpan]) -> AttributedString {
         var text = AttributedString()
         for span in spans {
-            var piece = AttributedString(span.text)
+            var piece = AttributedString(spelling(span))
             piece.foregroundColor = tint
             if span.known {
                 piece.link = URL(string: "hanzi-word://read/\(span.first)")
@@ -163,7 +168,10 @@ struct WordInspector: View {
     var body: some View {
         let span = selection.span
         let offset = span.first + (part ?? 0)
-        let key = part.map { String(span.text.dropFirst($0).prefix(1)) } ?? span.text
+        let key = part.map { String(span.key.dropFirst($0).prefix(1)) } ?? span.key
+        let shown = line.shown(model.order)
+        let surface = String(shown.dropFirst(span.first).prefix(span.text.count))
+        let selected = String(shown.dropFirst(offset).prefix(key.count))
         let position = key.count == 1 ? line.occurrence(at: offset, in: model.library) : nil
         let source = scene?.source(of: key, line: selection.line, offset: offset)
         Page(gap: 13) {
@@ -175,12 +183,12 @@ struct WordInspector: View {
                     .walk("inspect.close") { dismiss() }
             }.padding(.leading, 22).padding(.trailing, 11).padding(.top, 12)
         } content: {
-            Highlight(line.text, match: key, at: offset)
+            Highlight(shown, match: selected, at: offset)
                 .font(.chinese(21)).fixedSize(horizontal: false, vertical: true)
-                .accessibilityLabel("\(line.text), selected \(key), position \(offset + 1)")
+                .accessibilityLabel("\(shown), selected \(selected), position \(offset + 1)")
                 .accessibilityIdentifier("inspect.line")
             if span.text.count > 1 {
-                let letters = Array(span.text)
+                let letters = Array(surface)
                 WordFlow(gap: 5) {
                     Button { part = nil } label: {
                         Text("Together").font(.subheadline.weight(.medium))
@@ -203,9 +211,9 @@ struct WordInspector: View {
                 }.buttonStyle(.plain).tactile(.selection, trigger: part)
             }
             if let item = model.library.items[key] {
-                PrintedText(text: key, face: .sign, size: key.count == 1 ? 90 : min(58, 280 / CGFloat(key.count)))
+                PrintedText(text: selected, face: .sign, size: key.count == 1 ? 90 : min(58, 280 / CGFloat(key.count)))
                     .frame(maxWidth: .infinity, minHeight: 80)
-                HintShelf(item: item, context: position?.text, position: position?.index, usage: .scene) {
+                HintShelf(item: item, context: position?.text, position: position?.index, shown: selected, usage: .scene) {
                     requested(ReadingHelp($0))
                 }.id("\(key)-\(offset)")
                 Rule()

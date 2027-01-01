@@ -10,7 +10,7 @@
 牛|牛|whole|Give the upright stroke room to rise above the top line. In 午, noon, it stops at the line.
 肉|冂|shape|The outer frame helps you write 肉. Its earliest form was a picture of meat.
 肉|仌|shape|Trace the two short pairs inside. A picture of two people is a modern memory trick.
-面|面|whole|The little framed panel inside stays the same in 面条, noodles, and 前面, in front. Read one more character to decide.
+面|面|whole|Simplified 面 can name noodles or a face. Compare 面条 and 前面. In Traditional, look for 麵條 and 前面.
 菜|艹|meaning|Two sprouts mark a plant. Compare the same top on 菠菜, spinach, where both characters have it.
 菜|采|sound|Change cǎi to cài. At a restaurant, the thing you pick from the menu is a dish.
 单|丷|shape|Two marks sit over the middle. At a counter, compare three kinds of lists ending in 单. Try 菜单, 账单 and 订单.
@@ -1506,7 +1506,7 @@
 球|求|sound|You know the sound if you know 求 qiú. Picture the round dot in the corner as a small ball.
 猫|犭|meaning|The curled strokes mark an animal. Imagine a cat slipping through young plants when you see 苗 on the right.
 猫|苗|sound|Both 苗 miáo and 猫 māo start with m. Look for the animal beside the sprouting field.
-狗|犭|meaning|The animal shape here comes from 犬, another word for dog. Compare 狗 and 猫 side by side.
+狗|犭|meaning|This animal shape comes from 犬, dog. Compare 狗 with simplified 猫 and traditional 貓.
 狗|句|sound|句 is an old sound clue. Compare gōu in 勾 with gǒu in 狗. The same long hook surrounds a different shape.
 裙|衤|meaning|Five strokes mark clothing on the left. Find the same sign in 裤子 and compare it with 裙子.
 裙|君|sound|君 jūn and 裙 qún have the same ending. Let out a puff of air and raise the pitch in 裙子.
@@ -1950,7 +1950,7 @@
 洋|羊|sound|羊 yáng sounds exactly like 洋.
 炮|火|meaning|Gunpowder and fire.
 炮|包|sound|包 bāo is close to 炮 pào. Compare 跑 and 泡.
-露|雨|meaning|Water from the sky. Compare 雪 and 雷.
+露|雨|meaning|Think of a drop of dew on a leaf. Compare the same top in 雪 and 雷.
 露|路|sound|路 lù sounds exactly like 露 lù.
 灰|灰|whole|The top stroke and the falling stroke are what's left of the hand. The fire 火 is underneath.
 难|又|shape|A simplified stand-in for 堇, the old sound part. Here it isn't a hand.
@@ -1984,7 +1984,7 @@
 松|公|sound|公 gōng rhymes with 松 sōng.
 熬|敖|sound|敖 áo sounds exactly like 熬.
 熬|灬|meaning|Fire under the pot, as in 煮 and 点.
-拜|手|meaning|Two hands held together in a bow. Both share this cue.
+拜|手|meaning|Picture hands held together for a bow. The two sides differ in shape.
 绝|纟|meaning|Silk thread, the thing being cut.
 绝|色|shape|The knife and kneeling figure merged into a shape like 色. It isn't color here.
 聪|耳|meaning|The ear. Clever began as good hearing.

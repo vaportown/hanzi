@@ -49,7 +49,17 @@ struct Lookup: View {
                     }.foregroundStyle(Color.jade).frame(minHeight: 52)
                 }.accessibilityIdentifier("lookup.family")
             }
-            if results.isEmpty {
+            let local = !queryKey.isEmpty && Taiwan.words.contains { !$0.topic.isPrivate && $0.line.matches(queryKey) }
+            if local {
+                Button {
+                    dismiss()
+                    model.route.append(.wordBank(queryKey))
+                } label: {
+                    Label("See Taiwan vocabulary", systemImage: "character.book.closed")
+                        .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+                }.foregroundStyle(Color.jade).accessibilityIdentifier("lookup.taiwan")
+            }
+            if results.isEmpty && !local {
                 ContentUnavailableView {
                     Label("Outside this edition", systemImage: "text.magnifyingglass")
                 } description: {
@@ -57,7 +67,7 @@ struct Lookup: View {
                 } actions: {
                     Button("Clear search") { query = "" }
                 }.accessibilityIdentifier("lookup.empty")
-            } else {
+            } else if !results.isEmpty {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 4) {
                         CuePicker(selection: $mode).padding(.top, 8)
@@ -90,6 +100,7 @@ struct PlacesScreen: View {
     var body: some View {
         Page {
             TopBar("Places", root: true) {
+                Tool("text.bubble", "Help me say it", "places.help") { model.route.append(.help) }
                 Tool("text.viewfinder", "Read a sign", "sign") { model.route.append(.camera) }
                 SearchTool()
             }
@@ -115,6 +126,8 @@ struct PlacesScreen: View {
                 }
             }.frame(maxWidth: .infinity, alignment: .leading)
             if filter == 0 {
+                StudyLink(title: "Taiwan", detail: "Practice an outing, a call, or a school day.",
+                          symbol: "tram", id: "places.taiwan") { model.route.append(.taiwan) }
                 BookLink(title: "Readings", detail: "Everyday choices, short conversations, and contrasts.",
                          icon: "books.vertical", destination: .readings)
                     .accessibilityIdentifier("places.readings")
@@ -154,7 +167,7 @@ struct PlacesScreen: View {
                         if let info = model.library.labels[key] {
                             Button { model.route.append(.family(key)) } label: {
                                 VStack(spacing: 6) {
-                                    Text(key).font(.chinese(39)).foregroundStyle(Color.jade)
+                                    Text(model.spelling(key)).font(model.hanFont(39)).foregroundStyle(Color.jade)
                                     if listReadings { Text(info.meaning).font(.caption).multilineTextAlignment(.center) }
                                 }.padding(5).frame(maxWidth: .infinity, minHeight: 101)
                                     .background(Color.wash, in: RoundedRectangle(cornerRadius: 11))

@@ -26,7 +26,7 @@ enum SignReader {
             guard line.confidence >= 0.3, line.text.count <= 48 else { continue }
             let matches = library.signMatches(library.segments(in: line.text))
             guard matches.count == 1, let match = matches.first, match.key.count > 1,
-                  line.text.filter({ !$0.isWhitespace }) == (match.key + (match.price ?? "")).filter({ !$0.isWhitespace })
+                  line.text.filter({ !$0.isWhitespace }) == (match.source + (match.price ?? "")).filter({ !$0.isWhitespace })
             else { continue }
             guard used.insert(match.key).inserted else {
                 clippings[match.key] = nil
@@ -78,7 +78,10 @@ enum SignReader {
     private static func detect(_ image: CGImage, correcting: Bool) throws -> [Line] {
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
-        request.recognitionLanguages = ["zh-Hans", "en-US"]
+        let supported = try request.supportedRecognitionLanguages()
+        let languages = ["zh-Hant", "zh-Hans", "en-US"].filter { supported.contains($0) }
+        guard languages.contains(where: { $0.hasPrefix("zh-") }) else { throw Failure.blank }
+        request.recognitionLanguages = languages
         request.usesLanguageCorrection = correcting
         let handler = VNImageRequestHandler(cgImage: image)
         try handler.perform([request])
@@ -155,7 +158,7 @@ struct SignScreen: View {
                     LabelLine("Check the text")
                     Spacer()
                     if !input.isEmpty {
-                        Tool("speaker.wave.2", "Read aloud", "sign.hear") { model.say(input) }
+                        Tool("speaker.wave.2", "Read aloud", "sign.hear") { model.say(input, source: true) }
                         Tool("xmark.circle", "Clear", "sign.clear") { replace("") }.disabled(busy)
                     }
                 }
@@ -212,7 +215,8 @@ struct SignScreen: View {
                 LabelLine("Try a line")
                 ForEach(["牛肉面 28元   蛋炒饭 18元", "下一站 人民路\n换乘二号线", "营业中  欢迎光临",
                          "国内出发   国际出发\n国内到达   国际到达", "地铁   高铁   拿铁", "想家了\n我也想你",
-                         "还没吃   还书", "张老师   章老师", "闸机   炸鸡", "木字旁   目字旁"], id: \.self) { text in
+                         "还没吃   还书", "张老师   章老师", "闸机   炸鸡", "木字旁   目字旁",
+                         "捷運 → 月臺 2\n公車站牌", "內用 · 外帶\n滷肉飯 NT$60"], id: \.self) { text in
                     Button {
                         replace(text)
                         editing = false
@@ -262,20 +266,34 @@ struct SignScreen: View {
     @ViewBuilder private var matches: some View {
         let all = model.library.segments(in: String(input.prefix(limit)))
         let keys = model.library.signMatches(all)
+        let local = Taiwan.signTerms(in: input).filter { model.library.key(for: $0.source) == nil }
         let misses = all.filter { !$0.known }.map(\.text).joined()
             .unicodeScalars.filter { $0.properties.isIdeographic }
-        if keys.isEmpty {
+        if !local.isEmpty {
+            LabelLine("On a Taiwan sign", tint: .jade)
+            ForEach(local.prefix(16)) { term in
+                DisclosureGroup {
+                    PhrasePanel(line: term.word.line)
+                    Button("Open in the everyday word bank") {
+                        model.route.append(.wordBank(term.word.line.traditional))
+                    }.foregroundStyle(Color.jade).frame(minHeight: 44)
+                } label: {
+                    Text(term.source).font(.title2).frame(minHeight: 44)
+                }.tint(.jade)
+            }
+        }
+        if keys.isEmpty && local.isEmpty {
             ContentUnavailableView {
                 Label("No matches yet", systemImage: "text.magnifyingglass")
             } description: {
-                Text("Try a shorter phrase in simplified Chinese or choose another photo.")
+                Text("Try a shorter phrase in either script or choose another photo.")
             } actions: {
                 Button("Try a sample menu") {
                     replace("牛肉面 28元   蛋炒饭 18元")
                     editing = false
                 }.accessibilityIdentifier("sign.try")
             }.accessibilityIdentifier("sign.empty")
-        } else {
+        } else if !keys.isEmpty {
             VStack(spacing: 9) {
                 HStack {
                     LabelLine("\(keys.count) found", tint: .jade)
@@ -309,12 +327,12 @@ struct SignScreen: View {
             }
             LazyVStack(spacing: 0) {
                 ForEach(keys.indices, id: \.self) { i in
-                    RowLink(text: keys[i].key, annotation: keys[i].price, mode: mode)
+                    RowLink(text: keys[i].key, source: keys[i].source, annotation: keys[i].price, mode: mode)
                     Rule()
                 }
             }
         }
-        if !misses.isEmpty {
+        if !misses.isEmpty && local.isEmpty {
             Text("Outside this edition  \(String(misses))")
                 .foregroundStyle(Color.secondaryInk).font(.footnote).textSelection(.enabled)
         }

@@ -35,7 +35,7 @@ struct NotebookScreen: View {
                                 model.open(next, within: library.uses[next]?.first)
                             } label: {
                                 HStack(spacing: 14) {
-                                    Text(next).font(.chinese(42))
+                                    Text(model.spelling(next)).font(model.hanFont(42))
                                     if let place = library.placeFor[next] {
                                         Text(library.places[place].title).font(.book(20))
                                     } else { Text("Four-character expressions").font(.book(20)) }

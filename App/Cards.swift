@@ -115,7 +115,15 @@ struct CardsScreen: View {
                     }
                     .padding(18).background(Color.slip, in: RoundedRectangle(cornerRadius: 16))
 
+                    if model.ambient.practices > 0 {
+                        Label(model.ambient.practices == 1 ? "1 everyday answer today" : "\(model.ambient.practices) everyday answers today", systemImage: "checkmark.circle")
+                            .font(.subheadline).foregroundStyle(Color.jade)
+                    }
+                    StudyLink(title: "Taiwan", detail: "Practice both scripts in a 5, 30, or 60 minute conversation session.",
+                              symbol: "tram", id: "cards.taiwan") { model.route.append(.taiwan) }
                     ReadingTeaser(now: clock.date)
+                    shortcut("Everyday practice", detail: "Try a quiz, set quiet times, or add a widget.",
+                             icon: "bell", key: "cards.ambient") { model.route.append(.notificationOptions) }
 
                     LabelLine("Practice another way")
                     let savedOptions = preferences.options(source: .saved)
@@ -297,6 +305,9 @@ struct StudyScreen: View {
     @State private var tick = 0
     @State private var bonus = Set<String>()
     @State private var turn: StudyPrompt?
+    @State private var form = FormTurn(text: "", preview: false)
+    @State private var otherForm = false
+    @State private var previews = 0
     @AppStorage("cards.minutes") private var minutes = 0
     private let preferences = CardPreferences.current
 
@@ -337,10 +348,10 @@ struct StudyScreen: View {
                         : AnyLayout(VStackLayout(spacing: 22))
                     layout {
                         CardFront(turn: turn, item: item, flipped: flipped, lines: $lines, attempt: attempt,
-                                  face: face, help: $help)
+                                  face: face, help: $help, form: $form, otherForm: $otherForm)
                             .frame(maxWidth: regular ? 460 : .infinity)
                         if flipped {
-                            CardBack(turn: turn, item: item)
+                            CardBack(turn: turn, item: item, printed: form.text)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .transition(.opacity)
                         }
@@ -383,7 +394,7 @@ struct StudyScreen: View {
         .walk("card.flip") { flip() }
         .walk("card.good") { rate(.good) }
         .walk("card.sample") {
-            if index < queue.count, let brush = model.library.brush(for: queue[index].text) {
+            if index < queue.count, let brush = model.library.writingModel(form.text) {
                 lines = brush.sketch(in: WritingGrid.square)
             }
         }
@@ -395,6 +406,18 @@ struct StudyScreen: View {
         let card = queue[index]
         let next = StudyPrompt(card, in: model.library, notebook: model.notebook)
         turn = next
+        otherForm = false
+        let traditional = next.traditional
+        if card.skill == .read && model.library.supportsForms {
+            form = model.formPractice.face(card.text, traditional: traditional, order: model.order,
+                                           hasPriorGrade: next.lastReview != nil)
+        } else if card.skill == .write, model.library.supportsForms, model.preferences.writeTraditional,
+                  traditional != card.text, model.library.writingModel(traditional) != nil {
+            form = FormTurn(text: traditional, preview: true)
+        } else {
+            form = FormTurn(text: card.skill == .listen && model.order.traditional ? traditional : card.text,
+                            preview: false)
+        }
         face = PrintFace.choose(card.text, in: model.notebook, mix: mix)
         if card.skill == .listen {
             model.say(next.context?.spoken ?? model.library.listeningPrompt(for: card.text).spoken)
@@ -428,7 +451,7 @@ struct StudyScreen: View {
         guard index < queue.count, !flipped else { return }
         guard mayStudy(queue[index]) else { reconcile(); return }
         let card = queue[index]
-        if card.skill == .write, let brush = model.library.brush(for: card.text) {
+        if card.skill == .write, let brush = model.library.writingModel(form.text) {
             attempt = brush.compare(lines, in: WritingGrid.square)
         }
         withAnimation(reduced ? nil : .easeOut(duration: 0.18)) { flipped = true }
@@ -442,12 +465,29 @@ struct StudyScreen: View {
         guard index < queue.count, flipped else { return }
         let card = queue[index]
         guard mayStudy(card) else { reconcile(); return }
+        guard !form.preview, !otherForm else { return }
         guard model.record(Mark(card.text, card.skill.action, value: choice.rawValue)) else { return }
+        if card.skill == .read, model.library.supportsForms {
+            model.rememberForm(card.text, shown: form.text, result: choice, assisted: !help.isEmpty)
+        }
         // Learning steps return within the session, a few cards later.
         if let due = model.notebook.nextReview(of: card.text, skill: card.skill),
            due < Date.now.addingTimeInterval(20 * 60) {
             queue.append(Flashcard(card.text, card.skill))
         }
+        finishTurn(card)
+    }
+
+    private func deferForm(_ card: Flashcard) {
+        guard flipped, (form.preview || otherForm), index < queue.count, queue[index] == card else { return }
+        if card.skill == .read {
+            model.rememberForm(card.text, shown: form.text, result: nil, assisted: true)
+        }
+        previews += 1
+        finishTurn(card)
+    }
+
+    private func finishTurn(_ card: Flashcard) {
         model.stopSpeaking()
         visited.insert(card.id)
         help.removeAll()
@@ -479,7 +519,11 @@ struct StudyScreen: View {
 
     @ViewBuilder private func controls(_ card: Flashcard) -> some View {
         VStack(spacing: 8) {
-            if flipped {
+            if flipped && (form.preview || otherForm) {
+                Text("Practice only. This review stays due.").font(.footnote).foregroundStyle(Color.secondaryInk)
+                Button("Continue without grading") { deferForm(card) }
+                    .buttonStyle(ReadingAction(fill: .jade)).accessibilityIdentifier("card.defer")
+            } else if flipped {
                 let preview = model.notebook.preview(card.text, now: .now, skill: card.skill)
                 Text(card.skill == .write ? "How well did you write it?" : help.isEmpty ? "How easily did you know it?" : "Recall before hints")
                     .font(.footnote).foregroundStyle(Color.secondaryInk)
@@ -559,6 +603,9 @@ struct StudyScreen: View {
             Text(finished == 0 ? "Read a few characters in Explore, or add more new cards in settings."
                  : "\(visited.count) \(visited.count == 1 ? "card" : "cards") studied. Each one comes back when it’s due.")
                 .multilineTextAlignment(.center).foregroundStyle(Color.secondaryInk)
+            if previews > 0 {
+                Text("\(previews) without grading").font(.subheadline).foregroundStyle(Color.jade)
+            }
             if finished > visited.count {
                 let count = finished - visited.count
                 Text("\(count) \(count == 1 ? "repeat" : "repeats")").foregroundStyle(Color.secondaryInk)
@@ -593,6 +640,8 @@ struct CardFront: View {
     @Environment(ReaderModel.self) private var model
     let face: PrintFace
     @Binding var help: Set<Clue>
+    @Binding var form: FormTurn
+    @Binding var otherForm: Bool
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -605,6 +654,18 @@ struct CardFront: View {
                     Text("NEW").font(.caption2.weight(.heavy)).tracking(1.2).foregroundStyle(Color.vermilion)
                 }
                 Spacer()
+                if !flipped && form.preview {
+                    Button("Use Simplified") {
+                        lines = []
+                        form = FormTurn(text: card.text, preview: false)
+                    }
+                        .font(.subheadline).foregroundStyle(Color.jade).frame(minHeight: 44)
+                        .accessibilityIdentifier("card.useOriginal")
+                }
+            }
+            if !flipped && form.preview {
+                Text(card.skill == .write ? "Traditional handwriting practice" : "First look at this form")
+                    .font(.subheadline).foregroundStyle(Color.secondaryInk)
             }
             switch card.skill {
             case .read: reading
@@ -644,7 +705,7 @@ struct CardFront: View {
         let natural: CGFloat = card.text.count == 1 ? 150 : card.text.count <= 3 ? 76 : max(34, min(52, 300 / CGFloat(card.text.count)))
         let size = compactAnswer ? min(natural, 74) : natural
         let space: CGFloat = typeSize.isAccessibilitySize ? 160 : 218
-        PrintedText(text: card.text, face: face, size: size)
+        PrintedText(text: form.text, face: face, size: size)
             .frame(maxWidth: .infinity, minHeight: compactAnswer ? 84 : flipped ? 130 : space)
             .background(Color.slip, in: RoundedRectangle(cornerRadius: 18))
             .overlay { RoundedRectangle(cornerRadius: 18).stroke(Color.rule, lineWidth: 0.7) }
@@ -652,11 +713,24 @@ struct CardFront: View {
         if !flipped {
             let context = turn.context
             if let context {
-                Highlight(context.word, match: item.text, at: context.index).font(.chinese(23))
-                    .accessibilityLabel("In \(context.word), character \(context.index + 1)")
+                let original = form.text == item.text && turn.traditional != item.text
+                let word = original ? context.word : model.spelling(context.word)
+                Highlight(word, match: form.text, at: context.index).font(model.hanFont(23))
+                    .accessibilityLabel("In \(word), character \(context.index + 1)")
                     .accessibilityIdentifier("card.occurrence")
             }
-            HintShelf(item: item, context: context?.word, position: context?.index, requested: { help.insert($0) })
+            if model.library.supportsForms && item.text != turn.traditional {
+                if otherForm {
+                    Text(form.text == item.text ? turn.traditional : item.text).font(.chinese(32))
+                        .accessibilityIdentifier("card.otherShown")
+                } else {
+                    Button("Other form · hint") { otherForm = true }
+                        .font(.subheadline).foregroundStyle(Color.jade).frame(minHeight: 44)
+                        .accessibilityIdentifier("card.other")
+                }
+            }
+            HintShelf(item: item, context: context?.word, position: context?.index, shown: form.text,
+                      requested: { help.insert($0) }).id(form.text)
         }
     }
 
@@ -666,7 +740,7 @@ struct CardFront: View {
         let spoken = context?.spoken ?? prompt.spoken
         VStack(spacing: 14) {
             if flipped {
-                Text(card.text).font(.chinese(card.text.count == 1 ? 120 : 60))
+                Text(form.text).font(model.hanFont(card.text.count == 1 ? 120 : 60))
                     .lineLimit(3).minimumScaleFactor(0.55)
             } else {
                 Image(systemName: "waveform").font(.system(size: 64, weight: .light)).foregroundStyle(Color.jade)
@@ -695,7 +769,7 @@ struct CardFront: View {
         VStack(spacing: 6) {
             Text(flipped ? item.meaning : item.meaning.replacingOccurrences(of: card.text, with: "〇")).font(.book(28)).multilineTextAlignment(.center)
             HStack(spacing: 10) {
-                Text(item.reading).font(.title3).foregroundStyle(Color.jade)
+                Text(model.pronunciation(item)).font(.title3).foregroundStyle(Color.jade)
                 Button { model.say(card.text) } label: {
                     Image(systemName: "speaker.wave.2").frame(width: 44, height: 44)
                 }.buttonStyle(.plain).foregroundStyle(Color.jade).accessibilityLabel("Hear it")
@@ -705,7 +779,7 @@ struct CardFront: View {
                     .accessibilityLabel("In the word " + (model.library.items[word]?.reading ?? ""))
             }
         }
-        if let brush = model.library.brush(for: card.text) {
+        if let brush = model.library.writingModel(form.text) {
             if flipped, let attempt {
                 WritingResult(brush: brush, lines: lines, result: attempt)
             } else {
@@ -721,6 +795,7 @@ struct CardBack: View {
     let turn: StudyPrompt
     private var card: Flashcard { turn.card }
     let item: Reading
+    let printed: String
     @Environment(ReaderModel.self) private var model
     @State private var selected: Int?
     @State private var step: Int?
@@ -728,9 +803,11 @@ struct CardBack: View {
     @State private var traced = [[CGPoint]]()
 
     var body: some View {
-        let brush = item.kind == .character ? model.library.brush(for: item.text) : nil
+        let brush = item.kind == .character ? model.library.writingModel(printed) : nil
         let context = turn.context
-        let reading = context?.reading ?? item.displayReading
+        let base = model.useLocalReading ? item.taiwanReading : item.displayReading
+        let reading = model.useLocalReading ? model.pronunciation(item, in: context?.word, at: context?.index)
+                                            : context?.reading ?? base
         let sense = context?.meaning ?? item.meaning
         VStack(alignment: .leading, spacing: 18) {
             HStack(alignment: .center, spacing: 16) {
@@ -744,26 +821,30 @@ struct CardBack: View {
                 Tool("speaker.wave.2", "Hear Mandarin", "card.say") { model.say(context?.spoken ?? item.text) }
                     .foregroundStyle(Color.jade).background(Color.jade.opacity(0.1), in: Circle())
             }
+            ScriptPair(item: item, word: context?.word, index: context?.index, shown: printed)
             if card.skill == .listen || context != nil {
                 let spoken = context?.spoken ?? model.library.listeningPrompt(for: card.text).spoken
                 if spoken != card.text {
                     VStack(alignment: .leading, spacing: 6) {
                         LabelLine(card.skill == .listen ? "What you heard" : "In your reading")
-                        Highlight(spoken, match: card.text, at: context?.index).font(.chinese(24))
+                        let heard = model.spelling(spoken)
+                        let term = model.spelling(card.text, within: context?.word, at: context?.index)
+                        Highlight(heard, match: term, at: context?.index).font(model.hanFont(24))
                         if let word = model.library.items[spoken] {
-                            PinyinLine(word.displayReading).foregroundStyle(Color.jade)
+                            PinyinLine(model.useLocalReading ? word.taiwanReading : word.displayReading).foregroundStyle(Color.jade)
                             Text(word.meaning)
                         }
                     }
                 }
             }
-            if reading != item.displayReading || sense != item.meaning {
-                Text("On its own, \(item.text) reads \(item.displayReading), “\(item.meaning).”")
+            if reading != base || sense != item.meaning {
+                Text("On its own, \(model.spelling(item.text)) reads \(base), “\(item.meaning).”")
                     .font(.subheadline).foregroundStyle(Color.secondaryInk)
             }
             if let source = turn.source { OriginalLineLink(key: item.text, source: source) }
             if card.skill != .write { ShortPractice(key: item.text, context: context) }
             let note = context.flatMap { model.library.items[$0.word]?.note } ?? item.note
+            if printed != item.text { LabelLine("Simplified reading tip") }
             Text(note).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
             if let brush, card.skill != .write {
                 if tracing {
@@ -776,7 +857,7 @@ struct CardBack: View {
                         }
                     }
                 } else {
-                    InkStudy(text: item.text, brush: brush, selected: $selected, step: $step, reveal: {})
+                    InkStudy(text: printed, brush: brush, selected: $selected, step: $step, reveal: {})
                         .frame(maxWidth: 240).frame(maxWidth: .infinity)
                 }
                 HStack {
@@ -787,13 +868,14 @@ struct CardBack: View {
                     Spacer()
                 }.font(.subheadline.weight(.medium)).foregroundStyle(Color.jade)
                 if !tracing {
-                    PartsPanel(text: item.text, brush: brush, selected: $selected, step: $step, contextualReading: reading)
+                    PartsPanel(text: printed, brush: brush, selected: $selected, step: $step, contextualReading: reading)
                 }
             } else if item.kind != .character {
                 letters
             }
             if let example = item.example { InConversation(item: item, example: example) }
             if item.kind == .figure { Origin(item: item) }
+            ContrastExercise(key: item.text)
             uses
             if item.text.count <= 9 {
                 DisclosureGroup("Compare lettering") { PrintComparison(text: item.text).padding(.top, 10) }
@@ -817,8 +899,8 @@ struct CardBack: View {
             ForEach(item.letters.indices, id: \.self) { i in
                 Button { model.open(item.letters[i], within: item.text, at: i) } label: {
                     HStack(spacing: 12) {
-                        Text(item.letters[i]).font(.chinese(30))
-                        Text(item.syllables[i]).foregroundStyle(Color.jade)
+                        Text(String(Array(printed)[i])).font(model.hanFont(30))
+                        Text(model.pronunciation(item, in: item.text, at: i)).foregroundStyle(Color.jade)
                             .lineLimit(1).minimumScaleFactor(0.7).layoutPriority(1)
                         Spacer()
                         Text(model.library.meaning(of: item, at: i)).font(.subheadline).multilineTextAlignment(.trailing)

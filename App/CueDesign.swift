@@ -276,8 +276,8 @@ struct PrintedText: View {
 
     var body: some View {
         Group {
-            if face == .brush && text.allSatisfy({ model.library.forms[String($0)] != nil }) {
-                let glyphs = text.compactMap { model.library.brush(for: String($0)) }
+            if face == .brush && text.allSatisfy({ model.library.writingModel(String($0)) != nil }) {
+                let glyphs = text.compactMap { model.library.writingModel(String($0)) }
                 WordFlow(gap: 0, lineGap: 3, centered: true) {
                     ForEach(glyphs.indices, id: \.self) { i in
                         let brush = glyphs[i]
@@ -298,10 +298,13 @@ struct PrintedText: View {
                     }
                 }.environment(\.layoutDirection, .leftToRight)
             } else {
+                let tc = model.order.traditional || Scripts.alias(text) != nil
+                let font = tc ? (face == .book ? "Songti TC" : "PingFangTC-Regular")
+                              : (face == .book ? "HanziBook-Regular" : "PingFangSC-Regular")
                 Text(text)
-                    .font(.custom(face == .book ? "HanziBook-Regular" : "PingFangSC-Regular", fixedSize: size))
+                    .font(.custom(font, fixedSize: size))
                     .lineLimit(text.count > 6 ? 3 : 1).minimumScaleFactor(0.36)
-                    .multilineTextAlignment(.center).environment(\.locale, Locale(identifier: "zh-Hans"))
+                    .multilineTextAlignment(.center).environment(\.locale, Locale(identifier: tc ? "zh-Hant-TW" : "zh-Hans"))
             }
         }
         .accessibilityElement(children: .ignore).accessibilityLabel(text)
