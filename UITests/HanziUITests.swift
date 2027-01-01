@@ -30,13 +30,30 @@ final class HanziUITests: XCTestCase {
         tap("part.1")
         XCTAssertTrue(element("part.1").isSelected)
         tap("save")
-        tap("practice")
-        // A partially covered rating can report isHittable even when its
-        // center hits the tab bar. Check the full control before tapping.
+        // iOS can report isHittable for a sliver of a button at a scroll
+        // boundary. Reveal the whole row before tapping at its center.
+        let practice = element("practice")
+        XCTAssertTrue(practice.waitForExistence(timeout: 8))
+        let tabs = element("tab.Cards")
+        XCTAssertTrue(tabs.exists)
+        let bottom = tabs.frame.minY
+        let viewport = app.scrollViews.firstMatch.frame
+        XCTAssertLessThanOrEqual(viewport.maxY, bottom + 1)
+        if practice.frame.maxY > bottom {
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.68))
+            let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.38))
+            from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.2)
+        }
+        XCTAssertGreaterThanOrEqual(practice.frame.minY, viewport.minY)
+        XCTAssertLessThanOrEqual(practice.frame.maxY, bottom + 1)
+        XCTAssertTrue(practice.isHittable)
+        practice.tap()
         let rating = element("rate.Good")
         XCTAssertTrue(rating.waitForExistence(timeout: 5))
-        XCTAssertLessThanOrEqual(rating.frame.maxY, element("tab.Places").frame.minY)
-        tap("rate.Good")
+        XCTAssertGreaterThanOrEqual(rating.frame.minY, viewport.minY)
+        XCTAssertLessThanOrEqual(rating.frame.maxY, bottom + 1)
+        XCTAssertTrue(rating.isHittable)
+        rating.tap()
         XCTAssertTrue(element("review.saved").waitForExistence(timeout: 5))
         tap("tab.Cards")
         tap("cards.start")

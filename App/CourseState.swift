@@ -166,6 +166,7 @@ struct PhrasePanel: View {
                 if line.traditional != line.simplified {
                     Text(order.traditional ? line.simplified : line.traditional)
                         .font(.title3).foregroundStyle(Color.secondaryInk)
+                        .environment(\.locale, Locale(identifier: order.traditional ? "zh-Hans" : "zh-Hant-TW"))
                         .accessibilityLabel((order.traditional ? "Simplified. " : "Traditional. ") +
                                             (order.traditional ? line.simplified : line.traditional))
                 }

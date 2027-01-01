@@ -184,8 +184,10 @@ struct RowLink: View {
                                 .environment(\.locale, model.hanLocale)
                             if (model.order == .compare || mode == .readings), model.library.supportsForms,
                                item.traditional != text {
-                                Text((source ?? model.spelling(text)) == text ? item.traditional : text)
-                                    .font(.system(size: 17)).foregroundStyle(Color.secondaryInk)
+                                let showTraditional = (source ?? model.spelling(text)) == text
+                                Text(showTraditional ? item.traditional : text)
+                                    .font(.body).foregroundStyle(Color.secondaryInk)
+                                    .environment(\.locale, Locale(identifier: showTraditional ? "zh-Hant-TW" : "zh-Hans"))
                             }
                         }.multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                             .layoutPriority(1)

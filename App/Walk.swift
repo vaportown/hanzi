@@ -12,6 +12,8 @@ enum Walk {
     static let running = ReaderModel.rehearsal && ProcessInfo.processInfo.arguments.contains("-render-walk")
     static var displayedAnswer: StudyPrompt?
     static var cardViewport = CGRect.zero
+    static var ratingChoices = CGRect.zero
+    static var navigationStrip = CGRect.zero
     static var cardClues: [Clue: CGRect] = [:]
     static let listening = running || (ReaderModel.rehearsal && ProcessInfo.processInfo.arguments.contains("-show-card"))
 
@@ -596,8 +598,14 @@ enum Walk {
             perform("sound")
             try await capture("03-sound", in: output)
             perform("bookmark")
+            ratingChoices = .zero
             perform("practice")
-            try await settle()
+            try await capture("03a-rating", in: output, changedFrom: "03-sound")
+            guard !ratingChoices.isEmpty, !navigationStrip.isEmpty,
+                  ratingChoices.minY >= 0, ratingChoices.maxY <= navigationStrip.minY + 1,
+                  model.notebook.saved.contains("饭"), model.notebook.reviewed == 0 else {
+                throw Failure.wrongState("Review choices hidden or prematurely graded")
+            }
             perform("good")
             try await settle()
             let stored = try Notebook(directory: model.directory)

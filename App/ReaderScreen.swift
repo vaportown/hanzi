@@ -465,6 +465,11 @@ struct RecallPanel: View {
                                 .walk("good") { if choice == .good { schedule(choice) } }
                         }
                     }
+                    #if DEBUG && targetEnvironment(simulator)
+                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { bounds in
+                        if Walk.running { Walk.ratingChoices = bounds }
+                    }
+                    #endif
                 }
             }
         }
@@ -503,13 +508,14 @@ struct Literally: View {
     let guessing: Bool
     var body: some View {
         let senses = model.library.literally(item)
+        let letters = item.letters.enumerated().map { model.spelling($0.element, within: item.text, at: $0.offset) }
         VStack(alignment: .leading, spacing: 6) {
             LabelLine(guessing ? "Guess the meaning" : "Literally", tint: guessing ? .secondaryInk : .jade)
             WordFlow(gap: 8) {
                 ForEach(senses.indices, id: \.self) { i in
                     HStack(spacing: 5) {
                         if i > 0 { Text("+").foregroundStyle(Color.secondaryInk) }
-                        Text(item.letters[i]).font(.chinese(guessing ? 22 : 18))
+                        Text(letters[i]).font(model.hanFont(guessing ? 22 : 18))
                         Text(senses[i]).font(.book(guessing ? 20 : 17, .regular))
                     }
                 }
@@ -522,7 +528,7 @@ struct Literally: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel((guessing ? "Guess the meaning: " : "Literally: ")
-                            + senses.indices.map { item.letters[$0] + " " + senses[$0] }.joined(separator: ", ")
+                            + senses.indices.map { letters[$0] + " " + senses[$0] }.joined(separator: ", ")
                             + (guessing ? ". Put the pieces together, then show the answer." : ""))
         .accessibilityIdentifier("literally")
     }

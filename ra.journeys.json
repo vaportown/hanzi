@@ -26,7 +26,12 @@
           "image": "03-sound.png"
         },
         {
-          "action": "Save the character, expand practice, choose Good and open 蛋炒饭.",
+          "action": "Save the character and expand Practice this later.",
+          "expect": "All four ratings appear above the tabs. The bookmark is saved. The character has no rating yet.",
+          "image": "03a-rating.png"
+        },
+        {
+          "action": "Choose Good and open 蛋炒饭.",
           "expect": "The notebook reloads with the saved character and a scheduled review. The dish opens as a flashcard: three large characters with no pinyin or meaning, and 蛋炒饭 is not yet marked as read.",
           "image": "04-dish.png"
         },

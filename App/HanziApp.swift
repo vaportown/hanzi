@@ -367,16 +367,32 @@ struct Home: View {
     var body: some View {
         @Bindable var bindings = model
         NavigationStack(path: $bindings.route) {
-            Group {
-                switch model.tab {
-                case .explore:
-                    ReaderScreen(text: model.homeText, context: model.homeExample?.text, position: model.homeExample?.index, home: true)
-                        .id(model.homeText + (model.homeExample?.text ?? "") + String(model.homeExample?.index ?? -1))
-                case .places: PlacesScreen()
-                case .cards: CardsScreen()
-                case .notebook: NotebookScreen()
+            // Keep every root scroll view inside the area above the tabs.
+            // A safe-area inset lets hit targets scroll underneath the strip.
+            VStack(spacing: 0) {
+                Group {
+                    switch model.tab {
+                    case .explore:
+                        ReaderScreen(text: model.homeText, context: model.homeExample?.text, position: model.homeExample?.index, home: true)
+                            .id(model.homeText + (model.homeExample?.text ?? "") + String(model.homeExample?.index ?? -1))
+                    case .places: PlacesScreen()
+                    case .cards: CardsScreen()
+                    case .notebook: NotebookScreen()
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .clipped()
+                if !model.protectedStudy {
+                    NavigationStrip()
+                        .fixedSize(horizontal: false, vertical: true)
+                        #if DEBUG && targetEnvironment(simulator)
+                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { bounds in
+                            if Walk.running { Walk.navigationStrip = bounds }
+                        }
+                        #endif
                 }
             }
+            .background(Color.paper.ignoresSafeArea())
             .navigationDestination(for: Destination.self) { item in
                 switch item {
                 case .read(let key, let context, let practice, let position):
@@ -440,7 +456,6 @@ struct Home: View {
                 }
             }
             .toolbar(.hidden, for: .navigationBar)
-            .safeAreaInset(edge: .bottom, spacing: 0) { if !model.protectedStudy { NavigationStrip() } }
         }
         .accessibilityHidden(phase != .active && model.protectedStudy)
         .overlay {

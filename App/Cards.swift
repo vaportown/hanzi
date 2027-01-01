@@ -727,7 +727,10 @@ struct CardFront: View {
             }
             if model.library.supportsForms && item.text != turn.traditional {
                 if otherForm {
-                    Text(form.text == item.text ? turn.traditional : item.text).font(.chinese(32))
+                    let traditional = form.text == item.text
+                    Text(traditional ? turn.traditional : item.text)
+                        .font(.custom(traditional ? "Songti TC" : "Songti SC", size: 32, relativeTo: .body))
+                        .environment(\.locale, Locale(identifier: traditional ? "zh-Hant-TW" : "zh-Hans"))
                         .accessibilityIdentifier("card.otherShown")
                 } else {
                     Button("Other form · hint") { otherForm = true }
