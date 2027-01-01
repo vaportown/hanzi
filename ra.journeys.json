@@ -676,6 +676,16 @@
           "image": "105b-line.png"
         },
         {
+          "action": "Return to the welcome, then advance to the thanks for both families.",
+          "expect": "Previous returns to line one. Line three shows the entire thank-you and its pinyin above the fixed navigation buttons.",
+          "image": "105c-thanks.png"
+        },
+        {
+          "action": "Advance through the remaining lines and choose Done.",
+          "expect": "The toast is back in study mode. No audio starts and no reply receives a grade.",
+          "image": "105d-done.png"
+        },
+        {
           "action": "Switch to Software and AI and open What I do in mainland Mandarin.",
           "expect": "The voice and first spelling use mainland Mandarin. The job description uses 软件工程师 and 人工智能.",
           "image": "106-engineering.png"

@@ -433,6 +433,7 @@ private struct SilentCards: View {
     let traditional, pronounce: Bool
     @State private var position = 0
     @AccessibilityFocusState private var focus: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var last: Bool { position + 1 == section.turns.count }
     private func advance() {
@@ -447,6 +448,8 @@ private struct SilentCards: View {
 
     var body: some View {
         let line = section.turns[position].reply.mainland
+        // Leave room for five glyphs across on a narrow screen as text grows.
+        let tight = typeSize.isAccessibilitySize
         VStack(spacing: 0) {
             HStack {
                 LabelLine("Line \(position + 1) of \(section.turns.count)", tint: .jade)
@@ -456,16 +459,29 @@ private struct SilentCards: View {
             }.padding(.horizontal, 16)
             ProgressView(value: Double(position + 1), total: Double(section.turns.count)).tint(.jade)
             ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
+                VStack(alignment: .leading, spacing: tight ? 8 : 22) {
                     Text(traditional ? line.traditional : line.simplified)
                         .font(.custom(traditional ? "Songti TC" : "Songti SC", size: 45, relativeTo: .title))
                         .environment(\.locale, Locale(identifier: traditional ? "zh-Hant-TW" : "zh-Hans"))
-                        .lineSpacing(6)
+                        .lineSpacing(tight ? 2 : 6)
                         .accessibilityFocused($focus).accessibilityIdentifier("silent.line")
                     if pronounce { Text(line.spokenPinyin).font(.title2.weight(.medium)).foregroundStyle(Color.jade) }
                 }.frame(maxWidth: .infinity, alignment: .leading)
-                    .fixedSize(horizontal: false, vertical: true).padding(.horizontal, 24).padding(.vertical, 36)
-            }.id(position)
+                    .fixedSize(horizontal: false, vertical: true)
+                    #if DEBUG && targetEnvironment(simulator)
+                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+                        if Walk.running { Walk.silentText = frame }
+                    }
+                    #endif
+                    .padding(.horizontal, tight ? 12 : 24)
+                    .padding(.vertical, tight ? 8 : 36)
+            }
+            .id(position)
+            #if DEBUG && targetEnvironment(simulator)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+                if Walk.running { Walk.silentViewport = frame }
+            }
+            #endif
             HStack(spacing: 16) {
                 Tool("arrow.left", "Previous line", "silent.back") { move(-1) }
                     .disabled(position == 0).walk("silent.back") { move(-1) }
@@ -478,6 +494,10 @@ private struct SilentCards: View {
         .frame(maxWidth: .infinity)
         .foregroundStyle(Color.ink)
         .background(Color.paper.ignoresSafeArea())
+        #if DEBUG && targetEnvironment(simulator)
+        .onChange(of: position, initial: true) { if Walk.running { Walk.silentLine = position } }
+        .onDisappear { if Walk.running { Walk.silentLine = nil } }
+        #endif
     }
 }
 

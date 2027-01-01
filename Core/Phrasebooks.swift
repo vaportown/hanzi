@@ -110,6 +110,7 @@ public enum PhraseSearch {
         let turn: PhraseTurn
         let shared, mainland, taiwan: String
         let acronyms: Set<String>
+        let readings: (mainland: String, taiwan: String)?
 
         init(_ turn: PhraseTurn, in section: PhraseSection) {
             self.turn = turn
@@ -122,7 +123,12 @@ public enum PhraseSearch {
             let alternatives = lines.compactMap(\.taiwan)
             shared = MandarinLine.fold(([section.title, turn.note] + words.map(\.english)).joined(separator: "|"))
             mainland = index(words)
-            taiwan = index(lines.map { $0.line(.taiwan) })
+            let local = lines.map { $0.line(.taiwan) }
+            taiwan = index(local)
+            func marked(_ variants: [MandarinLine]) -> String {
+                variants.map(\.pinyin).joined(separator: "|").lowercased().filter { !$0.isWhitespace }
+            }
+            readings = alternatives.isEmpty ? nil : (marked(words), marked(local))
             let text = ([turn.note] + words.map(\.english) + (words + alternatives).map(\.pinyin))
                 .joined(separator: " ")
             acronyms = Set(text.split(whereSeparator: { !$0.isLetter })
@@ -140,6 +146,7 @@ public enum PhraseSearch {
                                saved: Set<String>? = nil) -> [Hit] {
         let query = input.trimmingCharacters(in: .whitespacesAndNewlines)
         let term = MandarinLine.fold(query)
+        let marked = query.lowercased().filter { !$0.isWhitespace }
         // A search for AI should not pick up every occurrence of lái.
         let abbreviation = query.uppercased()
         let acronym = abbreviations.contains(abbreviation)
@@ -155,6 +162,12 @@ public enum PhraseSearch {
                 } else if !primary && !alternate && !entry.shared.contains(term) { return nil }
                 if alternate && !primary { region = .taiwan }
                 if primary && !alternate { region = .mainland }
+                // 衝突 is chōng tū or chōng tú. Only an explicit tone breaks a tie.
+                if primary && alternate, marked != term, let readings = entry.readings {
+                    let cn = readings.mainland.contains(marked)
+                    let tw = readings.taiwan.contains(marked)
+                    if cn != tw { region = tw ? .taiwan : .mainland }
+                }
             }
             return Hit(turn: turn, region: region)
         }

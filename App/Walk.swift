@@ -11,6 +11,9 @@ enum Walk {
     private static let event = Notification.Name("HanziWalk")
     static let running = ReaderModel.rehearsal && ProcessInfo.processInfo.arguments.contains("-render-walk")
     static var displayedAnswer: StudyPrompt?
+    static var silentLine: Int?
+    static var silentText = CGRect.zero
+    static var silentViewport = CGRect.zero
     static var cardViewport = CGRect.zero
     static var ratingChoices = CGRect.zero
     static var navigationStrip = CGRect.zero
@@ -643,9 +646,24 @@ enum Walk {
         perform("silent.next")
         try await capture("105b-line", in: output, changedFrom: "105a-silent")
         perform("silent.back")
-        perform("silent.close")
         try await settle()
-        guard playback == nil else { throw Failure.wrongState("spoke while presenting a toast") }
+        guard silentLine == 0 else { throw Failure.wrongState("previous did not return to the welcome") }
+        for index in 1..<toast.turns.count {
+            perform("silent.next")
+            try await settle()
+            guard silentLine == index, playback == nil else {
+                throw Failure.wrongState("silent toast did not advance one line")
+            }
+            if index == 2 {
+                try await capture("105c-thanks", in: output, changedFrom: "105b-line")
+                guard !silentText.isEmpty, silentViewport.insetBy(dx: -1, dy: -1).contains(silentText) else {
+                    throw Failure.wrongState("thanks or pinyin below the visible cue card")
+                }
+            }
+        }
+        perform("silent.next")
+        try await capture("105d-done", in: output, changedFrom: "105c-thanks")
+        guard silentLine == nil, playback == nil else { throw Failure.wrongState("Done did not close the silent toast") }
 
         model.route = [.phrasebooks]
         try await settle()

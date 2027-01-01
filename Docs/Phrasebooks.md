@@ -23,7 +23,7 @@ The 18 work sections cover 110 exchanges. Try describing a bug, asking for a rev
 
 ## Practice without seeing the answer
 
-- Search either book by a word, phrase, pinyin with or without tones, or Zhuyin. Tap the bookmark on a pair, then use the bookmark at the top of Phrasebooks to collect your lines.
+- Search either book by a word, phrase, pinyin with or without tones, or Zhuyin. When only the pronunciation differs, typed tone marks can select the matching region. Try chōng tú and chōng tū for 衝突. Tap the bookmark on a pair, then use the bookmark at the top of Phrasebooks to collect your lines.
 - Try **Practice replies → Listen first**. Tap the speaker, answer aloud, and use **Hint in English** if you get stuck. **Show one reply** offers one way to respond. Hanzi does not record or judge your speech.
 - Only a rating changes the due date. The short practice starts with up to five due turns. When none are due, saved new turns come before other new material. You can rehearse an early turn without moving its date.
 - Both scripts share a bookmark and a review date for the same wording. A different regional sentence or reading has its own schedule. The bookmark covers the situation in either region.

@@ -101,6 +101,14 @@ private let phraseDay = Date(timeIntervalSince1970: 1_800_000_000)
         #expect(PhraseSearch.results(query, speech: .mainland).contains { $0.id == "intro.role" && $0.region == .taiwan })
     }
     #expect(PhraseSearch.results("软件工程师", speech: .taiwan).first?.region == .mainland)
+    // 衝突 has the same printed characters in each region.
+    func conflict(_ term: String, _ voice: StudyPreferences.Speech) -> StudyPreferences.Speech? {
+        PhraseSearch.results(term, speech: voice).first { $0.id == "review.conflict" }?.region
+    }
+    #expect(conflict("chōng tú", .mainland) == .taiwan)
+    #expect(conflict("CHŌNGTŪ", .taiwan) == .mainland)
+    #expect(conflict("chong tu", .taiwan) == .taiwan)
+    #expect(conflict("衝突", .mainland) == .mainland)
     #expect(PhraseSearch.results("PR", speech: .taiwan).contains { $0.id == "review.open" })
     #expect(!PhraseSearch.results("AI", speech: .taiwan).contains { $0.turn.book == .wedding })
     #expect(PhraseSearch.results("llm", speech: .taiwan).contains { $0.id == "models.goal" })
