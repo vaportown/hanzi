@@ -327,5 +327,18 @@ extension HanziUITests {
         tap("form.simplified")
         XCTAssertTrue(find("forms.close").waitForExistence(timeout: 5))
         tap("forms.close")
+        tap("tab.Cards")
+        tap("cards.phrases")
+        tap("phrases.quick")
+        XCTAssertTrue(find("rehearse.reveal").waitForExistence(timeout: 5))
+        XCTAssertFalse(find("rehearse.answer.han").exists)
+        XCTAssertFalse(find("recall.Good").exists)
+        XCTAssertEqual(find("phrase.save.wishes.happy").label, "Save phrase")
+        tap("rehearse.cue.slow")
+        tap("rehearse.reveal")
+        XCTAssertTrue(find("rehearse.answer.han").waitForExistence(timeout: 5))
+        tap("recall.Good")
+        XCTAssertTrue(find("rehearse.reveal").waitForExistence(timeout: 5))
+        XCTAssertFalse(find("rehearse.answer.han").exists)
     }
 }

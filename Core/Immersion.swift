@@ -56,13 +56,25 @@ public enum Topic: Int, CaseIterable, Codable, Identifiable, Sendable {
     }
 }
 
+extension Substring {
+    var isAcronym: Bool { !isEmpty && utf8.allSatisfy { (65...90).contains($0) } }
+}
+
 public struct MandarinLine: Decodable, Hashable, Sendable {
     public let traditional: String
     public let simplified: String
     public let pinyin: String
     public let english: String
 
-    public var zhuyin: String? { Zhuyin.line(pinyin) }
+    public var zhuyin: String? {
+        var parts = [String]()
+        for word in pinyin.split(separator: " ") {
+            if word.isAcronym { parts.append(String(word)) }
+            else if let sounds = Zhuyin.syllable(String(word)) { parts.append(sounds) }
+            else { return nil }
+        }
+        return parts.joined(separator: " ")
+    }
 
     public struct Writing: Sendable {
         public let simplified: String
@@ -78,7 +90,7 @@ public struct MandarinLine: Decodable, Hashable, Sendable {
         }
         let sc = simplified.filter(keep)
         let tc = traditional.filter(keep)
-        let readings = pinyin.split(separator: " ").map(String.init)
+        let readings = pinyin.split(separator: " ").filter { !$0.isAcronym }.map(String.init)
         guard !tc.isEmpty, sc.count == readings.count, sc.count == tc.count else { return nil }
         return Writing(simplified: sc, traditional: tc, readings: readings)
     }
@@ -99,7 +111,7 @@ public struct MandarinLine: Decodable, Hashable, Sendable {
         return [traditional, simplified, pinyin, english, zhuyin ?? ""].contains { Self.fold($0).contains(token) }
     }
 
-    private static func fold(_ text: String) -> String {
+    static func fold(_ text: String) -> String {
         text.folding(options: [.diacriticInsensitive, .caseInsensitive, .widthInsensitive],
                      locale: Locale(identifier: "en_US_POSIX")).filter { !$0.isWhitespace }
     }
@@ -252,6 +264,18 @@ public struct CourseRecord: Codable, Sendable {
         guard permits(word.topic) else { return }
         if !savedWords.insert(word.id).inserted { savedWords.remove(word.id) }
         if !privateStudy { vocabularyRevision = UUID() }
+    }
+
+    public mutating func save(_ phrase: PhraseTurn) {
+        guard !privateStudy else { return }
+        if !savedWords.insert(phrase.bookmark).inserted { savedWords.remove(phrase.bookmark) }
+    }
+
+    @discardableResult public mutating func rate(_ phrase: PhraseTurn, speech: StudyPreferences.Speech,
+                                                prior: UUID?, _ score: Recall, at date: Date = .now) -> Bool {
+        let key = phrase.key(speech)
+        guard !privateStudy, revision(key) == prior else { return false }
+        return grade(key, score, at: date)
     }
 
     public func ambientWords(savedOnly: Bool) -> [DueReading] {

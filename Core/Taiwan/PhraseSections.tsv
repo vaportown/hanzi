@@ -1,0 +1,38 @@
+id	book	style	symbol	title	detail
+wishes	wedding	exchange	heart.text.square	Wedding wishes	Listen for the wish, then thank the guest. 您 sounds respectful. Use 你 with a friend.
+toast	wedding	speech	wineglass	A short wedding toast	Read these lines in order. Pause after the welcome and look at both families. Any drink works for the toast.
+arrival	wedding	exchange	tram	Meeting guests in Harbin	Confirm the full station name and exit. 哈站 is short for 哈尔滨站. 哈西站 means 哈尔滨西站.
+family	wedding	exchange	person.3	Meeting the family	Ask your partner how the family addresses each person. Follow their lead before using kinship titles.
+groom	wedding	exchange	person.2	Introducing each other	新郎 is the groom and 新娘 is the bride. Use a name or 爱人 when introducing your spouse. 妻子 is more formal.
+local	wedding	exchange	bubble.left.and.bubble.right	Northern small talk	Listen for 啥 for 什么 and 咋 for 怎么 in casual speech. Standard Mandarin replies work fine.
+repair	wedding	exchange	ear	When the room gets loud	Use the short answer you can say under pressure. Ask for one thing at a time.
+plans	wedding	exchange	calendar	Invitations and plans	These are sample arrangements. Confirm times, guest numbers, and the family’s preferred customs with the people involved.
+pickup	wedding	exchange	car.2	Picking up the bride	接亲 is the wedding pickup. Door games, red envelopes, and finding a shoe are optional. Agree on the plan together.
+tea	wedding	exchange	cup.and.saucer	Serving tea and saying Mom and Dad	If your family plans 敬茶, ask when to switch to 爸 and 妈. 改口 means changing how you address someone.
+guests	wedding	exchange	person.crop.circle.badge.checkmark	Welcoming guests	Keep the entrance moving. Use the title you heard, then point guests toward the right person or table.
+ceremony	wedding	exchange	mic	The emcee and the rings	Listen for 新人, meaning the couple. A nod is enough for a stage direction. Practice the replies for rehearsal.
+vows	wedding	speech	heart	Promises to your partner	Try these lines slowly, then choose the promises you mean. The last line can stand on its own.
+banquet	wedding	exchange	fork.knife	At the banquet	Listen for 开席 as the meal begins. Hosts say 招呼不周 to apologize in case they’ve overlooked a guest’s needs.
+cheers	wedding	exchange	cup.and.heat.waves	Toasting without pressure	敬 means to offer a toast. 随意 lets guests choose how much to drink. It’s fine to stick with tea or water.
+classics	wedding	exchange	scroll	Classic greetings on cards	These are wishes you may hear or read. You can reply in everyday Mandarin without coming up with another idiom.
+sayings	wedding	exchange	text.book.closed	More words for the newlyweds	Listen for images of shared wings, close hearts, or two people supporting each other. A short thank-you works after any of these lines.
+photos	wedding	exchange	camera	Photos and the send-off	合影 is a group photo. 慢走 is a warm goodbye. It doesn’t mean the person is walking too fast.
+after	wedding	exchange	message	Thank-you messages	Send a warm follow-up. 红包 can refer to a physical envelope or a digital gift. Ask before sharing photos.
+intro	engineering	exchange	person.text.rectangle	What I do	Try the first reply with family. Switch regions to compare 软件 and 人工智能 with 軟體 and 人工智慧. Many teams also say AI.
+dinner	engineering	exchange	bubble.left.and.bubble.right	Talking about AI over dinner	Keep the first answer short. If someone wants more detail, give an example they can picture.
+team	engineering	exchange	person.2	Meeting other engineers	Practice describing your role and asking about someone else’s work. The sample roles are interchangeable.
+standup	engineering	exchange	list.bullet.clipboard	Stand-up and handoff	Say what changed, what’s next, and what would help. When you hear 有进展吗, start with the outcome.
+scope	engineering	exchange	rectangle.and.pencil.and.ellipsis	Clarifying a feature	Ask for an example with 能举个例子吗. Use 比如 to give one and 你的意思是 to check what someone means.
+review	engineering	exchange	arrow.triangle.branch	Code review and merging	PR means pull request. Say the letters. 先 and 再 are useful for agreeing on the order of changes.
+bugs	engineering	exchange	ladybug	Reproducing a bug	复现 and 重現 refer to reproducing a problem. Use 每次 for every time and 只有…才… for a problem that only happens under certain conditions.
+systems	engineering	exchange	server.rack	APIs and system design	Ask about the contract, timing, and failure cases. API is often spoken one letter at a time.
+launch	engineering	exchange	arrow.up.circle	Rollouts and incidents	Listen for 先, 暂停, and 恢复 when a release changes course. Make the next action explicit.
+models	engineering	exchange	brain	Language models	Large language model is often shortened to LLM. Separate building the product, training the model, and running it.
+prompts	engineering	exchange	text.bubble	Prompts and context	Try asking for one concrete change at a time. Teams may say prompt or token in English.
+retrieval	engineering	exchange	books.vertical	Retrieval and sources	RAG pairs retrieval with generation. Check what was retrieved and what the answer actually says about it.
+eval	engineering	exchange	checkmark.seal	Evaluating answers	Ask how a comparison was run. A change in the overall score can hide mistakes in one language or task.
+training	engineering	exchange	square.stack.3d.up	Data and fine-tuning	Compare the examples a model learns from with the examples you hold back for testing.
+cost	engineering	exchange	gauge.with.dots.needle.50percent	Speed, cost, and memory	Distinguish the time to see the first part of an answer from the time it takes to finish.
+tools	engineering	exchange	wrench.and.screwdriver	AI assistants and tools	A suggestion, a draft, and a completed action are different. Ask what has actually run.
+privacy	engineering	exchange	hand.raised	Privacy and boundaries	Use these questions to clarify a team’s rules. Treat the sample replies as fictional project decisions.
+meeting	engineering	exchange	video	Meetings across time zones	Ask for the written term when a meeting mixes English and Mandarin. Confirm whose time zone you mean.

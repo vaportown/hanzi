@@ -121,6 +121,8 @@ struct CardsScreen: View {
                     }
                     StudyLink(title: "Taiwan", detail: "Practice both scripts in a 5, 30, or 60 minute conversation session.",
                               symbol: "tram", id: "cards.taiwan") { model.route.append(.taiwan) }
+                    StudyLink(title: "Phrasebooks", detail: "A wedding in Harbin, software, and AI. Hear a line and practice your reply.",
+                              symbol: "books.vertical", id: "cards.phrases") { model.route.append(.phrasebooks) }
                     ReadingTeaser(now: clock.date)
                     shortcut("Everyday practice", detail: "Try a quiz, set quiet times, or add a widget.",
                              icon: "bell", key: "cards.ambient") { model.route.append(.notificationOptions) }

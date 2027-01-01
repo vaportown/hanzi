@@ -624,6 +624,81 @@
           "action": "Preview an expanded quiz.",
           "expect": "A correction is available inside the quiz. The preview neither schedules a request nor records an answer.",
           "image": "98-notification.png"
+        },
+        {
+          "action": "Open Cards and choose Phrasebooks.",
+          "expect": "The wedding book offers a short practice, guest wishes, and a toast. The search field covers both books.",
+          "image": "99-phrasebooks.png"
+        },
+        {
+          "action": "Open Wedding wishes, save the first exchange, and play the guest’s greeting slowly.",
+          "expect": "Both scripts, pronunciation, and an English translation pair the wish with a reply. The spoken cue uses mainland Mandarin. Saving leaves the review date empty.",
+          "image": "100-wishes.png"
+        },
+        {
+          "action": "Practice replies and turn on Listen first. Play the greeting.",
+          "expect": "The prompt offers speech controls with the guest’s words hidden. There is no visible answer or rating yet.",
+          "image": "101-listen.png"
+        },
+        {
+          "action": "Ask for one reply.",
+          "expect": "A possible answer with a pronunciation and rating controls appears. Revealing it stops the greeting and leaves progress unchanged.",
+          "image": "102-reply.png"
+        },
+        {
+          "action": "Scroll to the rating controls.",
+          "expect": "Again, Hard, Good, and Easy stay readable, even with large text. No score has been given.",
+          "image": "102a-ratings.png"
+        },
+        {
+          "action": "Rate the first reply Good and show the next guest’s words.",
+          "expect": "The next wish replaces the answer. Only the first reply has a review date. Skipping the second one leaves it unrated.",
+          "image": "103-next.png"
+        },
+        {
+          "action": "Return to Phrasebooks and open Saved phrases.",
+          "expect": "The exchange is still saved in the device course file. Its bookmark and grade are absent from the notebook and ambient quizzes.",
+          "image": "104-saved.png"
+        },
+        {
+          "action": "Open the wedding toast as a cue card and play all the lines slowly.",
+          "expect": "The welcome, thanks, and toast appear in order. The full text goes to the mainland voice. Stop ends playback.",
+          "image": "105-toast.png"
+        },
+        {
+          "action": "Start the toast audio and open Silent cue cards.",
+          "expect": "Playback stops. The first line appears in large type with pinyin and a single Next line action. There are no playback or rating buttons.",
+          "image": "105a-silent.png"
+        },
+        {
+          "action": "Advance one line.",
+          "expect": "The welcome to Harbin replaces the first line. Moving through the toast never requests speech or a grade.",
+          "image": "105b-line.png"
+        },
+        {
+          "action": "Return to the welcome, then advance to the thanks for both families.",
+          "expect": "Previous returns to line one. Line three shows the entire thank-you and its pinyin above the fixed navigation buttons.",
+          "image": "105c-thanks.png"
+        },
+        {
+          "action": "Advance through the remaining lines and choose Done.",
+          "expect": "The full toast reappears with a Study lines button. No audio starts and no reply receives a grade.",
+          "image": "105d-done.png"
+        },
+        {
+          "action": "Switch to Software and AI and open What I do in mainland Mandarin.",
+          "expect": "The voice and first spelling use mainland Mandarin. The job description uses 软件工程师 and 人工智能.",
+          "image": "106-engineering.png"
+        },
+        {
+          "action": "Choose Taiwan and listen to the same answer.",
+          "expect": "The answer changes to 軟體工程師 and 人工智慧, with aligned pinyin. Playback requests the Taiwan voice without changing global preferences.",
+          "image": "107-taiwan-work.png"
+        },
+        {
+          "action": "Open the characters in the Taiwan reply.",
+          "expect": "The first-person introduction uses the Taiwan wording in both scripts. Opening the writing sheet leaves the review date unchanged.",
+          "image": "108-work-forms.png"
         }
       ],
       "run": [
@@ -735,7 +810,12 @@
         "Core/Taiwan/Scenes.tsv",
         "Core/Taiwan/Sentences.tsv",
         "Core/Taiwan/Stories.tsv",
-        "Core/Taiwan/Words.tsv"
+        "Core/Taiwan/Words.tsv",
+        "App/Phrasebooks.swift",
+        "Core/Phrasebooks.swift",
+        "Tests/PhrasebookTests.swift",
+        "Core/Taiwan/Phrases.tsv",
+        "Core/Taiwan/PhraseSections.tsv"
       ]
     }
   }

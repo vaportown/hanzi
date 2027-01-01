@@ -27,6 +27,7 @@
 		5CD9DB6D8ED3A1FFCA51BCB2 /* Excerpts.swift in Sources */ = {isa = PBXBuildFile; fileRef = C604F0CA1F7E359D5DE8E819 /* Excerpts.swift */; };
 		618C71144984F9BF9C6EDA1E /* Library in Resources */ = {isa = PBXBuildFile; fileRef = F115D40FAED608D1FB32EF36 /* Library */; };
 		61F65BD677FE2363B8D20529 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 85B99FFBCEA75577FE5FD962 /* Assets.xcassets */; };
+		63540871715B721CDC441B8F /* Phrasebooks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CBB398E740342201FD16706 /* Phrasebooks.swift */; };
 		6452DC8F53E3354163F535A7 /* HanziUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A96CC5B4B1953F54B276243 /* HanziUITests.swift */; };
 		64F45B66A2C5A2AEE485A1D9 /* family.png in Resources */ = {isa = PBXBuildFile; fileRef = 886B27D7180A1640FD04460A /* family.png */; };
 		69758341A82586BF8E272A8E /* Sync.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0F13C94FE585C9086DF0AF5 /* Sync.swift */; };
@@ -125,6 +126,7 @@
 		39B0AA8623FC3F4F06E46E17 /* QuestionSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionSettings.swift; sourceTree = "<group>"; };
 		3A91237D6B40DE91DC1097CE /* Street.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Street.swift; sourceTree = "<group>"; };
 		3C5269E6AED0085D95B21108 /* ImmersionScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImmersionScreen.swift; sourceTree = "<group>"; };
+		3CBB398E740342201FD16706 /* Phrasebooks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phrasebooks.swift; sourceTree = "<group>"; };
 		3E8E533E1864F3CD01286993 /* CourseState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseState.swift; sourceTree = "<group>"; };
 		3F7CB9BB27FF08E454A4A094 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		3F867DBF14646437F8D0BE36 /* EverydayQuiz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EverydayQuiz.swift; sourceTree = "<group>"; };
@@ -164,6 +166,7 @@
 		B4052F1756647B516EEA68E2 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		B5C24A52CEE1F6855DAE87D9 /* Listen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Listen.swift; sourceTree = "<group>"; };
 		B8FDFBB51682CA3A895273BA /* PrintedSign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintedSign.swift; sourceTree = "<group>"; };
+		C520D24B8001BDE39AEC151D /* hanzi */ = {isa = PBXFileReference; lastKnownFileType = folder; name = hanzi; path = .; sourceTree = SOURCE_ROOT; };
 		C5D31B84F41C07122EF5F2F7 /* HanziApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HanziApp.swift; sourceTree = "<group>"; };
 		C604F0CA1F7E359D5DE8E819 /* Excerpts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Excerpts.swift; sourceTree = "<group>"; };
 		CF06D44C877078C2FE020AD1 /* Cards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cards.swift; sourceTree = "<group>"; };
@@ -178,7 +181,6 @@
 		E41F65A5F28F5D27E3FF57DB /* TaiwanCourse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaiwanCourse.swift; sourceTree = "<group>"; };
 		E9A12DD60D0F548DF4D04DCE /* Stamps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stamps.swift; sourceTree = "<group>"; };
 		EC3A1BF74C1ECBDDD6CC1DB0 /* WordBank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordBank.swift; sourceTree = "<group>"; };
-		EFBD73829A9E04816B8AEB17 /* hanzi-taiwan-20270101 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "hanzi-taiwan-20270101"; path = .; sourceTree = SOURCE_ROOT; };
 		F115D40FAED608D1FB32EF36 /* Library */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Library; sourceTree = SOURCE_ROOT; };
 		F547A9B6444E5FF31097DC88 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		FED8326D44D802E23125A03F /* NotificationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationViewController.swift; sourceTree = "<group>"; };
@@ -288,6 +290,7 @@
 				2A0ECF720CC988133C6A8846 /* PassageMaterial.swift */,
 				D55D1291311CABBE4CBF030B /* PassageScreen.swift */,
 				622C6F32801E4AD2D1585191 /* PassageText.swift */,
+				3CBB398E740342201FD16706 /* Phrasebooks.swift */,
 				DCF6FA27E4D9CA72B9267E29 /* Pictures.swift */,
 				B8FDFBB51682CA3A895273BA /* PrintedSign.swift */,
 				ABD1B7154364E63125B6DE34 /* PrivacyInfo.xcprivacy */,
@@ -315,7 +318,7 @@
 		4EEBEE08962514C154C23EC1 /* Packages */ = {
 			isa = PBXGroup;
 			children = (
-				EFBD73829A9E04816B8AEB17 /* hanzi-taiwan-20270101 */,
+				C520D24B8001BDE39AEC151D /* hanzi */,
 			);
 			name = Packages;
 			sourceTree = "<group>";
@@ -555,6 +558,7 @@
 				3BBA848352E69B4B0A6E2809 /* PassageMaterial.swift in Sources */,
 				6A4A53A7C54C2FD1C04219A9 /* PassageScreen.swift in Sources */,
 				E96805AEA94F3756851283B1 /* PassageText.swift in Sources */,
+				63540871715B721CDC441B8F /* Phrasebooks.swift in Sources */,
 				7B3EDD85F6D1ADA29AE08573 /* Pictures.swift in Sources */,
 				760C8BCD599A82066009AD4E /* PrintedSign.swift in Sources */,
 				F113DACB092F66ECEC5C8314 /* QuestionSettings.swift in Sources */,
@@ -724,7 +728,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 9;
+				CURRENT_PROJECT_VERSION = 10;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -898,7 +902,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 9;
+				CURRENT_PROJECT_VERSION = 10;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
