@@ -53,7 +53,7 @@ private struct HintScrollKey: EnvironmentKey {
     static var defaultValue: ScrollViewProxy? { nil }
 }
 
-private extension EnvironmentValues {
+extension EnvironmentValues {
     var hintScroll: ScrollViewProxy? {
         get { self[HintScrollKey.self] }
         set { self[HintScrollKey.self] = newValue }

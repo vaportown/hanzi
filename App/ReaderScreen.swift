@@ -56,8 +56,8 @@ struct ReaderScreen: View {
                     study(item)
                     meaning(item)
                     parts
-                    story(item)
                     rating
+                    story(item)
                     connections(item, place: place)
                 } else {
                     locationLine(item: item, place: place)
@@ -416,6 +416,8 @@ struct RecallPanel: View {
     @Binding var grade: Recall?
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var expanded = false
+    @Environment(\.hintScroll) private var scroller
+    @Environment(\.accessibilityReduceMotion) private var reduced
     private func schedule(_ choice: Recall) {
         guard grade == nil else { return }
         if model.record(Mark(text, "rate", value: choice.rawValue)) {
@@ -464,6 +466,15 @@ struct RecallPanel: View {
                         }
                     }
                 }
+            }
+        }
+        .id("reader-rating")
+        .task(id: expanded) {
+            guard expanded else { return }
+            await Task.yield()
+            guard !Task.isCancelled, grade == nil else { return }
+            withAnimation(reduced ? nil : .easeOut(duration: 0.18)) {
+                scroller?.scrollTo("reader-rating", anchor: .center)
             }
         }
     }

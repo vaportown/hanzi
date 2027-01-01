@@ -31,6 +31,11 @@ final class HanziUITests: XCTestCase {
         XCTAssertTrue(element("part.1").isSelected)
         tap("save")
         tap("practice")
+        // A partially covered rating can report isHittable even when its
+        // center hits the tab bar. Check the full control before tapping.
+        let rating = element("rate.Good")
+        XCTAssertTrue(rating.waitForExistence(timeout: 5))
+        XCTAssertLessThanOrEqual(rating.frame.maxY, element("tab.Places").frame.minY)
         tap("rate.Good")
         XCTAssertTrue(element("review.saved").waitForExistence(timeout: 5))
         tap("tab.Cards")
