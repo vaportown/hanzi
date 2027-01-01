@@ -218,7 +218,13 @@ def record(device, app, target, *, fresh_device=False):
                           ("61-conversation", "62-translation"), ("64-family", "64a-water"),
                           ("64a-water", "64b-compare"),
                           ("63-contrast", "64-family"), ("67-personal", "68-excerpt"),
-                          ("69-unseen", "70-practice"), ("70-practice", "71-results")]:
+                          ("69-unseen", "70-practice"), ("70-practice", "71-results"),
+                          ("99-phrasebooks", "100-wishes"), ("100-wishes", "101-listen"),
+                          ("101-listen", "102-reply"), ("102a-ratings", "103-next"),
+                          ("103-next", "104-saved"), ("104-saved", "105-toast"),
+                          ("105-toast", "105a-silent"), ("105a-silent", "105b-line"),
+                          ("105b-line", "106-engineering"), ("106-engineering", "107-taiwan-work"),
+                          ("107-taiwan-work", "108-work-forms")]:
         if (target / (before + ".png")).read_bytes() == (target / (after + ".png")).read_bytes():
             raise SystemExit(f"Reading view did not change from {before} to {after}")
     if photo:

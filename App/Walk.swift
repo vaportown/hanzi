@@ -103,7 +103,7 @@ enum Walk {
     static var study = [Flashcard]()
     static var written: Handwriting?
     static var strokes = 0
-    static var playback: (text: String, slowly: Bool)?
+    static var playback: (text: String, slowly: Bool, region: StudyPreferences.Speech)?
 
     /// The walk keeps the device muted. Check what the real controls
     /// requested, including a stop that might interrupt the first line.
@@ -566,6 +566,114 @@ enum Walk {
         }
     }
 
+    private static func phraseWalk(_ model: ReaderModel, in output: URL) async throws {
+        let before = model.notebook.marks
+        let accent = model.preferences.speech
+        let revision = model.course.everyday.vocabularyRevision
+        for section in PhraseSection.all where UIImage(systemName: section.symbol) == nil {
+            throw Failure.wrongState("missing phrase symbol " + section.symbol)
+        }
+        guard let first = PhraseTurn.find("wishes.happy"), let other = PhraseTurn.find("wishes.hundred"),
+              let toast = PhraseSection.all.first(where: { $0.id == "toast" }) else {
+            throw Failure.wrongState("missing wedding phrases")
+        }
+        model.route = []
+        model.tab = .cards
+        try await settle()
+        perform("cards.phrases")
+        try await capture("99-phrasebooks", in: output)
+        guard model.route.last == .phrasebooks else { throw Failure.wrongState("missing phrasebooks") }
+        perform("phrases.wishes")
+        try await settle()
+        perform("phrase.save.wishes.happy")
+        perform("wishes.happy.cue.slow")
+        try await capture("100-wishes", in: output)
+        try heard("恭喜恭喜，新婚快乐。", slowly: true)
+        guard playback?.region == .mainland, model.course.everyday.savedWords.contains(first.bookmark),
+              model.course.everyday.due(first.key(.mainland)) == nil else { throw Failure.wrongState("guest greeting") }
+        perform("phrase.practice")
+        try await settle()
+        perform("rehearse.hide")
+        try await settle()
+        perform("rehearse.cue.play")
+        try await capture("101-listen", in: output)
+        try heard("恭喜恭喜，新婚快乐。")
+        perform("rehearse.reveal")
+        try await capture("102-reply", in: output, changedFrom: "101-listen")
+        guard playback == nil, model.course.everyday.due(first.key(.mainland)) == nil else {
+            throw Failure.wrongState("reveal rated the reply")
+        }
+        perform("rehearse.ratings")
+        try await capture("102a-ratings", in: output)
+        perform("recall.Good")
+        try await settle()
+        guard model.course.everyday.due(first.key(.mainland)) != nil else {
+            throw Failure.wrongState("the first reply rating did not take effect")
+        }
+        perform("rehearse.show")
+        try await capture("103-next", in: output, changedFrom: "102a-ratings")
+        perform("rehearse.cue.play")
+        try heard("祝你们百年好合。")
+        perform("rehearse.skip")
+        try await settle()
+        model.route = [.phrasebooks]
+        try await settle()
+        perform("phrases.saved")
+        try await capture("104-saved", in: output)
+        let copy = CourseState(root: model.root).everyday
+        guard copy.savedWords.contains(first.bookmark), copy.due(first.key(.mainland)) != nil,
+              copy.due(other.key(.mainland)) == nil, copy.vocabularyRevision == revision else {
+            throw Failure.wrongState("phrase bookmark or rating did not survive reopening")
+        }
+        perform("phrases.saved")
+        try await settle()
+        perform("phrases.toast")
+        try await settle()
+        perform("phrase.card")
+        try await capture("105-toast", in: output)
+        perform("phrase.readSlow")
+        try heard(toast.turns.map(\.reply.mainland.simplified).joined(separator: "\n"), slowly: true)
+        guard playback?.region == .mainland else { throw Failure.wrongState("toast voice") }
+        perform("phrase.stop")
+        guard playback == nil else { throw Failure.wrongState("toast continued after stop") }
+        perform("phrase.read")
+        perform("phrase.silent")
+        try await capture("105a-silent", in: output, changedFrom: "105-toast")
+        guard playback == nil else { throw Failure.wrongState("opening silent cards left audio on") }
+        perform("silent.next")
+        try await capture("105b-line", in: output, changedFrom: "105a-silent")
+        perform("silent.back")
+        perform("silent.close")
+        try await settle()
+        guard playback == nil else { throw Failure.wrongState("spoke while presenting a toast") }
+
+        model.route = [.phrasebooks]
+        try await settle()
+        perform("phrases.work")
+        try await settle()
+        perform("phrase.mainland")
+        try await settle()
+        perform("phrases.intro")
+        try await capture("106-engineering", in: output)
+        perform("intro.role.say.play")
+        try heard("我是软件工程师，主要做人工智能方面的工作。")
+        guard playback?.region == .mainland else { throw Failure.wrongState("mainland introduction") }
+        perform("phrase.taiwan")
+        try await capture("107-taiwan-work", in: output, changedFrom: "106-engineering")
+        guard playback == nil else { throw Failure.wrongState("language change did not stop speech") }
+        perform("intro.role.say.play")
+        try heard("我是軟體工程師，主要做人工智慧方面的工作。")
+        guard playback?.region == .taiwan else { throw Failure.wrongState("Taiwan introduction") }
+        perform("intro.role.say.write")
+        try await capture("108-work-forms", in: output, changedFrom: "107-taiwan-work")
+        let log = try Notebook(directory: model.directory)
+        guard playback == nil, model.preferences.speech == accent, model.notebook.marks == before, log.marks == before,
+              copy.practicing == model.course.everyday.practicing, copy.vocabularyRevision == revision,
+              model.ambient.practices == 0 else { throw Failure.wrongState("phrase preview changed unrelated progress") }
+        perform("forms.close")
+        try await settle()
+    }
+
     static func run(_ model: ReaderModel) async {
         await preview(model)
         guard running else { return }
@@ -914,6 +1022,7 @@ enum Walk {
                   model.notebook.marks.count == practiced.count + 5 else { throw Failure.wrongState("writing rating") }
             try await readingWalk(model, in: output)
             try await taiwanWalk(model, in: output)
+            try await phraseWalk(model, in: output)
             try "ok".write(to: output.appendingPathComponent("done"), atomically: true, encoding: .utf8)
         } catch {
             try? String(describing: error).write(to: output.appendingPathComponent("failed"), atomically: true, encoding: .utf8)

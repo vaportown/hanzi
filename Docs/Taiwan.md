@@ -51,17 +51,18 @@ An opt-in queue uses local time, up to two slots at least four hours apart over 
 
 A deliberate choice or self-check counts once. Seeing a banner, revealing an answer, skipping, and ignoring it leave practice counts and grades alone. No action on these surfaces moves a review date. The optional detail log lets you retry a recent challenge. If alerts interrupt you, use **Skip today**, **Pause a week**, or **Turn off**.
 
-## Coverage in build 9
+## Coverage in build 10
 
 | Source | Coverage |
 | --- | --- |
 | [Paired forms](../Core/Taiwan/Forms.tsv) | 3,795 entries. 2,220 change spelling and 1,575 keep it. 210 have reading overrides, 371 have usage notes, and 50 have additional spellings. |
 | [Separate meanings](../Core/Taiwan/Variants.tsv) | 17 ungraded references for spellings such as 髮, 幹, 隻, and 皇后. |
 | [Parallel lines](../Core/Taiwan/Sentences.tsv) | Place headings, examples, and reading lines preserve the selected position, including repeated characters. |
-| [Writing models](../Tools/taiwan_ink.py) | 996 base models and 738 additional models. Stroke grouping shows visible shapes. A shape hint alone says nothing about a character’s origin. |
+| [Writing models](../Tools/taiwan_ink.py) | 996 base models and 932 additional models. Stroke grouping shows visible shapes. A shape hint alone says nothing about a character’s origin. |
 | [Visual comparisons](../Core/Taiwan/Scenes.tsv) | Two versions of each of 60 scenes. The library also has 1,175 picture hints for 2,281 targets and 85 [contrast exercises](../Core/Taiwan/Cues.tsv). |
 | Everyday | 27 conversations and 209 terms across questions, transport, meals, and neighborhood life. Two original stories have three parts each. |
 | Private | 33 conversations and 284 terms across clinics, fertility, genetics, pregnancy, the early years, and school. |
+| [Phrasebooks](Phrasebooks.md) | 225 wedding lines and 220 engineering lines. Switch regional wording and voice in the work sections. |
 | [Expanded questions](../Ambient/Prompts.tsv) and [self-checks](../Ambient/Recall.tsv) | 40 two-choice situations and 502 single-target prompts. Only these lists can supply text to the extensions. |
 
 The library review covered 996 characters and 2,799 expressions, including 1,100 history notes and 232 examples. Model review checked context, repeated positions, reading, negation, and the changed replies. The tests check alignment, stable identity, handwriting coverage, and the reviewed answer key. They cannot certify pronunciation on a particular speaker or settle competing historical interpretations.

@@ -19,6 +19,9 @@ enum Destination: Hashable {
     case settings
     case language
     case taiwan
+    case phrasebooks
+    case phraseSection(String, StudyPreferences.Speech, start: String?)
+    case replyPractice([PhrasePrompt])
     case personal
     case help
     case topic(Topic)
@@ -317,7 +320,7 @@ private struct Opening: View {
         let spoken = source || accent == .mainland || !library.supportsForms ? text :
             (Scripts.sentence(text) ?? Scripts.traditional(text))
         #if DEBUG && targetEnvironment(simulator)
-        if Walk.running { Walk.playback = (spoken, slowly) }
+        if Walk.running { Walk.playback = (spoken, slowly, accent) }
         #endif
         guard !Self.rehearsal else { return }
         guard let speaker = installedVoice(accent, secondSpeaker: secondSpeaker) else { return }
@@ -404,6 +407,13 @@ struct Home: View {
                 case .settings: SettingsScreen()
                 case .language: LanguageSettings()
                 case .taiwan: TaiwanCourse()
+                case .phrasebooks: Phrasebooks()
+                case .phraseSection(let id, let speech, let start):
+                    if let section = PhraseSection.all.first(where: { $0.id == id }) {
+                        PhraseLesson(section: section, speech: speech, start: start)
+                    }
+                case .replyPractice(let items):
+                    ReplyPractice(items: items)
                 case .personal: PrivateCourse()
                 case .help: HelpPhrases()
                 case .topic(let topic):

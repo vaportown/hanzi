@@ -1,0 +1,446 @@
+id	part	note	traditional	simplified	pinyin	taiwanTraditional	taiwanSimplified	taiwanPinyin	english
+wishes.happy	cue		恭喜恭喜，新婚快樂。	恭喜恭喜，新婚快乐。	gōng xǐ gōng xǐ xīn hūn kuài lè				Congratulations and best wishes on your wedding.
+wishes.happy	say	A shorter reply is 谢谢您的祝福。	謝謝您。您能來，我們特別高興。	谢谢您。您能来，我们特别高兴。	xiè xie nín nín néng lái wǒ men tè bié gāo xìng				Thank you. We’re so glad you could make it today.
+wishes.hundred	cue		祝你們百年好合。	祝你们百年好合。	zhù nǐ men bǎi nián hǎo hé				May your marriage be happy for a lifetime.
+wishes.hundred	say	百年 evokes a lifetime together.	謝謝您的祝福。	谢谢您的祝福。	xiè xie nín de zhù fú				Thank you for your good wishes.
+wishes.hearts	cue		祝你們永結同心。	祝你们永结同心。	zhù nǐ men yǒng jié tóng xīn				May your hearts always be united.
+wishes.hearts	say		謝謝，我們會好好過日子的。	谢谢，我们会好好过日子的。	xiè xie wǒ men huì hǎo hǎo guò rì zi de				Thank you. We’ll build a good life together.
+wishes.silver	cue		祝你們白頭偕老。	祝你们白头偕老。	zhù nǐ men bái tóu xié lǎo				May you grow old together.
+wishes.silver	say	借您吉言 warmly accepts a good wish.	借您吉言，也祝您身體健康。	借您吉言，也祝您身体健康。	jiè nín jí yán yě zhù nín shēn tǐ jiàn kāng				I hope it comes true. Wishing you good health too.
+wishes.sweet	cue		祝你倆甜甜蜜蜜，幸福美滿。	祝你俩甜甜蜜蜜，幸福美满。	zhù nǐ liǎ tián tián mì mì xìng fú měi mǎn				Wishing you two a sweet, happy life together.
+wishes.sweet	say	俩 means two people. Skip 个 after it.	謝謝，也祝你幸福。	谢谢，也祝你幸福。	xiè xie yě zhù nǐ xìng fú				Thanks. I wish you happiness too.
+wishes.family	cue		以後就是一家人了。	以后就是一家人了。	yǐ hòu jiù shì yī jiā rén le				We’re family from now on.
+wishes.family	say		是啊，以後還請您多關照。	是啊，以后还请您多关照。	shì a yǐ hòu hái qǐng nín duō guān zhào				Yes. Thank you in advance for looking out for us.
+toast.welcome	say		各位親朋好友，大家好。	各位亲朋好友，大家好。	gè wèi qīn péng hǎo yǒu dà jiā hǎo				Hello, dear family and friends.
+toast.city	say		謝謝大家來哈爾濱參加我們的婚禮。	谢谢大家来哈尔滨参加我们的婚礼。	xiè xie dà jiā lái hā ěr bīn cān jiā wǒ men de hūn lǐ				Thank you all for coming to Harbin for our wedding.
+toast.parents	say		謝謝雙方父母一直以來對我們的愛和支持。	谢谢双方父母一直以来对我们的爱和支持。	xiè xie shuāng fāng fù mǔ yī zhí yǐ lái duì wǒ men de ài hé zhī chí				Thank you to both sets of parents for all your love and support.
+toast.partner	say	In mainland Mandarin, 爱人 can mean your spouse.	我最想感謝的是我的愛人。	我最想感谢的是我的爱人。	wǒ zuì xiǎng gǎn xiè de shì wǒ de ài ren				Most of all, I want to thank my partner.
+toast.choose	say		謝謝你願意和我一起走下去。	谢谢你愿意和我一起走下去。	xiè xie nǐ yuàn yì hé wǒ yī qǐ zǒu xià qù				Thank you for choosing to share the road ahead with me.
+toast.raise	say		來，咱們一起舉杯。	来，咱们一起举杯。	lái zán men yī qǐ jǔ bēi				Let’s raise a glass together.
+toast.closing	say		祝大家身體健康，萬事如意。	祝大家身体健康，万事如意。	zhù dà jiā shēn tǐ jiàn kāng wàn shì rú yì				Wishing you all good health and every happiness.
+arrival.station	cue		我坐高鐵過來，在哪兒接我？	我坐高铁过来，在哪儿接我？	wǒ zuò gāo tiě guò lái zài nǎ r jiē wǒ				I’m coming by high-speed train. Where will you meet me?
+arrival.station	say		您到哈爾濱站還是哈爾濱西站？	您到哈尔滨站还是哈尔滨西站？	nín dào hā ěr bīn zhàn hái shì hā ěr bīn xī zhàn				Are you arriving at Harbin Station or Harbin West?
+arrival.exit	cue		我到哈西站了。	我到哈西站了。	wǒ dào hā xī zhàn le				I’ve arrived at Harbin West.
+arrival.exit	say		您從哪個出站口出來？	您从哪个出站口出来？	nín cóng nǎ ge chū zhàn kǒu chū lái				Which exit are you coming out of?
+arrival.airport	cue		我們剛到太平機場。	我们刚到太平机场。	wǒ men gāng dào tài píng jī chǎng				We’ve just arrived at Taiping Airport.
+arrival.airport	say		辛苦了，到了酒店給我發個消息吧。	辛苦了，到了酒店给我发个消息吧。	xīn kǔ le dào le jiǔ diàn gěi wǒ fā ge xiāo xi ba				Thanks for making the trip. Message me when you get to the hotel.
+arrival.address	cue		婚宴在哪家酒店辦？	婚宴在哪家酒店办？	hūn yàn zài nǎ jiā jiǔ diàn bàn				Which hotel is hosting the reception?
+arrival.address	say		我把地址和定位發到微信群裡。	我把地址和定位发到微信群里。	wǒ bǎ dì zhǐ hé dìng wèi fā dào wēi xìn qún lǐ				I’ll send the address and map pin to the WeChat group.
+arrival.cold	cue		外面挺冷的。	外面挺冷的。	wài mian tǐng lěng de				It’s pretty cold outside.
+arrival.cold	say	Use this on a cold day. 暖和 means warm.	快進來暖和暖和，慢點走。	快进来暖和暖和，慢点走。	kuài jìn lái nuǎn huo nuǎn huo màn diǎn zǒu				Come in and warm up. Watch your step.
+arrival.lost	cue		我好像走錯了。	我好像走错了。	wǒ hǎo xiàng zǒu cuò le				I think I went the wrong way.
+arrival.lost	say		別著急，您發個位置，我去找您。	别着急，您发个位置，我去找您。	bié zháo jí nín fā ge wèi zhì wǒ qù zhǎo nín				Don’t worry. Send your location and I’ll come find you.
+arrival.hall	cue		酒店有好幾個廳，咱們在哪個廳？	酒店有好几个厅，咱们在哪个厅？	jiǔ diàn yǒu hǎo jǐ ge tīng zán men zài nǎ ge tīng				The hotel has several banquet halls. Which one is ours?
+arrival.hall	say		您先在大堂等我，我去接您。	您先在大堂等我，我去接您。	nín xiān zài dà táng děng wǒ wǒ qù jiē nín				Please wait for me in the lobby. I’ll come get you.
+family.address	cue		這是我舅舅。	这是我舅舅。	zhè shì wǒ jiù jiu				This is my mother’s brother.
+family.address	say	舅舅 is a maternal uncle. Ask your partner quietly.	我也跟著你叫舅舅嗎？	我也跟着你叫舅舅吗？	wǒ yě gēn zhe nǐ jiào jiù jiu ma				Should I call him Uncle like you do?
+family.aunt	cue		這是我小姨。	这是我小姨。	zhè shì wǒ xiǎo yí				This is my mom’s younger sister.
+family.aunt	say		小姨好，終於見到您了。	小姨好，终于见到您了。	xiǎo yí hǎo zhōng yú jiàn dào nín le				Hello, Auntie. I’m so glad to finally meet you.
+family.elders	cue		這是我大伯。	这是我大伯。	zhè shì wǒ dà bó				This is my dad’s older brother.
+family.elders	say	大伯 can refer to an older brother of someone’s father. Follow the introduction.	大伯好，您一路辛苦了。	大伯好，您一路辛苦了。	dà bó hǎo nín yī lù xīn kǔ le				Hello, Uncle. Thanks for making the trip.
+family.parents	cue		你爸媽來了嗎？	你爸妈来了吗？	nǐ bà mā lái le ma				Are your parents here?
+family.parents	say		來了，我給您介紹一下。	来了，我给您介绍一下。	lái le wǒ gěi nín jiè shào yī xià				Yes. Let me introduce you.
+family.meet	cue		這兩位是？	这两位是？	zhè liǎng wèi shì				Who are these two?
+family.meet	say		這是我爸，這是我媽。	这是我爸，这是我妈。	zhè shì wǒ bà zhè shì wǒ mā				This is my dad, and this is my mom.
+family.inlaws	cue		兩家人總算見面了。	两家人总算见面了。	liǎng jiā rén zǒng suàn jiàn miàn le				Our families have finally met.
+family.inlaws	say		以後咱們兩家多走動。	以后咱们两家多走动。	yǐ hòu zán men liǎng jiā duō zǒu dong				Let’s make sure our families get together often.
+groom.groom	cue		您是哪位？	您是哪位？	nín shì nǎ wèi				May I ask who you are?
+groom.groom	say		您好，我是今天的新郎。	您好，我是今天的新郎。	nín hǎo wǒ shì jīn tiān de xīn láng				Hello, I’m the groom.
+groom.wife	cue		還沒給我們介紹呢。	还没给我们介绍呢。	hái méi gěi wǒ men jiè shào ne				You haven’t introduced us yet.
+groom.wife	say		給大家介紹一下，這位是我的妻子。	给大家介绍一下，这位是我的妻子。	gěi dà jiā jiè shào yī xià zhè wèi shì wǒ de qī zi				Everyone, I’d like you to meet my wife.
+groom.husband	cue		這是我先生。	这是我先生。	zhè shì wǒ xiān sheng				This is my husband.
+groom.husband	say	If your partner introduces you this way, greet the person you’re meeting.	很高興認識您，以後常聯繫。	很高兴认识您，以后常联系。	hěn gāo xìng rèn shi nín yǐ hòu cháng lián xì				I’m glad to meet you. Let’s keep in touch.
+groom.match	cue		你倆是怎麼認識的？	你俩是怎么认识的？	nǐ liǎ shì zěn me rèn shi de				How did you two meet?
+groom.match	say		說來話長，等坐下來我給您講。	说来话长，等坐下来我给您讲。	shuō lái huà cháng děng zuò xià lái wǒ gěi nín jiǎng				It’s a long story. I’ll tell you once we sit down.
+groom.propose	cue		求婚的時候緊張嗎？	求婚的时候紧张吗？	qiú hūn de shí hou jǐn zhāng ma				Were you nervous when you proposed?
+groom.propose	say		當然緊張，今天也有點緊張。	当然紧张，今天也有点紧张。	dāng rán jǐn zhāng jīn tiān yě yǒu diǎn jǐn zhāng				Of course. I’m a bit nervous today too.
+groom.friends	cue		這兩位是伴郎和伴娘嗎？	这两位是伴郎和伴娘吗？	zhè liǎng wèi shì bàn láng hé bàn niáng ma				Are these two the best man and a bridesmaid?
+groom.friends	say		對，都是我們的好朋友。	对，都是我们的好朋友。	duì dōu shì wǒ men de hǎo péng you				Yes. They’re both good friends of ours.
+local.how	cue		頭一回來哈爾濱，感覺咋樣？	头一回来哈尔滨，感觉咋样？	tóu yī huí lái hā ěr bīn gǎn jué zǎ yàng				First time in Harbin? How do you like it?
+local.how	say	头一回 means the first time.	大家都特別熱情，我很喜歡這兒。	大家都特别热情，我很喜欢这儿。	dà jiā dōu tè bié rè qíng wǒ hěn xǐ huan zhè r				Everyone’s so welcoming. I love it here.
+local.food	cue		來東北了，想吃點啥？	来东北了，想吃点啥？	lái dōng běi le xiǎng chī diǎn shá				Now you’re in the Northeast, what would you like to eat?
+local.food	say		我想嘗嘗鍋包肉。	我想尝尝锅包肉。	wǒ xiǎng cháng chang guō bāo ròu				I’d like to try guōbāoròu, the crispy sweet-and-sour pork.
+local.walk	cue		去過中央大街嗎？	去过中央大街吗？	qù guo zhōng yāng dà jiē ma				Have you been to Central Street?
+local.walk	say		還沒呢，有空咱們一起去吧。	还没呢，有空咱们一起去吧。	hái méi ne yǒu kòng zán men yī qǐ qù ba				Not yet. Let’s go together when we have time.
+local.kind	cue		有啥事兒儘管說。	有啥事儿尽管说。	yǒu shá shì r jǐn guǎn shuō				If you need anything, just say the word.
+local.kind	say		太謝謝了，給您添麻煩了。	太谢谢了，给您添麻烦了。	tài xiè xie le gěi nín tiān má fan le				Thank you so much. I’m sorry to put you to any trouble.
+local.home	cue		別客氣，就跟在自己家一樣。	别客气，就跟在自己家一样。	bié kè qi jiù gēn zài zì jǐ jiā yī yàng				Make yourself at home.
+local.home	say		好，那我就不客氣了。	好，那我就不客气了。	hǎo nà wǒ jiù bù kè qi le				Thanks, I’ll take you up on that.
+repair.speed	cue		聽得懂嗎？	听得懂吗？	tīng de dǒng ma				Can you understand me?
+repair.speed	say		我能聽懂一點，您能說慢點嗎？	我能听懂一点，您能说慢点吗？	wǒ néng tīng dǒng yī diǎn nín néng shuō màn diǎn ma				I can follow a little. Could you speak more slowly?
+repair.noise	cue		剛才聽清了嗎？	刚才听清了吗？	gāng cái tīng qīng le ma				Did you hear that clearly?
+repair.noise	say		這邊有點吵，麻煩您再說一遍。	这边有点吵，麻烦您再说一遍。	zhè biān yǒu diǎn chǎo má fan nín zài shuō yī biàn				It’s a little noisy here. Could you say it again?
+repair.names	cue		你記得我叫什麼嗎？	你记得我叫什么吗？	nǐ jì de wǒ jiào shén me ma				Do you remember my name?
+repair.names	say		不好意思，我該怎麼稱呼您？	不好意思，我该怎么称呼您？	bù hǎo yì si wǒ gāi zěn me chēng hu nín				Sorry, how should I address you?
+repair.accent	cue		我說話是不是有點快？	我说话是不是有点快？	wǒ shuō huà shì bù shì yǒu diǎn kuài				Am I talking a bit fast?
+repair.accent	say	东北口音 means a Northeastern accent. You can ask for a slower pace without commenting on the accent.	有一點兒，我還得練練聽力。	有一点儿，我还得练练听力。	yǒu yī diǎn r wǒ hái děi liàn lian tīng lì				A little. I need more listening practice.
+repair.help	cue		用不用我幫忙？	用不用我帮忙？	yòng bù yòng wǒ bāng máng				Would you like a hand?
+repair.help	say		能幫我翻譯一下嗎？	能帮我翻译一下吗？	néng bāng wǒ fān yì yī xià ma				Could you translate for me?
+repair.praise	cue		你中文說得真好。	你中文说得真好。	nǐ zhōng wén shuō de zhēn hǎo				You speak Mandarin so well.
+repair.praise	say		過獎了，我還在學呢。	过奖了，我还在学呢。	guò jiǎng le wǒ hái zài xué ne				You’re too kind. I’m still learning.
+plans.invite	cue		聽說你們要結婚了？	听说你们要结婚了？	tīng shuō nǐ men yào jié hūn le				I hear you’re getting married?
+plans.invite	say	喝喜酒 means attending a wedding feast. No alcohol is implied for the guest.	對，我們想請您來喝喜酒。	对，我们想请您来喝喜酒。	duì wǒ men xiǎng qǐng nín lái hē xǐ jiǔ				Yes. We’d love you to join our wedding banquet.
+plans.attending	cue		我能帶孩子一起去嗎？	我能带孩子一起去吗？	wǒ néng dài hái zi yī qǐ qù ma				May I bring my child?
+plans.attending	say		當然可以，你們一共幾位？	当然可以，你们一共几位？	dāng rán kě yǐ nǐ men yī gòng jǐ wèi				Of course. How many of you will there be?
+plans.seating	cue		座位怎麼安排？	座位怎么安排？	zuò wèi zěn me ān pái				How should we arrange the seating?
+plans.seating	say		咱們先把兩邊的親戚安排好。	咱们先把两边的亲戚安排好。	zán men xiān bǎ liǎng biān de qīn qi ān pái hǎo				Let’s seat the relatives from both sides first.
+plans.schedule	cue		明天幾點彩排？	明天几点彩排？	míng tiān jǐ diǎn cǎi pái				What time is rehearsal tomorrow?
+plans.schedule	say		咱們跟主持人再確認一下吧。	咱们跟主持人再确认一下吧。	zán men gēn zhǔ chí rén zài què rèn yī xià ba				Let’s double-check with the emcee.
+plans.custom	cue		家裡有什麼講究嗎？	家里有什么讲究吗？	jiā lǐ yǒu shén me jiǎng jiu ma				Are there any particular family customs?
+plans.custom	say		我們先問問雙方父母的意見。	我们先问问双方父母的意见。	wǒ men xiān wèn wen shuāng fāng fù mǔ de yì jiàn				Let’s ask both sets of parents what they think first.
+plans.name	cue		你的名字是這麼唸的嗎？	你的名字是这么念的吗？	nǐ de míng zi shì zhè me niàn de ma				Is this how you say your name?
+plans.name	say	Help the emcee, or 司仪, learn your name before rehearsal.	我給您發條語音吧。	我给您发条语音吧。	wǒ gěi nín fā tiáo yǔ yīn ba				I’ll send you a voice message.
+plans.invitecard	cue		喜帖發出去了嗎？	喜帖发出去了吗？	xǐ tiě fā chū qù le ma				Have you sent the wedding invitations?
+plans.invitecard	say		發了，我再跟大家確認一下時間。	发了，我再跟大家确认一下时间。	fā le wǒ zài gēn dà jiā què rèn yī xià shí jiān				Yes. I’ll confirm the time with everyone again.
+pickup.ready	cue		新郎準備好了嗎？	新郎准备好了吗？	xīn láng zhǔn bèi hǎo le ma				Is the groom ready?
+pickup.ready	say		準備好了，咱們出發去接新娘吧。	准备好了，咱们出发去接新娘吧。	zhǔn bèi hǎo le zán men chū fā qù jiē xīn niáng ba				Ready. Let’s go pick up the bride.
+pickup.door	cue		誰呀？來幹什麼的？	谁呀？来干什么的？	shéi ya lái gàn shén me de				Who’s there? What are you here for?
+pickup.door	say	If the bride answers, you can say 我来接你啦。	是我，我來接新娘啦。	是我，我来接新娘啦。	shì wǒ wǒ lái jiē xīn niáng la				It’s me. I’m here for the bride.
+pickup.envelopes	cue		紅包準備好了嗎？	红包准备好了吗？	hóng bāo zhǔn bèi hǎo le ma				Got the red envelopes ready?
+pickup.envelopes	say		準備好了，能開門了嗎？	准备好了，能开门了吗？	zhǔn bèi hǎo le néng kāi mén le ma				They’re ready. Can you open the door now?
+pickup.shoe	cue		找到婚鞋了嗎？	找到婚鞋了吗？	zhǎo dào hūn xié le ma				Found the wedding shoes?
+pickup.shoe	say		還差一隻，給個提示吧。	还差一只，给个提示吧。	hái chà yī zhī gěi ge tí shì ba				I’m missing one. Give me a hint?
+pickup.limits	cue		再玩一個遊戲吧。	再玩一个游戏吧。	zài wán yī ge yóu xì ba				Let’s play one more game.
+pickup.limits	say		咱們就到這兒吧，別讓大家等太久。	咱们就到这儿吧，别让大家等太久。	zán men jiù dào zhè r ba bié ràng dà jiā děng tài jiǔ				Let’s wrap up here so we don’t keep everyone waiting.
+pickup.bouquet	cue		捧花帶了嗎？	捧花带了吗？	pěng huā dài le ma				Have you got the bridal bouquet?
+pickup.bouquet	say		帶了，在伴郎手裡。	带了，在伴郎手里。	dài le zài bàn láng shǒu lǐ				Yes, the best man has it.
+tea.order	cue		先給誰敬茶？	先给谁敬茶？	xiān gěi shéi jìng chá				Who gets tea first?
+tea.order	say		咱們按家裡商量好的順序來。	咱们按家里商量好的顺序来。	zán men àn jiā lǐ shāng liang hǎo de shùn xù lái				Let’s go in the order the family agreed on.
+tea.dad	cue		該改口了。	该改口了。	gāi gǎi kǒu le				Time to use the new family titles.
+tea.dad	say		爸，請喝茶。	爸，请喝茶。	bà qǐng hē chá				Dad, please have some tea.
+tea.mom	cue		也給媽媽敬杯茶吧。	也给妈妈敬杯茶吧。	yě gěi mā ma jìng bēi chá ba				Offer Mom a cup of tea too.
+tea.mom	say		媽，請喝茶，小心燙。	妈，请喝茶，小心烫。	mā qǐng hē chá xiǎo xīn tàng				Mom, please have some tea. It’s hot.
+tea.kindness	cue		這是給你們倆的紅包。	这是给你们俩的红包。	zhè shì gěi nǐ men liǎ de hóng bāo				This red envelope is for you two.
+tea.kindness	say		謝謝爸媽，謝謝你們的心意。	谢谢爸妈，谢谢你们的心意。	xiè xie bà mā xiè xie nǐ men de xīn yì				Thanks, Mom and Dad. That’s so kind of you.
+tea.advice	cue		以後有什麼事多商量。	以后有什么事多商量。	yǐ hòu yǒu shén me shì duō shāng liang				Talk things through with each other.
+tea.advice	say		您放心，我們會互相照顧的。	您放心，我们会互相照顾的。	nín fàng xīn wǒ men huì hù xiāng zhào gù de				Rest assured, we’ll look after each other.
+guests.welcome	cue		我們來喝喜酒了。	我们来喝喜酒了。	wǒ men lái hē xǐ jiǔ le				We’re here for the wedding.
+guests.welcome	say		歡迎歡迎，快請進。	欢迎欢迎，快请进。	huān yíng huān yíng kuài qǐng jìn				Welcome, come right in.
+guests.sign	cue		請問在哪兒簽到？	请问在哪儿签到？	qǐng wèn zài nǎ r qiān dào				Where do we sign in?
+guests.sign	say		簽到臺在那邊，我帶您過去。	签到台在那边，我带您过去。	qiān dào tái zài nà biān wǒ dài nín guò qù				The welcome desk is over there. I’ll show you.
+guests.gift	cue		一點心意，祝你們新婚快樂。	一点心意，祝你们新婚快乐。	yī diǎn xīn yì zhù nǐ men xīn hūn kuài lè				A little something for you. Congratulations.
+guests.gift	say		您太客氣了，能來就好。	您太客气了，能来就好。	nín tài kè qi le néng lái jiù hǎo				You’re too kind. We’re happy you’re here.
+guests.book	cue		隨禮在哪兒登記？	随礼在哪儿登记？	suí lǐ zài nǎ r dēng jì				Where do they record wedding gifts?
+guests.book	say	随礼 refers to giving a gift, often money, for an occasion. Avoid asking the amount.	我幫您問一下負責登記的親戚。	我帮您问一下负责登记的亲戚。	wǒ bāng nín wèn yī xià fù zé dēng jì de qīn qi				I’ll ask the relative keeping the record.
+guests.table	cue		我們坐哪桌？	我们坐哪桌？	wǒ men zuò nǎ zhuō				Which table are we at?
+guests.table	say		您跟家裡人坐一桌，這邊請。	您跟家里人坐一桌，这边请。	nín gēn jiā lǐ rén zuò yī zhuō zhè biān qǐng				You’re with the family. Right this way.
+guests.late	cue		不好意思，來晚了。	不好意思，来晚了。	bù hǎo yì si lái wǎn le				Sorry we’re late.
+guests.late	say		沒關係，來得正好。	没关系，来得正好。	méi guān xi lái de zhèng hǎo				No worries. You’re right on time.
+ceremony.stage	cue		有請兩位新人入場。	有请两位新人入场。	yǒu qǐng liǎng wèi xīn rén rù chǎng				Please welcome the couple as they make their entrance.
+ceremony.stage	say	Say this quietly to your partner.	走吧，我牽著你的手。	走吧，我牵着你的手。	zǒu ba wǒ qiān zhe nǐ de shǒu				Let’s go. I’ll hold your hand.
+ceremony.promise	cue		你願意和她共度一生嗎？	你愿意和她共度一生吗？	nǐ yuàn yì hé tā gòng dù yī shēng ma				Will you spend your life with her?
+ceremony.promise	say	The key cue is 你愿意…吗. The full question can vary.	我願意。	我愿意。	wǒ yuàn yì				I do.
+ceremony.rings	cue		請兩位新人交換戒指。	请两位新人交换戒指。	qǐng liǎng wèi xīn rén jiāo huàn jiè zhi				Please exchange rings.
+ceremony.rings	say		我來給你戴上戒指。	我来给你戴上戒指。	wǒ lái gěi nǐ dài shàng jiè zhi				Let me put the ring on your finger.
+ceremony.mic	cue		請新郎說幾句。	请新郎说几句。	qǐng xīn láng shuō jǐ jù				A few words from the groom, please.
+ceremony.mic	say		我有點緊張，先謝謝大家。	我有点紧张，先谢谢大家。	wǒ yǒu diǎn jǐn zhāng xiān xiè xie dà jiā				I’m a bit nervous. First, thank you all.
+ceremony.bow	cue		請兩位新人向父母鞠躬。	请两位新人向父母鞠躬。	qǐng liǎng wèi xīn rén xiàng fù mǔ jū gōng				Please bow to your parents.
+ceremony.bow	say		爸媽，謝謝你們。	爸妈，谢谢你们。	bà mā xiè xie nǐ men				Mom and Dad, thank you.
+ceremony.kiss	cue		現在可以親吻新娘了。	现在可以亲吻新娘了。	xiàn zài kě yǐ qīn wěn xīn niáng le				You may kiss the bride now.
+ceremony.kiss	say	Ask your partner and follow her lead.	可以親你一下嗎？	可以亲你一下吗？	kě yǐ qīn nǐ yī xià ma				May I give you a kiss?
+vows.start	say		遇見你，是我的幸運。	遇见你，是我的幸运。	yù jiàn nǐ shì wǒ de xìng yùn				I’m lucky to have met you.
+vows.home	say		和你在一起，我就有了家的感覺。	和你在一起，我就有了家的感觉。	hé nǐ zài yī qǐ wǒ jiù yǒu le jiā de gǎn jué				When I’m with you, I feel at home.
+vows.listen	say		我會認真聽你說話。	我会认真听你说话。	wǒ huì rèn zhēn tīng nǐ shuō huà				I’ll listen carefully to you.
+vows.share	say		開心的事，我們一起分享。	开心的事，我们一起分享。	kāi xīn de shì wǒ men yī qǐ fēn xiǎng				We’ll share the happy moments.
+vows.face	say		遇到困難，我們一起面對。	遇到困难，我们一起面对。	yù dào kùn nán wǒ men yī qǐ miàn duì				We’ll face the hard times together.
+vows.always	say		我愛你，想和你一起慢慢變老。	我爱你，想和你一起慢慢变老。	wǒ ài nǐ xiǎng hé nǐ yī qǐ màn màn biàn lǎo				I love you and want to grow old with you.
+banquet.start	cue		什麼時候開席？	什么时候开席？	shén me shí hou kāi xí				When does the banquet start?
+banquet.start	say		馬上就開席了，您先坐。	马上就开席了，您先坐。	mǎ shàng jiù kāi xí le nín xiān zuò				We’re about to start. Please take a seat.
+banquet.eat	cue		你們也快坐下吃點吧。	你们也快坐下吃点吧。	nǐ men yě kuài zuò xià chī diǎn ba				You two should sit down and have a bite too.
+banquet.eat	say		好，大家別客氣，吃好喝好。	好，大家别客气，吃好喝好。	hǎo dà jiā bié kè qi chī hǎo hē hǎo				We will. Please help yourselves and enjoy the meal.
+banquet.diet	cue		這道菜裡有花生嗎？	这道菜里有花生吗？	zhè dào cài lǐ yǒu huā shēng ma				Does this dish contain peanuts?
+banquet.diet	say		我不確定，先問問服務員吧。	我不确定，先问问服务员吧。	wǒ bù què dìng xiān wèn wen fú wù yuán ba				I’m not sure. Let’s ask the server first.
+banquet.meal	cue		這桌還缺什麼嗎？	这桌还缺什么吗？	zhè zhuō hái quē shén me ma				Does this table need anything else?
+banquet.meal	say		麻煩再加一副碗筷。	麻烦再加一副碗筷。	má fan zài jiā yī fù wǎn kuài				Another bowl and pair of chopsticks, please.
+banquet.candy	cue		喜糖在哪兒領？	喜糖在哪儿领？	xǐ táng zài nǎ r lǐng				Where can I pick up the wedding sweets?
+banquet.candy	say		這邊有，給孩子也帶一份吧。	这边有，给孩子也带一份吧。	zhè biān yǒu gěi hái zi yě dài yī fèn ba				Right here. Take some for the little one too.
+banquet.busy	cue		你們今天忙壞了吧？	你们今天忙坏了吧？	nǐ men jīn tiān máng huài le ba				You must have been so busy today.
+banquet.busy	say		招呼不周，還請大家多包涵。	招呼不周，还请大家多包涵。	zhāo hu bù zhōu hái qǐng dà jiā duō bāo hán				Please forgive us if we’ve overlooked anything.
+cheers.table	cue		新郎新娘來敬酒了。	新郎新娘来敬酒了。	xīn láng xīn niáng lái jìng jiǔ le				The couple have come around to toast us.
+cheers.table	say		來，我們倆敬大家一杯。	来，我们俩敬大家一杯。	lái wǒ men liǎ jìng dà jiā yī bēi				We’d both like to raise a glass to you.
+cheers.thank	cue		這一杯敬你們，祝你們幸福。	这一杯敬你们，祝你们幸福。	zhè yī bēi jìng nǐ men zhù nǐ men xìng fú				Here’s to you both and your happiness.
+cheers.thank	say		謝謝，我們也敬您一杯。	谢谢，我们也敬您一杯。	xiè xie wǒ men yě jìng nín yī bēi				Thank you. Here’s to you too.
+cheers.drink	cue		你喝什麼？	你喝什么？	nǐ hē shén me				What are you drinking?
+cheers.drink	say		我不喝酒，就以茶代酒吧。	我不喝酒，就以茶代酒吧。	wǒ bù hē jiǔ jiù yǐ chá dài jiǔ ba				I don’t drink alcohol. I’ll toast with tea.
+cheers.bottoms	cue		來，乾杯。	来，干杯。	lái gān bēi				Cheers. Bottoms up.
+cheers.bottoms	say	干杯 can imply emptying a glass. 随意 takes the pressure off.	大家隨意，不用喝完。	大家随意，不用喝完。	dà jiā suí yì bù yòng hē wán				Have as much or as little as you like. No need to finish your glass.
+cheers.again	cue		再來一杯吧。	再来一杯吧。	zài lái yī bēi ba				How about one more?
+cheers.again	say		謝謝，我喝水就好。	谢谢，我喝水就好。	xiè xie wǒ hē shuǐ jiù hǎo				Thanks, water is fine for me.
+cheers.pressure	cue		今天高興，多喝點。	今天高兴，多喝点。	jīn tiān gāo xìng duō hē diǎn				It’s a happy day. Have some more.
+cheers.pressure	say		心意我領了，真的不喝了。	心意我领了，真的不喝了。	xīn yì wǒ lǐng le zhēn de bù hē le				I appreciate it, but I’m done drinking.
+classics.match	cue		你們真是天作之合。	你们真是天作之合。	nǐ men zhēn shì tiān zuò zhī hé				You two are a match made in heaven.
+classics.match	say		謝謝，能遇到她是我的福氣。	谢谢，能遇到她是我的福气。	xiè xie néng yù dào tā shì wǒ de fú qi				Thank you. I’m lucky to have met her.
+classics.couple	cue		佳偶天成，喜結良緣。	佳偶天成，喜结良缘。	jiā ǒu tiān chéng xǐ jié liáng yuán				A perfect pair, happily joined in marriage.
+classics.couple	say		收到您的祝福，我們特別高興。	收到您的祝福，我们特别高兴。	shōu dào nín de zhù fú wǒ men tè bié gāo xìng				We’re so happy to get your good wishes.
+classics.music	cue		祝你們琴瑟和鳴。	祝你们琴瑟和鸣。	zhù nǐ men qín sè hé míng				May you live in harmony.
+classics.music	say	琴 and 瑟 are stringed instruments playing in harmony.	謝謝，我們會互相體諒的。	谢谢，我们会互相体谅的。	xiè xie wǒ men huì hù xiāng tǐ liàng de				Thank you. We’ll try to see things from each other’s point of view.
+classics.moon	cue		花好月圓，幸福美滿。	花好月圆，幸福美满。	huā hǎo yuè yuán xìng fú měi mǎn				May your life together be as beautiful as blossoms under a full moon.
+classics.moon	say		謝謝，這話真美。	谢谢，这话真美。	xiè xie zhè huà zhēn měi				Thank you. That’s a lovely wish.
+classics.respect	cue		願你們相敬如賓，舉案齊眉。	愿你们相敬如宾，举案齐眉。	yuàn nǐ men xiāng jìng rú bīn jǔ àn qí méi				May you always treat one another with respect.
+classics.respect	say	Both phrases praise mutual respect. 案 here is a tray held at eyebrow height.	謝謝您的祝福，我們會互相尊重的。	谢谢您的祝福，我们会互相尊重的。	xiè xie nín de zhù fú wǒ men huì hù xiāng zūn zhòng de				Thank you for the lovely wish. We’ll treat each other with respect.
+classics.looks	cue		真是郎才女貌。	真是郎才女貌。	zhēn shì láng cái nǚ mào				What a talented groom and beautiful bride.
+classics.looks	say	A traditional compliment with gendered roles. The reply credits her talent too.	您過獎了，她也特別有才。	您过奖了，她也特别有才。	nín guò jiǎng le tā yě tè bié yǒu cái				You’re too kind. She’s very talented too.
+classics.knot	cue		祝你們新婚大喜，永浴愛河。	祝你们新婚大喜，永浴爱河。	zhù nǐ men xīn hūn dà xǐ yǒng yù ài hé				Congratulations. May you always be in love.
+classics.knot	say		謝謝，也祝您全家幸福。	谢谢，也祝您全家幸福。	xiè xie yě zhù nín quán jiā xìng fú				Thank you. Wishing your whole family happiness too.
+classics.tact	cue		祝你們早生貴子。	祝你们早生贵子。	zhù nǐ men zǎo shēng guì zǐ				May you have a son soon.
+classics.tact	say	This old wish can feel intrusive. A simple 谢谢您的祝福 is enough. You can change the subject.	謝謝您的好意，咱們一起照張相吧。	谢谢您的好意，咱们一起照张相吧。	xiè xie nín de hǎo yì zán men yī qǐ zhào zhāng xiàng ba				Thanks for thinking of us. Let’s take a photo together.
+sayings.hearts	cue		祝你們心心相印。	祝你们心心相印。	zhù nǐ men xīn xīn xiāng yìn				May your hearts be in tune.
+sayings.hearts	say		謝謝，她總能懂我的心思。	谢谢，她总能懂我的心思。	xiè xie tā zǒng néng dǒng wǒ de xīn si				Thank you. She always understands what I’m thinking.
+sayings.wings	cue		祝你們比翼雙飛。	祝你们比翼双飞。	zhù nǐ men bǐ yì shuāng fēi				May you soar through life side by side.
+sayings.wings	say	比翼 means flying wing to wing.	謝謝，我們會互相支持的。	谢谢，我们会互相支持的。	xiè xie wǒ men huì hù xiāng zhī chí de				Thank you. We’ll support each other.
+sayings.pearls	cue		你們倆真是珠聯璧合。	你们俩真是珠联璧合。	nǐ men liǎ zhēn shì zhū lián bì hé				You two complement each other beautifully.
+sayings.pearls	say	珠 and 璧 evoke a pearl and a jade disc.	謝謝，我們正好能互相補充。	谢谢，我们正好能互相补充。	xiè xie wǒ men zhèng hǎo néng hù xiāng bǔ chōng				Thank you. Our strengths complement each other.
+sayings.years	cue		願你們相濡以沫，攜手一生。	愿你们相濡以沫，携手一生。	yuàn nǐ men xiāng rú yǐ mò xié shǒu yī shēng				May you help each other through hard times and walk hand in hand for life.
+sayings.years	say	A formal wish, followed by an informal answer to a friend.	謝謝，遇到什麼事我們都一起扛。	谢谢，遇到什么事我们都一起扛。	xiè xie yù dào shén me shì wǒ men dōu yī qǐ káng				Thanks. Whatever comes, we’ll shoulder it together.
+sayings.together	cue		有情人終成眷屬。	有情人终成眷属。	yǒu qíng rén zhōng chéng juàn shǔ				Two people in love have finally tied the knot.
+sayings.together	say		是啊，今天我們終於結婚了。	是啊，今天我们终于结婚了。	shì a jīn tiān wǒ men zhōng yú jié hūn le				Yes, we finally got married today.
+sayings.knot	cue		祝兩位新人喜結連理。	祝两位新人喜结连理。	zhù liǎng wèi xīn rén xǐ jié lián lǐ				Congratulations to the happy couple on tying the knot.
+sayings.knot	say	连理 evokes the intertwined branches of two trees.	謝謝您來見證這一刻。	谢谢您来见证这一刻。	xiè xie nín lái jiàn zhèng zhè yī kè				Thank you for being here to witness this moment.
+photos.picture	cue		能跟你們合個影嗎？	能跟你们合个影吗？	néng gēn nǐ men hé ge yǐng ma				Can we get a photo with you two?
+photos.picture	say		當然，咱們一起拍一張吧。	当然，咱们一起拍一张吧。	dāng rán zán men yī qǐ pāi yī zhāng ba				Of course. Let’s take one together.
+photos.family	cue		先拍哪一組？	先拍哪一组？	xiān pāi nǎ yī zǔ				Which group should we photograph first?
+photos.family	say		先請兩邊的父母一起拍張全家福吧。	先请两边的父母一起拍张全家福吧。	xiān qǐng liǎng biān de fù mǔ yī qǐ pāi zhāng quán jiā fú ba				Let’s start with a family photo with both sets of parents.
+photos.camera	cue		大家往中間靠一靠，看鏡頭。	大家往中间靠一靠，看镜头。	dà jiā wǎng zhōng jiān kào yī kào kàn jìng tóu				Move closer together and look at the camera.
+photos.camera	say		麻煩再拍一張，謝謝。	麻烦再拍一张，谢谢。	má fan zài pāi yī zhāng xiè xie				One more photo, please. Thank you.
+photos.car	cue		我們該回去了。	我们该回去了。	wǒ men gāi huí qù le				It’s time for us to head back.
+photos.car	say		我幫您叫輛車吧。	我帮您叫辆车吧。	wǒ bāng nín jiào liàng chē ba				Let me call you a car.
+photos.goodbye	cue		別送了，快回去吧。	别送了，快回去吧。	bié sòng le kuài huí qù ba				No need to see us out. Head back in.
+photos.goodbye	say		謝謝您今天來，慢走，路上小心。	谢谢您今天来，慢走，路上小心。	xiè xie nín jīn tiān lái màn zǒu lù shang xiǎo xīn				Thank you for coming today. Take care and have a safe trip.
+photos.arrive	cue		到家了給你發消息。	到家了给你发消息。	dào jiā le gěi nǐ fā xiāo xi				I’ll message you when I get home.
+photos.arrive	say		好，到了報個平安。	好，到了报个平安。	hǎo dào le bào ge píng ān				Great, let me know you got home safely.
+photos.privacy	cue		我把照片發到朋友圈吧？	我把照片发到朋友圈吧？	wǒ bǎ zhào piàn fā dào péng you quān ba				Shall I post the photos on WeChat Moments?
+photos.privacy	say		照片先別發到朋友圈，發給我們就好。	照片先别发到朋友圈，发给我们就好。	zhào piàn xiān bié fā dào péng you quān fā gěi wǒ men jiù hǎo				Please keep the photos off Moments for now. Send them to us directly.
+after.thanks	cue		昨天玩得很開心。	昨天玩得很开心。	zuó tiān wán de hěn kāi xīn				I had a great time yesterday.
+after.thanks	say	You can send this message first, too.	謝謝您來參加我們的婚禮。能和您一起慶祝，我們特別高興。	谢谢您来参加我们的婚礼。能和您一起庆祝，我们特别高兴。	xiè xie nín lái cān jiā wǒ men de hūn lǐ néng hé nín yī qǐ qìng zhù wǒ men tè bié gāo xìng				Thank you for coming to our wedding. We’re so happy we got to celebrate with you.
+after.gift	cue		紅包收到了嗎？	红包收到了吗？	hóng bāo shōu dào le ma				Did you get the red envelope?
+after.gift	say		收到了，謝謝你惦記著我們。	收到了，谢谢你惦记着我们。	shōu dào le xiè xie nǐ diàn ji zhe wǒ men				We did. Thank you for thinking of us.
+after.missed	cue		沒能去參加婚禮，真不好意思。	没能去参加婚礼，真不好意思。	méi néng qù cān jiā hūn lǐ zhēn bù hǎo yì si				I’m sorry I couldn’t make the wedding.
+after.missed	say		沒關係，心意我們收到了。	没关系，心意我们收到了。	méi guān xi xīn yì wǒ men shōu dào le				It’s okay. We felt your good wishes.
+after.post	cue		我能把合照發到朋友圈嗎？	我能把合照发到朋友圈吗？	wǒ néng bǎ hé zhào fā dào péng you quān ma				May I post the group photo on WeChat Moments?
+after.post	say		先問問照片裡的其他人吧。	先问问照片里的其他人吧。	xiān wèn wen zhào piàn lǐ de qí tā rén ba				Let’s check with everyone else in the photo first.
+after.helpers	cue		昨天一切都順利吧？	昨天一切都顺利吧？	zuó tiān yī qiè dōu shùn lì ba				Did everything go smoothly yesterday?
+after.helpers	say		多虧了你們幫忙，辛苦了。	多亏了你们帮忙，辛苦了。	duō kuī le nǐ men bāng máng xīn kǔ le				Thanks to all your help, yes. We appreciate the work you put in.
+after.share	cue		婚禮照片出來了嗎？	婚礼照片出来了吗？	hūn lǐ zhào piàn chū lái le ma				Are the wedding photos ready?
+after.share	say		等照片出來，我就發給您。	等照片出来，我就发给您。	děng zhào piàn chū lái wǒ jiù fā gěi nín				I’ll send them to you as soon as they’re ready.
+after.visit	cue		下次來哈爾濱記得找我們。	下次来哈尔滨记得找我们。	xià cì lái hā ěr bīn jì de zhǎo wǒ men				Get in touch next time you’re in Harbin.
+after.visit	say		一定，到時候咱們好好聚聚。	一定，到时候咱们好好聚聚。	yī dìng dào shí hou zán men hǎo hǎo jù ju				Definitely. We’ll have a proper get-together then.
+intro.role	cue		你是做什麼工作的？	你是做什么工作的？	nǐ shì zuò shén me gōng zuò de				What do you do for work?
+intro.role	say		我是軟件工程師，主要做人工智能方面的工作。	我是软件工程师，主要做人工智能方面的工作。	wǒ shì ruǎn jiàn gōng chéng shī zhǔ yào zuò rén gōng zhì néng fāng miàn de gōng zuò	我是軟體工程師，主要做人工智慧方面的工作。	我是软体工程师，主要做人工智慧方面的工作。	wǒ shì ruǎn tǐ gōng chéng shī zhǔ yào zuò rén gōng zhì huì fāng miàn de gōng zuò	I’m a software engineer. I mainly work in AI.
+intro.simple	cue		能舉個例子嗎？	能举个例子吗？	néng jǔ ge lì zi ma				Can you give me an example?
+intro.simple	say		比如，讓電腦幫人整理資料、回答問題。	比如，让电脑帮人整理资料、回答问题。	bǐ rú ràng diàn nǎo bāng rén zhěng lǐ zī liào huí dá wèn tí				For example, getting computers to help people organize information and answer questions.
+intro.job	cue		那你每天都幹啥？	那你每天都干啥？	nà nǐ měi tiān dōu gàn shá	那你每天都在做什麼？	那你每天都在做什么？	nà nǐ měi tiān dōu zài zuò shén me	So what do you do all day?
+intro.job	say	干啥 is casual. 代码 and 程式碼 both mean code.	我寫代碼，也測試模型的回答。	我写代码，也测试模型的回答。	wǒ xiě dài mǎ yě cè shì mó xíng de huí dá	我寫程式碼，也測試模型的回答。	我写程式码，也测试模型的回答。	wǒ xiě chéng shì mǎ yě cè shì mó xíng de huí dá	I write code and test the model’s answers.
+intro.robots	cue		做人工智能就是做機器人嗎？	做人工智能就是做机器人吗？	zuò rén gōng zhì néng jiù shì zuò jī qì rén ma	做人工智慧就是做機器人嗎？	做人工智慧就是做机器人吗？	zuò rén gōng zhì huì jiù shì zuò jī qì rén ma	Does working on AI mean building robots?
+intro.robots	say		不一定，人工智能也能用在手機上。	不一定，人工智能也能用在手机上。	bù yī dìng rén gōng zhì néng yě néng yòng zài shǒu jī shàng	不一定，人工智慧也能用在手機上。	不一定，人工智慧也能用在手机上。	bù yī dìng rén gōng zhì huì yě néng yòng zài shǒu jī shàng	Not necessarily. You can use AI on phones too.
+intro.trust	cue		它說的都對嗎？	它说的都对吗？	tā shuō de dōu duì ma				Is everything it says right?
+intro.trust	say		不一定，有時候它會一本正經地說錯話。	不一定，有时候它会一本正经地说错话。	bù yī dìng yǒu shí hou tā huì yī běn zhèng jīng de shuō cuò huà	不一定，有時候它會一本正經地說錯話。	不一定，有时候它会一本正经地说错话。	bù yī dìng yǒu shí hòu tā huì yī běn zhèng jīng de shuō cuò huà	Not always. Sometimes it sounds completely serious and gets things wrong.
+intro.mistake	cue		它會犯什麼錯？	它会犯什么错？	tā huì fàn shén me cuò				What kind of mistake could it make?
+intro.mistake	say		比如，它可能把星期五看成星期六。	比如，它可能把星期五看成星期六。	bǐ rú tā kě néng bǎ xīng qī wǔ kàn chéng xīng qī liù	比如，它可能把星期五看成星期六。	比如，它可能把星期五看成星期六。	bǐ rú tā kě néng bǎ xīng qí wǔ kàn chéng xīng qí liù	It might read Friday as Saturday, for example.
+intro.help	cue		能幫我看看電腦嗎？	能帮我看看电脑吗？	néng bāng wǒ kàn kan diàn nǎo ma				Can you take a look at my computer?
+intro.help	say		我試試，出了什麼問題？	我试试，出了什么问题？	wǒ shì shi chū le shén me wèn tí				I’ll try. What’s going wrong?
+dinner.learn	cue		機器學習是怎麼回事？	机器学习是怎么回事？	jī qì xué xí shì zěn me huí shì				How does machine learning work?
+dinner.learn	say		給電腦看很多例子，讓它從中找規律。	给电脑看很多例子，让它从中找规律。	gěi diàn nǎo kàn hěn duō lì zi ràng tā cóng zhōng zhǎo guī lǜ				We show a computer lots of examples so it can find patterns.
+dinner.predict	cue		它怎麼知道下一個字是什麼？	它怎么知道下一个字是什么？	tā zěn me zhī dào xià yī ge zì shì shén me				How does it know the next character?
+dinner.predict	say	Models often predict pieces of words. This is an everyday explanation.	它根據前面的內容，預測接下來可能出現什麼。	它根据前面的内容，预测接下来可能出现什么。	tā gēn jù qián mian de nèi róng yù cè jiē xià lái kě néng chū xiàn shén me	它根據前面的內容，預測接下來可能出現什麼。	它根据前面的内容，预测接下来可能出现什么。	tā gēn jù qián miàn de nèi róng yù cè jiē xià lái kě néng chū xiàn shén me	It uses what came before to predict what might come next.
+dinner.human	cue		那它跟人一樣會思考嗎？	那它跟人一样会思考吗？	nà tā gēn rén yī yàng huì sī kǎo ma				So does it think like a person?
+dinner.human	say		它能回答問題，但不代表它想得跟人一樣。	它能回答问题，但不代表它想得跟人一样。	tā néng huí dá wèn tí dàn bù dài biǎo tā xiǎng de gēn rén yī yàng				It can answer questions. That doesn’t mean it thinks the way we do.
+dinner.replace	cue		AI 會取代你的工作嗎？	AI 会取代你的工作吗？	AI huì qǔ dài nǐ de gōng zuò ma				Will AI take over your job?
+dinner.replace	say		說不準，不過它已經改變了我工作的方式。	说不准，不过它已经改变了我工作的方式。	shuō bù zhǔn bù guò tā yǐ jīng gǎi biàn le wǒ gōng zuò de fāng shì				It’s hard to say, but it’s already changed how I work.
+dinner.translate	cue		它能幫我翻譯婚禮上的致辭嗎？	它能帮我翻译婚礼上的致辞吗？	tā néng bāng wǒ fān yì hūn lǐ shàng de zhì cí ma				Can it help me translate a wedding speech?
+dinner.translate	say		可以，翻完最好再請懂兩種語言的人看一遍。	可以，翻完最好再请懂两种语言的人看一遍。	kě yǐ fān wán zuì hǎo zài qǐng dǒng liǎng zhǒng yǔ yán de rén kàn yī biàn				Yes. It’s best to have someone who knows both languages look it over.
+dinner.wishes	cue		能幫我寫婚禮祝福嗎？	能帮我写婚礼祝福吗？	néng bāng wǒ xiě hūn lǐ zhù fú ma				Can it help me write wedding wishes?
+dinner.wishes	say		可以先想幾個說法，再加上你自己的回憶。	可以先想几个说法，再加上你自己的回忆。	kě yǐ xiān xiǎng jǐ ge shuō fǎ zài jiā shàng nǐ zì jǐ de huí yì				It can suggest a few versions, then you can add your own memories.
+team.area	cue		你負責哪一塊？	你负责哪一块？	nǐ fù zé nǎ yī kuài				Which part are you responsible for?
+team.area	say		我主要負責後端和模型服務。	我主要负责后端和模型服务。	wǒ zhǔ yào fù zé hòu duān hé mó xíng fú wù				I mainly handle the backend and model serving.
+team.stack	cue		你們用什麼編程語言？	你们用什么编程语言？	nǐ men yòng shén me biān chéng yǔ yán	你們用什麼程式語言？	你们用什么程式语言？	nǐ men yòng shén me chéng shì yǔ yán	What programming language do you use?
+team.stack	say		看項目，有時候也會用好幾種。	看项目，有时候也会用好几种。	kàn xiàng mù yǒu shí hou yě huì yòng hǎo jǐ zhǒng	看專案，有時候也會用好幾種。	看专案，有时候也会用好几种。	kàn zhuān àn yǒu shí hòu yě huì yòng hǎo jǐ zhǒng	It depends on the project. Sometimes we use several.
+team.front	cue		前端和後端你都做過嗎？	前端和后端你都做过吗？	qián duān hé hòu duān nǐ dōu zuò guo ma	前端和後端你都做過嗎？	前端和后端你都做过吗？	qián duān hé hòu duān nǐ dōu zuò guò ma	Have you worked on both the frontend and the backend?
+team.front	say		兩個我都做過，最近在做移動端開發。	两个我都做过，最近在做移动端开发。	liǎng ge wǒ dōu zuò guo zuì jìn zài zuò yí dòng duān kāi fā	兩個我都做過，最近在開發行動應用程式。	两个我都做过，最近在开发行动应用程式。	liǎng ge wǒ dōu zuò guò zuì jìn zài kāi fā xíng dòng yìng yòng chéng shì	I’ve done both. Lately I’ve been developing mobile apps.
+team.collaborate	cue		你們也跟設計師合作嗎？	你们也跟设计师合作吗？	nǐ men yě gēn shè jì shī hé zuò ma				Do you work with designers too?
+team.collaborate	say		對，我們一起討論用戶怎麼用這個功能。	对，我们一起讨论用户怎么用这个功能。	duì wǒ men yī qǐ tǎo lùn yòng hù zěn me yòng zhè ge gōng néng	對，我們一起討論使用者怎麼用這個功能。	对，我们一起讨论使用者怎么用这个功能。	duì wǒ men yī qǐ tǎo lùn shǐ yòng zhě zěn me yòng zhè ge gōng néng	Yes, we discuss how people will use the feature.
+team.remote	cue		你平時去辦公室嗎？	你平时去办公室吗？	nǐ píng shí qù bàn gōng shì ma				Do you usually go to the office?
+team.remote	say		我們可以遠程辦公，有時也會當面開會。	我们可以远程办公，有时也会当面开会。	wǒ men kě yǐ yuǎn chéng bàn gōng yǒu shí yě huì dāng miàn kāi huì	我們可以遠端工作，有時也會當面開會。	我们可以远端工作，有时也会当面开会。	wǒ men kě yǐ yuǎn duān gōng zuò yǒu shí yě huì dāng miàn kāi huì	We can work remotely. We also meet in person sometimes.
+team.return	cue		我在做語音識別。	我在做语音识别。	wǒ zài zuò yǔ yīn shí bié	我在做語音辨識。	我在做语音辨识。	wǒ zài zuò yǔ yīn biàn shì	I work on speech recognition.
+team.return	say		聽起來挺有意思。換個口音，識別得還準嗎？	听起来挺有意思。换个口音，识别得还准吗？	tīng qǐ lái tǐng yǒu yì si huàn ge kǒu yīn shí bié de hái zhǔn ma	聽起來滿有意思的。換個口音，辨識得還準嗎？	听起来满有意思的。换个口音，辨识得还准吗？	tīng qǐ lái mǎn yǒu yì si de huàn ge kǒu yīn biàn shì de hái zhǔn ma	That sounds interesting. Is it still accurate with a different accent?
+standup.progress	cue		昨天有什麼進展？	昨天有什么进展？	zuó tiān yǒu shén me jìn zhǎn				What progress did you make yesterday?
+standup.progress	say		我修好了登錄的問題，還補了兩個測試。	我修好了登录的问题，还补了两个测试。	wǒ xiū hǎo le dēng lù de wèn tí hái bǔ le liǎng ge cè shì	我修好了登入的問題，還補了兩個測試。	我修好了登入的问题，还补了两个测试。	wǒ xiū hǎo le dēng rù de wèn tí hái bǔ le liǎng ge cè shì	I fixed the login issue and added two tests.
+standup.today	cue		今天打算做什麼？	今天打算做什么？	jīn tiān dǎ suan zuò shén me	今天打算做什麼？	今天打算做什么？	jīn tiān dǎ suàn zuò shén me	What are you planning to do today?
+standup.today	say		我先把接口接好，再跑一遍測試。	我先把接口接好，再跑一遍测试。	wǒ xiān bǎ jiē kǒu jiē hǎo zài pǎo yī biàn cè shì	我先把 API 串好，再跑一遍測試。	我先把 API 串好，再跑一遍测试。	wǒ xiān bǎ API chuàn hǎo zài pǎo yī biàn cè shì	I’ll finish connecting the API, then run the tests again.
+standup.blocked	cue		有什麼地方卡住了嗎？	有什么地方卡住了吗？	yǒu shén me dì fang kǎ zhù le ma	有什麼地方卡住了嗎？	有什么地方卡住了吗？	yǒu shén me dì fāng kǎ zhù le ma	Are you blocked on anything?
+standup.blocked	say		我還在等測試環境的權限。	我还在等测试环境的权限。	wǒ hái zài děng cè shì huán jìng de quán xiàn				I’m still waiting for access to the test environment.
+standup.time	cue		這個任務還需要多久？	这个任务还需要多久？	zhè ge rèn wù hái xū yào duō jiǔ				How much longer will this task take?
+standup.time	say		大概還要兩天，下午我再確認一下。	大概还要两天，下午我再确认一下。	dà gài hái yào liǎng tiān xià wǔ wǒ zài què rèn yī xià				About two more days. I’ll double-check this afternoon.
+standup.priority	cue		這兩個問題先解決哪個？	这两个问题先解决哪个？	zhè liǎng ge wèn tí xiān jiě jué nǎ ge				Which problem should we solve first?
+standup.priority	say		先處理影響用戶的那個。	先处理影响用户的那个。	xiān chǔ lǐ yǐng xiǎng yòng hù de nà ge	先處理影響使用者的那個。	先处理影响使用者的那个。	xiān chǔ lǐ yǐng xiǎng shǐ yòng zhě de nà ge	Let’s handle the one affecting users first.
+standup.handoff	cue		你下班之前能交接一下嗎？	你下班之前能交接一下吗？	nǐ xià bān zhī qián néng jiāo jiē yī xià ma				Could you do a handoff before you finish for the day?
+standup.handoff	say		可以，我把進度和剩下的問題寫下來。	可以，我把进度和剩下的问题写下来。	kě yǐ wǒ bǎ jìn dù hé shèng xià de wèn tí xiě xià lai	可以，我把進度和剩下的問題寫下來。	可以，我把进度和剩下的问题写下来。	kě yǐ wǒ bǎ jìn dù hé shèng xià de wèn tí xiě xià lái	Yes. I’ll write down the progress and open questions.
+scope.problem	cue		這個功能是給誰用的？	这个功能是给谁用的？	zhè ge gōng néng shì gěi shéi yòng de				Who is this feature for?
+scope.problem	say		主要給第一次使用的人，幫他們快速上手。	主要给第一次使用的人，帮他们快速上手。	zhǔ yào gěi dì yī cì shǐ yòng de rén bāng tā men kuài sù shàng shǒu				Mainly first-time users, to help them get started.
+scope.example	cue		這個需求清楚嗎？	这个需求清楚吗？	zhè ge xū qiú qīng chu ma	這個需求清楚嗎？	这个需求清楚吗？	zhè ge xū qiú qīng chǔ ma	Is this requirement clear?
+scope.example	say		能舉個具體的例子嗎？	能举个具体的例子吗？	néng jǔ ge jù tǐ de lì zi ma				Could you give a concrete example?
+scope.confirm	cue		搜索結果也要保存。	搜索结果也要保存。	sōu suǒ jié guǒ yě yào bǎo cún	搜尋結果也要儲存。	搜寻结果也要储存。	sōu xún jié guǒ yě yào chú cún	Save the search results too.
+scope.confirm	say		你的意思是只保存最近一次的結果嗎？	你的意思是只保存最近一次的结果吗？	nǐ de yì si shì zhǐ bǎo cún zuì jìn yī cì de jié guǒ ma	你的意思是只儲存最近一次的結果嗎？	你的意思是只储存最近一次的结果吗？	nǐ de yì si shì zhǐ chú cún zuì jìn yī cì de jié guǒ ma	Do you mean saving only the most recent results?
+scope.mvp	cue		第一版要做哪些功能？	第一版要做哪些功能？	dì yī bǎn yào zuò nǎ xiē gōng néng				What should go in the first version?
+scope.mvp	say		先讓整個流程跑通，其他的以後再加。	先让整个流程跑通，其他的以后再加。	xiān ràng zhěng ge liú chéng pǎo tōng qí tā de yǐ hòu zài jiā				Let’s get the whole flow working first and add the rest later.
+scope.done	cue		怎麼才算做完？	怎么才算做完？	zěn me cái suàn zuò wán				When do we consider it done?
+scope.done	say		我們先把驗收標準寫清楚吧。	我们先把验收标准写清楚吧。	wǒ men xiān bǎ yàn shōu biāo zhǔn xiě qīng chu ba	我們先把驗收標準寫清楚吧。	我们先把验收标准写清楚吧。	wǒ men xiān bǎ yàn shōu biāo zhǔn xiě qīng chǔ ba	Let’s write down the acceptance criteria first.
+scope.edge	cue		如果沒有結果呢？	如果没有结果呢？	rú guǒ méi yǒu jié guǒ ne				What if there are no results?
+scope.edge	say		給個提示，讓用戶換個關鍵詞再試。	给个提示，让用户换个关键词再试。	gěi ge tí shì ràng yòng hù huàn ge guān jiàn cí zài shì	給個提示，讓使用者換個關鍵字再試。	给个提示，让使用者换个关键字再试。	gěi ge tí shì ràng shǐ yòng zhě huàn ge guān jiàn zì zài shì	Suggest trying again with a different keyword.
+review.open	cue		代碼推上去了嗎？	代码推上去了吗？	dài mǎ tuī shàng qù le ma	程式碼推上去了嗎？	程式码推上去了吗？	chéng shì mǎ tuī shàng qù le ma	Did you push the code?
+review.open	say		推了，我剛提了個 PR。	推了，我刚提了个 PR。	tuī le wǒ gāng tí le ge PR	推了，我剛開了一個 PR。	推了，我刚开了一个 PR。	tuī le wǒ gāng kāi le yī ge PR	Yes. I just opened a pull request.
+review.ask	cue		需要我幫忙嗎？	需要我帮忙吗？	xū yào wǒ bāng máng ma				Do you need a hand?
+review.ask	say		能幫我看一下這個改動嗎？	能帮我看一下这个改动吗？	néng bāng wǒ kàn yī xià zhè ge gǎi dòng ma	可以幫我看一下這次改的地方嗎？	可以帮我看一下这次改的地方吗？	kě yǐ bāng wǒ kàn yī xià zhè cì gǎi de dì fāng ma	Could you review this change?
+review.comment	cue		這個函數是不是有點長？	这个函数是不是有点长？	zhè ge hán shù shì bù shì yǒu diǎn cháng	這個函式是不是有點長？	这个函式是不是有点长？	zhè ge hán shì shì bù shì yǒu diǎn cháng	Is this function getting a bit long?
+review.comment	say		有道理，我把它拆成兩個。	有道理，我把它拆成两个。	yǒu dào lǐ wǒ bǎ tā chāi chéng liǎng ge				Good point. I’ll split it into two.
+review.tests	cue		自動化測試都通過了嗎？	自动化测试都通过了吗？	zì dòng huà cè shì dōu tōng guò le ma				Did all the automated tests pass?
+review.tests	say		還差一個，我在看失敗的原因。	还差一个，我在看失败的原因。	hái chà yī ge wǒ zài kàn shī bài de yuán yīn				All but one. I’m looking into why it failed.
+review.conflict	cue		這個分支有衝突。	这个分支有冲突。	zhè ge fēn zhī yǒu chōng tū	這個分支有衝突。	这个分支有冲突。	zhè ge fēn zhī yǒu chōng tú	This branch has a conflict.
+review.conflict	say		我先解決衝突，再請你看一遍。	我先解决冲突，再请你看一遍。	wǒ xiān jiě jué chōng tū zài qǐng nǐ kàn yī biàn	我先解決衝突，再請你看一遍。	我先解决冲突，再请你看一遍。	wǒ xiān jiě jué chōng tú zài qǐng nǐ kàn yī biàn	I’ll resolve it and ask you to take another look.
+review.merge	cue		可以合併了嗎？	可以合并了吗？	kě yǐ hé bìng le ma				Can we merge it?
+review.merge	say		等檢查都通過了，再合併到主分支。	等检查都通过了，再合并到主分支。	děng jiǎn chá dōu tōng guò le zài hé bìng dào zhǔ fēn zhī				Let’s wait until all the checks pass before merging into the main branch.
+bugs.when	cue		這個問題每次都會出現嗎？	这个问题每次都会出现吗？	zhè ge wèn tí měi cì dōu huì chū xiàn ma				Does the problem happen every time?
+bugs.when	say		不會，只有網絡不穩定的時候才會出現。	不会，只有网络不稳定的时候才会出现。	bù huì zhǐ yǒu wǎng luò bù wěn dìng de shí hou cái huì chū xiàn	不會，只有網路不穩定的時候才會出現。	不会，只有网路不稳定的时候才会出现。	bù huì zhǐ yǒu wǎng lù bù wěn dìng de shí hòu cái huì chū xiàn	No, it only happens when the network is unstable.
+bugs.steps	cue		你能復現這個問題嗎？	你能复现这个问题吗？	nǐ néng fù xiàn zhè ge wèn tí ma	你能重現這個問題嗎？	你能重现这个问题吗？	nǐ néng chóng xiàn zhè ge wèn tí ma	Can you reproduce this bug?
+bugs.steps	say		可以，先打開設置，再點兩次保存。	可以，先打开设置，再点两次保存。	kě yǐ xiān dǎ kāi shè zhì zài diǎn liǎng cì bǎo cún	可以，先打開設定，再點兩次儲存。	可以，先打开设定，再点两次储存。	kě yǐ xiān dǎ kāi shè dìng zài diǎn liǎng cì chú cún	Yes. Open settings and tap Save twice.
+bugs.error	cue		報什麼錯了？	报什么错了？	bào shén me cuò le	出現什麼錯誤訊息？	出现什么错误讯息？	chū xiàn shén me cuò wù xùn xí	What error do you see?
+bugs.error	say		請求超時了。	请求超时了。	qǐng qiú chāo shí le	請求逾時了。	请求逾时了。	qǐng qiú yú shí le	The request timed out.
+bugs.crash	cue		程序崩潰之前發生了什麼？	程序崩溃之前发生了什么？	chéng xù bēng kuì zhī qián fā shēng le shén me	程式閃退之前發生了什麼？	程式闪退之前发生了什么？	chéng shì shǎn tuì zhī qián fā shēng le shén me	What happened before the app crashed?
+bugs.crash	say		我剛上傳了一張照片。	我刚上传了一张照片。	wǒ gāng shàng chuán le yī zhāng zhào piàn				I’d just uploaded a photo.
+bugs.logs	cue		日誌裡有線索嗎？	日志里有线索吗？	rì zhì lǐ yǒu xiàn suǒ ma	紀錄檔裡有線索嗎？	纪录档里有线索吗？	jì lù dǎng lǐ yǒu xiàn suǒ ma	Are there any clues in the logs?
+bugs.logs	say		有，服務器返回了錯誤。	有，服务器返回了错误。	yǒu fú wù qì fǎn huí le cuò wù	有，伺服器回傳了錯誤。	有，伺服器回传了错误。	yǒu sì fú qì huí chuán le cuò wù	Yes, the server returned an error.
+bugs.fix	cue		怎麼防止這個問題再出現？	怎么防止这个问题再出现？	zěn me fáng zhǐ zhè ge wèn tí zài chū xiàn				How do we prevent this from happening again?
+bugs.fix	say		我會加一個迴歸測試。	我会加一个回归测试。	wǒ huì jiā yī ge huí guī cè shì				I’ll add a regression test.
+systems.api	cue		這個 API 返回什麼？	这个 API 返回什么？	zhè ge API fǎn huí shén me	這個 API 會回傳什麼？	这个 API 会回传什么？	zhè ge API huì huí chuán shén me	What does this API return?
+systems.api	say		它返回一個列表，每頁二十條。	它返回一个列表，每页二十条。	tā fǎn huí yī ge liè biǎo měi yè èr shí tiáo	它會回傳一個清單，每頁二十筆。	它会回传一个清单，每页二十笔。	tā huì huí chuán yī ge qīng dān měi yè èr shí bǐ	It returns a list with twenty entries per page.
+systems.schema	cue		這個字段是必填的嗎？	这个字段是必填的吗？	zhè ge zì duàn shì bì tián de ma	這個欄位是必填的嗎？	这个栏位是必填的吗？	zhè ge lán wèi shì bì tián de ma	Is this field required?
+systems.schema	say		不是，舊版本可以不傳。	不是，旧版本可以不传。	bù shì jiù bǎn běn kě yǐ bù chuán				No, older versions can leave it out.
+systems.store	cue		數據存在哪裡？	数据存在哪里？	shù jù cún zài nǎ lǐ	資料存在哪裡？	资料存在哪里？	zī liào cún zài nǎ lǐ	Where is the data stored?
+systems.store	say		一部分存在本地，其他的存在雲端數據庫裡。	一部分存在本地，其他的存在云端数据库里。	yī bù fen cún zài běn dì qí tā de cún zài yún duān shù jù kù lǐ	一部分存在本機，其他的存在雲端資料庫裡。	一部分存在本机，其他的存在云端资料库里。	yī bù fèn cún zài běn jī qí tā de cún zài yún duān zī liào kù lǐ	Some is stored locally and the rest in a cloud database.
+systems.cache	cue		每次都要查數據庫嗎？	每次都要查数据库吗？	měi cì dōu yào chá shù jù kù ma	每次都要查資料庫嗎？	每次都要查资料库吗？	měi cì dōu yào chá zī liào kù ma	Do we need to query the database every time?
+systems.cache	say		不用，常用的結果可以先緩存起來。	不用，常用的结果可以先缓存起来。	bù yòng cháng yòng de jié guǒ kě yǐ xiān huǎn cún qǐ lái	不用，常用的結果可以先放在快取裡。	不用，常用的结果可以先放在快取里。	bù yòng cháng yòng de jié guǒ kě yǐ xiān fàng zài kuài qǔ lǐ	No, we can cache common results.
+systems.retry	cue		請求失敗了怎麼辦？	请求失败了怎么办？	qǐng qiú shī bài le zěn me bàn				What happens if a request fails?
+systems.retry	say		先確認重試會不會重複扣款。	先确认重试会不会重复扣款。	xiān què rèn chóng shì huì bù huì chóng fù kòu kuǎn				First, check whether retrying could charge someone twice.
+systems.trade	cue		這兩個方案有什麼區別？	这两个方案有什么区别？	zhè liǎng ge fāng àn yǒu shén me qū bié	這兩個方案有什麼差別？	这两个方案有什么差别？	zhè liǎng ge fāng àn yǒu shén me chā bié	How do these designs differ?
+systems.trade	say		第一個比較快，第二個更容易維護。	第一个比较快，第二个更容易维护。	dì yī ge bǐ jiào kuài dì èr ge gèng róng yì wéi hù				The first is faster. The second is easier to maintain.
+launch.deploy	cue		新版本上線了嗎？	新版本上线了吗？	xīn bǎn běn shàng xiàn le ma				Is the new version live?
+launch.deploy	say		還沒有，剛部署到測試環境。	还没有，刚部署到测试环境。	hái méi yǒu gāng bù shǔ dào cè shì huán jìng				Not yet. We just deployed to the test environment.
+launch.small	cue		要一次開放給所有人嗎？	要一次开放给所有人吗？	yào yī cì kāi fàng gěi suǒ yǒu rén ma				Should we open it to everyone at once?
+launch.small	say		先讓百分之五的用戶試用。	先让百分之五的用户试用。	xiān ràng bǎi fēn zhī wǔ de yòng hù shì yòng	先讓百分之五的使用者試用。	先让百分之五的使用者试用。	xiān ràng bǎi fēn zhī wǔ de shǐ yòng zhě shì yòng	Let’s start with five percent of users.
+launch.watch	cue		我們重點看哪些指標？	我们重点看哪些指标？	wǒ men zhòng diǎn kàn nǎ xiē zhǐ biāo				Which metrics should we watch closely?
+launch.watch	say		看錯誤率和響應時間。	看错误率和响应时间。	kàn cuò wù lǜ hé xiǎng yìng shí jiān	看錯誤率和回應時間。	看错误率和回应时间。	kàn cuò wù lǜ hé huí yìng shí jiān	Watch the error rate and response time.
+launch.rise	cue		錯誤率突然升高了。	错误率突然升高了。	cuò wù lǜ tū rán shēng gāo le	錯誤率突然升高了。	错误率突然升高了。	cuò wù lǜ tú rán shēng gāo le	The error rate just spiked.
+launch.rise	say		先暫停發佈，確認影響範圍。	先暂停发布，确认影响范围。	xiān zàn tíng fā bù què rèn yǐng xiǎng fàn wéi	先暫停發布，確認影響範圍。	先暂停发布，确认影响范围。	xiān zhàn tíng fā bù què rèn yǐng xiǎng fàn wéi	Pause the rollout and check who’s affected.
+launch.rollback	cue		要回滾嗎？	要回滚吗？	yào huí gǔn ma	要回到上一個版本嗎？	要回到上一个版本吗？	yào huí dào shàng yī ge bǎn běn ma	Should we roll back?
+launch.rollback	say		先恢復到上一個穩定版本。	先恢复到上一个稳定版本。	xiān huī fù dào shàng yī ge wěn dìng bǎn běn				Let’s restore the last stable version first.
+launch.update	cue		什麼時候能修好？	什么时候能修好？	shén me shí hou néng xiū hǎo	什麼時候能修好？	什么时候能修好？	shén me shí hòu néng xiū hǎo	When will it be fixed?
+launch.update	say		我們正在處理，半小時後再向您說明進展。	我们正在处理，半小时后再向您说明进展。	wǒ men zhèng zài chǔ lǐ bàn xiǎo shí hòu zài xiàng nín shuō míng jìn zhǎn				We’re working on it. We’ll update you in half an hour.
+launch.post	cue		服務恢復了嗎？	服务恢复了吗？	fú wù huī fù le ma				Has service been restored?
+launch.post	say		恢復了，我來整理時間線和後續行動。	恢复了，我来整理时间线和后续行动。	huī fù le wǒ lái zhěng lǐ shí jiān xiàn hé hòu xù xíng dòng	恢復了，我來整理時間軸和後續行動。	恢复了，我来整理时间轴和后续行动。	huī fù le wǒ lái zhěng lǐ shí jiān zhóu hé hòu xù xíng dòng	Yes. I’ll put together the timeline and follow-up actions.
+models.goal	cue		你們用 AI 做什麼？	你们用 AI 做什么？	nǐ men yòng AI zuò shén me				What do you use AI for?
+models.goal	say		我們用大語言模型來總結文檔。	我们用大语言模型来总结文档。	wǒ men yòng dà yǔ yán mó xíng lái zǒng jié wén dàng	我們用大型語言模型把文件整理成摘要。	我们用大型语言模型把文件整理成摘要。	wǒ men yòng dà xíng yǔ yán mó xíng bǎ wén jiàn zhěng lǐ chéng zhāi yào	We use a large language model (LLM) to summarize documents.
+models.generate	cue		什麼是生成式人工智能？	什么是生成式人工智能？	shén me shì shēng chéng shì rén gōng zhì néng	什麼是生成式人工智慧？	什么是生成式人工智慧？	shén me shì shēng chéng shì rén gōng zhì huì	What is generative AI?
+models.generate	say		比如，你給它一段描述，它就能生成一張圖。	比如，你给它一段描述，它就能生成一张图。	bǐ rú nǐ gěi tā yī duàn miáo shù tā jiù néng shēng chéng yī zhāng tú	比如，你給它一段描述，它就能產生一張圖。	比如，你给它一段描述，它就能产生一张图。	bǐ rú nǐ gěi tā yī duàn miáo shù tā jiù néng chǎn shēng yī zhāng tú	For example, you give it a description and it can create an image.
+models.train	cue		模型是你們自己訓練的嗎？	模型是你们自己训练的吗？	mó xíng shì nǐ men zì jǐ xùn liàn de ma				Did you train the model yourselves?
+models.train	say		我們用現成的模型，在上面開發應用。	我们用现成的模型，在上面开发应用。	wǒ men yòng xiàn chéng de mó xíng zài shàng mian kāi fā yìng yòng	我們用現成的模型來開發應用程式。	我们用现成的模型来开发应用程式。	wǒ men yòng xiàn chéng de mó xíng lái kāi fā yìng yòng chéng shì	We build applications on top of an existing model.
+models.inference	cue		訓練和推理有什麼區別？	训练和推理有什么区别？	xùn liàn hé tuī lǐ yǒu shén me qū bié	訓練和推論有什麼差別？	训练和推论有什么差别？	xùn liàn hé tuī lùn yǒu shén me chā bié	What’s the difference between training and inference?
+models.inference	say		訓練是讓模型學習，推理是讓它根據輸入給出結果。	训练是让模型学习，推理是让它根据输入给出结果。	xùn liàn shì ràng mó xíng xué xí tuī lǐ shì ràng tā gēn jù shū rù gěi chū jié guǒ	訓練是讓模型學習，推論是讓它根據輸入給出結果。	训练是让模型学习，推论是让它根据输入给出结果。	xùn liàn shì ràng mó xíng xué xí tuī lùn shì ràng tā gēn jù shū rù gěi chū jié guǒ	Training is when the model learns. Inference is when it produces a result from an input.
+models.options	cue		為什麼選這個模型？	为什么选这个模型？	wèi shén me xuǎn zhè ge mó xíng				Why pick this model?
+models.options	say		它能處理文字和圖片，速度也夠快。	它能处理文字和图片，速度也够快。	tā néng chǔ lǐ wén zì hé tú piàn sù dù yě gòu kuài				It handles text and images and is fast enough.
+models.device	cue		一定要聯網嗎？	一定要联网吗？	yī dìng yào lián wǎng ma	一定要連上網路嗎？	一定要连上网路吗？	yī dìng yào lián shàng wǎng lù ma	Do we have to be online?
+models.device	say		不一定，小一點的模型可以直接在手機上跑。	不一定，小一点的模型可以直接在手机上跑。	bù yī dìng xiǎo yī diǎn de mó xíng kě yǐ zhí jiē zài shǒu jī shàng pǎo				Not necessarily. A smaller model can run directly on a phone.
+prompts.ask	cue		提示詞要怎麼寫？	提示词要怎么写？	tí shì cí yào zěn me xiě				How should I write the prompt?
+prompts.ask	say		先說明任務，再給一個例子。	先说明任务，再给一个例子。	xiān shuō míng rèn wù zài gěi yī ge lì zi				Describe the task first, then give an example.
+prompts.format	cue		怎麼讓輸出格式更穩定？	怎么让输出格式更稳定？	zěn me ràng shū chū gé shì gèng wěn dìng				How can we make the output format more consistent?
+prompts.format	say		把需要的字段列出來，再檢查輸出。	把需要的字段列出来，再检查输出。	bǎ xū yào de zì duàn liè chū lái zài jiǎn chá shū chū	把需要的欄位列出來，再檢查輸出。	把需要的栏位列出来，再检查输出。	bǎ xū yào de lán wèi liè chū lái zài jiǎn chá shū chū	List the required fields, then check the output.
+prompts.long	cue		為什麼漏掉了開頭的內容？	为什么漏掉了开头的内容？	wèi shén me lòu diào le kāi tóu de nèi róng				Why did it miss the beginning?
+prompts.long	say		可能超出了模型的上下文窗口。	可能超出了模型的上下文窗口。	kě néng chāo chū le mó xíng de shàng xià wén chuāng kǒu	可能超出了模型的上下文視窗。	可能超出了模型的上下文视窗。	kě néng chāo chū le mó xíng de shàng xià wén shì chuāng	We may have exceeded the model’s context window.
+prompts.tokens	cue		這段對話太長了怎麼辦？	这段对话太长了怎么办？	zhè duàn duì huà tài cháng le zěn me bàn				What if this conversation gets too long?
+prompts.tokens	say	A token is a unit the model processes. It can be shorter than a word.	先把前面的內容整理成摘要。	先把前面的内容整理成摘要。	xiān bǎ qián mian de nèi róng zhěng lǐ chéng zhāi yào	先把前面的內容整理成摘要。	先把前面的内容整理成摘要。	xiān bǎ qián miàn de nèi róng zhěng lǐ chéng zhāi yào	Summarize the earlier part first.
+prompts.uncertain	cue		如果沒有足夠的信息呢？	如果没有足够的信息呢？	rú guǒ méi yǒu zú gòu de xìn xī ne	如果沒有足夠的資訊呢？	如果没有足够的资讯呢？	rú guǒ méi yǒu zú gòu de zī xùn ne	What if there isn’t enough information?
+prompts.uncertain	say		讓模型先問清楚，不要猜。	让模型先问清楚，不要猜。	ràng mó xíng xiān wèn qīng chu bù yào cāi	讓模型先問清楚，不要猜。	让模型先问清楚，不要猜。	ràng mó xíng xiān wèn qīng chǔ bù yào cāi	Have the model clarify first instead of guessing.
+prompts.constraint	cue		回答能再短一點嗎？	回答能再短一点吗？	huí dá néng zài duǎn yī diǎn ma				Could the answer be shorter?
+prompts.constraint	say		可以，讓它只用兩句話回答。	可以，让它只用两句话回答。	kě yǐ ràng tā zhǐ yòng liǎng jù huà huí dá				Yes. Ask it to answer in just two sentences.
+retrieval.rag	cue		什麼是檢索增強生成？	什么是检索增强生成？	shén me shì jiǎn suǒ zēng qiáng shēng chéng				What’s retrieval-augmented generation, or RAG?
+retrieval.rag	say		先找出相關資料，再讓模型根據資料回答。	先找出相关资料，再让模型根据资料回答。	xiān zhǎo chū xiāng guān zī liào zài ràng mó xíng gēn jù zī liào huí dá				First find relevant material, then have the model answer from it.
+retrieval.split	cue		這麼長的文檔怎麼處理？	这么长的文档怎么处理？	zhè me cháng de wén dàng zěn me chǔ lǐ	這麼長的文件怎麼處理？	这么长的文件怎么处理？	zhè me cháng de wén jiàn zěn me chǔ lǐ	What do we do with a document this long?
+retrieval.split	say		先按段落切分，再建立索引。	先按段落切分，再建立索引。	xiān àn duàn luò qiē fēn zài jiàn lì suǒ yǐn				Split it by paragraph, then build an index.
+retrieval.embed	cue		為什麼要把文字轉成向量？	为什么要把文字转成向量？	wèi shén me yào bǎ wén zì zhuǎn chéng xiàng liàng				Why convert text into vectors?
+retrieval.embed	say	An embedding represents an item as a vector.	這樣更容易找到意思相近的內容。	这样更容易找到意思相近的内容。	zhè yàng gèng róng yì zhǎo dào yì si xiāng jìn de nèi róng				That makes it easier to find material with similar meanings.
+retrieval.ranking	cue		找到的資料太多了怎麼辦？	找到的资料太多了怎么办？	zhǎo dào de zī liào tài duō le zěn me bàn				What if we retrieve too much material?
+retrieval.ranking	say		先重新排序，只保留最相關的幾段。	先重新排序，只保留最相关的几段。	xiān chóng xīn pái xù zhǐ bǎo liú zuì xiāng guān de jǐ duàn				Rerank it and keep only the most relevant passages.
+retrieval.sources	cue		這個回答有出處嗎？	这个回答有出处吗？	zhè ge huí dá yǒu chū chù ma				Does this answer have a source?
+retrieval.sources	say		有引用，但要打開原文核對一下。	有引用，但要打开原文核对一下。	yǒu yǐn yòng dàn yào dǎ kāi yuán wén hé duì yī xià				There’s a citation, but we need to open the original and check it.
+retrieval.hallucinate	cue		這是模型產生的幻覺嗎？	这是模型产生的幻觉吗？	zhè shì mó xíng chǎn shēng de huàn jué ma				Is this a model hallucination?
+retrieval.hallucinate	say		是的，它編了一個不存在的來源。	是的，它编了一个不存在的来源。	shì de tā biān le yī ge bù cún zài de lái yuán				Yes, it made up a source that doesn’t exist.
+eval.baseline	cue		新模型真的更好嗎？	新模型真的更好吗？	xīn mó xíng zhēn de gèng hǎo ma				Is the new model actually better?
+eval.baseline	say		用同一組問題跟舊模型比一比吧。	用同一组问题跟旧模型比一比吧。	yòng tóng yī zǔ wèn tí gēn jiù mó xíng bǐ yī bǐ ba				Let’s compare it with the old one on the same set of questions.
+eval.quality	cue		怎麼評估回答的質量？	怎么评估回答的质量？	zěn me píng gū huí dá de zhì liàng	怎麼評估回答的品質？	怎么评估回答的品质？	zěn me píng gū huí dá de pǐn zhí	How do you evaluate answer quality?
+eval.quality	say		先看事實對不對，再看有沒有回答問題。	先看事实对不对，再看有没有回答问题。	xiān kàn shì shí duì bù duì zài kàn yǒu méi yǒu huí dá wèn tí				Check the facts first, then see whether it answered the question.
+eval.example	cue		能給我看一個失敗的例子嗎？	能给我看一个失败的例子吗？	néng gěi wǒ kàn yī ge shī bài de lì zi ma				Can you show me an example where it failed?
+eval.example	say		你看，它把日期和地點弄反了。	你看，它把日期和地点弄反了。	nǐ kàn tā bǎ rì qī hé dì diǎn nòng fǎn le	你看，它把日期和地點弄反了。	你看，它把日期和地点弄反了。	nǐ kàn tā bǎ rì qí hé dì diǎn nòng fǎn le	Look, it mixed up the date and location.
+eval.language	cue		你們怎麼評估模型的中文表現？	你们怎么评估模型的中文表现？	nǐ men zěn me píng gū mó xíng de zhōng wén biǎo xiàn				How do you evaluate the model’s performance in Chinese?
+eval.language	say		我們把簡體和繁體分開評估。	我们把简体和繁体分开评估。	wǒ men bǎ jiǎn tǐ hé fán tǐ fēn kāi píng gū				We evaluate Simplified and Traditional separately.
+eval.review	cue		只看自動評分夠嗎？	只看自动评分够吗？	zhǐ kàn zì dòng píng fēn gòu ma				Are automatic scores enough?
+eval.review	say		還需要人工抽查，尤其是低分的回答。	还需要人工抽查，尤其是低分的回答。	hái xū yào rén gōng chōu chá yóu qí shì dī fēn de huí dá				We also need human spot checks, especially on low-scoring answers.
+eval.regress	cue		平均分提高了，還有問題嗎？	平均分提高了，还有问题吗？	píng jūn fēn tí gāo le hái yǒu wèn tí ma				The average score went up. Are there still issues?
+eval.regress	say		有，長文本的表現反而變差了。	有，长文本的表现反而变差了。	yǒu cháng wén běn de biǎo xiàn fǎn ér biàn chà le				Yes. Performance on long texts actually got worse.
+training.need	cue		需要微調模型嗎？	需要微调模型吗？	xū yào wēi tiáo mó xíng ma	需要微調模型嗎？	需要微调模型吗？	xū yào wéi tiáo mó xíng ma	Do we need to fine-tune the model?
+training.need	say		先試試改提示詞，看看效果。	先试试改提示词，看看效果。	xiān shì shi gǎi tí shì cí kàn kan xiào guǒ				Let’s change the prompt first and see how it goes.
+training.label	cue		這些數據是誰標註的？	这些数据是谁标注的？	zhè xiē shù jù shì shéi biāo zhù de	這些資料是誰標註的？	这些资料是谁标注的？	zhè xiē zī liào shì shéi biāo zhù de	Who labeled this data?
+training.label	say		兩個人分別標註，再核對有分歧的地方。	两个人分别标注，再核对有分歧的地方。	liǎng ge rén fēn bié biāo zhù zài hé duì yǒu fēn qí de dì fang	兩個人分別標註，再核對有分歧的地方。	两个人分别标注，再核对有分歧的地方。	liǎng ge rén fēn bié biāo zhù zài hé duì yǒu fēn qí de dì fāng	Two people label it independently, then check the disagreements.
+training.split	cue		訓練集和測試集分開了嗎？	训练集和测试集分开了吗？	xùn liàn jí hé cè shì jí fēn kāi le ma				Did you separate the training and test sets?
+training.split	say		分開了，還檢查了有沒有重複的樣本。	分开了，还检查了有没有重复的样本。	fēn kāi le hái jiǎn chá le yǒu méi yǒu chóng fù de yàng běn				Yes, and we checked for duplicate examples.
+training.overfit	cue		訓練時表現很好，為什麼測試時差這麼多？	训练时表现很好，为什么测试时差这么多？	xùn liàn shí biǎo xiàn hěn hǎo wèi shén me cè shì shí chà zhè me duō				It did well in training. Why is it so much worse on the test?
+training.overfit	say		可能是過擬合了，得再檢查一下。	可能是过拟合了，得再检查一下。	kě néng shì guò nǐ hé le děi zài jiǎn chá yī xià	可能是過度擬合了，得再檢查一下。	可能是过度拟合了，得再检查一下。	kě néng shì guò dù nǐ hé le děi zài jiǎn chá yī xià	It may be overfitting. We need to check.
+training.batch	cue		這次訓練要多久？	这次训练要多久？	zhè cì xùn liàn yào duō jiǔ				How long will this training run take?
+training.batch	say		要看數據量和可用的 GPU 數量。	要看数据量和可用的 GPU 数量。	yào kàn shù jù liàng hé kě yòng de GPU shù liàng	要看資料量和可用的 GPU 數量。	要看资料量和可用的 GPU 数量。	yào kàn zī liào liàng hé kě yòng de GPU shù liàng	It depends on the amount of data and how many GPUs are available.
+cost.latency	cue		延遲主要出在哪裡？	延迟主要出在哪里？	yán chí zhǔ yào chū zài nǎ lǐ				Where is most of the latency coming from?
+cost.latency	say		大部分時間都花在等模型響應上。	大部分时间都花在等模型响应上。	dà bù fen shí jiān dōu huā zài děng mó xíng xiǎng yìng shàng	大部分時間都花在等模型回應上。	大部分时间都花在等模型回应上。	dà bù fèn shí jiān dōu huā zài děng mó xíng huí yìng shàng	Most of the time goes into waiting for the model to respond.
+cost.stream	cue		怎樣才能讓用戶早點看到回答？	怎样才能让用户早点看到回答？	zěn yàng cái néng ràng yòng hù zǎo diǎn kàn dào huí dá	怎樣才能讓使用者早點看到回答？	怎样才能让使用者早点看到回答？	zěn yàng cái néng ràng shǐ yòng zhě zǎo diǎn kàn dào huí dá	How can users start seeing the answer sooner?
+cost.stream	say		可以用流式輸出，邊生成邊顯示。	可以用流式输出，边生成边显示。	kě yǐ yòng liú shì shū chū biān shēng chéng biān xiǎn shì	可以用串流輸出，邊產生邊顯示。	可以用串流输出，边产生边显示。	kě yǐ yòng chuàn liú shū chū biān chǎn shēng biān xiǎn shì	We can stream the response and show it as it’s generated.
+cost.measure	cue		這次快了多少？	这次快了多少？	zhè cì kuài le duō shǎo				How much faster is it this time?
+cost.measure	say		第一個字出現的時間從兩秒縮短到一秒。	第一个字出现的时间从两秒缩短到一秒。	dì yī ge zì chū xiàn de shí jiān cóng liǎng miǎo suō duǎn dào yī miǎo				Time to the first character dropped from two seconds to one.
+cost.price	cue		每次請求的成本是多少？	每次请求的成本是多少？	měi cì qǐng qiú de chéng běn shì duō shǎo				How much does each request cost?
+cost.price	say		要看輸入和輸出分別有多長。	要看输入和输出分别有多长。	yào kàn shū rù hé shū chū fēn bié yǒu duō cháng				It depends on the length of both the input and output.
+cost.memory	cue		內存夠用嗎？	内存够用吗？	nèi cún gòu yòng ma	記憶體夠用嗎？	记忆体够用吗？	jì yì tǐ gòu yòng ma	Do we have enough memory?
+cost.memory	say		不太夠，可以試試更小的模型。	不太够，可以试试更小的模型。	bù tài gòu kě yǐ shì shi gèng xiǎo de mó xíng				Not quite. We could try a smaller model.
+cost.balance	cue		值得換成更大的模型嗎？	值得换成更大的模型吗？	zhí de huàn chéng gèng dà de mó xíng ma				Is it worth switching to a larger model?
+cost.balance	say		先比較一下準確率、速度和成本。	先比较一下准确率、速度和成本。	xiān bǐ jiào yī xià zhǔn què lǜ sù dù hé chéng běn				Let’s compare accuracy, speed, and cost first.
+tools.coding	cue		你平時用 AI 寫代碼嗎？	你平时用 AI 写代码吗？	nǐ píng shí yòng AI xiě dài mǎ ma	你平時用 AI 寫程式碼嗎？	你平时用 AI 写程式码吗？	nǐ píng shí yòng AI xiě chéng shì mǎ ma	Do you use AI to write code?
+tools.coding	say		用，我先讓它寫一版，再由我自己檢查。	用，我先让它写一版，再由我自己检查。	yòng wǒ xiān ràng tā xiě yī bǎn zài yóu wǒ zì jǐ jiǎn chá	會，我先讓它寫一版，再由我自己檢查。	会，我先让它写一版，再由我自己检查。	huì wǒ xiān ràng tā xiě yī bǎn zài yóu wǒ zì jǐ jiǎn chá	Yes. I have it draft something, then I check it myself.
+tools.agent	cue		這個智能體能做什麼？	这个智能体能做什么？	zhè ge zhì néng tǐ néng zuò shén me	這個 AI 代理能做什麼？	这个 AI 代理能做什么？	zhè ge AI dài lǐ néng zuò shén me	What can this AI agent do?
+tools.agent	say		它可以查日曆，幫我找開會的時間。	它可以查日历，帮我找开会的时间。	tā kě yǐ chá rì lì bāng wǒ zhǎo kāi huì de shí jiān	它可以查行事曆，幫我找開會的時間。	它可以查行事历，帮我找开会的时间。	tā kě yǐ chá xíng shì lì bāng wǒ zhǎo kāi huì de shí jiān	It can check my calendar and find a time to meet.
+tools.tools	cue		它調用了哪個工具？	它调用了哪个工具？	tā diào yòng le nǎ ge gōng jù	它呼叫了哪個工具？	它呼叫了哪个工具？	tā hū jiào le nǎ ge gōng jù	Which tool did it call?
+tools.tools	say		它只調用了日曆查詢工具，還沒發邀請。	它只调用了日历查询工具，还没发邀请。	tā zhǐ diào yòng le rì lì chá xún gōng jù hái méi fā yāo qǐng	它只呼叫了行事曆查詢工具，還沒寄出邀請。	它只呼叫了行事历查询工具，还没寄出邀请。	tā zhǐ hū jiào le xíng shì lì chá xún gōng jù hái méi jì chū yāo qǐng	It only called the calendar lookup tool. It hasn’t sent an invitation.
+tools.permission	cue		它能直接把郵件發出去嗎？	它能直接把邮件发出去吗？	tā néng zhí jiē bǎ yóu jiàn fā chū qù ma	它能直接把電子郵件寄出去嗎？	它能直接把电子邮件寄出去吗？	tā néng zhí jiē bǎ diàn zǐ yóu jiàn jì chū qù ma	Can it send email directly?
+tools.permission	say		不能，得先讓我確認收件人和內容。	不能，得先让我确认收件人和内容。	bù néng děi xiān ràng wǒ què rèn shōu jiàn rén hé nèi róng				No. I need to confirm the recipient and the message first.
+tools.review	cue		你會直接用它生成的代碼嗎？	你会直接用它生成的代码吗？	nǐ huì zhí jiē yòng tā shēng chéng de dài mǎ ma	你會直接用它產生的程式碼嗎？	你会直接用它产生的程式码吗？	nǐ huì zhí jiē yòng tā chǎn shēng de chéng shì mǎ ma	Do you use the code it generates as is?
+tools.review	say		不會，我會先看懂，再跑測試。	不会，我会先看懂，再跑测试。	bù huì wǒ huì xiān kàn dǒng zài pǎo cè shì				No. I make sure I understand it and then run the tests.
+tools.result	cue		任務完成了嗎？	任务完成了吗？	rèn wù wán chéng le ma				Is the task done?
+tools.result	say		還沒有，它只列出了步驟。	还没有，它只列出了步骤。	hái méi yǒu tā zhǐ liè chū le bù zhòu				Not yet. It only listed the steps.
+privacy.personal	cue		能把客戶資料貼進去嗎？	能把客户资料贴进去吗？	néng bǎ kè hù zī liào tiē jìn qù ma				May I paste in customer data?
+privacy.personal	say		先別貼，我們用虛構的例子吧。	先别贴，我们用虚构的例子吧。	xiān bié tiē wǒ men yòng xū gòu de lì zi ba				Hold off. Let’s use a fictional example.
+privacy.sensitive	cue		這段對話裡有個人信息嗎？	这段对话里有个人信息吗？	zhè duàn duì huà lǐ yǒu gè rén xìn xī ma	這段對話裡有個人資料嗎？	这段对话里有个人资料吗？	zhè duàn duì huà lǐ yǒu gè rén zī liào ma	Does this conversation include personal information?
+privacy.sensitive	say		有，先把姓名和電話號碼去掉。	有，先把姓名和电话号码去掉。	yǒu xiān bǎ xìng míng hé diàn huà hào mǎ qù diào				Yes. Remove the names and phone numbers first.
+privacy.local	cue		這些內容會上傳到雲端嗎？	这些内容会上传到云端吗？	zhè xiē nèi róng huì shàng chuán dào yún duān ma				Will this content be uploaded to the cloud?
+privacy.local	say		我得先確認一下數據是怎麼處理的。	我得先确认一下数据是怎么处理的。	wǒ děi xiān què rèn yī xià shù jù shì zěn me chǔ lǐ de	我得先確認一下資料是怎麼處理的。	我得先确认一下资料是怎么处理的。	wǒ děi xiān què rèn yī xià zī liào shì zěn me chǔ lǐ de	I need to check how the data is handled first.
+privacy.retention	cue		這些記錄會保留多久？	这些记录会保留多久？	zhè xiē jì lù huì bǎo liú duō jiǔ	這些紀錄會保留多久？	这些纪录会保留多久？	zhè xiē jì lù huì bǎo liú duō jiǔ	How long are these records kept?
+privacy.retention	say		我不確定，得查一下保留期限。	我不确定，得查一下保留期限。	wǒ bù què dìng děi chá yī xià bǎo liú qī xiàn	我不確定，得查一下保留期限。	我不确定，得查一下保留期限。	wǒ bù què dìng děi chá yī xià bǎo liú qí xiàn	I’m not sure. I’ll need to check the retention period.
+privacy.train	cue		我們輸入的內容會用來訓練模型嗎？	我们输入的内容会用来训练模型吗？	wǒ men shū rù de nèi róng huì yòng lái xùn liàn mó xíng ma				Will our inputs be used to train the model?
+privacy.train	say		我先查一下這項服務的條款。	我先查一下这项服务的条款。	wǒ xiān chá yī xià zhè xiàng fú wù de tiáo kuǎn				I’ll check the terms of this service first.
+privacy.demo	cue		可以給我們演示一下嗎？	可以给我们演示一下吗？	kě yǐ gěi wǒ men yǎn shì yī xià ma	可以示範給我們看嗎？	可以示范给我们看吗？	kě yǐ shì fàn gěi wǒ men kàn ma	Could you give us a demo?
+privacy.demo	say		可以，我用測試賬號給大家看。	可以，我用测试账号给大家看。	kě yǐ wǒ yòng cè shì zhàng hào gěi dà jiā kàn	可以，我用測試帳號給大家看。	可以，我用测试帐号给大家看。	kě yǐ wǒ yòng cè shì zhàng hào gěi dà jiā kàn	Yes, I’ll show you with a test account.
+privacy.sharing	cue		能把這份文件發給我嗎？	能把这份文件发给我吗？	néng bǎ zhè fèn wén jiàn fā gěi wǒ ma	可以把這份文件寄給我嗎？	可以把这份文件寄给我吗？	kě yǐ bǎ zhè fèn wén jiàn jì gěi wǒ ma	Could you send me that file?
+privacy.sharing	say		我先確認一下能不能對外分享。	我先确认一下能不能对外分享。	wǒ xiān què rèn yī xià néng bù néng duì wài fēn xiǎng				Let me check whether I can share it externally.
+meeting.zone	cue		你說的上午十點是哪個時區？	你说的上午十点是哪个时区？	nǐ shuō de shàng wǔ shí diǎn shì nǎ ge shí qū				Which time zone did you mean by ten in the morning?
+meeting.zone	say		我說的是臺北時間。	我说的是台北时间。	wǒ shuō de shì tái běi shí jiān				I meant Taipei time.
+meeting.share	cue		你能看到我的屏幕嗎？	你能看到我的屏幕吗？	nǐ néng kàn dào wǒ de píng mù ma	你看得到我的螢幕嗎？	你看得到我的萤幕吗？	nǐ kàn de dào wǒ de yíng mù ma	Can you see my screen?
+meeting.share	say		看到了，能把字放大一點嗎？	看到了，能把字放大一点吗？	kàn dào le néng bǎ zì fàng dà yī diǎn ma				Yes. Could you make the text a bit larger?
+meeting.sound	cue		剛才聽得清楚嗎？	刚才听得清楚吗？	gāng cái tīng de qīng chu ma	剛才聽得清楚嗎？	刚才听得清楚吗？	gāng cái tīng de qīng chǔ ma	Was the audio clear just then?
+meeting.sound	say		聲音有點斷斷續續，能再說一遍嗎？	声音有点断断续续，能再说一遍吗？	shēng yīn yǒu diǎn duàn duàn xù xù néng zài shuō yī biàn ma				You’re breaking up a little. Could you repeat that?
+meeting.term	cue		要我把這個詞寫下來嗎？	要我把这个词写下来吗？	yào wǒ bǎ zhè ge cí xiě xià lai ma	要我把這個詞寫下來嗎？	要我把这个词写下来吗？	yào wǒ bǎ zhè ge cí xiě xià lái ma	Would you like me to write this term down?
+meeting.term	say		能把英文縮寫打在聊天窗口裡嗎？	能把英文缩写打在聊天窗口里吗？	néng bǎ yīng wén suō xiě dǎ zài liáo tiān chuāng kǒu lǐ ma	可以把英文縮寫打在聊天室裡嗎？	可以把英文缩写打在聊天室里吗？	kě yǐ bǎ yīng wén suō xiě dǎ zài liáo tiān shì lǐ ma	Could you type the English abbreviation in the chat?
+meeting.disagree	cue		你同意這個方案嗎？	你同意这个方案吗？	nǐ tóng yì zhè ge fāng àn ma				Do you agree with this approach?
+meeting.disagree	say		方向我同意，不過我有一個顧慮。	方向我同意，不过我有一个顾虑。	fāng xiàng wǒ tóng yì bù guò wǒ yǒu yī ge gù lǜ				I agree with the direction, but I have one concern.
+meeting.next	cue		那下一步怎麼做？	那下一步怎么做？	nà xià yī bù zěn me zuò				So what’s next?
+meeting.next	say		我來整理會議記錄，把分工發給大家。	我来整理会议记录，把分工发给大家。	wǒ lái zhěng lǐ huì yì jì lù bǎ fēn gōng fā gěi dà jiā	我來整理會議紀錄，把分工寄給大家。	我来整理会议纪录，把分工寄给大家。	wǒ lái zhěng lǐ huì yì jì lù bǎ fēn gōng jì gěi dà jiā	I’ll put the notes together and send everyone the assignments.

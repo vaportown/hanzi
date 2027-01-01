@@ -24,6 +24,10 @@ Open **Cards → Taiwan → Scripts and sound** and choose **Use Taiwan Mandarin
 
 Pick 5, 30, or 60 minutes in **Taiwan**. Listen to a question, answer out loud, and catch the change when the reply comes back. Explore **60 conversations**, **493 terms**, two stories, and **50 phrases** in large print. Private lessons cover clinics, reproductive health, pregnancy, childcare, and school. They offer language practice with fictional scenes. Ask a qualified interpreter for help with care decisions.
 
+## Practice a reply
+
+Open **Cards → Phrasebooks**. Hear a wedding wish, answer it, or read a toast from a cue card. Choose **Software and AI** to describe your work, review a change, or ask where a model found an answer. Switch between mainland and Taiwan wording. Try **Listen first** to hide the incoming line while you practice. See the [phrasebook guide](Docs/Phrasebooks.md).
+
 ## Answer from a notification
 
 Go to **Cards → Everyday practice → Try a quiz**. Try 先別出站，在站裡等我。Where will you wait? Pick an answer to see why it works, or say it aloud and reveal the answer. The preview needs no permission. To try it on a busy week, choose **Set up a week of questions**, check the days and quiet hours, then save.
@@ -86,7 +90,7 @@ There are **72 stamps and 216 scenes**. In one, the same 还 appears twice in �
 
 Pictures are optional. Edition 14 has clues for 366 standalone characters, 1,566 expressions, and 349 specific character positions. Each one is chosen for its meaning in context. A hint for the whole word is labeled. Some meanings are better left without a picture.
 
-**Build 9** includes edition 14, paired forms, and the Taiwan course. The bundled library works offline. **Notebook → Settings → Check for updates** downloads new dictionary editions. Install the app update for the new reading screens and exercises.
+**Build 10** includes edition 14, paired forms, the Taiwan course, and both phrasebooks. The bundled library works offline. **Notebook → Settings → Check for updates** downloads new dictionary editions. Install the app update for the new reading screens and exercises.
 
 Try **铁** at the station. Two expressions will get you somewhere. The third will get you a latte. On the way up to the café, look for **梯**. Can you pick out the stairs that move?
 

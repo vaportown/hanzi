@@ -163,15 +163,23 @@ struct WordBank: View {
 
 struct CourseRatings: View {
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.horizontalSizeClass) private var width
     var rate: (Recall) -> Void
     var body: some View {
         VStack(alignment: .leading, spacing: 9) {
             LabelLine("Rate your recall")
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 190 : 105), spacing: 8)], spacing: 8) {
-                ForEach(Recall.allCases, id: \.self) { choice in
-                    Button { rate(choice) } label: {
-                        Text(choice.title).font(.headline).frame(maxWidth: .infinity, minHeight: 44)
-                    }.buttonStyle(.bordered).tint(choice == .again ? .vermilion : .jade)
+            let count = typeSize.isAccessibilitySize ? 1 : width == .regular ? 4 : 2
+            Grid(horizontalSpacing: 8, verticalSpacing: 8) {
+                ForEach(Array(stride(from: 0, to: Recall.allCases.count, by: count)), id: \.self) { start in
+                    GridRow {
+                        ForEach(Recall.allCases.dropFirst(start).prefix(count), id: \.self) { choice in
+                            Button { rate(choice) } label: {
+                                Text(choice.title).font(.headline).frame(maxWidth: .infinity, minHeight: 44)
+                            }.buttonStyle(.bordered).tint(choice == .again ? .vermilion : .jade)
+                                .accessibilityIdentifier("recall." + choice.title)
+                                .walk("recall." + choice.title) { rate(choice) }
+                        }
+                    }
                 }
             }
         }
