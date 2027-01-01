@@ -5,6 +5,10 @@ options:
     iOS: "17.0"
   createIntermediateGroups: true
   generateEmptyDirectories: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "9"
 packages:
   HanziKit:
     path: .
@@ -15,6 +19,8 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - App
+      - Shared/EverydayQuiz.swift
+      - Shared/StudyIntent.swift
       - path: Docs/Practice
         includes:
           - "*.png"
@@ -26,6 +32,12 @@ targets:
     dependencies:
       - package: HanziKit
         product: HanziKit
+      - package: HanziKit
+        product: AmbientKit
+      - target: HanziQuiz
+        embed: true
+      - target: HanziWidget
+        embed: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: town.vapor.hanzi
@@ -37,8 +49,6 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App/Hanzi.entitlements
         SUPPORTS_MACCATALYST: NO
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
-        MARKETING_VERSION: "1.0.0"
-        CURRENT_PROJECT_VERSION: "8"
         CODE_SIGN_STYLE: Automatic
         GENERATE_INFOPLIST_FILE: NO
     info:
@@ -48,6 +58,10 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
+        CFBundleURLTypes:
+          - CFBundleURLName: town.vapor.hanzi.practice
+            CFBundleURLSchemes:
+              - hanzi
         LSRequiresIPhoneOS: true
         UIAppFonts:
           - Library/HanziBook.otf
@@ -64,6 +78,67 @@ targets:
         UILaunchScreen:
           UIColorName: RicePaper
         UIUserInterfaceStyle: Automatic
+  HanziQuiz:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Alerts
+      - Shared/EverydayQuiz.swift
+    dependencies:
+      - package: HanziKit
+        product: AmbientKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: town.vapor.hanzi.quiz
+        SWIFT_VERSION: "6.0"
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_ENTITLEMENTS: Shared/Everyday.entitlements
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+    info:
+      path: Alerts/Info.plist
+      properties:
+        CFBundleDisplayName: Hanzi Quiz
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.usernotifications.content-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).NotificationViewController
+          NSExtensionAttributes:
+            UNNotificationExtensionCategory: HANZI_PRACTICE
+            UNNotificationExtensionInitialContentSizeRatio: 1.08
+            UNNotificationExtensionDefaultContentHidden: true
+            UNNotificationExtensionUserInteractionEnabled: true
+  HanziWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widgets
+      - Shared/StudyIntent.swift
+    dependencies:
+      - package: HanziKit
+        product: AmbientKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: town.vapor.hanzi.widget
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) HANZI_WIDGET"
+        SWIFT_VERSION: "6.0"
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_ENTITLEMENTS: Shared/Everyday.entitlements
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: Hanzi
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
   HanziUITests:
     type: bundle.ui-testing
     platform: iOS

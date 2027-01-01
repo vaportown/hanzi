@@ -160,6 +160,7 @@ struct AtlasFile: Decodable, Sendable {
 
 public struct Library: Sendable {
     public let edition: Int
+    public let supportsForms: Bool
     public let places: [Place]
     public let collections: [CollectionGuide]
     public let items: [String: Reading]
@@ -173,6 +174,7 @@ public struct Library: Sendable {
     public let cells: [String]
     public let width: Int
     public let families: [String: [String]]
+    public let traditionalFamilies: [String: [String]]
     public let uses: [String: [String]]
     public let placeFor: [String: Int]
     private let searchKeys: [String: String]
@@ -180,9 +182,11 @@ public struct Library: Sendable {
     let stampLinks: [String: InkStamp]
     let pictures: [String: Picture]
 
-    init(edition: Int, reader: ReaderFile, dictionary: DictionaryFile, ink: StrokeFile, atlas: AtlasFile) throws {
+    init(edition: Int, reader: ReaderFile, dictionary: DictionaryFile, ink: StrokeFile, atlas: AtlasFile,
+         readerDigest: String? = nil) throws {
         try Self.validate(reader, dictionary, ink, atlas)
         self.edition = edition
+        supportsForms = Scripts.supports(edition: edition, readerDigest: readerDigest)
         places = reader.places
         collections = reader.collections
         items = Dictionary(uniqueKeysWithValues: reader.entries.map { ($0.text, $0) })
@@ -225,6 +229,7 @@ public struct Library: Sendable {
             }
         }
         characters = sequence
+        traditionalFamilies = supportsForms ? Self.traditionalFamilies(sequence, forms: forms) : [:]
         order = sequence + terms
         uses = related
         families = family.mapValues { group in
@@ -235,8 +240,15 @@ public struct Library: Sendable {
         var search = [String: String]()
         for entry in reader.entries {
             let roman = Self.fold(entry.reading)
-            search[entry.text] = [entry.text, roman, roman.replacingOccurrences(of: " ", with: ""),
-                                  Self.fold(entry.meaning)].joined(separator: "\n")
+            var fields = [entry.text, roman, roman.replacingOccurrences(of: " ", with: "")]
+            if supportsForms, let pair = Scripts.entry(entry.text) {
+                fields += pair.spellings.filter { Scripts.variant($0) == nil }
+                if let local = pair.reading {
+                    fields += [Self.fold(local), Self.fold(local).replacingOccurrences(of: " ", with: "")]
+                }
+            }
+            fields.append(Self.fold(entry.meaning))
+            search[entry.text] = fields.joined(separator: "\n")
         }
         searchKeys = search
     }
@@ -244,10 +256,11 @@ public struct Library: Sendable {
     public func search(_ input: String, limit: Int = 75) -> [String] {
         let word = Self.fold(input.trimmingCharacters(in: .whitespacesAndNewlines))
         guard !word.isEmpty, limit > 0 else { return [] }
+        let exact = key(for: word)
         var hits = [[String]](repeating: [], count: 4)
         for text in order {
             guard let key = searchKeys[text], key.contains(word) else { continue }
-            if text == word { hits[0].append(text) }
+            if text == exact { hits[0].append(text) }
             else if text.hasPrefix(word) || key.contains("\n" + word + "\n") || key.hasSuffix("\n" + word) {
                 hits[1].append(text)
             } else if key.contains("\n" + word) || text.contains(word) { hits[2].append(text) }
@@ -256,7 +269,7 @@ public struct Library: Sendable {
         var results = Array(hits.joined())
         if let members = families[word] {
             let others = members.filter { !results.contains($0) }
-            results.insert(contentsOf: others, at: results.first == word ? 1 : 0)
+            results.insert(contentsOf: others, at: results.first != nil && results.first == exact ? 1 : 0)
         }
         return Array(results.prefix(limit))
     }

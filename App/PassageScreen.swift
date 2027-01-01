@@ -455,7 +455,7 @@ private struct ShapeComparison: View {
                     VStack(spacing: 3) {
                         PrintedText(text: key, face: .brush, size: type.isAccessibilitySize ? 65 : 46, part: shared, tint: .jade)
                         if let word = model.library.items[key] {
-                            Text(word.reading).font(.footnote).foregroundStyle(Color.jade)
+                            Text(model.pronunciation(word)).font(.footnote).foregroundStyle(Color.jade)
                         }
                     }.padding(.vertical, 6)
                         .background(focus == key ? Color.jade.opacity(0.09) : .clear,

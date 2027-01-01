@@ -5,8 +5,9 @@ import AVFAudio
 
 @main
 struct HanziApp: App {
+    @UIApplicationDelegateAdaptor(NotificationDelegate.self) private var delegate
     var body: some Scene {
-        WindowGroup { Opening() }
+        WindowGroup { Opening().onOpenURL { EntryPoints.shared.receive($0) } }
     }
 }
 
@@ -16,6 +17,19 @@ enum Destination: Hashable {
     case family(String)
     case sayings(String)
     case settings
+    case language
+    case taiwan
+    case personal
+    case help
+    case topic(Topic)
+    case vocabulary(Topic)
+    case conversation(Int, Bool)
+    case immersion(Int, Int, Bool)
+    case wordBank(String)
+    case stories
+    case nextConversation
+    case notificationOptions
+    case question(UUID)
     case camera
     case listen(String)
     case stamps
@@ -112,8 +126,18 @@ private struct Opening: View {
 
     var library: Library
     let shelf: Shelf
+    let course: CourseState
     let root: URL
     var notebook: Notebook
+    var preferences = StudyPreferences() {
+        didSet {
+            if !Self.rehearsal, let data = try? JSONEncoder().encode(preferences) {
+                defaults.set(data, forKey: "language.v1")
+            }
+        }
+    }
+    var formPractice = FormPractice()
+    var formsIntact = true
     var local = LocalReading()
     private(set) var localIntact = true
     var route = [Destination]()
@@ -129,6 +153,7 @@ private struct Opening: View {
     var issue: String?
     var progressIntact = true
     let sync = NotebookSync()
+    let ambient = AmbientController()
     private var dirty = false
     @ObservationIgnored private let voice = AVSpeechSynthesizer()
     @ObservationIgnored private let defaults = UserDefaults.standard
@@ -168,6 +193,7 @@ private struct Opening: View {
         self.library = library
         self.shelf = shelf
         self.root = root
+        self.course = CourseState(root: root)
         let fold = Self.foldSignedIn(in: root)
         do {
             self.notebook = try Notebook(directory: root.appendingPathComponent("guest"))
@@ -180,6 +206,13 @@ private struct Opening: View {
             defaults.set(true, forKey: "folded.warned")
             issue = "Some notes from an earlier sign-in couldn’t be added yet. They’re safe on this iPhone, and Hanzi will keep trying."
         }
+        if !Self.rehearsal, let data = defaults.data(forKey: "language.v1"),
+           let preferences = try? JSONDecoder().decode(StudyPreferences.self, from: data) {
+            self.preferences = preferences
+        }
+        do {
+            formPractice = try DeviceFiles.read(FormPractice.self, in: studyFolder, file: "forms.json") ?? FormPractice()
+        } catch { formsIntact = false }
         loadReading()
         if (notebook.recoveredTail || fold.recovered) && progressIntact { issue = "Recovered your notebook after an interrupted save. The last change may be missing." }
         if let last = notebook.recent(limit: 1, in: library).first {
@@ -199,6 +232,7 @@ private struct Opening: View {
     }
 
     @discardableResult func updateLocal(_ edit: (inout LocalReading) -> Void) -> Bool {
+        guard !protectedStudy else { return false }
         guard localIntact else {
             issue = "The reading file is unavailable. Try again after unlocking this device."
             return false
@@ -216,6 +250,7 @@ private struct Opening: View {
     }
 
     @discardableResult func record(_ mark: Mark) -> Bool {
+        guard !protectedStudy else { return false }
         let mark = notebook.forRecording(mark)
         guard progressIntact else {
             if mark.action != "reveal" { issue = "Restore a backup from Notebook settings to resume saving." }
@@ -254,7 +289,7 @@ private struct Opening: View {
     func save(_ text: String) { record(Mark(text, notebook.saved.contains(text) ? "remove" : "save")) }
 
     func open(_ text: String, within context: String? = nil, at position: Int? = nil, practice: Bool = false) {
-        guard library.items[text] != nil else { return }
+        guard !protectedStudy, library.items[text] != nil else { return }
         let saved = context == nil ? library.cardContext(Flashcard(text, .read), in: notebook) : nil
         route.append(.read(text, context ?? saved?.word, practice, at: position ?? saved?.index))
     }
@@ -276,20 +311,48 @@ private struct Opening: View {
         voice.stopSpeaking(at: .immediate)
     }
 
-    func say(_ text: String, slowly: Bool = false) {
+    func say(_ text: String, slowly: Bool = false, voice region: StudyPreferences.Speech? = nil,
+             source: Bool = false, secondSpeaker: Bool = false) {
+        let accent = region ?? preferences.speech
+        let spoken = source || accent == .mainland || !library.supportsForms ? text :
+            (Scripts.sentence(text) ?? Scripts.traditional(text))
         #if DEBUG && targetEnvironment(simulator)
-        if Walk.running { Walk.playback = (text, slowly) }
+        if Walk.running { Walk.playback = (spoken, slowly) }
         #endif
         guard !Self.rehearsal else { return }
-        guard let speaker = AVSpeechSynthesisVoice(language: "zh-CN") else {
-            issue = "Mandarin audio needs a Chinese voice. Download one in iPhone Settings under Accessibility and Read & Speak."
-            return
-        }
+        guard let speaker = installedVoice(accent, secondSpeaker: secondSpeaker) else { return }
         voice.stopSpeaking(at: .immediate)
-        let utterance = AVSpeechUtterance(string: text)
+        let utterance = AVSpeechUtterance(string: spoken)
         utterance.voice = speaker
         utterance.rate = slowly ? 0.31 : 0.45
         voice.speak(utterance)
+    }
+
+    private func installedVoice(_ accent: StudyPreferences.Speech, secondSpeaker: Bool) -> AVSpeechSynthesisVoice? {
+        let preferred = AVSpeechSynthesisVoice(language: accent.rawValue)
+        let alternative = secondSpeaker ? AVSpeechSynthesisVoice.speechVoices().first {
+            $0.language == accent.rawValue && $0.identifier != preferred?.identifier && !$0.voiceTraits.contains(.isPersonalVoice)
+        } : nil
+        guard let speaker = alternative ?? preferred, speaker.language == accent.rawValue else {
+            issue = "Mandarin audio needs a Chinese voice. Download one in iPhone Settings under Accessibility and Read & Speak."
+            return nil
+        }
+        return speaker
+    }
+
+    /// Foreground, user-initiated echo practice. No microphone or recording.
+    func rehearse(_ scene: Conversation, slowly: Bool, change: Bool) {
+        stopSpeaking()
+        guard !Self.rehearsal, let a = installedVoice(.taiwan, secondSpeaker: false),
+              let b = installedVoice(.taiwan, secondSpeaker: true) else { return }
+        let lines = [scene.opening, scene.reply, scene.response] + (change ? [scene.change] : [])
+        for (i, line) in lines.enumerated() {
+            let utterance = AVSpeechUtterance(string: line.traditional)
+            utterance.voice = i.isMultiple(of: 2) ? a : b
+            utterance.rate = slowly ? 0.31 : 0.45
+            utterance.preUtteranceDelay = i == 2 ? 7 : i == 0 ? 0 : 0.75
+            voice.speak(utterance)
+        }
     }
 }
 
@@ -304,16 +367,32 @@ struct Home: View {
     var body: some View {
         @Bindable var bindings = model
         NavigationStack(path: $bindings.route) {
-            Group {
-                switch model.tab {
-                case .explore:
-                    ReaderScreen(text: model.homeText, context: model.homeExample?.text, position: model.homeExample?.index, home: true)
-                        .id(model.homeText + (model.homeExample?.text ?? "") + String(model.homeExample?.index ?? -1))
-                case .places: PlacesScreen()
-                case .cards: CardsScreen()
-                case .notebook: NotebookScreen()
+            // Keep every root scroll view inside the area above the tabs.
+            // A safe-area inset lets hit targets scroll underneath the strip.
+            VStack(spacing: 0) {
+                Group {
+                    switch model.tab {
+                    case .explore:
+                        ReaderScreen(text: model.homeText, context: model.homeExample?.text, position: model.homeExample?.index, home: true)
+                            .id(model.homeText + (model.homeExample?.text ?? "") + String(model.homeExample?.index ?? -1))
+                    case .places: PlacesScreen()
+                    case .cards: CardsScreen()
+                    case .notebook: NotebookScreen()
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .clipped()
+                if !model.protectedStudy {
+                    NavigationStrip()
+                        .fixedSize(horizontal: false, vertical: true)
+                        #if DEBUG && targetEnvironment(simulator)
+                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { bounds in
+                            if Walk.running { Walk.navigationStrip = bounds }
+                        }
+                        #endif
                 }
             }
+            .background(Color.paper.ignoresSafeArea())
             .navigationDestination(for: Destination.self) { item in
                 switch item {
                 case .read(let key, let context, let practice, let position):
@@ -323,6 +402,27 @@ struct Home: View {
                 case .family(let key): FamilyScreen(key: key)
                 case .sayings(let key): SayingScreen(key: key)
                 case .settings: SettingsScreen()
+                case .language: LanguageSettings()
+                case .taiwan: TaiwanCourse()
+                case .personal: PrivateCourse()
+                case .help: HelpPhrases()
+                case .topic(let topic):
+                    if !topic.isPrivate || model.course.opened { TopicScreen(topic: topic) }
+                case .vocabulary(let topic):
+                    if !topic.isPrivate || model.course.opened { WordBank(topic: topic) }
+                case .wordBank(let filter): WordBank(search: filter)
+                case .conversation(let id, let personal):
+                    if (!personal || model.course.opened), let scene = Taiwan.scene(id, privateStudy: personal) {
+                        ConversationLesson(scene: scene).id(id)
+                    }
+                case .nextConversation: NextConversation()
+                case .immersion(let minutes, let id, let personal):
+                    if !personal || model.course.opened {
+                        ImmersionScreen(minutes: minutes, sceneID: id, personal: personal)
+                    }
+                case .stories: Stories()
+                case .notificationOptions: QuestionSettings()
+                case .question(let id): OpenQuestion(id: id)
                 case .camera: SignScreen()
                 case .stamps: StampAlbum()
                 case .stamp(let key):
@@ -356,14 +456,57 @@ struct Home: View {
                 }
             }
             .toolbar(.hidden, for: .navigationBar)
-            .safeAreaInset(edge: .bottom, spacing: 0) { NavigationStrip() }
+        }
+        .accessibilityHidden(phase != .active && model.protectedStudy)
+        .overlay {
+            if phase != .active && model.protectedStudy {
+                Color.paper.ignoresSafeArea().overlay { Seal(size: 62) }
+            }
+        }
+        .onChange(of: model.route.contains(.personal)) { wasOpen, present in
+            if wasOpen && !present { model.stopSpeaking(); model.course.close() }
+        }
+        .onChange(of: model.course.notice, initial: true) { _, notice in
+            if let notice, model.issue == nil { model.issue = notice; model.course.notice = nil }
         }
         .sheet(isPresented: $bindings.searchVisible) { Lookup() }
+        .onChange(of: EntryPoints.shared.destination, initial: true) { _, destination in
+            if let destination {
+                model.stopSpeaking()
+                model.searchVisible = false
+                model.route = [destination]
+                EntryPoints.shared.destination = nil
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)
+            .receive(on: RunLoop.main)) { note in
+            if (note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt) == AVAudioSession.InterruptionType.began.rawValue {
+                model.stopSpeaking()
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.routeChangeNotification)
+            .receive(on: RunLoop.main)) { note in
+            if (note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt) == AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue {
+                model.stopSpeaking()
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            Task { await model.ambient.reconcile(model) }
+        }
+        .onChange(of: model.notebook.marks.count) {
+            if model.ambient.options.enabled || model.ambient.widget {
+                Task { await model.ambient.reconcile(model) }
+            }
+        }
+        .onChange(of: model.library.edition) { Task { await model.ambient.reconcile(model) } }
+        .onChange(of: model.course.everyday.vocabularyRevision) { Task { await model.ambient.reconcile(model) } }
+        .onChange(of: model.local.progress.pilot != nil) { Task { await model.ambient.reconcile(model) } }
         .task(id: phase) {
             if phase != .active { model.stopSpeaking() }
             // Pick up another device's notes on launch, on return, and
             // every few minutes while open.
             guard phase == .active else { return }
+            await model.ambient.reconcile(model)
             while !Task.isCancelled {
                 await model.sync.sync(model)
                 try? await Task.sleep(for: .seconds(model.sync.waitingForTransfer ? 20 : 180))

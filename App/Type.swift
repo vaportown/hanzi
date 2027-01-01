@@ -160,6 +160,7 @@ struct RowLink: View {
     @Environment(ReaderModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     let text: String
+    var source: String? = nil
     var annotation: String?
     /// Without an explicit mode, lists show Hanzi alone unless the reader
     /// asked for readings in settings.
@@ -178,9 +179,18 @@ struct RowLink: View {
                     let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
                         : AnyLayout(HStackLayout(spacing: 12))
                     layout {
-                        Text(text).font(.chinese(text.count > 4 ? 21 : 25))
-                            .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-                            .layoutPriority(1).environment(\.locale, Locale(identifier: "zh-Hans"))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(source ?? model.spelling(text)).font(model.hanFont(text.count > 4 ? 21 : 25))
+                                .environment(\.locale, model.hanLocale)
+                            if (model.order == .compare || mode == .readings), model.library.supportsForms,
+                               item.traditional != text {
+                                let showTraditional = (source ?? model.spelling(text)) == text
+                                Text(showTraditional ? item.traditional : text)
+                                    .font(.body).foregroundStyle(Color.secondaryInk)
+                                    .environment(\.locale, Locale(identifier: showTraditional ? "zh-Hant-TW" : "zh-Hans"))
+                            }
+                        }.multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                            .layoutPriority(1)
                         if !stacked { Spacer(minLength: 0) }
                         if let annotation {
                             Text(annotation).font(.footnote.monospacedDigit()).foregroundStyle(Color.vermilion)
@@ -190,7 +200,7 @@ struct RowLink: View {
                             PictureStrip(picture: picture)
                         } else if mode == .readings {
                             VStack(alignment: stacked ? .leading : .trailing, spacing: 3) {
-                                PinyinLine(item.displayReading).font(.subheadline).foregroundStyle(Color.jade)
+                                PinyinLine(model.useLocalReading ? item.taiwanReading : item.displayReading).font(.subheadline).foregroundStyle(Color.jade)
                                 Text(item.meaning).font(.footnote).foregroundStyle(Color.secondaryInk)
                             }.multilineTextAlignment(stacked ? .leading : .trailing)
                         }

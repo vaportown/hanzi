@@ -31,6 +31,10 @@ struct SettingsScreen: View {
         Page {
             TopBar("Settings") {}
         } content: {
+            row("Everyday practice", "bell", "settings.alerts") { model.route.append(.notificationOptions) }
+            Rule()
+            row("Scripts and pronunciation", "character.book.closed", "settings.language") { model.route.append(.language) }
+            Rule()
             row("Hints, lettering, and touch", "paintpalette", "settings.hints") { hints = true }
             Rule()
             SyncSection()
@@ -140,9 +144,9 @@ struct SettingsScreen: View {
                 .font(.subheadline).foregroundStyle(Color.secondaryInk)
             DisclosureGroup("Credits and licenses", isExpanded: $licenses) {
                 VStack(alignment: .leading, spacing: 9) {
-                    Text("Make Me a Hanzi supplies the stroke outlines and decomposition data. SwiftFSRS schedules practice. CUHK and Taiwan’s Ministry of Education provide historical references. Nearby words use BGE and ShuffleSnap. Hanzi Book is a subset of Noto Serif CJK SC.")
+                    Text("Make Me a Hanzi supplies the stroke outlines and decomposition data. SwiftFSRS schedules practice. CUHK and Taiwan’s Ministry of Education provide historical references. Nearby words use BGE and ShuffleSnap. Hanzi Book is a subset of Noto Serif CJK SC. Traditional spellings were prepared with OpenCC and edited for context.")
                         .font(.subheadline)
-                    ForEach(["MakeMeAHanzi.txt", "ARPHICPL.TXT", "LGPL.txt", "GPL.txt", "FSRS.txt", "HanziBook.txt", "Hanzi.txt"], id: \.self) { file in
+                    ForEach(["MakeMeAHanzi.txt", "ARPHICPL.TXT", "LGPL.txt", "GPL.txt", "FSRS.txt", "HanziBook.txt", "OpenCC-authors.txt", "OpenCC-license.txt", "Hanzi.txt"], id: \.self) { file in
                         row(file, "doc.text", "notice." + file) { selected = file }
                     }
                 }

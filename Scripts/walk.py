@@ -55,7 +55,9 @@ def build(derived, *, controls=False):
     # checkout directory for a package label, which would dirty a clean walk.
     cmd = ["xcodebuild", "-project", "Hanzi.xcodeproj", "-scheme", "Hanzi", "-configuration", "Debug",
            "-derivedDataPath", derived, "-destination", "generic/platform=iOS Simulator",
-           "-onlyUsePackageVersionsFromResolvedFile", "-jobs", "4", "ARCHS=" + os.uname().machine,
+           # This disposable simulator build never serves an editor index.
+           "-onlyUsePackageVersionsFromResolvedFile", "-jobs", "4", "COMPILER_INDEX_STORE_ENABLE=NO",
+           "ARCHS=" + os.uname().machine,
            "build-for-testing" if controls else "build"]
     out = derived / "walk-build.log"
     derived.mkdir(exist_ok=True, parents=True)
@@ -173,7 +175,7 @@ def record(device, app, target, *, fresh_device=False):
             raise SystemExit("Invalid screenshot " + path.name)
         shutil.copy(path, target / path.name)
     for before, after in [("01-menu", "01a-hint"), ("02-food", "03-sound"),
-                          ("04-dish", "04a-dish-read"), ("05a-front", "05b-hint"),
+                          ("03-sound", "03a-rating"), ("04-dish", "04a-dish-read"), ("05a-front", "05b-hint"),
                           ("05b-hint", "05c-back"), ("05c-back", "05d-next"),
                           ("22-spot", "23-retry"),
                           ("23-retry", "24-rice"), ("21-stamp", "26-earned"),

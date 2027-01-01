@@ -7,9 +7,29 @@ import unittest
 from unittest.mock import patch
 
 from ios_sdk import check_toolchain, read_build_info
+from verify import EXTENSIONS, GROUP, GROUPS, check_identity
 
 
 class ReleaseSDKTests(unittest.TestCase):
+    def test_extension_profiles(self):
+        for bundle, _ in EXTENSIONS.values():
+            signed = {
+                "application-identifier": "EXAMPLE123." + bundle,
+                "com.apple.developer.team-identifier": "EXAMPLE123",
+                "beta-reports-active": True,
+                GROUPS: [GROUP],
+            }
+            profile = {"TeamIdentifier": ["EXAMPLE123"], "Entitlements": signed.copy()}
+            check_identity(bundle, "EXAMPLE123", signed, profile)
+            for change in [{GROUPS: []}, {"application-identifier": "EXAMPLE123.other"},
+                           {"get-task-allow": True}, {"beta-reports-active": False},
+                           {"com.apple.developer.icloud-services": ["CloudDocuments"]}]:
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    check_identity(bundle, "EXAMPLE123", {**signed, **change}, profile)
+                different = {**profile, "Entitlements": {**signed, **change}}
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    check_identity(bundle, "EXAMPLE123", signed, different)
+
     def test_selected_tools(self):
         for xcode, sdk in [("26.6", "27.0"), ("27.0", "26.5"), ("27.0", "")]:
             output = [f"Xcode {xcode}\nBuild version 27A266a\n", sdk]

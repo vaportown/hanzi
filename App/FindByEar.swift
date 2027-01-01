@@ -108,7 +108,7 @@ struct FindByEar: View {
                     Image(decorative: clip, scale: 1).resizable().scaledToFit()
                         .frame(maxWidth: .infinity, maxHeight: 65, alignment: .leading)
                 } else {
-                    Text(line.key).font(.chinese(line.key.count > 6 ? 23 : 29))
+                    Text(line.source).font(model.hanFont(line.key.count > 6 ? 23 : 29))
                         .fixedSize(horizontal: false, vertical: true).multilineTextAlignment(.leading)
                     Spacer(minLength: 0)
                     if let price = line.price {
@@ -131,7 +131,7 @@ struct FindByEar: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("find.line." + line.key)
-        .accessibilityLabel(description ?? [line.key, line.price].compactMap { $0 }.joined(separator: " "))
+        .accessibilityLabel(description ?? [line.source, line.price].compactMap { $0 }.joined(separator: " "))
         .accessibilityAddTraits(answer ? .isSelected : [])
         .accessibilityHint(round.shown ? "Hear this line again." : "Choose this line.")
         .walk("find.line." + line.key) { tryLine(line.key) }
@@ -142,7 +142,7 @@ struct FindByEar: View {
             Button { model.open(item.text) } label: {
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(item.displayReading).font(.headline).foregroundStyle(Color.jade)
+                        Text(model.useLocalReading ? item.taiwanReading : item.displayReading).font(.headline).foregroundStyle(Color.jade)
                         Text(item.meaning).font(.book(24))
                     }
                     Spacer()

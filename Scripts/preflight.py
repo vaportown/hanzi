@@ -12,6 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "Tools"))
 from forms import cues, groups
+from verify import EXTENSIONS, GROUP, GROUPS
 
 
 def require(value, message):
@@ -26,8 +27,27 @@ def read(file):
 def project():
     project = ROOT / "Hanzi.xcodeproj"
     pbx = (project / "project.pbxproj").read_text()
-    for path in [*ROOT.glob("App/**/*.swift"), *ROOT.glob("UITests/**/*.swift")]:
-        require(pbx.count(f"/* {path.name} in Sources */") == 2, f"Regenerate the Xcode project for {path.name}")
+    for folder in ("App", "UITests", "Shared", "Alerts", "Widgets"):
+        for path in ROOT.glob(f"{folder}/**/*.swift"):
+            count = 4 if folder == "Shared" else 2
+            require(pbx.count(f"/* {path.name} in Sources */") == count, f"Regenerate the project for {path.name}")
+            if folder in ("Shared", "Widgets", "Alerts"):
+                require("import HanziKit" not in path.read_text(), "Keep the reader out of extension targets")
+    for name, (identifier, _) in EXTENSIONS.items():
+        require(f"{name} in Embed Foundation Extensions" in pbx and f"PRODUCT_BUNDLE_IDENTIFIER = {identifier};" in pbx,
+                f"Missing embedded extension {name}")
+    for name in ["App/Hanzi.entitlements", "Shared/Everyday.entitlements"]:
+        content = plistlib.loads((ROOT / name).read_bytes())
+        require(content.get(GROUPS) == [GROUP], f"Review app group in {name}")
+        if name.startswith("Shared"):
+            require(set(content) == {GROUPS}, "Keep the extension entitlements limited to the practice group")
+    for name in ["Alerts", "Widgets"]:
+        privacy = plistlib.loads((ROOT / name / "PrivacyInfo.xcprivacy").read_bytes())
+        require(privacy["NSPrivacyTracking"] is False and privacy["NSPrivacyCollectedDataTypes"] == [],
+                f"Review privacy disclosure for {name}")
+    package_text = (ROOT / "Package.swift").read_text()
+    for name in ["Taiwan", "Prompts.tsv", "Recall.tsv"]:
+        require(f'.copy("{name}")' in package_text, f"Missing package resource {name}")
     package = project / "project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
     require(read(package)["pins"] == read("Package.resolved")["pins"], "Project and Swift package pins differ")
     spec = (ROOT / "project.yml").read_text()
@@ -48,7 +68,8 @@ def project():
             and icon[25] == 2, "A 1024×1024 opaque RGB icon is required")
     notices = ROOT / "Library/Notices"
     require((ROOT / "LICENSE").read_bytes() == (notices / "Hanzi.txt").read_bytes(), "License copy is stale")
-    for name in ["FSRS.txt", "MakeMeAHanzi.txt", "LGPL.txt", "GPL.txt", "ARPHICPL.TXT", "HanziBook.txt"]:
+    for name in ["FSRS.txt", "MakeMeAHanzi.txt", "LGPL.txt", "GPL.txt", "ARPHICPL.TXT", "HanziBook.txt",
+                 "OpenCC-license.txt", "OpenCC-authors.txt"]:
         require((notices / name).is_file(), f"Missing notice {name}")
     journey = read("ra.journeys.json")["journeys"]["follow-the-rice"]
     walk = (ROOT / "App/Walk.swift").read_text()

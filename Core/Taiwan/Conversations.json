@@ -1,0 +1,2402 @@
+[
+  {
+    "id": 1,
+    "topic": 0,
+    "title": "Ask someone to slow down",
+    "situation": "A clerk speaks too fast. Ask them to repeat what they said more slowly.",
+    "turns": [
+      {
+        "traditional": "可以再說一次嗎？請說慢一點。",
+        "simplified": "可以再说一次吗？请说慢一点。",
+        "pinyin": "kě yǐ zài shuō yī cì ma qǐng shuō màn yī diǎn",
+        "english": "Could you say that again? Please speak a little slower."
+      },
+      {
+        "traditional": "可以，我寫給你看。",
+        "simplified": "可以，我写给你看。",
+        "pinyin": "kě yǐ wǒ xiě gěi nǐ kàn",
+        "english": "Sure, I’ll write it down for you."
+      },
+      {
+        "traditional": "謝謝，這樣我看得懂。",
+        "simplified": "谢谢，这样我看得懂。",
+        "pinyin": "xiè xie zhè yàng wǒ kàn de dǒng",
+        "english": "Thank you. This way I can read it."
+      },
+      {
+        "traditional": "我沒有紙，可以再說慢一點。",
+        "simplified": "我没有纸，可以再说慢一点。",
+        "pinyin": "wǒ méi yǒu zhǐ kě yǐ zài shuō màn yī diǎn",
+        "english": "I have no paper. I can say it again more slowly."
+      }
+    ],
+    "goal": "Acknowledge the offer.",
+    "feedback": "They will write it down. Thank them.",
+    "question": "What can they offer?",
+    "choices": [
+      "A written copy",
+      "A slower repeat"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 2,
+    "topic": 0,
+    "title": "Ask for the address",
+    "situation": "You heard a street name but missed the address. Ask for it in writing.",
+    "turns": [
+      {
+        "traditional": "可以把地址寫下來嗎？",
+        "simplified": "可以把地址写下来吗？",
+        "pinyin": "kě yǐ bǎ dì zhǐ xiě xià lái ma",
+        "english": "Could you write down the address?"
+      },
+      {
+        "traditional": "好，在這裡。入口在巷子裡。",
+        "simplified": "好，在这里。入口在巷子里。",
+        "pinyin": "hǎo zài zhè lǐ rù kǒu zài xiàng zi lǐ",
+        "english": "Here you go. The entrance is in the lane."
+      },
+      {
+        "traditional": "所以要走進巷子裡，對嗎？",
+        "simplified": "所以要走进巷子里，对吗？",
+        "pinyin": "suǒ yǐ yào zǒu jìn xiàng zi lǐ duì ma",
+        "english": "So I have to go into the lane, right?"
+      },
+      {
+        "traditional": "入口在大馬路上，不用進巷子。",
+        "simplified": "入口在大马路上，不用进巷子。",
+        "pinyin": "rù kǒu zài dà mǎ lù shàng bù yòng jìn xiàng zi",
+        "english": "The entrance is on the main road. No need to enter the lane."
+      }
+    ],
+    "goal": "Check how to reach the entrance.",
+    "feedback": "The entrance is in the lane. Confirm that detail.",
+    "question": "Where is the entrance?",
+    "choices": [
+      "On the main road",
+      "In the lane"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 3,
+    "topic": 0,
+    "title": "Check a time",
+    "situation": "You heard a time that could be two or three. Clarify.",
+    "turns": [
+      {
+        "traditional": "請問，是兩點還是三點？",
+        "simplified": "请问，是两点还是三点？",
+        "pinyin": "qǐng wèn shì liǎng diǎn hái shì sān diǎn",
+        "english": "Is it two or three?"
+      },
+      {
+        "traditional": "兩點半，請提早十分鐘到。",
+        "simplified": "两点半，请提早十分钟到。",
+        "pinyin": "liǎng diǎn bàn qǐng tí zǎo shí fēn zhōng dào",
+        "english": "Two thirty. Please arrive ten minutes early."
+      },
+      {
+        "traditional": "好，我兩點二十分到。",
+        "simplified": "好，我两点二十分到。",
+        "pinyin": "hǎo wǒ liǎng diǎn èr shí fēn dào",
+        "english": "Okay, I’ll arrive at 2:20."
+      },
+      {
+        "traditional": "改成三點半，請提早五分鐘到。",
+        "simplified": "改成三点半，请提早五分钟到。",
+        "pinyin": "gǎi chéng sān diǎn bàn qǐng tí zǎo wǔ fēn zhōng dào",
+        "english": "It’s changed to 3:30. Please arrive five minutes early."
+      }
+    ],
+    "goal": "Confirm the arrival time.",
+    "feedback": "It is 2:30. Confirm arriving at 2:20.",
+    "question": "What time should you arrive?",
+    "choices": [
+      "3:25",
+      "3:35"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 4,
+    "topic": 0,
+    "title": "Confirm a change",
+    "situation": "You think the new plan is tomorrow afternoon. Check.",
+    "turns": [
+      {
+        "traditional": "我確認一下，改成明天下午，對嗎？",
+        "simplified": "我确认一下，改成明天下午，对吗？",
+        "pinyin": "wǒ què rèn yī xià gǎi chéng míng tiān xià wǔ duì ma",
+        "english": "Let me check. It changed to tomorrow afternoon, right?"
+      },
+      {
+        "traditional": "對，地點不變。",
+        "simplified": "对，地点不变。",
+        "pinyin": "duì dì diǎn bù biàn",
+        "english": "Right. The location hasn’t changed."
+      },
+      {
+        "traditional": "好，明天下午，地點不變。",
+        "simplified": "好，明天下午，地点不变。",
+        "pinyin": "hǎo míng tiān xià wǔ dì diǎn bù biàn",
+        "english": "Okay, tomorrow afternoon at the same place."
+      },
+      {
+        "traditional": "時間不變，改在一樓見。",
+        "simplified": "时间不变，改在一楼见。",
+        "pinyin": "shí jiān bù biàn gǎi zài yī lóu jiàn",
+        "english": "Same time. Meet on the first floor instead."
+      }
+    ],
+    "goal": "Say what has and hasn’t changed.",
+    "feedback": "Only the time changed. Say both parts back.",
+    "question": "What changed?",
+    "choices": [
+      "The time",
+      "The location"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 5,
+    "topic": 0,
+    "title": "Find the right button",
+    "situation": "You cannot tell which button to use. Ask someone to point.",
+    "turns": [
+      {
+        "traditional": "不好意思，可以指給我看嗎？",
+        "simplified": "不好意思，可以指给我看吗？",
+        "pinyin": "bù hǎo yì si kě yǐ zhǐ gěi wǒ kàn ma",
+        "english": "Excuse me, could you point it out to me?"
+      },
+      {
+        "traditional": "左邊第二個，先不要按。",
+        "simplified": "左边第二个，先不要按。",
+        "pinyin": "zuǒ biān dì èr ge xiān bù yào àn",
+        "english": "The second one from the left. Don’t press it yet."
+      },
+      {
+        "traditional": "左邊第二個，我先不按。",
+        "simplified": "左边第二个，我先不按。",
+        "pinyin": "zuǒ biān dì èr ge wǒ xiān bù àn",
+        "english": "The second one from the left. I’ll wait before pressing it."
+      },
+      {
+        "traditional": "右邊第二個，現在可以按了。",
+        "simplified": "右边第二个，现在可以按了。",
+        "pinyin": "yòu biān dì èr ge xiàn zài kě yǐ àn le",
+        "english": "The second one from the right. You can press it now."
+      }
+    ],
+    "goal": "Repeat which button to use and when.",
+    "feedback": "Second from the left. Wait before pressing it.",
+    "question": "Which one?",
+    "choices": [
+      "Second from the right",
+      "First from the right"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 6,
+    "topic": 0,
+    "title": "Switch languages",
+    "situation": "You understood some words but need English for the next step.",
+    "turns": [
+      {
+        "traditional": "我聽得懂一點，可以用英文說明嗎？",
+        "simplified": "我听得懂一点，可以用英文说明吗？",
+        "pinyin": "wǒ tīng de dǒng yī diǎn kě yǐ yòng yīng wén shuō míng ma",
+        "english": "I understand a little. Could you explain in English?"
+      },
+      {
+        "traditional": "我問一下同事，請稍等。",
+        "simplified": "我问一下同事，请稍等。",
+        "pinyin": "wǒ wèn yī xià tóng shì qǐng shāo děng",
+        "english": "I’ll ask a colleague. Please wait a moment."
+      },
+      {
+        "traditional": "好，麻煩您了。",
+        "simplified": "好，麻烦您了。",
+        "pinyin": "hǎo má fán nín le",
+        "english": "Okay, thank you for going to the trouble."
+      },
+      {
+        "traditional": "同事正在忙，我先寫給你看。",
+        "simplified": "同事正在忙，我先写给你看。",
+        "pinyin": "tóng shì zhèng zài máng wǒ xiān xiě gěi nǐ kàn",
+        "english": "My colleague is busy. I’ll write it down for you first."
+      }
+    ],
+    "goal": "Answer politely.",
+    "feedback": "They will ask a colleague. Acknowledge the wait.",
+    "question": "What comes first?",
+    "choices": [
+      "Asking a colleague",
+      "A written note"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 7,
+    "topic": 1,
+    "title": "Find the MRT",
+    "situation": "Find the nearest MRT station.",
+    "turns": [
+      {
+        "traditional": "請問，最近的捷運站怎麼走？",
+        "simplified": "请问，最近的捷运站怎么走？",
+        "pinyin": "qǐng wèn zuì jìn de jié yùn zhàn zěn me zǒu",
+        "english": "How do I get to the nearest MRT station?"
+      },
+      {
+        "traditional": "過馬路以後右轉。",
+        "simplified": "过马路以后右转。",
+        "pinyin": "guò mǎ lù yǐ hòu yòu zhuǎn",
+        "english": "Cross the street, then turn right."
+      },
+      {
+        "traditional": "先過馬路，再右轉，對嗎？",
+        "simplified": "先过马路，再右转，对吗？",
+        "pinyin": "xiān guò mǎ lù zài yòu zhuǎn duì ma",
+        "english": "Cross the street first and then turn right, correct?"
+      },
+      {
+        "traditional": "先左轉，再過馬路。",
+        "simplified": "先左转，再过马路。",
+        "pinyin": "xiān zuǒ zhuǎn zài guò mǎ lù",
+        "english": "Turn left first, then cross the street."
+      }
+    ],
+    "goal": "Check the sequence.",
+    "feedback": "Cross first, then turn right. Confirm the order.",
+    "question": "What comes first?",
+    "choices": [
+      "Cross the street",
+      "Turn left"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 8,
+    "topic": 1,
+    "title": "Top up a card",
+    "situation": "Your transit card needs more credit. Ask about topping it up.",
+    "turns": [
+      {
+        "traditional": "請問，悠遊卡可以在這裡加值嗎？",
+        "simplified": "请问，悠游卡可以在这里加值吗？",
+        "pinyin": "qǐng wèn yōu yóu kǎ kě yǐ zài zhè lǐ jiā zhí ma",
+        "english": "Can I top up my EasyCard here?"
+      },
+      {
+        "traditional": "可以，請問要加多少？",
+        "simplified": "可以，请问要加多少？",
+        "pinyin": "kě yǐ qǐng wèn yào jiā duō shǎo",
+        "english": "Yes. How much would you like to add?"
+      },
+      {
+        "traditional": "麻煩幫我加兩百元。",
+        "simplified": "麻烦帮我加两百元。",
+        "pinyin": "má fán bāng wǒ jiā liǎng bǎi yuán",
+        "english": "Please add NT$200."
+      },
+      {
+        "traditional": "這裡不能加值，請到旁邊的機器。",
+        "simplified": "这里不能加值，请到旁边的机器。",
+        "pinyin": "zhè lǐ bù néng jiā zhí qǐng dào páng biān de jī qì",
+        "english": "You can’t top up here. Use the machine next to us."
+      }
+    ],
+    "goal": "Ask to add NT$200.",
+    "feedback": "They want the amount. Ask for two hundred.",
+    "question": "Where can you top up?",
+    "choices": [
+      "The machine",
+      "This counter"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 9,
+    "topic": 1,
+    "title": "Find the platform",
+    "situation": "You need the train going toward Taipei Main Station.",
+    "turns": [
+      {
+        "traditional": "請問，搭車到台北車站要去哪個月臺？",
+        "simplified": "请问，搭车到台北车站要去哪个月台？",
+        "pinyin": "qǐng wèn dā chē dào tái běi chē zhàn yào qù nǎ ge yuè tái",
+        "english": "Which platform should I use to get to Taipei Main Station?"
+      },
+      {
+        "traditional": "請搭電梯到樓下，月臺就在電梯對面。",
+        "simplified": "请搭电梯到楼下，月台就在电梯对面。",
+        "pinyin": "qǐng dā diàn tī dào lóu xià yuè tái jiù zài diàn tī duì miàn",
+        "english": "Take the elevator downstairs. The platform is right across from the elevator."
+      },
+      {
+        "traditional": "下樓後，月臺就在電梯對面，對嗎？",
+        "simplified": "下楼后，月台就在电梯对面，对吗？",
+        "pinyin": "xià lóu hòu yuè tái jiù zài diàn tī duì miàn duì ma",
+        "english": "Downstairs, the platform is opposite the elevator, right?"
+      },
+      {
+        "traditional": "不用下樓，月臺就在這一層。",
+        "simplified": "不用下楼，月台就在这一层。",
+        "pinyin": "bù yòng xià lóu yuè tái jiù zài zhè yī céng",
+        "english": "No need to go downstairs. The platform is on this level."
+      }
+    ],
+    "goal": "Confirm where the platform is.",
+    "feedback": "Go down by elevator. The platform is opposite the elevator. Confirm the location.",
+    "question": "Where is the platform?",
+    "choices": [
+      "This level",
+      "Downstairs"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 10,
+    "topic": 1,
+    "title": "Change to the bus",
+    "situation": "Ask which exit to use when transferring to a bus.",
+    "turns": [
+      {
+        "traditional": "轉乘公車要走幾號出口？",
+        "simplified": "转乘公车要走几号出口？",
+        "pinyin": "zhuǎn chéng gōng chē yào zǒu jǐ hào chū kǒu",
+        "english": "Which exit should I use to change to a bus?"
+      },
+      {
+        "traditional": "二號出口暫時關閉，請走三號出口。",
+        "simplified": "二号出口暂时关闭，请走三号出口。",
+        "pinyin": "èr hào chū kǒu zhàn shí guān bì qǐng zǒu sān hào chū kǒu",
+        "english": "Exit 2 is temporarily closed. Please use Exit 3."
+      },
+      {
+        "traditional": "三號出口，謝謝。",
+        "simplified": "三号出口，谢谢。",
+        "pinyin": "sān hào chū kǒu xiè xie",
+        "english": "Exit 3, thanks."
+      },
+      {
+        "traditional": "今天三號出口施工，請走二號出口。",
+        "simplified": "今天三号出口施工，请走二号出口。",
+        "pinyin": "jīn tiān sān hào chū kǒu shī gōng qǐng zǒu èr hào chū kǒu",
+        "english": "Exit 3 is under construction today. Please use Exit 2."
+      }
+    ],
+    "goal": "Say which exit you’ll take.",
+    "feedback": "Exit two is temporarily closed. Say which exit to take.",
+    "question": "Which exit should you take?",
+    "choices": [
+      "Exit 3",
+      "Exit 2"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 11,
+    "topic": 1,
+    "title": "Meet inside",
+    "situation": "You’re meeting a friend. Ask whether to leave the station first.",
+    "turns": [
+      {
+        "traditional": "我要先出站嗎？",
+        "simplified": "我要先出站吗？",
+        "pinyin": "wǒ yào xiān chū zhàn ma",
+        "english": "Should I exit the station first?"
+      },
+      {
+        "traditional": "先別出站，在站裡等我。",
+        "simplified": "先别出站，在站里等我。",
+        "pinyin": "xiān bié chū zhàn zài zhàn lǐ děng wǒ",
+        "english": "Don’t leave the station yet. Wait for me inside."
+      },
+      {
+        "traditional": "好，我在站裡等你。",
+        "simplified": "好，我在站里等你。",
+        "pinyin": "hǎo wǒ zài zhàn lǐ děng nǐ",
+        "english": "Okay, I’ll wait for you inside the station."
+      },
+      {
+        "traditional": "你先出站，我在外面等你。",
+        "simplified": "你先出站，我在外面等你。",
+        "pinyin": "nǐ xiān chū zhàn wǒ zài wài miàn děng nǐ",
+        "english": "Go out of the station first. I’m waiting outside."
+      }
+    ],
+    "goal": "Confirm where you’ll wait.",
+    "feedback": "Stay in the station. Confirm where you will wait.",
+    "question": "Where do you meet?",
+    "choices": [
+      "Inside",
+      "Outside"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 12,
+    "topic": 1,
+    "title": "Take a taxi",
+    "situation": "Ask a taxi driver about stopping at the next intersection.",
+    "turns": [
+      {
+        "traditional": "麻煩在前面的路口停車。",
+        "simplified": "麻烦在前面的路口停车。",
+        "pinyin": "má fán zài qián miàn de lù kǒu tíng chē",
+        "english": "Please stop at the intersection up ahead."
+      },
+      {
+        "traditional": "那裡不能停，前面的便利商店旁邊可以嗎？",
+        "simplified": "那里不能停，前面的便利商店旁边可以吗？",
+        "pinyin": "nà lǐ bù néng tíng qián miàn de biàn lì shāng diàn páng biān kě yǐ ma",
+        "english": "I can’t stop there. Could I drop you beside the convenience store up ahead?"
+      },
+      {
+        "traditional": "可以，便利商店旁邊就好。",
+        "simplified": "可以，便利商店旁边就好。",
+        "pinyin": "kě yǐ biàn lì shāng diàn páng biān jiù hǎo",
+        "english": "Sure, next to the convenience store is fine."
+      },
+      {
+        "traditional": "便利商店前面不能停，我停在郵局旁邊。",
+        "simplified": "便利商店前面不能停，我停在邮局旁边。",
+        "pinyin": "biàn lì shāng diàn qián miàn bù néng tíng wǒ tíng zài yóu jú páng biān",
+        "english": "I can’t stop in front of the convenience store. I’ll stop beside the post office."
+      }
+    ],
+    "goal": "Accept the driver’s suggestion. Say where you’ll get out.",
+    "feedback": "The driver cannot stop at the intersection. Agree to stop by the convenience store.",
+    "question": "Where will the driver stop?",
+    "choices": [
+      "In front of the store",
+      "Beside the post office"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 13,
+    "topic": 2,
+    "title": "Order to go",
+    "situation": "Order a bowl of beef noodles to go.",
+    "turns": [
+      {
+        "traditional": "我要一碗牛肉麵，外帶。",
+        "simplified": "我要一碗牛肉面，外带。",
+        "pinyin": "wǒ yào yī wǎn niú ròu miàn wài dài",
+        "english": "One bowl of beef noodles to go, please."
+      },
+      {
+        "traditional": "麵跟湯要分開裝嗎？",
+        "simplified": "面跟汤要分开装吗？",
+        "pinyin": "miàn gēn tāng yào fēn kāi zhuāng ma",
+        "english": "Would you like the noodles and broth packed separately?"
+      },
+      {
+        "traditional": "好，麻煩分開裝。",
+        "simplified": "好，麻烦分开装。",
+        "pinyin": "hǎo má fán fēn kāi zhuāng",
+        "english": "Yes, please pack them separately."
+      },
+      {
+        "traditional": "麵跟湯裝在一起，可以嗎？",
+        "simplified": "面跟汤装在一起，可以吗？",
+        "pinyin": "miàn gēn tāng zhuāng zài yī qǐ kě yǐ ma",
+        "english": "Is it okay to pack the noodles and broth together?"
+      }
+    ],
+    "goal": "Ask to keep them separate.",
+    "feedback": "They ask whether to pack noodles and soup separately. Say yes.",
+    "question": "What is proposed?",
+    "choices": [
+      "Packed together",
+      "Packed separately"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 14,
+    "topic": 2,
+    "title": "Split an order",
+    "situation": "You will eat the rice here and take the noodles away.",
+    "turns": [
+      {
+        "traditional": "炒飯內用，牛肉麵外帶。",
+        "simplified": "炒饭内用，牛肉面外带。",
+        "pinyin": "chǎo fàn nèi yòng niú ròu miàn wài dài",
+        "english": "Fried rice for here and beef noodles to go."
+      },
+      {
+        "traditional": "兩份都外帶嗎？",
+        "simplified": "两份都外带吗？",
+        "pinyin": "liǎng fèn dōu wài dài ma",
+        "english": "Are both orders to go?"
+      },
+      {
+        "traditional": "只有牛肉麵外帶。",
+        "simplified": "只有牛肉面外带。",
+        "pinyin": "zhǐ yǒu niú ròu miàn wài dài",
+        "english": "Only the beef noodles are to go."
+      },
+      {
+        "traditional": "炒飯也要外帶嗎？",
+        "simplified": "炒饭也要外带吗？",
+        "pinyin": "chǎo fàn yě yào wài dài ma",
+        "english": "Is the fried rice to go too?"
+      }
+    ],
+    "goal": "Correct the order if necessary.",
+    "feedback": "They ask if both are to go. Correct the mix-up.",
+    "question": "Which item does the clerk ask about this time?",
+    "choices": [
+      "The noodles",
+      "The fried rice"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 15,
+    "topic": 2,
+    "title": "Order a drink",
+    "situation": "Order black tea with half sugar and less ice.",
+    "turns": [
+      {
+        "traditional": "一杯紅茶，半糖、少冰。",
+        "simplified": "一杯红茶，半糖、少冰。",
+        "pinyin": "yī bēi hóng chá bàn táng shǎo bīng",
+        "english": "One black tea, half sugar and less ice."
+      },
+      {
+        "traditional": "今天只有無糖的，可以嗎？",
+        "simplified": "今天只有无糖的，可以吗？",
+        "pinyin": "jīn tiān zhǐ yǒu wú táng de kě yǐ ma",
+        "english": "We only have unsweetened tea today. Is that okay?"
+      },
+      {
+        "traditional": "可以，無糖、少冰。",
+        "simplified": "可以，无糖、少冰。",
+        "pinyin": "kě yǐ wú táng shǎo bīng",
+        "english": "That’s fine. No sugar, less ice."
+      },
+      {
+        "traditional": "半糖可以，今天沒有冰塊。",
+        "simplified": "半糖可以，今天没有冰块。",
+        "pinyin": "bàn táng kě yǐ jīn tiān méi yǒu bīng kuài",
+        "english": "Half sugar is fine. We’re out of ice today."
+      }
+    ],
+    "goal": "Agree. Keep your ice preference.",
+    "feedback": "Only unsweetened tea is available. Keep the ice request.",
+    "question": "What is unavailable?",
+    "choices": [
+      "Ice",
+      "Sugar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 16,
+    "topic": 2,
+    "title": "Check an ingredient",
+    "situation": "A vendor says tǔdòu. Check whether that means peanuts here.",
+    "turns": [
+      {
+        "traditional": "你說的土豆是花生嗎？",
+        "simplified": "你说的土豆是花生吗？",
+        "pinyin": "nǐ shuō de tǔ dòu shì huā shēng ma",
+        "english": "By tǔdòu, do you mean peanuts?"
+      },
+      {
+        "traditional": "對，是花生。",
+        "simplified": "对，是花生。",
+        "pinyin": "duì shì huā shēng",
+        "english": "Yes, I mean peanuts."
+      },
+      {
+        "traditional": "了解，謝謝你說明。",
+        "simplified": "了解，谢谢你说明。",
+        "pinyin": "liǎo jiě xiè xie nǐ shuō míng",
+        "english": "Got it, thanks for explaining."
+      },
+      {
+        "traditional": "我說的是馬鈴薯，我再確認一下。",
+        "simplified": "我说的是马铃薯，我再确认一下。",
+        "pinyin": "wǒ shuō de shì mǎ líng shǔ wǒ zài què rèn yī xià",
+        "english": "I meant potatoes. I’ll double-check."
+      }
+    ],
+    "goal": "Thank the vendor for explaining.",
+    "feedback": "Here, tǔdòu means peanuts. Elsewhere it can mean potatoes. This exchange cannot establish food safety.",
+    "question": "Which word did they mean?",
+    "choices": [
+      "Peanuts",
+      "Potatoes"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 17,
+    "topic": 2,
+    "title": "Ask for a paper invoice",
+    "situation": "You want a paper invoice at checkout.",
+    "turns": [
+      {
+        "traditional": "可以給我紙本發票嗎？",
+        "simplified": "可以给我纸本发票吗？",
+        "pinyin": "kě yǐ gěi wǒ zhǐ běn fā piào ma",
+        "english": "Could I get a paper invoice?"
+      },
+      {
+        "traditional": "有載具嗎？",
+        "simplified": "有载具吗？",
+        "pinyin": "yǒu zài jù ma",
+        "english": "Do you have a carrier for electronic invoices?"
+      },
+      {
+        "traditional": "沒有，紙本就好，謝謝。",
+        "simplified": "没有，纸本就好，谢谢。",
+        "pinyin": "méi yǒu zhǐ běn jiù hǎo xiè xie",
+        "english": "No, paper is fine, thank you."
+      },
+      {
+        "traditional": "要打統編嗎？",
+        "simplified": "要打统编吗？",
+        "pinyin": "yào dǎ tǒng biān ma",
+        "english": "Do you want a business tax ID on it?"
+      }
+    ],
+    "goal": "You don’t have one. Ask again for paper.",
+    "feedback": "A phone barcode is one kind of e-invoice carrier. Request a paper invoice again.",
+    "question": "What are they asking about?",
+    "choices": [
+      "A business ID",
+      "A phone number"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 18,
+    "topic": 2,
+    "title": "Find a restroom",
+    "situation": "Ask where the restroom is.",
+    "turns": [
+      {
+        "traditional": "請問，洗手間在哪裡？",
+        "simplified": "请问，洗手间在哪里？",
+        "pinyin": "qǐng wèn xǐ shǒu jiān zài nǎ lǐ",
+        "english": "Where is the restroom?"
+      },
+      {
+        "traditional": "直走到底，在電梯旁邊。",
+        "simplified": "直走到底，在电梯旁边。",
+        "pinyin": "zhí zǒu dào dǐ zài diàn tī páng biān",
+        "english": "Go straight to the end. It’s next to the elevator."
+      },
+      {
+        "traditional": "走到底，在電梯旁邊，對嗎？",
+        "simplified": "走到底，在电梯旁边，对吗？",
+        "pinyin": "zǒu dào dǐ zài diàn tī páng biān duì ma",
+        "english": "At the end, next to the elevator, right?"
+      },
+      {
+        "traditional": "電梯旁邊那間在整修，請到樓上。",
+        "simplified": "电梯旁边那间在整修，请到楼上。",
+        "pinyin": "diàn tī páng biān nà jiān zài zhěng xiū qǐng dào lóu shàng",
+        "english": "The one by the elevator is under repair. Please go upstairs."
+      }
+    ],
+    "goal": "Confirm the location.",
+    "feedback": "It is straight ahead at the end, next to the elevator.",
+    "question": "Which way now?",
+    "choices": [
+      "Upstairs",
+      "Beside this elevator"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 19,
+    "topic": 3,
+    "title": "Check in",
+    "situation": "You already registered. Ask where to check in.",
+    "turns": [
+      {
+        "traditional": "我已經掛號了，請問在哪裡報到？",
+        "simplified": "我已经挂号了，请问在哪里报到？",
+        "pinyin": "wǒ yǐ jīng guà hào le qǐng wèn zài nǎ lǐ bào dào",
+        "english": "I’ve already registered. Where do I check in?"
+      },
+      {
+        "traditional": "第一次來的話，請先到初診櫃檯。",
+        "simplified": "第一次来的话，请先到初诊柜台。",
+        "pinyin": "dì yī cì lái de huà qǐng xiān dào chū zhěn guì tái",
+        "english": "If it’s your first visit, please go to the new patient desk first."
+      },
+      {
+        "traditional": "請問初診櫃檯怎麼走？",
+        "simplified": "请问初诊柜台怎么走？",
+        "pinyin": "qǐng wèn chū zhěn guì tái zěn me zǒu",
+        "english": "How do I get to the new patient desk?"
+      },
+      {
+        "traditional": "已經掛號的話，請直接到診間報到。",
+        "simplified": "已经挂号的话，请直接到诊间报到。",
+        "pinyin": "yǐ jīng guà hào de huà qǐng zhí jiē dào zhěn jiān bào dào",
+        "english": "If you’ve registered, check in directly at the consultation room."
+      }
+    ],
+    "goal": "This is your first visit. Ask for directions.",
+    "feedback": "The instruction applies to first visits. Ask where that desk is.",
+    "question": "What location did you hear?",
+    "choices": [
+      "A billing counter",
+      "The consultation room"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 20,
+    "topic": 3,
+    "title": "Clarify documents",
+    "situation": "Ask what identification to bring if you don’t have a National Health Insurance (NHI) card.",
+    "turns": [
+      {
+        "traditional": "如果沒有健保卡，需要帶什麼證件？",
+        "simplified": "如果没有健保卡，需要带什么证件？",
+        "pinyin": "rú guǒ méi yǒu jiàn bǎo kǎ xū yào dài shén me zhèng jiàn",
+        "english": "Without an NHI card, what identification is needed?"
+      },
+      {
+        "traditional": "請先跟掛號櫃檯確認。",
+        "simplified": "请先跟挂号柜台确认。",
+        "pinyin": "qǐng xiān gēn guà hào guì tái què rèn",
+        "english": "Please check with the registration desk first."
+      },
+      {
+        "traditional": "請問要帶護照嗎？",
+        "simplified": "请问要带护照吗？",
+        "pinyin": "qǐng wèn yào dài hù zhào ma",
+        "english": "Do I need to bring a passport?"
+      },
+      {
+        "traditional": "請帶有照片的證件，正本就好。",
+        "simplified": "请带有照片的证件，正本就好。",
+        "pinyin": "qǐng dài yǒu zhào piàn de zhèng jiàn zhèng běn jiù hǎo",
+        "english": "Please bring photo ID. The original is enough."
+      }
+    ],
+    "goal": "At the desk, ask if you need a passport.",
+    "feedback": "Move to the registration desk and ask about identification.",
+    "question": "Which version did they mention?",
+    "choices": [
+      "An original",
+      "A photocopy"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 21,
+    "topic": 3,
+    "title": "Ask about fees",
+    "situation": "Ask which items are covered and which are self-pay.",
+    "turns": [
+      {
+        "traditional": "哪些項目健保有給付？哪些要自費？",
+        "simplified": "哪些项目健保有给付？哪些要自费？",
+        "pinyin": "nǎ xiē xiàng mù jiàn bǎo yǒu jǐ fù nǎ xiē yào zì fèi",
+        "english": "Which items does National Health Insurance cover? Which do I pay for in full?"
+      },
+      {
+        "traditional": "這一項是部分負擔，那一項是自費。",
+        "simplified": "这一项是部分负担，那一项是自费。",
+        "pinyin": "zhè yī xiàng shì bù fèn fù dān nà yī xiàng shì zì fèi",
+        "english": "This is the copayment. You pay for that item in full."
+      },
+      {
+        "traditional": "可以給我費用明細嗎？",
+        "simplified": "可以给我费用明细吗？",
+        "pinyin": "kě yǐ gěi wǒ fèi yòng míng xì ma",
+        "english": "Could I have an itemized list of charges?"
+      },
+      {
+        "traditional": "這是掛號費，另外那筆才是部分負擔。",
+        "simplified": "这是挂号费，另外那笔才是部分负担。",
+        "pinyin": "zhè shì guà hào fèi lìng wài nà bǐ cái shì bù fèn fù dān",
+        "english": "This is the registration fee. The other amount is the copayment."
+      }
+    ],
+    "goal": "Ask for an itemized statement.",
+    "feedback": "One item has a copayment. The other is fully self-pay. Ask for a list of charges.",
+    "question": "Which fee does the speaker name first?",
+    "choices": [
+      "Copayment",
+      "Registration fee"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 22,
+    "topic": 3,
+    "title": "Read a referral",
+    "situation": "Ask which department is listed on a referral.",
+    "turns": [
+      {
+        "traditional": "請問，轉診單上寫的是哪一科？",
+        "simplified": "请问，转诊单上写的是哪一科？",
+        "pinyin": "qǐng wèn zhuǎn zhěn dān shàng xiě de shì nǎ yī kē",
+        "english": "Which department does the referral list?"
+      },
+      {
+        "traditional": "上面寫的是婦產科。",
+        "simplified": "上面写的是妇产科。",
+        "pinyin": "shàng miàn xiě de shì fù chǎn kē",
+        "english": "It says obstetrics and gynecology."
+      },
+      {
+        "traditional": "請問已經掛號了嗎？",
+        "simplified": "请问已经挂号了吗？",
+        "pinyin": "qǐng wèn yǐ jīng guà hào le ma",
+        "english": "Do I already have an appointment?"
+      },
+      {
+        "traditional": "這張是兒科的轉診單。",
+        "simplified": "这张是儿科的转诊单。",
+        "pinyin": "zhè zhāng shì ér kē de zhuǎn zhěn dān",
+        "english": "This referral is for pediatrics."
+      }
+    ],
+    "goal": "Check whether the appointment is booked.",
+    "feedback": "The paper says obstetrics and gynecology. Ask whether an appointment exists.",
+    "question": "Which department did they name?",
+    "choices": [
+      "Obstetrics and gynecology",
+      "Pediatrics"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 23,
+    "topic": 3,
+    "title": "Request interpretation",
+    "situation": "Ask staff to arrange English interpretation before discussing a form.",
+    "turns": [
+      {
+        "traditional": "可以幫我們安排英文口譯嗎？",
+        "simplified": "可以帮我们安排英文口译吗？",
+        "pinyin": "kě yǐ bāng wǒ men ān pái yīng wén kǒu yì ma",
+        "english": "Could you arrange English interpretation for us?"
+      },
+      {
+        "traditional": "我先確認有沒有人可以協助。",
+        "simplified": "我先确认有没有人可以协助。",
+        "pinyin": "wǒ xiān què rèn yǒu méi yǒu rén kě yǐ xié zhù",
+        "english": "Let me check whether anyone can help."
+      },
+      {
+        "traditional": "可以等口譯人員來了，再說明這張表嗎？",
+        "simplified": "可以等口译人员来了，再说明这张表吗？",
+        "pinyin": "kě yǐ děng kǒu yì rén yuán lái le zài shuō míng zhè zhāng biǎo ma",
+        "english": "Could you wait until the interpreter is here to explain this form?"
+      },
+      {
+        "traditional": "口譯要另外預約，我幫您問時間。",
+        "simplified": "口译要另外预约，我帮您问时间。",
+        "pinyin": "kǒu yì yào lìng wài yù yuē wǒ bāng nín wèn shí jiān",
+        "english": "Interpreting needs a separate booking. I’ll ask about times for you."
+      }
+    ],
+    "goal": "Ask to wait before discussing the form.",
+    "feedback": "Availability is unconfirmed. Ask to wait for interpretation before discussing the form.",
+    "question": "Is a time confirmed?",
+    "choices": [
+      "Yes",
+      "Not yet"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 24,
+    "topic": 3,
+    "title": "Find the pharmacy",
+    "situation": "Ask where to pick up your medicine.",
+    "turns": [
+      {
+        "traditional": "請問，在哪裡領藥？",
+        "simplified": "请问，在哪里领药？",
+        "pinyin": "qǐng wèn zài nǎ lǐ lǐng yào",
+        "english": "Where do I pick up the medicine?"
+      },
+      {
+        "traditional": "請先到批價櫃檯繳費，再去藥局。",
+        "simplified": "请先到批价柜台缴费，再去药局。",
+        "pinyin": "qǐng xiān dào pī jià guì tái jiǎo fèi zài qù yào jú",
+        "english": "Please pay at the billing counter first, then go to the pharmacy."
+      },
+      {
+        "traditional": "先繳費，再領藥，對嗎？",
+        "simplified": "先缴费，再领药，对吗？",
+        "pinyin": "xiān jiǎo fèi zài lǐng yào duì ma",
+        "english": "Pay first and then collect the medicine, right?"
+      },
+      {
+        "traditional": "領藥窗口在一樓，批價在二樓。",
+        "simplified": "领药窗口在一楼，批价在二楼。",
+        "pinyin": "lǐng yào chuāng kǒu zài yī lóu pī jià zài èr lóu",
+        "english": "Prescription pickup is on the first floor. Billing is on the second."
+      }
+    ],
+    "goal": "Confirm the sequence.",
+    "feedback": "In this example you pay first, then pick up your medicine. Confirm the order.",
+    "question": "Where is pickup in this example?",
+    "choices": [
+      "First floor",
+      "Second floor"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 25,
+    "topic": 4,
+    "title": "Find the reproductive medicine center",
+    "situation": "Ask for the reproductive medicine center.",
+    "turns": [
+      {
+        "traditional": "請問，生殖醫學中心在哪裡？",
+        "simplified": "请问，生殖医学中心在哪里？",
+        "pinyin": "qǐng wèn shēng zhí yī xué zhōng xīn zài nǎ lǐ",
+        "english": "Where is the reproductive medicine center?"
+      },
+      {
+        "traditional": "在另一棟大樓的三樓。",
+        "simplified": "在另一栋大楼的三楼。",
+        "pinyin": "zài lìng yī dòng dà lóu de sān lóu",
+        "english": "It’s on the third floor of another building."
+      },
+      {
+        "traditional": "請問那棟大樓怎麼走？",
+        "simplified": "请问那栋大楼怎么走？",
+        "pinyin": "qǐng wèn nà dòng dà lóu zěn me zǒu",
+        "english": "How do I get to that building?"
+      },
+      {
+        "traditional": "在這棟樓的四樓，不用過馬路。",
+        "simplified": "在这栋楼的四楼，不用过马路。",
+        "pinyin": "zài zhè dòng lóu de sì lóu bù yòng guò mǎ lù",
+        "english": "It’s on the fourth floor of this building. No need to cross the road."
+      }
+    ],
+    "goal": "Ask how to get there.",
+    "feedback": "It’s on the third floor of a different building. Ask for directions.",
+    "question": "Which building?",
+    "choices": [
+      "A different building",
+      "This one"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 26,
+    "topic": 4,
+    "title": "Ask about stored eggs",
+    "situation": "Ask which records are needed to discuss previously frozen eggs.",
+    "turns": [
+      {
+        "traditional": "我們想問一下之前冷凍的卵子。需要帶哪些資料？",
+        "simplified": "我们想问一下之前冷冻的卵子。需要带哪些资料？",
+        "pinyin": "wǒ men xiǎng wèn yī xià zhī qián lěng dòng de luǎn zǐ xū yào dài nǎ xiē zī liào",
+        "english": "We want to ask about previously frozen eggs. What records should we bring?"
+      },
+      {
+        "traditional": "請先確認是冷凍卵子，還是冷凍胚胎。",
+        "simplified": "请先确认是冷冻卵子，还是冷冻胚胎。",
+        "pinyin": "qǐng xiān què rèn shì lěng dòng luǎn zǐ hái shì lěng dòng pēi tāi",
+        "english": "Please confirm whether you mean frozen eggs or frozen embryos."
+      },
+      {
+        "traditional": "是冷凍卵子。",
+        "simplified": "是冷冻卵子。",
+        "pinyin": "shì lěng dòng luǎn zǐ",
+        "english": "They’re frozen eggs."
+      },
+      {
+        "traditional": "這份是冷凍胚胎的資料，我再找卵子的紀錄。",
+        "simplified": "这份是冷冻胚胎的资料，我再找卵子的纪录。",
+        "pinyin": "zhè fèn shì lěng dòng pēi tāi de zī liào wǒ zài zhǎo luǎn zǐ de jì lù",
+        "english": "These are frozen embryo records. I’ll look for the egg records."
+      }
+    ],
+    "goal": "In this example the record says eggs. Clarify which one.",
+    "feedback": "The staff member asks you to distinguish frozen eggs from frozen embryos.",
+    "question": "Which record is being sought?",
+    "choices": [
+      "Egg records",
+      "Embryo records"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 27,
+    "topic": 4,
+    "title": "Compare two terms",
+    "situation": "Ask about the difference between IVF and artificial insemination.",
+    "turns": [
+      {
+        "traditional": "可以說明試管嬰兒跟人工授精的差別嗎？",
+        "simplified": "可以说明试管婴儿跟人工授精的差别吗？",
+        "pinyin": "kě yǐ shuō míng shì guǎn yīng ér gēn rén gōng shòu jīng de chā bié ma",
+        "english": "Could you explain the difference between IVF and artificial insemination?"
+      },
+      {
+        "traditional": "我請醫師來說明。",
+        "simplified": "我请医师来说明。",
+        "pinyin": "wǒ qǐng yī shī lái shuō míng",
+        "english": "I’ll ask the doctor to explain."
+      },
+      {
+        "traditional": "可以請口譯人員一起來嗎？",
+        "simplified": "可以请口译人员一起来吗？",
+        "pinyin": "kě yǐ qǐng kǒu yì rén yuán yī qǐ lái ma",
+        "english": "Could the interpreter come too?"
+      },
+      {
+        "traditional": "這張單子寫的是人工授精。",
+        "simplified": "这张单子写的是人工授精。",
+        "pinyin": "zhè zhāng dān zi xiě de shì rén gōng shòu jīng",
+        "english": "This form says artificial insemination."
+      }
+    ],
+    "goal": "Ask to include an interpreter.",
+    "feedback": "The staff member will ask a doctor to explain. Ask for an interpreter too.",
+    "question": "Which term is on the form?",
+    "choices": [
+      "IVF",
+      "Artificial insemination"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 28,
+    "topic": 4,
+    "title": "Check the transfer date",
+    "situation": "Clarify whether a speaker means embryo transfer or implantation.",
+    "turns": [
+      {
+        "traditional": "您說的是胚胎植入，還是著床？",
+        "simplified": "您说的是胚胎植入，还是着床？",
+        "pinyin": "nín shuō de shì pēi tāi zhí rù hái shì zhuó chuáng",
+        "english": "Do you mean embryo transfer or implantation?"
+      },
+      {
+        "traditional": "我說的是胚胎植入的日期。",
+        "simplified": "我说的是胚胎植入的日期。",
+        "pinyin": "wǒ shuō de shì pēi tāi zhí rù de rì qí",
+        "english": "I mean the date of the embryo transfer."
+      },
+      {
+        "traditional": "可以寫下植入的日期嗎？",
+        "simplified": "可以写下植入的日期吗？",
+        "pinyin": "kě yǐ xiě xià zhí rù de rì qí ma",
+        "english": "Could you write down the date of the transfer?"
+      },
+      {
+        "traditional": "單子上只有預計植入的日期。",
+        "simplified": "单子上只有预计植入的日期。",
+        "pinyin": "dān zi shàng zhǐ yǒu yù jì zhí rù de rì qí",
+        "english": "The form only lists the planned transfer date."
+      }
+    ],
+    "goal": "Ask for the specific date in writing.",
+    "feedback": "The date refers to transfer. Ask for the date in writing.",
+    "question": "What does 預計 tell you?",
+    "choices": [
+      "It already happened",
+      "It is planned"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 29,
+    "topic": 4,
+    "title": "Ask what’s being tested",
+    "situation": "Ask whether the leaflet describes carrier screening or embryo testing.",
+    "turns": [
+      {
+        "traditional": "請問，這是帶因者篩檢，還是胚胎檢測？",
+        "simplified": "请问，这是带因者筛检，还是胚胎检测？",
+        "pinyin": "qǐng wèn zhè shì dài yīn zhě shāi jiǎn hái shì pēi tāi jiǎn cè",
+        "english": "Is this carrier screening or embryo testing?"
+      },
+      {
+        "traditional": "這張說明單講的是帶因者篩檢。",
+        "simplified": "这张说明单讲的是带因者筛检。",
+        "pinyin": "zhè zhāng shuō míng dān jiǎng de shì dài yīn zhě shāi jiǎn",
+        "english": "This information sheet is about carrier screening."
+      },
+      {
+        "traditional": "可以寫下檢查的全名嗎？",
+        "simplified": "可以写下检查的全名吗？",
+        "pinyin": "kě yǐ xiě xià jiǎn chá de quán míng ma",
+        "english": "Could you write down the full name of the test?"
+      },
+      {
+        "traditional": "這一頁說的是胚胎的檢測。",
+        "simplified": "这一页说的是胚胎的检测。",
+        "pinyin": "zhè yī yè shuō de shì pēi tāi de jiǎn cè",
+        "english": "This page is about embryo testing."
+      }
+    ],
+    "goal": "Ask for the full name in writing.",
+    "feedback": "It is a leaflet on carrier screening. Ask for the full name.",
+    "question": "What is the subject?",
+    "choices": [
+      "Embryo testing",
+      "Carrier screening"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 30,
+    "topic": 4,
+    "title": "Ask about limits",
+    "situation": "Ask for genetic counseling and what a test cannot tell you.",
+    "turns": [
+      {
+        "traditional": "可以安排遺傳諮詢嗎？這項檢查有哪些限制？",
+        "simplified": "可以安排遗传咨询吗？这项检查有哪些限制？",
+        "pinyin": "kě yǐ ān pái yí chuán zī xún ma zhè xiàng jiǎn chá yǒu nǎ xiē xiàn zhì",
+        "english": "Could you arrange genetic counseling? What are the limits of this test?"
+      },
+      {
+        "traditional": "遺傳諮詢要另外預約。",
+        "simplified": "遗传咨询要另外预约。",
+        "pinyin": "yí chuán zī xún yào lìng wài yù yuē",
+        "english": "Genetic counseling requires a separate appointment."
+      },
+      {
+        "traditional": "請問要怎麼預約？",
+        "simplified": "请问要怎么预约？",
+        "pinyin": "qǐng wèn yào zěn me yù yuē",
+        "english": "How do I make the appointment?"
+      },
+      {
+        "traditional": "諮詢在下午，上午是掛號時間。",
+        "simplified": "咨询在下午，上午是挂号时间。",
+        "pinyin": "zī xún zài xià wǔ shàng wǔ shì guà hào shí jiān",
+        "english": "Counseling is in the afternoon. Registration is in the morning."
+      }
+    ],
+    "goal": "Ask how to book the appointment.",
+    "feedback": "Counseling needs a separate appointment in this example. Ask how to book.",
+    "question": "When is counseling?",
+    "choices": [
+      "Morning",
+      "Afternoon"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 31,
+    "topic": 5,
+    "title": "Find out when to arrive",
+    "situation": "Ask for the date and the check-in time for the next prenatal visit.",
+    "turns": [
+      {
+        "traditional": "下次產檢是幾月幾號？幾點報到？",
+        "simplified": "下次产检是几月几号？几点报到？",
+        "pinyin": "xià cì chǎn jiǎn shì jǐ yuè jǐ hào jǐ diǎn bào dào",
+        "english": "What is the date of the next prenatal visit? What time is check-in?"
+      },
+      {
+        "traditional": "五月六號，早上九點半。",
+        "simplified": "五月六号，早上九点半。",
+        "pinyin": "wǔ yuè liù hào zǎo shàng jiǔ diǎn bàn",
+        "english": "May 6 at 9:30 in the morning."
+      },
+      {
+        "traditional": "五月六號早上九點半，對嗎？",
+        "simplified": "五月六号早上九点半，对吗？",
+        "pinyin": "wǔ yuè liù hào zǎo shàng jiǔ diǎn bàn duì ma",
+        "english": "May 6 at 9:30 in the morning, right?"
+      },
+      {
+        "traditional": "九點報到，九點半檢查。",
+        "simplified": "九点报到，九点半检查。",
+        "pinyin": "jiǔ diǎn bào dào jiǔ diǎn bàn jiǎn chá",
+        "english": "Check-in is at nine. The exam is at nine thirty."
+      }
+    ],
+    "goal": "Confirm both details.",
+    "feedback": "Repeat the date and time together.",
+    "question": "When is check-in?",
+    "choices": [
+      "9:00",
+      "9:30"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 32,
+    "topic": 5,
+    "title": "Screening or diagnosis?",
+    "situation": "Ask whether the term refers to screening or diagnosis.",
+    "turns": [
+      {
+        "traditional": "這是篩檢，還是診斷？",
+        "simplified": "这是筛检，还是诊断？",
+        "pinyin": "zhè shì shāi jiǎn hái shì zhěn duàn",
+        "english": "Is this screening or diagnosis?"
+      },
+      {
+        "traditional": "這是非侵入性產前染色體檢測，屬於篩檢。",
+        "simplified": "这是非侵入性产前染色体检测，属于筛检。",
+        "pinyin": "zhè shì fēi qīn rù xìng chǎn qián rǎn sè tǐ jiǎn cè shǔ yú shāi jiǎn",
+        "english": "This is noninvasive prenatal testing for chromosomal conditions (NIPT). It’s a screening test."
+      },
+      {
+        "traditional": "可以請醫師說明篩檢的限制嗎？",
+        "simplified": "可以请医师说明筛检的限制吗？",
+        "pinyin": "kě yǐ qǐng yī shī shuō míng shāi jiǎn de xiàn zhì ma",
+        "english": "Could the doctor explain the limits of the screening?"
+      },
+      {
+        "traditional": "第一張是收據，第二張才是篩檢報告。",
+        "simplified": "第一张是收据，第二张才是筛检报告。",
+        "pinyin": "dì yī zhāng shì shōu jù dì èr zhāng cái shì shāi jiǎn bào gào",
+        "english": "The first sheet is a receipt. The second is the screening report."
+      }
+    ],
+    "goal": "Ask the clinician to explain the limits.",
+    "feedback": "NIPT is a screening test. Ask the doctor about its limits.",
+    "question": "Which document is second?",
+    "choices": [
+      "Screening report",
+      "Receipt"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 33,
+    "topic": 5,
+    "title": "Find the exam room",
+    "situation": "Ask where to go for an ultrasound.",
+    "turns": [
+      {
+        "traditional": "請問，做超音波要去哪裡？",
+        "simplified": "请问，做超音波要去哪里？",
+        "pinyin": "qǐng wèn zuò chāo yīn bō yào qù nǎ lǐ",
+        "english": "Where should we go for the ultrasound?"
+      },
+      {
+        "traditional": "請到二樓的檢查室報到。",
+        "simplified": "请到二楼的检查室报到。",
+        "pinyin": "qǐng dào èr lóu de jiǎn chá shì bào dào",
+        "english": "Please check in at the exam room on the second floor."
+      },
+      {
+        "traditional": "請問是幾號檢查室？",
+        "simplified": "请问是几号检查室？",
+        "pinyin": "qǐng wèn shì jǐ hào jiǎn chá shì",
+        "english": "What’s the exam room number?"
+      },
+      {
+        "traditional": "檢查室在三樓，報到在二樓。",
+        "simplified": "检查室在三楼，报到在二楼。",
+        "pinyin": "jiǎn chá shì zài sān lóu bào dào zài èr lóu",
+        "english": "The exam room is on the third floor. Check-in is on the second."
+      }
+    ],
+    "goal": "Ask for the room number.",
+    "feedback": "Check in at the second-floor exam room. Ask for the room number.",
+    "question": "Where is the exam room?",
+    "choices": [
+      "Second floor",
+      "Third floor"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 34,
+    "topic": 5,
+    "title": "Let the patient speak",
+    "situation": "You’re accompanying a patient. Ask the clinician to speak with her directly.",
+    "turns": [
+      {
+        "traditional": "請先跟她說明，她想自己回答。",
+        "simplified": "请先跟她说明，她想自己回答。",
+        "pinyin": "qǐng xiān gēn tā shuō míng tā xiǎng zì jǐ huí dá",
+        "english": "Please explain it to her first. She would like to answer herself."
+      },
+      {
+        "traditional": "好的，需要口譯嗎？",
+        "simplified": "好的，需要口译吗？",
+        "pinyin": "hǎo de xū yào kǒu yì ma",
+        "english": "Of course. Do you need an interpreter?"
+      },
+      {
+        "traditional": "請直接問她，謝謝。",
+        "simplified": "请直接问她，谢谢。",
+        "pinyin": "qǐng zhí jiē wèn tā xiè xie",
+        "english": "Please ask her directly, thank you."
+      },
+      {
+        "traditional": "我先問她需不需要口譯。",
+        "simplified": "我先问她需不需要口译。",
+        "pinyin": "wǒ xiān wèn tā xū bù xū yào kǒu yì",
+        "english": "I’ll ask her first whether she needs interpreting."
+      }
+    ],
+    "goal": "Ask the staff member to put the question to her.",
+    "feedback": "They offer interpretation. Let the patient decide.",
+    "question": "Who will be asked first?",
+    "choices": [
+      "The companion",
+      "The patient"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 35,
+    "topic": 5,
+    "title": "Find the delivery unit",
+    "situation": "Ask for directions to the delivery unit.",
+    "turns": [
+      {
+        "traditional": "請問，產房怎麼走？",
+        "simplified": "请问，产房怎么走？",
+        "pinyin": "qǐng wèn chǎn fáng zěn me zǒu",
+        "english": "How do I get to the delivery unit?"
+      },
+      {
+        "traditional": "請搭右邊的電梯到五樓。",
+        "simplified": "请搭右边的电梯到五楼。",
+        "pinyin": "qǐng dā yòu biān de diàn tī dào wǔ lóu",
+        "english": "Please take the elevator on the right to the fifth floor."
+      },
+      {
+        "traditional": "右邊的電梯，五樓，對嗎？",
+        "simplified": "右边的电梯，五楼，对吗？",
+        "pinyin": "yòu biān de diàn tī wǔ lóu duì ma",
+        "english": "The elevator on the right, fifth floor, correct?"
+      },
+      {
+        "traditional": "左邊的電梯只到三樓。",
+        "simplified": "左边的电梯只到三楼。",
+        "pinyin": "zuǒ biān de diàn tī zhǐ dào sān lóu",
+        "english": "The elevator on the left goes only to the third floor."
+      }
+    ],
+    "goal": "Confirm the direction and floor.",
+    "feedback": "Take the elevator on the right to the fifth floor. Say both details back.",
+    "question": "Which elevator only goes to the third floor?",
+    "choices": [
+      "The one on the left",
+      "The one on the right"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 36,
+    "topic": 5,
+    "title": "Follow up",
+    "situation": "Ask which number to call with questions after discharge.",
+    "turns": [
+      {
+        "traditional": "出院後如果有問題，可以打哪支電話？",
+        "simplified": "出院后如果有问题，可以打哪支电话？",
+        "pinyin": "chū yuàn hòu rú guǒ yǒu wèn tí kě yǐ dǎ nǎ zhī diàn huà",
+        "english": "Which number can we call with questions after discharge?"
+      },
+      {
+        "traditional": "電話在這張單子背面。",
+        "simplified": "电话在这张单子背面。",
+        "pinyin": "diàn huà zài zhè zhāng dān zi bèi miàn",
+        "english": "The phone number is on the back of this sheet."
+      },
+      {
+        "traditional": "回診日期也在背面嗎？",
+        "simplified": "回诊日期也在背面吗？",
+        "pinyin": "huí zhěn rì qí yě zài bèi miàn ma",
+        "english": "Is the follow-up date on the back too?"
+      },
+      {
+        "traditional": "白天打這支，晚上請看背面的號碼。",
+        "simplified": "白天打这支，晚上请看背面的号码。",
+        "pinyin": "bái tiān dǎ zhè zhī wǎn shàng qǐng kàn bèi miàn de hào mǎ",
+        "english": "Use this number by day. For evenings, see the number on the back."
+      }
+    ],
+    "goal": "Ask whether the follow-up date is in the same place.",
+    "feedback": "The number is on the back. Ask about the follow-up date.",
+    "question": "When is the number on the back used?",
+    "choices": [
+      "At night",
+      "During the day"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 37,
+    "topic": 6,
+    "title": "Divide the work",
+    "situation": "Offer to change the diaper so someone else can rest.",
+    "turns": [
+      {
+        "traditional": "我來換尿布，你先休息。",
+        "simplified": "我来换尿布，你先休息。",
+        "pinyin": "wǒ lái huàn niào bù nǐ xiān xiū xí",
+        "english": "I’ll change the diaper. You take a break."
+      },
+      {
+        "traditional": "尿布在包包裡，不在抽屜裡。",
+        "simplified": "尿布在包包里，不在抽屉里。",
+        "pinyin": "niào bù zài bāo bāo lǐ bù zài chōu tì lǐ",
+        "english": "The diapers are in the bag. They aren’t in the drawer."
+      },
+      {
+        "traditional": "好，我去包包裡拿。",
+        "simplified": "好，我去包包里拿。",
+        "pinyin": "hǎo wǒ qù bāo bāo lǐ ná",
+        "english": "Okay, I’ll get one from the bag."
+      },
+      {
+        "traditional": "包包裡沒有了，抽屜裡還有。",
+        "simplified": "包包里没有了，抽屉里还有。",
+        "pinyin": "bāo bāo lǐ méi yǒu le chōu tì lǐ hái yǒu",
+        "english": "There are none left in the bag. There are some in the drawer."
+      }
+    ],
+    "goal": "Say where you’ll look.",
+    "feedback": "Look in the bag. The drawer was ruled out.",
+    "question": "Where are some left?",
+    "choices": [
+      "In the drawer",
+      "In the bag"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 38,
+    "topic": 6,
+    "title": "Tell a story",
+    "situation": "Invite a child to choose a bedtime book.",
+    "turns": [
+      {
+        "traditional": "今天想聽哪一本故事書？",
+        "simplified": "今天想听哪一本故事书？",
+        "pinyin": "jīn tiān xiǎng tīng nǎ yī běn gù shì shū",
+        "english": "Which storybook would you like to hear today?"
+      },
+      {
+        "traditional": "昨天那本，再講一次。",
+        "simplified": "昨天那本，再讲一次。",
+        "pinyin": "zuó tiān nà běn zài jiǎng yī cì",
+        "english": "The one from yesterday. Tell it again."
+      },
+      {
+        "traditional": "好，這次換你說第一句。",
+        "simplified": "好，这次换你说第一句。",
+        "pinyin": "hǎo zhè cì huàn nǐ shuō dì yī jù",
+        "english": "Okay. This time it’s your turn to say the first line."
+      },
+      {
+        "traditional": "今天換一本，想聽小貓的故事。",
+        "simplified": "今天换一本，想听小猫的故事。",
+        "pinyin": "jīn tiān huàn yī běn xiǎng tīng xiǎo māo de gù shì",
+        "english": "Let’s switch books today. I want the kitten story."
+      }
+    ],
+    "goal": "Invite the child to start.",
+    "feedback": "The child wants yesterday’s book again. Invite them to join in.",
+    "question": "Which story?",
+    "choices": [
+      "Yesterday’s again",
+      "A different one"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 39,
+    "topic": 6,
+    "title": "Talk to a pediatrician",
+    "situation": "Say when your child’s fever began. Ask to show a temperature log.",
+    "turns": [
+      {
+        "traditional": "孩子昨天晚上開始發燒，可以給您看體溫紀錄嗎？",
+        "simplified": "孩子昨天晚上开始发烧，可以给您看体温纪录吗？",
+        "pinyin": "hái zi zuó tiān wǎn shàng kāi shǐ fā shāo kě yǐ gěi nín kàn tǐ wēn jì lù ma",
+        "english": "My child’s fever started last night. May I show you the temperature log?"
+      },
+      {
+        "traditional": "請問是昨天早上嗎？",
+        "simplified": "请问是昨天早上吗？",
+        "pinyin": "qǐng wèn shì zuó tiān zǎo shàng ma",
+        "english": "Was it yesterday morning?"
+      },
+      {
+        "traditional": "不是早上，是昨天晚上。",
+        "simplified": "不是早上，是昨天晚上。",
+        "pinyin": "bù shì zǎo shàng shì zuó tiān wǎn shàng",
+        "english": "It wasn’t in the morning. It was last night."
+      },
+      {
+        "traditional": "請問是昨天晚上開始的，還是今天早上？",
+        "simplified": "请问是昨天晚上开始的，还是今天早上？",
+        "pinyin": "qǐng wèn shì zuó tiān wǎn shàng kāi shǐ de hái shì jīn tiān zǎo shàng",
+        "english": "Did it start last night or this morning?"
+      }
+    ],
+    "goal": "Correct the time of day.",
+    "feedback": "They ask if it was morning. Correct the time without guessing a diagnosis.",
+    "question": "Which two times does the doctor ask about?",
+    "choices": [
+      "Last night and this morning",
+      "Yesterday morning and last night"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 40,
+    "topic": 6,
+    "title": "Find the vaccination record",
+    "situation": "Ask where to find vaccination records.",
+    "turns": [
+      {
+        "traditional": "預防接種紀錄在哪一頁？",
+        "simplified": "预防接种纪录在哪一页？",
+        "pinyin": "yù fáng jiē zhòng jì lù zài nǎ yī yè",
+        "english": "Which page has the vaccination record?"
+      },
+      {
+        "traditional": "請先把兒童健康手冊拿出來。",
+        "simplified": "请先把儿童健康手册拿出来。",
+        "pinyin": "qǐng xiān bǎ ér tóng jiàn kāng shǒu cè ná chū lái",
+        "english": "Please take out the child health booklet first."
+      },
+      {
+        "traditional": "是這本兒童健康手冊嗎？",
+        "simplified": "是这本儿童健康手册吗？",
+        "pinyin": "shì zhè běn ér tóng jiàn kāng shǒu cè ma",
+        "english": "Is it this child health booklet?"
+      },
+      {
+        "traditional": "這本手冊的紀錄在後面，不在第一頁。",
+        "simplified": "这本手册的纪录在后面，不在第一页。",
+        "pinyin": "zhè běn shǒu cè de jì lù zài hòu miàn bù zài dì yī yè",
+        "english": "The record is near the back of this booklet. It isn’t on page one."
+      }
+    ],
+    "goal": "Confirm which booklet you need.",
+    "feedback": "They want the child health booklet. Confirm which booklet.",
+    "question": "Where did they point you?",
+    "choices": [
+      "Toward the back",
+      "The first page"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 41,
+    "topic": 6,
+    "title": "Ask about nap time",
+    "situation": "Ask the caregiver how long your child napped today.",
+    "turns": [
+      {
+        "traditional": "請問，孩子今天午睡了多久？",
+        "simplified": "请问，孩子今天午睡了多久？",
+        "pinyin": "qǐng wèn hái zi jīn tiān wǔ shuì le duō jiǔ",
+        "english": "How long did the child nap today?"
+      },
+      {
+        "traditional": "睡了半個小時，下午有點累。",
+        "simplified": "睡了半个小时，下午有点累。",
+        "pinyin": "shuì le bàn ge xiǎo shí xià wǔ yǒu diǎn lèi",
+        "english": "Your child slept for half an hour and was a little tired this afternoon."
+      },
+      {
+        "traditional": "睡了半個小時，對嗎？",
+        "simplified": "睡了半个小时，对吗？",
+        "pinyin": "shuì le bàn ge xiǎo shí duì ma",
+        "english": "Half an hour, right?"
+      },
+      {
+        "traditional": "他今天沒有睡午覺，下午有點累。",
+        "simplified": "他今天没有睡午觉，下午有点累。",
+        "pinyin": "tā jīn tiān méi yǒu shuì wǔ jiào xià wǔ yǒu diǎn lèi",
+        "english": "Your child didn’t nap today and was a little tired this afternoon."
+      }
+    ],
+    "goal": "Check the length of the nap.",
+    "feedback": "Your child slept for half an hour and was tired later. Confirm the duration.",
+    "question": "Did the child nap?",
+    "choices": [
+      "No",
+      "Yes"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 42,
+    "topic": 6,
+    "title": "Find a stroller entrance",
+    "situation": "Ask which entrance has an elevator for a stroller.",
+    "turns": [
+      {
+        "traditional": "我們推著嬰兒車，哪個入口有電梯？",
+        "simplified": "我们推着婴儿车，哪个入口有电梯？",
+        "pinyin": "wǒ men tuī zhe yīng ér chē nǎ ge rù kǒu yǒu diàn tī",
+        "english": "We have a stroller. Which entrance has an elevator?"
+      },
+      {
+        "traditional": "東門有，南門只有樓梯。",
+        "simplified": "东门有，南门只有楼梯。",
+        "pinyin": "dōng mén yǒu nán mén zhǐ yǒu lóu tī",
+        "english": "The east entrance has one. The south entrance only has stairs."
+      },
+      {
+        "traditional": "好，我們走東門。",
+        "simplified": "好，我们走东门。",
+        "pinyin": "hǎo wǒ men zǒu dōng mén",
+        "english": "Okay, we’ll use the east entrance."
+      },
+      {
+        "traditional": "南門的電梯修好了，東門還在施工。",
+        "simplified": "南门的电梯修好了，东门还在施工。",
+        "pinyin": "nán mén de diàn tī xiū hǎo le dōng mén hái zài shī gōng",
+        "english": "The elevator at the south gate is fixed. Work continues at the east gate."
+      }
+    ],
+    "goal": "Pick the entrance with an elevator.",
+    "feedback": "East has the elevator. South has only stairs.",
+    "question": "Which gate has the repaired elevator?",
+    "choices": [
+      "The east gate",
+      "The south gate"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 43,
+    "topic": 7,
+    "title": "Ask about enrollment",
+    "situation": "Ask which documents you need to register a new student.",
+    "turns": [
+      {
+        "traditional": "新生報到要帶哪些資料？",
+        "simplified": "新生报到要带哪些资料？",
+        "pinyin": "xīn shēng bào dào yào dài nǎ xiē zī liào",
+        "english": "What documents do we bring for new student registration?"
+      },
+      {
+        "traditional": "請先看入學通知單。",
+        "simplified": "请先看入学通知单。",
+        "pinyin": "qǐng xiān kàn rù xué tōng zhī dān",
+        "english": "Please check the enrollment notice first."
+      },
+      {
+        "traditional": "請問需要影本嗎？",
+        "simplified": "请问需要影本吗？",
+        "pinyin": "qǐng wèn xū yào yǐng běn ma",
+        "english": "Are copies needed?"
+      },
+      {
+        "traditional": "請帶影本，正本給老師看一下就好。",
+        "simplified": "请带影本，正本给老师看一下就好。",
+        "pinyin": "qǐng dài yǐng běn zhèng běn gěi lǎo shī kàn yī xià jiù hǎo",
+        "english": "Bring a copy and show the original to the teacher."
+      }
+    ],
+    "goal": "Ask about copies.",
+    "feedback": "They ask you to check the enrollment notice. Ask about copies.",
+    "question": "What do they want to look at briefly?",
+    "choices": [
+      "The original",
+      "The copy"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 44,
+    "topic": 7,
+    "title": "Read a reply slip",
+    "situation": "Ask when a signed slip is due.",
+    "turns": [
+      {
+        "traditional": "這張回條什麼時候要交？",
+        "simplified": "这张回条什么时候要交？",
+        "pinyin": "zhè zhāng huí tiáo shén me shí hòu yào jiāo",
+        "english": "When is this reply slip due?"
+      },
+      {
+        "traditional": "請家長今天簽名，明天交回。",
+        "simplified": "请家长今天签名，明天交回。",
+        "pinyin": "qǐng jiā zhǎng jīn tiān qiān míng míng tiān jiāo huí",
+        "english": "A parent should sign it today and send it back tomorrow."
+      },
+      {
+        "traditional": "今天簽名，明天交回，對嗎？",
+        "simplified": "今天签名，明天交回，对吗？",
+        "pinyin": "jīn tiān qiān míng míng tiān jiāo huí duì ma",
+        "english": "Sign today and return it tomorrow, right?"
+      },
+      {
+        "traditional": "昨天簽好的回條，今天就要交。",
+        "simplified": "昨天签好的回条，今天就要交。",
+        "pinyin": "zuó tiān qiān hǎo de huí tiáo jīn tiān jiù yào jiāo",
+        "english": "The slip signed yesterday is due today."
+      }
+    ],
+    "goal": "Confirm the two steps and days.",
+    "feedback": "Sign today and return tomorrow. Confirm both.",
+    "question": "When is it due?",
+    "choices": [
+      "Yesterday",
+      "Today"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 45,
+    "topic": 7,
+    "title": "Confirm the pickup gate",
+    "situation": "You heard the pickup gate has changed. Check which gate.",
+    "turns": [
+      {
+        "traditional": "今天要在哪個門接孩子？",
+        "simplified": "今天要在哪个门接孩子？",
+        "pinyin": "jīn tiān yào zài nǎ ge mén jiē hái zi",
+        "english": "Which gate should I go to for pickup today?"
+      },
+      {
+        "traditional": "今天改到南門，時間不變。",
+        "simplified": "今天改到南门，时间不变。",
+        "pinyin": "jīn tiān gǎi dào nán mén shí jiān bù biàn",
+        "english": "We’ve switched to the south gate today. The time hasn’t changed."
+      },
+      {
+        "traditional": "收到，今天到南門，時間不變。",
+        "simplified": "收到，今天到南门，时间不变。",
+        "pinyin": "shōu dào jīn tiān dào nán mén shí jiān bù biàn",
+        "english": "Got it. South gate today at the same time."
+      },
+      {
+        "traditional": "地點不變，今天提早半個小時放學。",
+        "simplified": "地点不变，今天提早半个小时放学。",
+        "pinyin": "dì diǎn bù biàn jīn tiān tí zǎo bàn ge xiǎo shí fàng xué",
+        "english": "Same location. School ends half an hour early today."
+      }
+    ],
+    "goal": "Confirm what changed and what stayed the same.",
+    "feedback": "Only the gate changed. Confirm the change.",
+    "question": "Which detail changed?",
+    "choices": [
+      "Place",
+      "Time"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 46,
+    "topic": 7,
+    "title": "Report an absence",
+    "situation": "Tell a teacher in the school office your child will be absent today. Ask how to request leave.",
+    "turns": [
+      {
+        "traditional": "老師好，孩子今天要請假，請問怎麼辦理？",
+        "simplified": "老师好，孩子今天要请假，请问怎么办理？",
+        "pinyin": "lǎo shī hǎo hái zi jīn tiān yào qǐng jià qǐng wèn zěn me bàn lǐ",
+        "english": "Hello. My child needs the day off. How do I request leave?"
+      },
+      {
+        "traditional": "請先通知導師。",
+        "simplified": "请先通知导师。",
+        "pinyin": "qǐng xiān tōng zhī dǎo shī",
+        "english": "Please notify the homeroom teacher first."
+      },
+      {
+        "traditional": "請問要怎麼聯絡導師？",
+        "simplified": "请问要怎么联络导师？",
+        "pinyin": "qǐng wèn yào zěn me lián luò dǎo shī",
+        "english": "How do I contact the homeroom teacher?"
+      },
+      {
+        "traditional": "不用打電話，請在聯絡簿上寫一下。",
+        "simplified": "不用打电话，请在联络簿上写一下。",
+        "pinyin": "bù yòng dǎ diàn huà qǐng zài lián luò bù shàng xiě yī xià",
+        "english": "No need to call. Please write a note in the home-school notebook."
+      }
+    ],
+    "goal": "Ask how to get in touch.",
+    "feedback": "Contact the homeroom teacher first. Ask how.",
+    "question": "What did they ask for?",
+    "choices": [
+      "A written note",
+      "A phone call"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 47,
+    "topic": 7,
+    "title": "Find the assignment",
+    "situation": "Ask where the homework is written.",
+    "turns": [
+      {
+        "traditional": "今天的作業寫在聯絡簿上嗎？",
+        "simplified": "今天的作业写在联络簿上吗？",
+        "pinyin": "jīn tiān de zuò yè xiě zài lián luò bù shàng ma",
+        "english": "Is today’s homework in the home-school notebook?"
+      },
+      {
+        "traditional": "對，還要帶一本課外書。",
+        "simplified": "对，还要带一本课外书。",
+        "pinyin": "duì hái yào dài yī běn kè wài shū",
+        "english": "Yes, and your child needs to bring a book for independent reading too."
+      },
+      {
+        "traditional": "好，還要帶一本課外書。",
+        "simplified": "好，还要带一本课外书。",
+        "pinyin": "hǎo hái yào dài yī běn kè wài shū",
+        "english": "Okay, we also need to bring a book for independent reading."
+      },
+      {
+        "traditional": "作業在黑板上，聯絡簿要簽名。",
+        "simplified": "作业在黑板上，联络簿要签名。",
+        "pinyin": "zuò yè zài hēi bǎn shàng lián luò bù yào qiān míng",
+        "english": "The homework is on the board. The home-school notebook needs a signature."
+      }
+    ],
+    "goal": "Repeat what else your child needs to bring.",
+    "feedback": "Bring a book for independent reading as well. Confirm the extra item.",
+    "question": "Where are the assignments?",
+    "choices": [
+      "Blackboard",
+      "Home-school notebook"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 48,
+    "topic": 7,
+    "title": "Make a plan with a teacher",
+    "situation": "Ask when you can discuss how your child is doing in class.",
+    "turns": [
+      {
+        "traditional": "想跟您聊聊孩子在班上的情況，什麼時候方便？",
+        "simplified": "想跟您聊聊孩子在班上的情况，什么时候方便？",
+        "pinyin": "xiǎng gēn nín liáo liáo hái zi zài bān shàng de qíng kuàng shén me shí hòu fāng biàn",
+        "english": "When would be a good time to talk about how my child is doing in class?"
+      },
+      {
+        "traditional": "星期三放學後可以嗎？",
+        "simplified": "星期三放学后可以吗？",
+        "pinyin": "xīng qí sān fàng xué hòu kě yǐ ma",
+        "english": "Would Wednesday after school work?"
+      },
+      {
+        "traditional": "可以，星期三放學後見，謝謝老師。",
+        "simplified": "可以，星期三放学后见，谢谢老师。",
+        "pinyin": "kě yǐ xīng qí sān fàng xué hòu jiàn xiè xie lǎo shī",
+        "english": "Sure. See you after school on Wednesday. Thank you."
+      },
+      {
+        "traditional": "星期三不行，改成星期四早上好嗎？",
+        "simplified": "星期三不行，改成星期四早上好吗？",
+        "pinyin": "xīng qí sān bù xíng gǎi chéng xīng qí sì zǎo shàng hǎo ma",
+        "english": "Wednesday doesn’t work. Shall we switch to Thursday morning?"
+      }
+    ],
+    "goal": "Confirm the proposed meeting.",
+    "feedback": "The teacher suggests Wednesday after school. Confirm politely.",
+    "question": "What is the new suggestion?",
+    "choices": [
+      "Wednesday after school",
+      "Thursday morning"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 49,
+    "topic": 8,
+    "title": "Ask about a parcel",
+    "situation": "A driver has marked a delivery complete. Ask where they left it.",
+    "turns": [
+      {
+        "traditional": "請問，我的包裹在哪裡？",
+        "simplified": "请问，我的包裹在哪里？",
+        "pinyin": "qǐng wèn wǒ de bāo guǒ zài nǎ lǐ",
+        "english": "Excuse me, where is my parcel?"
+      },
+      {
+        "traditional": "放在管理室，請帶證件來拿。",
+        "simplified": "放在管理室，请带证件来拿。",
+        "pinyin": "fàng zài guǎn lǐ shì qǐng dài zhèng jiàn lái ná",
+        "english": "It’s at the management office. Please bring ID to pick it up."
+      },
+      {
+        "traditional": "請問管理室開到幾點？",
+        "simplified": "请问管理室开到几点？",
+        "pinyin": "qǐng wèn guǎn lǐ shì kāi dào jǐ diǎn",
+        "english": "What time does the office close?"
+      },
+      {
+        "traditional": "包裹在超商，不在管理室。",
+        "simplified": "包裹在超商，不在管理室。",
+        "pinyin": "bāo guǒ zài chāo shāng bù zài guǎn lǐ shì",
+        "english": "The parcel is at the convenience store, not the building office."
+      }
+    ],
+    "goal": "Ask when the office closes.",
+    "feedback": "The building office has it. Check the pickup hours.",
+    "question": "Where is it this time?",
+    "choices": [
+      "The building office",
+      "The convenience store"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 50,
+    "topic": 8,
+    "title": "Arrange a repair",
+    "situation": "A water leak needs attention. Ask the landlord to arrange a visit.",
+    "turns": [
+      {
+        "traditional": "廚房漏水，可以請人來看嗎？",
+        "simplified": "厨房漏水，可以请人来看吗？",
+        "pinyin": "chú fáng lòu shuǐ kě yǐ qǐng rén lái kàn ma",
+        "english": "The kitchen is leaking. Could someone come take a look?"
+      },
+      {
+        "traditional": "明天下午兩點有人在家嗎？",
+        "simplified": "明天下午两点有人在家吗？",
+        "pinyin": "míng tiān xià wǔ liǎng diǎn yǒu rén zài jiā ma",
+        "english": "Will anyone be home tomorrow at two in the afternoon?"
+      },
+      {
+        "traditional": "下午六點以後可以嗎？",
+        "simplified": "下午六点以后可以吗？",
+        "pinyin": "xià wǔ liù diǎn yǐ hòu kě yǐ ma",
+        "english": "Would after six in the evening work?"
+      },
+      {
+        "traditional": "今天六點不行，明天六點可以。",
+        "simplified": "今天六点不行，明天六点可以。",
+        "pinyin": "jīn tiān liù diǎn bù xíng míng tiān liù diǎn kě yǐ",
+        "english": "Six today doesn’t work. Six tomorrow does."
+      }
+    ],
+    "goal": "Propose a time after work.",
+    "feedback": "They ask if anyone will be home at two. Suggest a later time.",
+    "question": "Which day works?",
+    "choices": [
+      "Today",
+      "Tomorrow"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 51,
+    "topic": 8,
+    "title": "Read the rent listing",
+    "situation": "Check if a quoted rent includes management fees.",
+    "turns": [
+      {
+        "traditional": "請問租金有含管理費嗎？",
+        "simplified": "请问租金有含管理费吗？",
+        "pinyin": "qǐng wèn zū jīn yǒu hán guǎn lǐ fèi ma",
+        "english": "Does the rent include the building fee?"
+      },
+      {
+        "traditional": "有，水電費另外算。",
+        "simplified": "有，水电费另外算。",
+        "pinyin": "yǒu shuǐ diàn fèi lìng wài suàn",
+        "english": "Yes. Water and electricity are separate."
+      },
+      {
+        "traditional": "所以水電費要另外付，對嗎？",
+        "simplified": "所以水电费要另外付，对吗？",
+        "pinyin": "suǒ yǐ shuǐ diàn fèi yào lìng wài fù duì ma",
+        "english": "So utilities are paid separately, right?"
+      },
+      {
+        "traditional": "房租不含管理費，只含水費。",
+        "simplified": "房租不含管理费，只含水费。",
+        "pinyin": "fáng zū bù hán guǎn lǐ fèi zhǐ hán shuǐ fèi",
+        "english": "Rent excludes the building fee. Only water is included."
+      }
+    ],
+    "goal": "Confirm what is separate.",
+    "feedback": "Listen for 另外算. It marks a separate charge.",
+    "question": "What is included?",
+    "choices": [
+      "Water",
+      "The building fee"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 52,
+    "topic": 8,
+    "title": "Read a year field",
+    "situation": "A form asks for a year. Check whether to use the Republic of China (ROC) or Gregorian calendar.",
+    "turns": [
+      {
+        "traditional": "這裡要填民國年，還是西元年？",
+        "simplified": "这里要填民国年，还是西元年？",
+        "pinyin": "zhè lǐ yào tián mín guó nián hái shì xī yuán nián",
+        "english": "Which year goes here, ROC or Gregorian?"
+      },
+      {
+        "traditional": "這一格請填西元年。",
+        "simplified": "这一格请填西元年。",
+        "pinyin": "zhè yī gé qǐng tián xī yuán nián",
+        "english": "Please use the Gregorian year in this box."
+      },
+      {
+        "traditional": "要寫四位數，對嗎？",
+        "simplified": "要写四位数，对吗？",
+        "pinyin": "yào xiě sì wèi shù duì ma",
+        "english": "I should write four digits, right?"
+      },
+      {
+        "traditional": "這份表格改用民國年了。",
+        "simplified": "这份表格改用民国年了。",
+        "pinyin": "zhè fèn biǎo gé gǎi yòng mín guó nián le",
+        "english": "This form has switched to the ROC year."
+      }
+    ],
+    "goal": "Check whether to use four digits.",
+    "feedback": "西元 signals the Gregorian calendar. Confirm the format.",
+    "question": "Which calendar is requested?",
+    "choices": [
+      "ROC",
+      "Gregorian"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 53,
+    "topic": 8,
+    "title": "Find the recycling pickup",
+    "situation": "You’re new to a building. Ask where to take the recycling.",
+    "turns": [
+      {
+        "traditional": "請問回收要拿到哪裡？",
+        "simplified": "请问回收要拿到哪里？",
+        "pinyin": "qǐng wèn huí shōu yào ná dào nǎ lǐ",
+        "english": "Where should I take the recycling?"
+      },
+      {
+        "traditional": "大門旁邊有回收區。",
+        "simplified": "大门旁边有回收区。",
+        "pinyin": "dà mén páng biān yǒu huí shōu qū",
+        "english": "There’s a recycling area beside the main door."
+      },
+      {
+        "traditional": "請問要怎麼分類？",
+        "simplified": "请问要怎么分类？",
+        "pinyin": "qǐng wèn yào zěn me fēn lèi",
+        "english": "How should I sort things?"
+      },
+      {
+        "traditional": "今天改在後門，前面在施工。",
+        "simplified": "今天改在后门，前面在施工。",
+        "pinyin": "jīn tiān gǎi zài hòu mén qián miàn zài shī gōng",
+        "english": "It’s moved to the back entrance today. There’s work out front."
+      }
+    ],
+    "goal": "Ask about sorting.",
+    "feedback": "回收區 is an area. Ask how the building sorts items.",
+    "question": "Which entrance today?",
+    "choices": [
+      "Front",
+      "Back"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 54,
+    "topic": 8,
+    "title": "Find a lost bag",
+    "situation": "You may have left a bag on public transport. Ask where to check.",
+    "turns": [
+      {
+        "traditional": "我把包包忘在公車上了，該找誰？",
+        "simplified": "我把包包忘在公车上了，该找谁？",
+        "pinyin": "wǒ bǎ bāo bāo wàng zài gōng chē shàng le gāi zhǎo shéi",
+        "english": "I left my bag on the bus. Who can I ask?"
+      },
+      {
+        "traditional": "請問是幾號公車？",
+        "simplified": "请问是几号公车？",
+        "pinyin": "qǐng wèn shì jǐ hào gōng chē",
+        "english": "What bus number was it?"
+      },
+      {
+        "traditional": "我查一下，請稍等。",
+        "simplified": "我查一下，请稍等。",
+        "pinyin": "wǒ chá yī xià qǐng shāo děng",
+        "english": "I’ll check. One moment, please."
+      },
+      {
+        "traditional": "請問您在哪一站下車？",
+        "simplified": "请问您在哪一站下车？",
+        "pinyin": "qǐng wèn nín zài nǎ yī zhàn xià chē",
+        "english": "Which stop did you get off at?"
+      }
+    ],
+    "goal": "Offer to check the number.",
+    "feedback": "Listen for 號. The speaker is asking for a route number.",
+    "question": "What do they need now?",
+    "choices": [
+      "A stop name",
+      "A route number"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 55,
+    "topic": 1,
+    "title": "Read a platform change",
+    "situation": "You see two platforms on the board. Ask about a change.",
+    "turns": [
+      {
+        "traditional": "請問這班車改到幾號月臺？",
+        "simplified": "请问这班车改到几号月台？",
+        "pinyin": "qǐng wèn zhè bān chē gǎi dào jǐ hào yuè tái",
+        "english": "Which platform has this train moved to?"
+      },
+      {
+        "traditional": "原本在二號，現在改到四號。",
+        "simplified": "原本在二号，现在改到四号。",
+        "pinyin": "yuán běn zài èr hào xiàn zài gǎi dào sì hào",
+        "english": "It moved from platform 2 to platform 4."
+      },
+      {
+        "traditional": "發車時間也改了嗎？",
+        "simplified": "发车时间也改了吗？",
+        "pinyin": "fā chē shí jiān yě gǎi le ma",
+        "english": "Has the departure time changed too?"
+      },
+      {
+        "traditional": "月臺沒變，車子誤點十分鐘。",
+        "simplified": "月台没变，车子误点十分钟。",
+        "pinyin": "yuè tái méi biàn chē zi wù diǎn shí fēn zhōng",
+        "english": "Same platform. The train is ten minutes late."
+      }
+    ],
+    "goal": "Ask about the time.",
+    "feedback": "原本 names the old platform. Confirm what else changed.",
+    "question": "Which detail changed?",
+    "choices": [
+      "The platform",
+      "The time"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 56,
+    "topic": 1,
+    "title": "Pick the right car",
+    "situation": "You have an unreserved train ticket. Ask which car to board.",
+    "turns": [
+      {
+        "traditional": "自由座在哪一節車廂？",
+        "simplified": "自由座在哪一节车厢？",
+        "pinyin": "zì yóu zuò zài nǎ yī jié chē xiāng",
+        "english": "Which car has unreserved seats?"
+      },
+      {
+        "traditional": "這一節是對號座，請往前走。",
+        "simplified": "这一节是对号座，请往前走。",
+        "pinyin": "zhè yī jié shì duì hào zuò qǐng wǎng qián zǒu",
+        "english": "This car has reserved seating. Walk forward, please."
+      },
+      {
+        "traditional": "前面那一節嗎？",
+        "simplified": "前面那一节吗？",
+        "pinyin": "qián miàn nà yī jié ma",
+        "english": "The car up ahead?"
+      },
+      {
+        "traditional": "這一節就是自由座。",
+        "simplified": "这一节就是自由座。",
+        "pinyin": "zhè yī jié jiù shì zì yóu zuò",
+        "english": "This is the unreserved car."
+      }
+    ],
+    "goal": "Confirm the direction.",
+    "feedback": "對號座 is the contrast. Ask if the next car is right.",
+    "question": "Where are the unreserved seats?",
+    "choices": [
+      "In this car",
+      "In a different car"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 57,
+    "topic": 1,
+    "title": "Collect luggage",
+    "situation": "An airport screen has changed. Check the baggage belt.",
+    "turns": [
+      {
+        "traditional": "請問行李在哪個轉盤？",
+        "simplified": "请问行李在哪个转盘？",
+        "pinyin": "qǐng wèn xíng lǐ zài nǎ ge zhuǎn pán",
+        "english": "Which carousel has the luggage?"
+      },
+      {
+        "traditional": "在五號轉盤，還沒開始。",
+        "simplified": "在五号转盘，还没开始。",
+        "pinyin": "zài wǔ hào zhuǎn pán hái méi kāi shǐ",
+        "english": "It’s carousel five. It hasn’t started yet."
+      },
+      {
+        "traditional": "我在五號轉盤等，謝謝。",
+        "simplified": "我在五号转盘等，谢谢。",
+        "pinyin": "wǒ zài wǔ hào zhuǎn pán děng xiè xie",
+        "english": "I’ll wait at carousel five, thank you."
+      },
+      {
+        "traditional": "五號轉盤是別的航班用的，請到六號。",
+        "simplified": "五号转盘是别的航班用的，请到六号。",
+        "pinyin": "wǔ hào zhuǎn pán shì bié de háng bān yòng de qǐng dào liù hào",
+        "english": "Carousel five is for another flight. Please go to six."
+      }
+    ],
+    "goal": "Confirm the belt.",
+    "feedback": "還沒 says the bags have yet to come out.",
+    "question": "Which belt now?",
+    "choices": [
+      "Six",
+      "Five"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 58,
+    "topic": 6,
+    "title": "Visit a preschool",
+    "situation": "Ask if you can visit a preschool before applying.",
+    "turns": [
+      {
+        "traditional": "報名前可以先參觀嗎？",
+        "simplified": "报名前可以先参观吗？",
+        "pinyin": "bào míng qián kě yǐ xiān cān guān ma",
+        "english": "Can we visit before signing up?"
+      },
+      {
+        "traditional": "可以，請先打電話預約。",
+        "simplified": "可以，请先打电话预约。",
+        "pinyin": "kě yǐ qǐng xiān dǎ diàn huà yù yuē",
+        "english": "Yes. Please call ahead to arrange it."
+      },
+      {
+        "traditional": "什麼時候打電話比較方便？",
+        "simplified": "什么时候打电话比较方便？",
+        "pinyin": "shén me shí hòu dǎ diàn huà bǐ jiào fāng biàn",
+        "english": "When is a good time to call?"
+      },
+      {
+        "traditional": "這個月只能在線上預約。",
+        "simplified": "这个月只能在线上预约。",
+        "pinyin": "zhè ge yuè zhǐ néng zài xiàn shàng yù yuē",
+        "english": "This month you can only book online."
+      }
+    ],
+    "goal": "Ask for a good time to call.",
+    "feedback": "The speaker asks for a call first. Find a good time.",
+    "question": "How do you book this month?",
+    "choices": [
+      "By phone",
+      "Online"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 59,
+    "topic": 7,
+    "title": "Read a field trip note",
+    "situation": "Check what children need for tomorrow’s field trip.",
+    "turns": [
+      {
+        "traditional": "明天校外教學要帶什麼？",
+        "simplified": "明天校外教学要带什么？",
+        "pinyin": "míng tiān xiào wài jiào xué yào dài shén me",
+        "english": "What should we bring for tomorrow’s trip?"
+      },
+      {
+        "traditional": "記得帶水壺，午餐學校會準備。",
+        "simplified": "记得带水壶，午餐学校会准备。",
+        "pinyin": "jì de dài shuǐ hú wǔ cān xué xiào huì zhǔn bèi",
+        "english": "Remember a water bottle. School will provide lunch."
+      },
+      {
+        "traditional": "需要帶雨衣嗎？",
+        "simplified": "需要带雨衣吗？",
+        "pinyin": "xū yào dài yǔ yī ma",
+        "english": "Do we need to pack a raincoat?"
+      },
+      {
+        "traditional": "改到下星期，明天照常上課。",
+        "simplified": "改到下星期，明天照常上课。",
+        "pinyin": "gǎi dào xià xīng qí míng tiān zhào cháng shàng kè",
+        "english": "It’s moved to next week. Tomorrow is a regular school day."
+      }
+    ],
+    "goal": "Check whether rain gear is needed.",
+    "feedback": "The school will provide lunch. Ask whether to pack a raincoat.",
+    "question": "What happens tomorrow?",
+    "choices": [
+      "Regular classes",
+      "Field trip"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 60,
+    "topic": 7,
+    "title": "Talk about friendships",
+    "situation": "Ask how a child is getting along at school.",
+    "turns": [
+      {
+        "traditional": "孩子跟同學相處得怎麼樣？",
+        "simplified": "孩子跟同学相处得怎么样？",
+        "pinyin": "hái zi gēn tóng xué xiāng chǔ de zěn me yàng",
+        "english": "How is my child getting along with classmates?"
+      },
+      {
+        "traditional": "上課很專心，下課比較安靜。",
+        "simplified": "上课很专心，下课比较安静。",
+        "pinyin": "shàng kè hěn zhuān xīn xià kè bǐ jiào ān jìng",
+        "english": "Very attentive in class, quieter during breaks."
+      },
+      {
+        "traditional": "可以舉個例子嗎？",
+        "simplified": "可以举个例子吗？",
+        "pinyin": "kě yǐ jǔ ge lì zi ma",
+        "english": "Could you give an example?"
+      },
+      {
+        "traditional": "下課常跟同學一起看書。",
+        "simplified": "下课常跟同学一起看书。",
+        "pinyin": "xià kè cháng gēn tóng xué yī qǐ kàn shū",
+        "english": "They often read together during breaks."
+      }
+    ],
+    "goal": "Ask for an example.",
+    "feedback": "下課 means a break here. Ask for an example of how your child acts with classmates.",
+    "question": "When do they read together?",
+    "choices": [
+      "In class",
+      "During breaks"
+    ],
+    "answer": 1
+  }
+]

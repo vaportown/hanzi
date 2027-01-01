@@ -122,12 +122,13 @@ struct PartsPanel: View {
     @Binding var selected: Int?
     @Binding var step: Int?
     let contextualReading: String?
+    var navigable = true
 
     var body: some View {
         let parts = brush.parts
         let index = selected.flatMap { parts.indices.contains($0) ? $0 : nil } ?? 0
         let part = parts[index]
-        let label = model.library.labels[part.symbol]
+        let label = model.library.component(part.symbol)
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 LabelLine(parts.count > 1 ? "Inside " + text : "One form")
@@ -151,7 +152,7 @@ struct PartsPanel: View {
                         } label: {
                             HStack(spacing: 6) {
                                 Text(symbol.isEmpty ? "···" : symbol).font(.chinese(25))
-                                if parts.count <= 3, let name = model.library.labels[symbol]?.reading, !name.isEmpty {
+                                if parts.count <= 3, let name = model.library.component(symbol)?.reading, !name.isEmpty {
                                     Text(name).font(.subheadline)
                                 }
                             }
@@ -168,28 +169,39 @@ struct PartsPanel: View {
                     }
                 }
                 if let label {
-                    Button {
-                        model.route.append(.family(part.symbol))
-                    } label: {
+                    let detail =
                         HStack(spacing: 8) {
                             Text(part.role.title).font(.subheadline.weight(.semibold)).foregroundStyle(Color.vermilion)
                             if part.role == .sound, !label.reading.isEmpty, let target = model.library.items[text] {
-                                let other = contextualReading != nil && contextualReading != target.reading
-                                Text(label.reading + " → " + target.reading + (other ? " (base)" : "")).font(.subheadline)
+                                let base = model.pronunciation(target)
+                                let other = contextualReading != nil && contextualReading != base
+                                Text(label.reading + " → " + base + (other ? " (base)" : "")).font(.subheadline)
                             } else {
                                 Text(label.meaning).font(.subheadline).multilineTextAlignment(.leading)
                             }
                             Spacer(minLength: 0)
-                            Image(systemName: "arrow.up.right").font(.caption.weight(.semibold))
+                            if navigable { Image(systemName: "arrow.up.right").font(.caption.weight(.semibold)) }
                         }.frame(minHeight: 44).contentShape(Rectangle())
-                    }.buttonStyle(.plain).accessibilityIdentifier("part.family")
-                    if let hint = part.hint {
+                    if navigable {
+                        Button { model.route.append(.family(part.symbol)) } label: { detail }
+                            .buttonStyle(.plain).accessibilityIdentifier("part.family")
+                    } else {
+                        detail
+                    }
+                    let regionalReading = model.useLocalReading && Scripts.entry(text)?.reading != nil
+                    if let hint = part.hint, !regionalReading {
                         Text(hint).font(.subheadline).lineSpacing(2).fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("part.tip")
                     } else if part.role == .sound {
                         Text("\(part.symbol) on its own can mean “\(label.meaning).” Sound clues can change over time.")
                             .font(.footnote).foregroundStyle(Color.secondaryInk)
                     }
+                } else if navigable, model.order.traditional,
+                          let members = model.library.traditionalFamilies[part.symbol], members.count > 1 {
+                    Button { model.route.append(.family(part.symbol)) } label: {
+                        Label("See this shape in \(members.count) characters", systemImage: "square.grid.2x2")
+                            .font(.subheadline).foregroundStyle(Color.jade).frame(minHeight: 44)
+                    }.accessibilityIdentifier("part.family")
                 } else {
                     Text("These strokes stay together here. Try the stroke view to follow their order.")
                         .font(.subheadline).foregroundStyle(Color.secondaryInk)
@@ -210,7 +222,8 @@ struct WordStudy: View {
     @Environment(ReaderModel.self) private var model
     var body: some View {
         let keys = item.letters
-        let syllables = item.syllables
+        let printKeys = model.spelling(item.text).map(String.init)
+        let syllables = model.pronunciation(item).split(separator: " ").map(String.init)
         let compact = typeSize.isAccessibilitySize
         let keepTogether = keys.count == 3 && typeSize <= .accessibility2
         let limit = compact && !keepTogether ? 2 : 4
@@ -222,7 +235,7 @@ struct WordStudy: View {
                     else { reveal() }
                 } label: {
                     VStack(spacing: 5) {
-                        Text(keys[index]).font(.chinese(110)).lineLimit(1).minimumScaleFactor(0.35)
+                        Text(printKeys[index]).font(model.hanFont(110)).lineLimit(1).minimumScaleFactor(0.35)
                             .frame(maxWidth: .infinity).aspectRatio(1, contentMode: .fit)
                         if revealed {
                             Text(syllables[index]).foregroundStyle(Color.jade).font(.callout)

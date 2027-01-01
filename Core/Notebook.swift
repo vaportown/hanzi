@@ -73,7 +73,7 @@ public struct Mark: Codable, Identifiable, Hashable, Sendable {
 }
 
 public struct Notebook: Sendable {
-    private static let fsrs = FSRS(parameters: .init(requestRetention: 0.90, w: FSRSDefaults.defaultWv6,
+    static let fsrs = FSRS(parameters: .init(requestRetention: 0.90, w: FSRSDefaults.defaultWv6,
                                                     enableFuzz: false, enableShortTerm: true,
                                                     learningSteps: ["1m", "10m"], relearningSteps: ["10m"]))
     public private(set) var marks = [Mark]()

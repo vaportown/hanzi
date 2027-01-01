@@ -617,7 +617,7 @@
 👀 @arrow.left.arrow.right|Eyes and arrows in two directions|东张西望
 🗣️ 💬|A person talking|自言自语
 @circle.lefthalf.filled ❓|Half a circle with a question mark|半信半疑
-🧹 ✨|Broom and sparkle|一干二净
+🍽️ ✨|A place setting with a sparkle|一干二净
 🛣️ 💨|A road and wind|一路顺风
 🚗 🐎 🐉|Car, horse and dragon|车水马龙
 🌊 @infinity|Waves and no end|川流不息
@@ -634,9 +634,9 @@
 ✋ 🐘|A hand and an elephant|盲人摸象
 🙉 🔔|Covered ears and a bell|掩耳盗铃
 🐉 🖌️ 👁️|Dragon, brush and eye|画龙点睛
-🐂 @music.note|An ox listening to music|对牛弹琴
+🐂 @music.note|An ox beside a musical note|对牛弹琴
 ❄️ 🔥|Snow and fire|雪中送炭
-🌺|A flower|锦上添花
+🧵 🌸|A spool of thread and a blossom|锦上添花
 👴 🐎|An old man and a horse|塞翁失马
 💧 ⛰️|Water and a mountain|饮水思源
 📖 💡|Book and a new idea|温故知新
@@ -1047,7 +1047,7 @@
 🪙 🍽️|Eating from a plate of old coins|吃老本
 🍽️ 🤢|A plate too much to digest|吃不消
 🚪 🥣|A closed door and a bowl of soup|吃闭门羹
-🫘 🧈|Beans and a block of tofu|吃豆腐
+🫘 🥢|Beans and chopsticks|吃豆腐
 🧊 🍚|Ice and a bowl of rice|炒冷饭
 🔩 🍚 🥣|An iron bowl of rice|铁饭碗
 🦑 🔥|A squid over fire|炒鱿鱼
@@ -1084,7 +1084,7 @@
 🎤 🔀|Singing the opposite way|唱反调
 🌊 🤡|The sea and a clown|出洋相
 🐎 💣|A horse with a cannon behind|马后炮
-⚖️ 🟰|A balance and an equals sign|半斤八两
+⚖️ 🪨|A balance and a rock|半斤八两
 🙏 🦶|Praying at a foot|抱佛脚
 🫳 ✨|A hand showing a trick|露一手
 🦚|A peacock showing off|摆架子
@@ -1101,7 +1101,7 @@
 🙄|Rolling eyes|白眼
 👀 ⬆️ ✋|Eyes up high and a hand down low|眼高手低
 🌟 🧍|A star and a person|红人
-🔥 🤒|Fire and a feverish face|上火
+⬆️ 🔥|An upward arrow and a flame|上火
 💔 🌫️|A broken heart in grey haze|灰心
 🕶️ ✨|Stylish sunglasses|洋气
 ➡️ ⬅️|Arrows pointing east and west|东西
@@ -1115,7 +1115,7 @@
 🧊 📦|Ice and a box|冰箱
 🌾 〰️|Wheat and a long wavy strip|面条
 🐻 🐱|A bear and a cat|熊猫
-👴 🐀|An old man and a rat|老鼠
+🐀|A rat|老鼠
 🐭 🎯|A mouse and a target|鼠标
 🔊 🕰️|Loud noise and a clock|闹钟
 🩹|A bandage|受伤
@@ -1134,7 +1134,7 @@
 ☀️ 🧣|Sunshine and a scarf|暖和
 🪶 😌|A feather and a relaxed face|轻松
 🛀|Relaxing in a bath|放松
-⛽ 💪|A fuel pump and a flexed arm|加油
+🏁 📣|A checkered flag and a megaphone|加油
 🐴 🐯|A horse and a tiger|马马虎虎
 🚕 ✋|A hand raised for a taxi|打车
 🌐 ⬆️|The web and an up arrow|上网
@@ -1174,6 +1174,6 @@
 👂 🌬️|Wind blowing past an ear|耳边风
 👻 🤏|A small ghost|小气鬼
 👻 🍺|A ghost and a beer|酒鬼
-🎋 📦|A carrying pole and a load|担子
+🎋 📦|Bamboo and a parcel|担子
 🙄 🧍|An eye-roll at a person|德行
 # <<< figurative expressions

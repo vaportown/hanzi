@@ -44,7 +44,7 @@ struct ListenScreen: View {
                 }
                 if showAll {
                     VStack(alignment: .leading, spacing: 10) {
-                        Text(item.displayReading).font(.headline).foregroundStyle(Color.jade)
+                        Text(model.useLocalReading ? item.taiwanReading : item.displayReading).font(.headline).foregroundStyle(Color.jade)
                         Text(item.meaning).font(.book(27)).accessibilityIdentifier("listen.meaning")
                         Text(item.note).font(.body).lineSpacing(3)
                     }
@@ -91,6 +91,7 @@ struct ListenScreen: View {
             ForEach(letters.indices, id: \.self) { index in
                 let visible = showAll || uncovered.contains(index) || familiar.contains(index)
                 let letter = letters[index]
+                let shown = model.spelling(letter, within: item.text, at: index)
                 Button {
                     if visible {
                         model.open(letter, within: item.text, at: index)
@@ -101,7 +102,7 @@ struct ListenScreen: View {
                     ZStack {
                         RoundedRectangle(cornerRadius: 9).fill(visible ? Color.slip : Color.wash)
                         if visible {
-                            Text(letter).font(.chinese(42)).minimumScaleFactor(0.6).lineLimit(1)
+                            Text(shown).font(model.hanFont(42)).minimumScaleFactor(0.6).lineLimit(1)
                                 .foregroundStyle(familiar.contains(index) ? Color.ink : Color.vermilion)
                         } else {
                             Capsule().fill(Color.secondaryInk.opacity(0.6)).frame(width: 21, height: 2).offset(y: 13)
@@ -109,7 +110,7 @@ struct ListenScreen: View {
                     }.frame(height: 74)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(visible ? "Explore \(letter)" : "Reveal character \(index + 1)")
+                .accessibilityLabel(visible ? "Explore \(shown)" : "Reveal character \(index + 1)")
                 .accessibilityIdentifier("listen.tile.\(index)")
                 .tactile(.selection, trigger: uncovered.contains(index))
             }

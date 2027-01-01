@@ -46,7 +46,7 @@ struct SceneSlip: View {
                     } else {
                         Image(systemName: place.symbol).font(.title3)
                     }
-                    Text(place.id == "menu" ? "今日菜单" : place.name).font(.chinese(20).weight(.semibold))
+                    Text(model.order.heading(place.id == "menu" ? "今日菜单" : place.name)).font(model.hanFont(20).weight(.semibold))
                 }
                 if !stacked { Spacer() }
                 Button { model.route.append(.place(place.id)) } label: {
@@ -62,23 +62,33 @@ struct SceneSlip: View {
             Rectangle().frame(height: 0.7).padding(.top, 2)
             ForEach(Array(samples.enumerated()), id: \.element) { index, term in
                 Button { model.open(term) } label: {
-                    HStack(spacing: 12) {
+                    let prices = model.order.traditional && model.preferences.taiwanUsage
+                        ? ["蛋炒饭": "NT$90", "牛肉面": "NT$150", "米饭": "NT$15"]
+                        : ["蛋炒饭": "¥16", "牛肉面": "¥26", "米饭": "¥3"]
+                    let price = place.id == "menu" ? prices[term] : nil
+                    let row = stacked && price != nil ? AnyLayout(VStackLayout(alignment: .leading, spacing: 3)) :
+                        AnyLayout(HStackLayout(spacing: 12))
+                    row {
                         if transit {
                             Image(systemName: index == 0 ? "arrow.up" : (index == 1 ? "arrow.right" : "arrow.turn.up.left"))
                         }
                         if transit {
-                            Text(term).font(.chinese(22))
+                            Text(model.spelling(term)).font(model.hanFont(22))
                         } else {
-                            Highlight(term, match: text, at: term == context ? position : nil)
-                                .font(.chinese(22)).multilineTextAlignment(.leading)
+                            let location = term == context ? position : model.library.items[term]?.position(of: text, at: nil)
+                            Highlight(model.spelling(term), match: model.spelling(text, within: term, at: location), at: location)
+                                .font(model.hanFont(22)).multilineTextAlignment(.leading)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
-                        if place.id == "menu", let price = ["蛋炒饭": "16", "牛肉面": "26", "米饭": "3"][term] {
-                            Rectangle().fill(.clear).frame(maxWidth: .infinity, maxHeight: 1).overlay {
-                                DottedRule().stroke(Color.secondaryInk.opacity(0.52),
-                                    style: StrokeStyle(lineWidth: 1.4, lineCap: .round, dash: [0.1, 5]))
+                        if let price {
+                            if !stacked {
+                                Rectangle().fill(.clear).frame(maxWidth: .infinity, maxHeight: 1).overlay {
+                                    DottedRule().stroke(Color.secondaryInk.opacity(0.52),
+                                        style: StrokeStyle(lineWidth: 1.4, lineCap: .round, dash: [0.1, 5]))
+                                }
                             }
-                            Text("¥" + price).font(.system(.body, design: .monospaced))
+                            Text(price).font(.system(stacked ? .caption : .body, design: .monospaced))
+                                .fixedSize().padding(.bottom, stacked ? 6 : 0)
                         } else {
                             Spacer()
                             Image(systemName: "chevron.right").font(.caption)
@@ -136,7 +146,7 @@ struct GlyphStrip: View {
                 let seen = model.notebook.seen.contains(ch)
                 Button { model.open(ch) } label: {
                     VStack(spacing: 4) {
-                        Text(ch).font(.chinese(32)).foregroundStyle(seen ? Color.jade : .ink)
+                        Text(model.spelling(ch)).font(model.hanFont(32)).foregroundStyle(seen ? Color.jade : .ink)
                         if seen { Circle().fill(Color.jade).frame(width: 4, height: 4) }
                     }
                     .frame(maxWidth: .infinity, minHeight: 65)
@@ -153,8 +163,10 @@ struct FamilyScreen: View {
     let key: String
     @State private var showHints = CueMode.preferred == .readings
     var body: some View {
-        let label = model.library.labels[key]
-        let forms = model.library.families[key] ?? []
+        let canonical = model.library.key(for: key) ?? key
+        let label = model.library.component(key)
+        let traditional = model.order.traditional && model.library.traditionalFamilies[key] != nil
+        let forms = (traditional ? model.library.traditionalFamilies : model.library.families)[key] ?? []
         Page {
             TopBar("Shared shapes") { SearchTool() }
         } content: {
@@ -174,24 +186,25 @@ struct FamilyScreen: View {
             if let full = label?.full {
                 Text("\(key) is a compact form of \(full).").foregroundStyle(Color.secondaryInk)
                 if model.library.items[full] != nil { RowLink(text: full) }
-            } else if model.library.items[key] != nil {
-                RowLink(text: key)
+            } else if model.library.items[canonical] != nil {
+                RowLink(text: canonical, source: key)
             }
             let sound = forms.filter { text in
-                model.library.forms[text]?.parts.contains(where: { $0.symbol == key && $0.role == .sound }) == true
+                (!traditional || Scripts.traditional(text) == text) &&
+                    model.library.forms[text]?.parts.contains(where: { $0.symbol == key && $0.role == .sound }) == true
             }
-            if !forms.isEmpty { LabelLine("Find the shared part") }
+            if !forms.isEmpty { LabelLine(traditional ? "Shared in Traditional" : "Shared in Simplified") }
             if !sound.isEmpty {
                 Button { model.say(sound.prefix(8).joined(separator: "。")) } label: {
                     Label("Hear the sound family", systemImage: "ear")
                         .font(.subheadline.weight(.medium)).foregroundStyle(Color.jade)
                 }.accessibilityIdentifier("family.say")
-                Comparisons(keys: sound, shared: key, hints: showHints)
+                Comparisons(keys: sound, shared: key, hints: showHints, traditional: traditional)
             }
             let rest = forms.filter { !sound.contains($0) }
             if !rest.isEmpty {
                 if !sound.isEmpty { LabelLine("Other uses") }
-                Comparisons(keys: rest, shared: key, hints: showHints)
+                Comparisons(keys: rest, shared: key, hints: showHints, traditional: traditional)
             }
             if forms.isEmpty && model.library.items[key] == nil {
                 Text("This is the only example in this edition.").foregroundStyle(Color.secondaryInk)
@@ -204,9 +217,10 @@ struct Comparisons: View {
     let keys: [String]
     let shared: String
     let hints: Bool
+    let traditional: Bool
     var body: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 9)], spacing: 9) {
-            ForEach(keys, id: \.self) { key in PreviewGlyph(text: key, shared: shared, hints: hints) }
+            ForEach(keys, id: \.self) { key in PreviewGlyph(text: key, shared: shared, hints: hints, traditional: traditional) }
         }
     }
 }
@@ -217,10 +231,12 @@ private struct PreviewGlyph: View {
     @Environment(ReaderModel.self) private var model
     let text, shared: String
     let hints: Bool
+    let traditional: Bool
     @State private var shape: Brush?
 
     var body: some View {
         let item = model.library.items[text]
+        let printed = traditional ? Scripts.traditional(text) : text
         Button { model.open(text) } label: {
             VStack(spacing: 5) {
                 if let shape {
@@ -228,7 +244,7 @@ private struct PreviewGlyph: View {
                         let rect = CGRect(origin: .zero, size: size).insetBy(dx: 3, dy: 3)
                         let transform = shape.transform(in: rect)
                         for part in shape.parts {
-                            let match = part.symbol == shared || model.library.labels[part.symbol]?.full == shared
+                            let match = part.symbol == shared || (!traditional && model.library.labels[part.symbol]?.full == shared)
                             for stroke in part.strokes {
                                 context.fill(Path(shape.paths[stroke]).applying(transform),
                                              with: .color(match ? .vermilion : .ink))
@@ -236,17 +252,17 @@ private struct PreviewGlyph: View {
                         }
                     }.frame(height: 68)
                 } else {
-                    Text(text).font(.chinese(46)).frame(height: 68)
+                    Text(printed).font(model.hanFont(46)).frame(height: 68)
                 }
                 if hints, let item {
-                    Text(item.reading).foregroundStyle(Color.jade).font(.subheadline)
+                    Text(model.pronunciation(item)).foregroundStyle(Color.jade).font(.subheadline)
                     Text(item.meaning).font(.caption).foregroundStyle(Color.secondaryInk)
                         .lineLimit(2, reservesSpace: true).minimumScaleFactor(0.8).multilineTextAlignment(.center)
                 }
             }.padding(8).frame(maxWidth: .infinity)
                 .background(Color.slip, in: RoundedRectangle(cornerRadius: 10))
         }.buttonStyle(.plain).accessibilityIdentifier("family.glyph." + text)
-            .accessibilityLabel(hints ? [text, item?.reading, item?.meaning].compactMap { $0 }.joined(separator: ", ") : text)
-            .onAppear { if shape == nil { shape = model.library.brush(for: text) } }
+            .accessibilityLabel(hints ? [printed, item.map { model.pronunciation($0) }, item?.meaning].compactMap { $0 }.joined(separator: ", ") : printed)
+            .onChange(of: printed, initial: true) { shape = model.library.writingModel(printed) }
     }
 }

@@ -110,8 +110,9 @@ struct PassageMaterial: View {
     }
 
     private func receiptCell(_ span: WordSpan, line i: Int, expanded: Bool) -> some View {
-        Button { select(SelectedWord(line: i, span: span)) } label: {
-            Text(span.text)
+        let text = String(scene.lines[i].shown(model.order).dropFirst(span.first).prefix(span.text.count))
+        return Button { select(SelectedWord(line: i, span: span)) } label: {
+            Text(text)
                 .font(.custom("PingFangSC-Regular", size: 22, relativeTo: .body))
                 .lineLimit(1).minimumScaleFactor(0.65)
                 .frame(maxWidth: expanded ? .infinity : nil, minHeight: 44, alignment: .leading)
@@ -119,7 +120,7 @@ struct PassageMaterial: View {
                 .background(breaks ? Color.jade.opacity(0.08) : .clear, in: RoundedRectangle(cornerRadius: 8))
                 .contentShape(Rectangle())
         }.buttonStyle(.plain)
-        .accessibilityLabel("Order line \(i + 1), \(span.text)")
+        .accessibilityLabel("Order line \(i + 1), \(text)")
         .accessibilityIdentifier("word.\(i).\(span.first)")
     }
 

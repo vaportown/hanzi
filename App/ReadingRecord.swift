@@ -92,6 +92,7 @@ struct ReadingRecordScreen: View {
 }
 
 struct AttemptDetails: View {
+    @Environment(ReaderModel.self) private var model
     let attempt: ReadingAttempt
     let scene: Passage
     var body: some View {
@@ -100,7 +101,7 @@ struct AttemptDetails: View {
             Text(attempt.date.formatted(date: .abbreviated, time: .shortened))
                 .font(.caption).foregroundStyle(Color.secondaryInk)
             Text(attempt.first?.title ?? "In progress").font(.callout.weight(.medium)).foregroundStyle(Color.jade)
-            Text(scene.text).font(.chinese(20)).fixedSize(horizontal: false, vertical: true)
+            Text(scene.shown(model.order)).font(model.hanFont(20)).fixedSize(horizontal: false, vertical: true)
             if let q = scene.decision {
                 Text(q.question)
                 let answers = attempt.choices.compactMap { q.choices.indices.contains($0) ? q.choices[$0] : nil }

@@ -11,17 +11,18 @@ private struct HintMaterial {
     let association: Association?
     let near: [String]
 
-    @MainActor init(_ item: Reading, context key: String?, at position: Int?, library: Library) {
+    @MainActor init(_ item: Reading, context key: String?, at position: Int?, face: String, traditional: Bool, model: ReaderModel) {
+        let library = model.library
         self.item = item
         let word = key.flatMap { library.items[$0] }
         let i = word?.position(of: item.text, at: position)
         context = word
         index = i
-        let sound = i.flatMap { index in word?.syllables[index] } ?? item.reading
-        reading = sound
+        reading = model.pronunciation(item, in: key, at: i)
         meaning = i.flatMap { index in word.map { library.meaning(of: $0, at: index) } } ?? item.meaning
         association = Association.cue(for: item.text, in: library, context: key, at: position)
-        example = library.example(for: item.text, reading: sound, meaning: meaning, excluding: key)
+        example = library.example(for: item.text, reading: reading, meaning: meaning, excluding: key,
+                                  printed: face, traditional: traditional, taiwanVoice: model.useLocalReading)
         let exact = library.picture(for: item.text, within: key, at: position)
         let fallback = key == nil ? example.flatMap {
             library.picture(for: item.text, within: $0.text, at: $0.index)
@@ -52,7 +53,7 @@ private struct HintScrollKey: EnvironmentKey {
     static var defaultValue: ScrollViewProxy? { nil }
 }
 
-private extension EnvironmentValues {
+extension EnvironmentValues {
     var hintScroll: ScrollViewProxy? {
         get { self[HintScrollKey.self] }
         set { self[HintScrollKey.self] = newValue }
@@ -72,6 +73,7 @@ struct HintShelf: View {
     let item: Reading
     var context: String? = nil
     var position: Int? = nil
+    var shown: String?
     var usage: Usage = .card
     var requested: (Clue) -> Void = { _ in }
     @Environment(ReaderModel.self) private var model
@@ -88,8 +90,21 @@ struct HintShelf: View {
     @State private var laidOut = 0
     @State private var last: Clue?
 
+    private var face: String { shown ?? model.spelling(item.text, within: context, at: position) }
+
+    private var traditional: Bool {
+        let local = Scripts.glyph(item.text, within: context.flatMap { word in
+            position.map { WordOccurrence(text: word, index: $0) }
+        })
+        return local == item.text ? model.order.traditional : face == local
+    }
+
+    private func printWord(_ key: String) -> String {
+        traditional ? Scripts.traditional(key) : key
+    }
+
     var body: some View {
-        let material = HintMaterial(item, context: context, at: position, library: model.library)
+        let material = HintMaterial(item, context: context, at: position, face: face, traditional: traditional, model: model)
         let options = HintOptions(encoded)
         let available = usage == .listening
             ? material.available.intersection([.association, .rhythm, .picture, .meaning, .pinyin])
@@ -279,25 +294,27 @@ struct HintShelf: View {
             if let picture = material.picture {
                 PictureStrip(picture: picture, size: 32, tint: revealed.contains(.association) ? material.association?.tint ?? .jade : .jade)
                 if picture.subject != item.text {
-                    Text(usage == .listening ? "For the spoken word" : "For the whole word \(picture.subject)").font(.subheadline)
+                    Text(usage == .listening ? "For the spoken word" : "For the whole word \(printWord(picture.subject))").font(.subheadline)
                 }
             }
         case .example:
             if let word = material.example {
-                Highlight(word.text, match: item.text, at: word.index).font(.chinese(27))
+                let example = printWord(word.text)
+                let match = String(example.dropFirst(word.index).prefix(item.text.count))
+                Highlight(example, match: match, at: word.index).font(model.hanFont(27))
             }
         case .parts:
-            ShapeHint(item: item, tint: revealed.contains(.association) ? material.association?.tint ?? .vermilion : .vermilion)
+            ShapeHint(face: face, tint: revealed.contains(.association) ? material.association?.tint ?? .vermilion : .vermilion)
         case .neighbors:
             WordFlow(gap: 15) {
                 ForEach(material.near, id: \.self) { word in
-                    Highlight(word, match: item.text).font(.chinese(21))
+                    Highlight(printWord(word), match: face).font(model.hanFont(21))
                 }
             }
         case .rhythm:
             ToneLine(reading: material.reading, tint: revealed.contains(.association) ? material.association?.tint ?? .jade : .jade)
         case .print:
-            PrintComparison(text: item.text)
+            PrintComparison(text: face)
         case .sound:
             WordFlow {
                 Button { model.say(context ?? item.text) } label: {
@@ -308,7 +325,7 @@ struct HintShelf: View {
                 }
             }.font(.subheadline).foregroundStyle(Color.jade)
         case .pinyin:
-            PinyinLine(item.kind == .character ? material.reading : item.displayReading)
+            PinyinLine(item.kind == .character || model.useLocalReading ? material.reading : item.displayReading)
                 .font(.title3.weight(.medium)).foregroundStyle(Color.jade)
         case .meaning:
             let sense = usage == .listening
@@ -321,7 +338,7 @@ struct HintShelf: View {
 }
 
 private struct ShapeHint: View {
-    let item: Reading
+    let face: String
     let tint: Color
     @Environment(ReaderModel.self) private var model
     @State private var i = 0
@@ -335,24 +352,25 @@ private struct ShapeHint: View {
     }
 
     var body: some View {
-        let key = item.letters[i]
+        let letters = face.map(String.init)
+        let key = letters[i]
         VStack(alignment: .leading, spacing: 5) {
-            if item.text.count > 1 {
+            if letters.count > 1 {
                 WordFlow(gap: 3, lineGap: 3) {
-                    ForEach(item.letters.indices, id: \.self) { index in
+                    ForEach(letters.indices, id: \.self) { index in
                         Button { i = index; part = 0; stroke = nil } label: {
-                            Text(item.letters[index]).font(.chinese(25)).frame(minWidth: 44, minHeight: 44)
+                            Text(letters[index]).font(model.hanFont(25)).frame(minWidth: 44, minHeight: 44)
                                 .foregroundStyle(i == index ? Color.paper : .ink)
                                 .background(i == index ? tint : Color.wash, in: RoundedRectangle(cornerRadius: 9))
                         }
-                        .accessibilityLabel("\(item.letters[index]), character \(index + 1) of \(item.letters.count)")
+                        .accessibilityLabel("\(letters[index]), character \(index + 1) of \(letters.count)")
                         .accessibilityAddTraits(i == index ? .isSelected : [])
                     }
                 }
             }
-            if let form = model.library.forms[key], form.parts.indices.contains(part) {
+            if let form = model.library.writingModel(key), form.parts.indices.contains(part) {
                 let selected = form.parts[part]
-                let count = model.library.strokes[key]?.count ?? 0
+                let count = form.paths.count
                 WordFlow(gap: 14) {
                     VStack(spacing: 0) {
                         Button { step(count) } label: {
@@ -387,11 +405,14 @@ private struct ShapeHint: View {
                         Text(selected.role.title).font(.caption.weight(.medium)).foregroundStyle(tint)
                     }
                 }
-                let family = (model.library.families[selected.symbol] ?? []).filter { $0 != key }
+                let traditional = model.order.traditional && Scripts.traditional(key) == key
+                let families = traditional ? model.library.traditionalFamilies : model.library.families
+                let family = (families[selected.symbol] ?? []).map { traditional ? Scripts.traditional($0) : $0 }
+                    .filter { $0 != key }
                 if !family.isEmpty {
                     WordFlow(gap: 12) {
                         ForEach(Array(family.prefix(4)), id: \.self) { letter in
-                            let shared = model.library.forms[letter]?.parts.firstIndex { $0.symbol == selected.symbol }
+                            let shared = model.library.writingModel(letter)?.parts.firstIndex { $0.symbol == selected.symbol }
                             PrintedText(text: letter, face: .brush, size: 40, part: shared, tint: tint)
                         }
                     }.accessibilityLabel("Also seen in " + family.prefix(4).joined(separator: ", "))

@@ -107,7 +107,7 @@ struct ExcerptReader: View {
                 Button { breaks.toggle() } label: {
                     Label(breaks ? "Continuous" : "Words", systemImage: "text.word.spacing").frame(minHeight: 44)
                 }.accessibilityIdentifier("clip.words")
-                Button { model.say(text) } label: {
+                Button { model.say(text, source: true) } label: {
                     Label("Hear", systemImage: "speaker.wave.2").frame(minHeight: 44)
                 }
                 Button { model.stopSpeaking() } label: {

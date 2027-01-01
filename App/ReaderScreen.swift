@@ -14,7 +14,14 @@ struct ReaderScreen: View {
     @State private var step: Int?
     @State private var revealed = false
     @State private var grade: Recall?
+    @State private var compared = false
+    @State private var assisted = false
     @State private var brush: Brush?
+
+    private var occurrence: Int? {
+        context.flatMap { model.library.items[$0]?.position(of: text, at: position) }
+    }
+    private var printed: String { model.spelling(text, within: context, at: occurrence) }
 
     var body: some View {
         let library = model.library
@@ -37,7 +44,7 @@ struct ReaderScreen: View {
                             study(item)
                             meaning(item)
                             parts
-                            RecallPanel(text: text, grade: $grade)
+                            rating
                         }.frame(maxWidth: 480)
                         VStack(alignment: .leading, spacing: 14) {
                             story(item)
@@ -49,8 +56,8 @@ struct ReaderScreen: View {
                     study(item)
                     meaning(item)
                     parts
+                    rating
                     story(item)
-                    RecallPanel(text: text, grade: $grade)
                     connections(item, place: place)
                 } else {
                     locationLine(item: item, place: place)
@@ -81,14 +88,19 @@ struct ReaderScreen: View {
         .onAppear {
             // Every page starts as a flashcard. Pinyin, meaning and parts
             // appear only after a tap.
-            if brush == nil { brush = library.brush(for: text) }
+            brush = library.writingModel(printed)
+        }
+        .onChange(of: printed) {
+            selected = nil
+            step = nil
+            brush = library.writingModel(printed)
         }
         .onDisappear { model.stopSpeaking() }
     }
 
     @ViewBuilder private var parts: some View {
         if let brush {
-            PartsPanel(text: text, brush: brush, selected: $selected, step: $step,
+            PartsPanel(text: printed, brush: brush, selected: $selected, step: $step,
                        contextualReading: contextualReading)
         }
     }
@@ -96,6 +108,7 @@ struct ReaderScreen: View {
     @ViewBuilder private func story(_ item: Reading) -> some View {
         if let example = item.example { InConversation(item: item, example: example) }
         Origin(item: item)
+        ContrastExercise(key: item.text)
     }
 
     @ViewBuilder private func connections(_ item: Reading, place: Place?) -> some View {
@@ -110,9 +123,24 @@ struct ReaderScreen: View {
         }
     }
 
+    @ViewBuilder private var rating: some View {
+        if compared {
+            Text("First comparison. Your review date stays the same.")
+                .font(.subheadline).foregroundStyle(Color.secondaryInk)
+                .accessibilityIdentifier("reader.firstForm")
+        } else {
+            RecallPanel(text: text, shown: printed, assisted: assisted, grade: $grade)
+        }
+    }
+
     private func reveal() {
         guard !revealed else { return }
         if selected == nil, let brush { selected = brush.parts.indices.first }
+        if model.library.supportsForms, model.formPractice.firstComparison(text, shown: printed,
+                hasPriorGrade: model.notebook.lastReview(of: text) != nil) {
+            compared = true
+            model.rememberForm(text, shown: printed, result: nil, assisted: true)
+        }
         revealed = true
         model.record(Mark(text, "reveal"))
     }
@@ -131,18 +159,18 @@ struct ReaderScreen: View {
                     }.foregroundStyle(Color.jade).frame(minHeight: 40)
                 }.buttonStyle(.plain).accessibilityIdentifier("open.place")
             } else {
-                LabelLine(item.kind == .idiom ? "成语" : item.kind == .figure ? "Expression" : "Follow the strokes",
+                LabelLine(item.kind == .idiom ? model.spelling("成语") : item.kind == .figure ? "Expression" : "Follow the strokes",
                           tint: .jade)
             }
             if !stacked { Spacer(minLength: 6) }
             if let context, context.contains(text), context != text {
                 Button { model.open(context) } label: {
-                    Highlight(context, match: text, at: position).font(.chinese(19))
+                    Highlight(model.spelling(context), match: printed, at: position).font(model.hanFont(19))
                         .lineLimit(stacked ? nil : 1).minimumScaleFactor(0.72)
                         .frame(minHeight: 40)
                 }.buttonStyle(.plain)
             } else if let place {
-                Text(place.name).font(.chinese(18)).foregroundStyle(Color.secondaryInk)
+                Text(model.order.heading(place.name)).font(model.hanFont(18)).foregroundStyle(Color.secondaryInk)
             }
         }
     }
@@ -151,10 +179,10 @@ struct ReaderScreen: View {
         VStack(spacing: 11) {
             if entry.kind == .character {
                 if let brush {
-                    InkStudy(text: text, brush: brush, selected: $selected, step: $step, reveal: reveal)
+                    InkStudy(text: printed, brush: brush, selected: $selected, step: $step, reveal: reveal)
                         .frame(maxWidth: width == .regular ? 330 : 240)
                 } else {
-                    Button(action: reveal) { Text(text).font(.chinese(150)) }.frame(height: 248)
+                    Button(action: reveal) { Text(printed).font(model.hanFont(150)) }.frame(height: 248)
                 }
             } else {
                 WordStudy(item: entry, revealed: revealed, reveal: reveal)
@@ -167,7 +195,8 @@ struct ReaderScreen: View {
                         .frame(minHeight: 44)
                 }.accessibilityIdentifier("reveal")
                     .walk("reveal") { reveal() }
-                HintShelf(item: entry, context: context, position: position, usage: .reader)
+                HintShelf(item: entry, context: context, position: occurrence, shown: printed, usage: .reader,
+                          requested: { _ in assisted = true })
                     .id(text)
             }
         }
@@ -177,15 +206,16 @@ struct ReaderScreen: View {
     private var contextualReading: String? {
         guard let context, let word = model.library.items[context],
               let index = word.position(of: text, at: position) else { return nil }
-        return word.syllables[index]
+        return model.useLocalReading ? String(word.taiwanReading.split(separator: " ")[index]) : word.syllables[index]
     }
 
     @ViewBuilder private func meaning(_ item: Reading) -> some View {
         let use = context.flatMap { model.library.items[$0] }
         let index = use?.position(of: text, at: position)
-        let reading = contextualReading ?? item.reading
+        let base = model.pronunciation(item)
+        let reading = contextualReading ?? base
         let sense = index.flatMap { i in use.map { model.library.meaning(of: $0, at: i) } } ?? item.meaning
-        let differs = reading != item.reading || sense != item.meaning
+        let differs = reading != base || sense != item.meaning
         VStack(alignment: .leading, spacing: 10) {
             if item.readsInPieces { Literally(item: item, guessing: false) }
             HStack(alignment: .center) {
@@ -203,10 +233,12 @@ struct ReaderScreen: View {
                     .foregroundStyle(Color.jade)
                     .background(Color.jade.opacity(0.1), in: Circle())
             }
-            if reading != item.reading, let context, item.kind == .character {
-                Text("In \(context) you hear \(reading). Another reading is \(item.reading), “\(item.meaning).”")
+            ScriptPair(item: item, word: context, index: index)
+            if reading != base, let context, item.kind == .character {
+                Text("In \(model.spelling(context)) you hear \(reading). On its own, \(model.spelling(text)) reads \(base), “\(item.meaning).”")
                     .font(.subheadline.weight(.medium)).foregroundStyle(Color.secondaryInk)
             }
+            if model.order.traditional && item.text != item.traditional { LabelLine("Simplified reading tip") }
             Text(item.note).font(.body).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
                     .accessibilityLabel("Reading tip. " + item.note)
         }.padding(.bottom, 2)
@@ -230,8 +262,9 @@ struct ReaderScreen: View {
             LabelLine("In four beats")
             WordList(terms: sayings)
         }
-        if let family = model.library.families[text], !family.isEmpty {
-            LabelLine("Built with " + text)
+        let groups = model.order.traditional ? model.library.traditionalFamilies : model.library.families
+        if let family = groups[printed], !family.isEmpty {
+            LabelLine("Built with " + printed)
             GlyphStrip(keys: family)
         }
     }
@@ -239,7 +272,7 @@ struct ReaderScreen: View {
     @ViewBuilder private func wordConnections(_ item: Reading) -> some View {
         let inner = model.library.inside(item.text)
         if !inner.isEmpty {
-            LabelLine("Words inside " + item.text)
+            LabelLine("Words inside " + printed)
             WordList(terms: inner)
         }
         LabelLine("Character by character")
@@ -248,8 +281,8 @@ struct ReaderScreen: View {
                 let ch = item.letters[i]
                 Button { model.open(ch, within: item.text, at: i) } label: {
                     HStack(spacing: 15) {
-                        Text(ch).font(.chinese(31))
-                        Text(item.syllables[i]).foregroundStyle(Color.jade).font(.callout).lineLimit(1).minimumScaleFactor(0.7).layoutPriority(1)
+                        Text(model.spelling(ch, within: item.text, at: i)).font(model.hanFont(31))
+                        Text(model.pronunciation(item, in: item.text, at: i)).foregroundStyle(Color.jade).font(.callout).lineLimit(1).minimumScaleFactor(0.7).layoutPriority(1)
                         Spacer()
                         Text(model.library.meaning(of: item, at: i)).font(.subheadline).multilineTextAlignment(.trailing)
                         Image(systemName: "chevron.right").font(.caption2)
@@ -320,7 +353,8 @@ struct InConversation: View {
                 Tool("speaker.wave.2", "Hear example", "example.audio") { model.say(example.sentence) }
                     .foregroundStyle(Color.jade)
             }
-            Highlight(example.sentence, match: item.text).font(.chinese(22)).lineSpacing(5)
+            let sentence = model.order.traditional ? Scripts.sentence(example.sentence) ?? example.sentence : example.sentence
+            Highlight(sentence, match: model.spelling(item.text)).font(model.hanFont(22)).lineSpacing(5)
                 .fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
             Text(example.translation).font(.subheadline).lineSpacing(3).foregroundStyle(Color.secondaryInk)
         }
@@ -328,11 +362,16 @@ struct InConversation: View {
 }
 
 struct Origin: View {
+    @Environment(ReaderModel.self) private var model
     let item: Reading
     var body: some View {
         if let note = item.history, let source = item.source {
             VStack(alignment: .leading, spacing: 9) {
                 LabelLine(title, tint: .jade)
+                if model.library.supportsForms, item.kind == .character, item.traditional != item.text {
+                    Text("The note follows \(item.text) and its earlier forms. The reference uses \(source).")
+                        .font(.footnote).foregroundStyle(Color.secondaryInk)
+                }
                 Text(note).font(.body).lineSpacing(3)
                 if let link = Self.url(source, term: item.text) {
                     Link(destination: link) {
@@ -372,12 +411,21 @@ struct Origin: View {
 struct RecallPanel: View {
     @Environment(ReaderModel.self) private var model
     let text: String
+    let shown: String
+    let assisted: Bool
     @Binding var grade: Recall?
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var expanded = false
+    @Environment(\.hintScroll) private var scroller
+    @Environment(\.accessibilityReduceMotion) private var reduced
     private func schedule(_ choice: Recall) {
         guard grade == nil else { return }
-        if model.record(Mark(text, "rate", value: choice.rawValue)) { grade = choice }
+        if model.record(Mark(text, "rate", value: choice.rawValue)) {
+            grade = choice
+            if model.library.supportsForms {
+                model.rememberForm(text, shown: shown, result: choice, assisted: assisted)
+            }
+        }
     }
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -417,7 +465,21 @@ struct RecallPanel: View {
                                 .walk("good") { if choice == .good { schedule(choice) } }
                         }
                     }
+                    #if DEBUG && targetEnvironment(simulator)
+                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { bounds in
+                        if Walk.running { Walk.ratingChoices = bounds }
+                    }
+                    #endif
                 }
+            }
+        }
+        .id("reader-rating")
+        .task(id: expanded) {
+            guard expanded else { return }
+            await Task.yield()
+            guard !Task.isCancelled, grade == nil else { return }
+            withAnimation(reduced ? nil : .easeOut(duration: 0.18)) {
+                scroller?.scrollTo("reader-rating", anchor: .center)
             }
         }
     }
@@ -446,13 +508,14 @@ struct Literally: View {
     let guessing: Bool
     var body: some View {
         let senses = model.library.literally(item)
+        let letters = item.letters.enumerated().map { model.spelling($0.element, within: item.text, at: $0.offset) }
         VStack(alignment: .leading, spacing: 6) {
             LabelLine(guessing ? "Guess the meaning" : "Literally", tint: guessing ? .secondaryInk : .jade)
             WordFlow(gap: 8) {
                 ForEach(senses.indices, id: \.self) { i in
                     HStack(spacing: 5) {
                         if i > 0 { Text("+").foregroundStyle(Color.secondaryInk) }
-                        Text(item.letters[i]).font(.chinese(guessing ? 22 : 18))
+                        Text(letters[i]).font(model.hanFont(guessing ? 22 : 18))
                         Text(senses[i]).font(.book(guessing ? 20 : 17, .regular))
                     }
                 }
@@ -465,7 +528,7 @@ struct Literally: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel((guessing ? "Guess the meaning: " : "Literally: ")
-                            + senses.indices.map { item.letters[$0] + " " + senses[$0] }.joined(separator: ", ")
+                            + senses.indices.map { letters[$0] + " " + senses[$0] }.joined(separator: ", ")
                             + (guessing ? ". Put the pieces together, then show the answer." : ""))
         .accessibilityIdentifier("literally")
     }

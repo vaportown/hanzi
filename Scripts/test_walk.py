@@ -39,6 +39,7 @@ class WalkTests(unittest.TestCase):
         build, test = (call.args[0] for call in run.call_args_list)
         self.assertEqual(build[-1], "build-for-testing")
         self.assertIn("-onlyUsePackageVersionsFromResolvedFile", build)
+        self.assertIn("COMPILER_INDEX_STORE_ENABLE=NO", build)
         self.assertEqual(test[-1], "test-without-building")
         self.assertEqual(test[test.index("-xctestrun") + 1], str(manifest))
         self.assertIn("platform=iOS Simulator,id=phone", test)

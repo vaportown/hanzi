@@ -60,7 +60,7 @@ Run the preflight after repacking. It checks the edited ownership, exact coverag
 
 ## Edit a reading
 
-Build 6 ships `Core/Passages.json` as a Swift package resource. The edition download updates the dictionary. New reading screens, passages, and fonts ship with the app.
+Hanzi ships `Core/Passages.json` as a Swift package resource. The edition download updates the dictionary. New reading screens, passages, and fonts ship with the app.
 
 Each passage ID identifies one version. Bookmarks refer to its zero-based line and character offsets. Give a changed line or answer a new ID and keep the previous ID reserved. Reuse the same written entry for scheduling. Never put a whole message, price, or personal excerpt in a journal event.
 
@@ -68,12 +68,18 @@ A bar in `words` marks a boundary in that occurrence. Preserve punctuation, spea
 
 `Core/CueFamilies.swift` assigns recurring memory cues. Keep a color paired with a symbol and an accessible name. Use a component as a fallback only for a documented meaning part. Check the cue in context and leave it out when the sense changes. Run the passage and practice tests, then follow the saved card back to its highlighted source in the simulator walk.
 
+## Edit paired forms and the Taiwan course
+
+Follow the [course coverage and verification guide](Taiwan.md). Each key in `Core/Taiwan/Forms.tsv` has one context-specific Traditional spelling, including words written the same way. A reading override, usage note, or search alias is optional. A word such as 捷運 has its own entry in the course. Avoid substituting it for 地铁 in saved lines. Use `Sentences.tsv` for complete examples. Match the length and verify both occurrences of repeated characters. Never convert a user's excerpt in place.
+
+After reviewing the packed edition, update the edition and reader digest in `Core/Scripts.swift` to match `Library/current.json`. This binds the supplement to a specific reader. An unrecognized download falls back to the original script. Ship reviewed supplements with the app. Changes to quiz IDs or meanings also need a new `PublicQuiz.version` to invalidate pending invitations.
+
 ## Prepare a change
 
 For a wording, pronunciation or history correction use Python 3. Check the largest edition already published in `Library/current.json`, then choose the next number.
 
 ```sh
-python3 Tools/pack.py --edition 11
+python3 Tools/pack.py --edition 14
 bash Scripts/preflight.sh
 python3 Scripts/test.py origin/main
 ```
@@ -97,7 +103,8 @@ curl -fL --max-time 120 "$model/tokenizer.json" -o "$SOURCES/tokenizer.json"
 python Tools/forms.py "$SOURCES/makemeahanzi"
 python Tools/review.py Readings
 python Tools/map.py "$SOURCES"
-python Tools/pack.py --edition 11
+python Tools/pack.py --edition 14
+python Tools/taiwan_ink.py "$SOURCES/makemeahanzi"
 bash Scripts/preflight.sh
 ```
 
@@ -188,5 +195,6 @@ The notebook lives outside the edition. Replaying its small line-delimited JSON 
 
 - The application code, original English explanations, editorial files and artwork use [FSL-1.1-ALv2](../LICENSE). The mark is drawn by `node Design/mark.mjs` using parameterized Euler spirals and six pressure profiles. Regenerating the raster assets requires `rsvg-convert`.
 - [Make Me a Hanzi at the pinned revision](https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92) supplies the data subset. Its dictionary derives from Unihan and CJKlib. The selected and rearranged dictionary remains under LGPL-3.0-or-later. The stroke outlines derived from Arphic PL KaitiM GB and UKai remain under the Arphic Public License. This repository provides the modified output and the preparation tools. See [upstream notices](../Library/Notices/MakeMeAHanzi.txt), [LGPL](../Library/Notices/LGPL.txt), [GPL](../Library/Notices/GPL.txt) and [Arphic terms](../Library/Notices/ARPHICPL.TXT).
+- [OpenCC 1.4.2](https://github.com/BYVoid/OpenCC) supplied candidate spellings for editorial review. See its [authors](../Library/Notices/OpenCC-authors.txt) and [Apache 2.0 license](../Library/Notices/OpenCC-license.txt).
 - Hanzi Book is a renamed subset of Noto Serif CJK SC Regular 2.003 under the [SIL Open Font License](../Library/Notices/HanziBook.txt). The sign face uses the system font. Brush forms use the stroke outlines above.
 - SwiftFSRS is included under its [own license](../Library/Notices/FSRS.txt). All applicable notices are bundled and viewable in Notebook → Settings.

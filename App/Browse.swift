@@ -36,7 +36,8 @@ struct Lookup: View {
                 }.accessibilityIdentifier("lookup.scan")
             }
             let queryKey = query.trimmingCharacters(in: .whitespacesAndNewlines)
-            if let members = model.library.families[queryKey], !members.isEmpty {
+            let families = model.order.traditional ? model.library.traditionalFamilies : model.library.families
+            if let members = families[queryKey], !members.isEmpty {
                 Button {
                     dismiss()
                     model.route.append(.family(queryKey))
@@ -49,7 +50,18 @@ struct Lookup: View {
                     }.foregroundStyle(Color.jade).frame(minHeight: 52)
                 }.accessibilityIdentifier("lookup.family")
             }
-            if results.isEmpty {
+            let local = !queryKey.isEmpty && Taiwan.words.contains { !$0.topic.isPrivate && $0.line.matches(queryKey) }
+            if local {
+                Button {
+                    dismiss()
+                    model.route.append(.wordBank(queryKey))
+                } label: {
+                    Label("See Taiwan vocabulary", systemImage: "character.book.closed")
+                        .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+                }.foregroundStyle(Color.jade).accessibilityIdentifier("lookup.taiwan")
+            }
+            let detail = model.library.supportsForms ? Scripts.variant(queryKey) : nil
+            if results.isEmpty && !local && detail == nil {
                 ContentUnavailableView {
                     Label("Outside this edition", systemImage: "text.magnifyingglass")
                 } description: {
@@ -57,11 +69,14 @@ struct Lookup: View {
                 } actions: {
                     Button("Clear search") { query = "" }
                 }.accessibilityIdentifier("lookup.empty")
-            } else {
+            } else if !results.isEmpty || detail != nil {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 4) {
-                        CuePicker(selection: $mode).padding(.top, 8)
-                        LabelLine(query.isEmpty ? "Try one of these" : "Matches").padding(.top, 16)
+                        if let detail { VariantPanel(note: detail) }
+                        if !results.isEmpty {
+                            CuePicker(selection: $mode).padding(.top, 8)
+                            LabelLine(query.isEmpty ? "Try one of these" : "Matches").padding(.top, 16)
+                        }
                         LazyVStack(spacing: 0) {
                             ForEach(results, id: \.self) { key in
                                 RowLink(text: key, mode: mode) {
@@ -90,6 +105,7 @@ struct PlacesScreen: View {
     var body: some View {
         Page {
             TopBar("Places", root: true) {
+                Tool("text.bubble", "Help me say it", "places.help") { model.route.append(.help) }
                 Tool("text.viewfinder", "Read a sign", "sign") { model.route.append(.camera) }
                 SearchTool()
             }
@@ -115,6 +131,8 @@ struct PlacesScreen: View {
                 }
             }.frame(maxWidth: .infinity, alignment: .leading)
             if filter == 0 {
+                StudyLink(title: "Taiwan", detail: "Practice an outing, a call, or a school day.",
+                          symbol: "tram", id: "places.taiwan") { model.route.append(.taiwan) }
                 BookLink(title: "Readings", detail: "Everyday choices, short conversations, and contrasts.",
                          icon: "books.vertical", destination: .readings)
                     .accessibilityIdentifier("places.readings")
@@ -131,10 +149,10 @@ struct PlacesScreen: View {
                         Button { model.route.append(.place(place.id)) } label: {
                             HStack(spacing: 14) {
                                 Text(String(format: "%02d", i + 1)).font(.footnote.monospacedDigit()).foregroundStyle(Color.secondaryInk)
-                                Text(place.focus).font(.chinese(39)).foregroundStyle(Color.vermilion)
+                                Text(model.spelling(place.focus)).font(model.hanFont(39)).foregroundStyle(Color.vermilion)
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(place.title).font(.body.weight(.medium))
-                                    Text(place.name + "   ·   \(chars.intersection(model.notebook.seen).count) of \(chars.count) seen")
+                                    Text(model.order.heading(place.name) + "   ·   \(chars.intersection(model.notebook.seen).count) of \(chars.count) seen")
                                         .font(.footnote).foregroundStyle(Color.secondaryInk)
                                 }.multilineTextAlignment(.leading)
                                 Spacer(minLength: 3)
@@ -148,18 +166,21 @@ struct PlacesScreen: View {
                 LabelLine("From one part to a family", tint: .jade)
                 Text("Some parts suggest a meaning. Others echo a sound or simply help you remember a shape.")
                     .font(.body).lineSpacing(3)
-                let keys = "氵扌口亻木忄艹纟讠月辶火土日女贝宀钅刂目阝⺮石禾足一山犭疒大巾衤青门马包反占方巴".map(String.init)
+                let source = model.order.traditional
+                    ? "氵扌口亻木忄艹糹言月辶火土日女貝宀釒飠刂目阝⺮石禾足一山犭疒大巾衤青門馬包反占方巴"
+                    : "氵扌口亻木忄艹纟讠月辶火土日女贝宀钅饣刂目阝⺮石禾足一山犭疒大巾衤青门马包反占方巴"
+                let groups = model.order.traditional ? model.library.traditionalFamilies : model.library.families
+                let keys = source.map(String.init).filter { groups[$0]?.isEmpty == false }
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 10)], spacing: 10) {
                     ForEach(keys, id: \.self) { key in
-                        if let info = model.library.labels[key] {
-                            Button { model.route.append(.family(key)) } label: {
-                                VStack(spacing: 6) {
-                                    Text(key).font(.chinese(39)).foregroundStyle(Color.jade)
-                                    if listReadings { Text(info.meaning).font(.caption).multilineTextAlignment(.center) }
-                                }.padding(5).frame(maxWidth: .infinity, minHeight: 101)
-                                    .background(Color.wash, in: RoundedRectangle(cornerRadius: 11))
-                            }.buttonStyle(.plain).accessibilityIdentifier("family." + key)
-                        }
+                        let info = model.library.component(key)
+                        Button { model.route.append(.family(key)) } label: {
+                            VStack(spacing: 6) {
+                                Text(key).font(model.hanFont(39)).foregroundStyle(Color.jade)
+                                if listReadings, let info { Text(info.meaning).font(.caption).multilineTextAlignment(.center) }
+                            }.padding(5).frame(maxWidth: .infinity, minHeight: 101)
+                                .background(Color.wash, in: RoundedRectangle(cornerRadius: 11))
+                        }.buttonStyle(.plain).accessibilityIdentifier("family." + key)
                     }
                 }
             } else {
@@ -172,7 +193,7 @@ struct PlacesScreen: View {
                         ForEach(figures) { guide in collectionRow(guide) }
                     }
                 }
-                Text("四个字").font(.chinese(46)).foregroundStyle(Color.vermilion)
+                Text(model.order.heading("四个字")).font(model.hanFont(46)).foregroundStyle(Color.vermilion)
                     .padding(.top, figures.isEmpty ? 0 : 18)
                 Text("Four characters can carry a whole story. Start with a familiar expression, then meet the chengyu behind the fables.")
                     .font(.book(21, .regular)).lineSpacing(3)
@@ -182,7 +203,7 @@ struct PlacesScreen: View {
                             HStack {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(guide.title).font(.headline)
-                                    Text(guide.terms.prefix(2).joined(separator: "    ")).font(.chinese(18))
+                                    Text(guide.terms.prefix(2).map { model.spelling($0) }.joined(separator: "    ")).font(model.hanFont(18))
                                         .foregroundStyle(Color.secondaryInk)
                                 }
                                 Spacer()
@@ -203,7 +224,7 @@ extension PlacesScreen {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(guide.title).font(.headline)
-                    Text(guide.terms.prefix(3).joined(separator: "    ")).font(.chinese(18))
+                    Text(guide.terms.prefix(3).map { model.spelling($0) }.joined(separator: "    ")).font(model.hanFont(18))
                         .foregroundStyle(Color.secondaryInk)
                 }
                 Spacer()
@@ -227,7 +248,7 @@ struct PlaceScreen: View {
             TopBar(place.title) { SearchTool() }
         } content: {
             HStack {
-                Text(place.name).font(.chinese(42)).foregroundStyle(Color.jade)
+                Text(model.order.heading(place.name)).font(model.hanFont(42)).foregroundStyle(Color.jade)
                     .lineLimit(1).minimumScaleFactor(0.66)
                 Spacer()
                 Button { model.route.append(.listen(place.id)) } label: {
@@ -236,7 +257,7 @@ struct PlaceScreen: View {
                         .foregroundStyle(Color.jade).background(Color.wash, in: Capsule())
                 }.buttonStyle(.plain).accessibilityIdentifier("place.listen")
             }
-            Text(place.tip).font(.book(21, .regular)).lineSpacing(3)
+            Text(place.tip(in: model.order)).font(.book(21, .regular)).lineSpacing(3)
             Button {
                 let key = model.library.start(in: place, excluding: model.notebook.seen)
                 model.open(key, within: place.terms.first { $0.contains(key) })
@@ -268,7 +289,7 @@ struct SayingScreen: View {
                     LabelLine("Next to discover", tint: .jade)
                     Button { model.open(first) } label: {
                         HStack {
-                            Text(first).font(.chinese(37))
+                            Text(model.spelling(first)).font(model.hanFont(37))
                             Spacer()
                             Image(systemName: "arrow.right")
                         }.foregroundStyle(Color.vermilion).contentShape(Rectangle())

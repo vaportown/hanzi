@@ -12,6 +12,8 @@ enum Walk {
     static let running = ReaderModel.rehearsal && ProcessInfo.processInfo.arguments.contains("-render-walk")
     static var displayedAnswer: StudyPrompt?
     static var cardViewport = CGRect.zero
+    static var ratingChoices = CGRect.zero
+    static var navigationStrip = CGRect.zero
     static var cardClues: [Clue: CGRect] = [:]
     static let listening = running || (ReaderModel.rehearsal && ProcessInfo.processInfo.arguments.contains("-show-card"))
 
@@ -403,6 +405,167 @@ enum Walk {
         }
     }
 
+    private static func taiwanWalk(_ model: ReaderModel, in output: URL) async throws {
+        let icons = Taiwan.visuals.values.flatMap { [$0.firstImage, $0.changedImage] } + Topic.allCases.map(\.symbol)
+        for symbol in Set(icons) where UIImage(systemName: symbol) == nil {
+            throw Failure.wrongState("missing practice symbol " + symbol)
+        }
+        let schedule = model.notebook.marks.filter { Skill(action: $0.action) != nil }
+        let source = model.notebook.source(for: "还")
+        guard let source else { throw Failure.wrongState("missing saved source") }
+        model.route = [.taiwan]
+        try await capture("72-taiwan", in: output)
+        perform("course.language")
+        try await settle()
+        perform("language.taiwan")
+        model.preferences.showZhuyin = true
+        try await capture("73-language", in: output, changedFrom: "72-taiwan")
+        guard model.order == .taiwan, model.preferences.speech == .taiwan,
+              model.spelling("饭") == "飯", model.spelling("还", within: "我还没还书", at: 3) == "還" else {
+            throw Failure.wrongState("Taiwan preset")
+        }
+        model.route = [.read("饭", "蛋炒饭", false, at: 2)]
+        try await capture("74-traditional", in: output)
+        perform("reveal")
+        try await capture("75-compare", in: output, changedFrom: "74-traditional")
+        perform("form.simplified")
+        try await capture("76-shapes", in: output, changedFrom: "75-compare")
+        perform("forms.close")
+        try await settle(750)
+        model.route = [.source(source, "还")]
+        try await capture("77-position", in: output)
+        guard model.notebook.source(for: "还") == source, source.offset == 3,
+              let word = model.library.items["还"],
+              model.pronunciation(word, in: "我还没还书", at: 3) == "huán" else {
+            throw Failure.wrongState("lost reading after script change")
+        }
+
+        model.route = [.taiwan, .topic(.travel)]
+        try await capture("78-travel", in: output)
+        perform("scene.10")
+        try await capture("79-ask", in: output)
+        guard model.route.last == .conversation(10, false), playback == nil else {
+            throw Failure.wrongState("opening turn or unsolicited audio")
+        }
+        perform("talk.opening")
+        try await settle()
+        perform("talk.listen")
+        try await capture("80-listen", in: output, changedFrom: "79-ask")
+        perform("talk.silent")
+        try await capture("81-read", in: output, changedFrom: "80-listen")
+        perform("talk.help")
+        try await capture("82-reply", in: output)
+        perform("talk.change")
+        try await settle()
+        perform("talk.changedText")
+        try await capture("83-change", in: output)
+        guard let scene = Taiwan.scene(10, privateStudy: false) else { throw Failure.wrongState("scene missing") }
+        perform("choice." + String(scene.answer))
+        try await capture("84-feedback", in: output, changedFrom: "83-change")
+        perform("talk.recap")
+        try await capture("85-visual", in: output)
+        guard model.course.everyday.decisions[10] == true, model.course.everyday.due(scene.key) == nil else {
+            throw Failure.wrongState("assisted conversation graded")
+        }
+
+        model.route = [.taiwan]
+        try await settle()
+        perform("course.start")
+        try await capture("86-session", in: output)
+        guard let turn = model.course.everyday.resume, let focus = turn.focus, turn.minutes == 30 else {
+            throw Failure.wrongState("session start")
+        }
+        perform("session.reveal")
+        try await settle()
+        perform("session.pause")
+        try await capture("87-pause", in: output)
+        model.route = [.taiwan]
+        try await settle()
+        perform("course.resume")
+        try await capture("88-return", in: output)
+        let recovered = CourseState(root: model.root)
+        guard recovered.everyday.resume?.focus == focus, recovered.everyday.resume?.revealed == true,
+              model.route.last == .immersion(0, turn.scene, false) else {
+            throw Failure.wrongState("resumed on another question")
+        }
+        perform("session.advance")
+        try await capture("89-ear", in: output)
+        guard model.course.everyday.resume?.block == .listen else { throw Failure.wrongState("listening block") }
+        model.route = [.taiwan, .stories]
+        try await capture("90-story", in: output)
+        perform("story.reveal")
+        try await capture("91-model", in: output, changedFrom: "90-story")
+        model.route = [.wordBank("jieyun")]
+        try await capture("92-search", in: output)
+
+        let marks = model.notebook.marks
+        let daily = model.course.everyday
+        let local = model.local
+        let beforeForms = model.formPractice
+        model.route = [.taiwan, .personal]
+        try await capture("93-choice", in: output)
+        perform("private.transient")
+        try await capture("94-private", in: output, changedFrom: "93-choice")
+        guard model.course.opened, !model.course.saving else { throw Failure.wrongState("private entry") }
+        model.route.append(.topic(.fertility))
+        try await settle()
+        perform("scene.26")
+        try await capture("95-example", in: output)
+        guard model.route.last == .conversation(26, true), model.protectedStudy,
+              let example = Taiwan.scene(26, privateStudy: true), let term = Taiwan.terms(in: .fertility).first else {
+            throw Failure.wrongState("private route")
+        }
+        let sentinel = "private-" + UUID().uuidString
+        guard !model.record(Mark(sentinel, "save")), !model.updateLocal({ _ in }) else {
+            throw Failure.wrongState("private journal")
+        }
+        model.rememberForm(sentinel, shown: sentinel, result: .good, assisted: false)
+        model.open("米")
+        model.course.edit(true) {
+            $0.save(term)
+            $0.attempted(example, correct: false, spoke: true)
+            $0.rate(term, .hard)
+        }
+        guard model.route.last == .conversation(26, true), model.course.personal.savedWords == [term.id],
+              model.course.personal.due(term.id) != nil else { throw Failure.wrongState("private study") }
+        model.route = [.taiwan, .help]
+        try await capture("96-help", in: output)
+        guard !model.course.opened && model.course.personal.savedWords.isEmpty else {
+            throw Failure.wrongState("private session survived exit")
+        }
+        let folder = model.course.directory.appendingPathComponent("Local")
+        let file = folder.appendingPathComponent(model.course.personal.filename)
+        guard !FileManager.default.fileExists(atPath: folder.path) else { throw Failure.wrongState("transient wrote to disk") }
+        model.course.enter(remember: true)
+        guard model.course.edit(true, { $0.save(term) }) else { throw Failure.wrongState("saving private practice") }
+        model.course.close()
+        let flags = try folder.resourceValues(forKeys: [.isExcludedFromBackupKey])
+        guard flags.isExcludedFromBackup == true, FileManager.default.fileExists(atPath: file.path) else {
+            throw Failure.wrongState("private backup exclusion")
+        }
+        model.course.enter(remember: false)
+        guard model.course.personal.savedWords.isEmpty else { throw Failure.wrongState("mixed histories") }
+        model.course.enter(remember: true)
+        guard model.course.personal.savedWords == [term.id] else { throw Failure.wrongState("private recovery") }
+        model.course.erase()
+        model.route = [.taiwan, .notificationOptions]
+        try await capture("97-setup", in: output)
+        perform("alerts.preview")
+        try await capture("98-notification", in: output, changedFrom: "97-setup")
+        perform("preview.close")
+        try await settle()
+        let journal = try Notebook(directory: model.directory)
+        guard model.notebook.marks == marks, journal.marks == marks,
+              journal.marks.filter({ Skill(action: $0.action) != nil }) == schedule,
+              !String(decoding: try journal.backup(), as: UTF8.self).contains(sentinel),
+              model.local.clippings == local.clippings, model.formPractice == beforeForms,
+              model.course.everyday.resume == daily.resume, model.course.everyday.savedWords == daily.savedWords,
+              !FileManager.default.fileExists(atPath: model.course.directory.appendingPathComponent("Local").path),
+              model.ambient.practices == 0, !model.ambient.options.enabled else {
+            throw Failure.wrongState("private or preview activity leaked")
+        }
+    }
+
     static func run(_ model: ReaderModel) async {
         await preview(model)
         guard running else { return }
@@ -435,8 +598,14 @@ enum Walk {
             perform("sound")
             try await capture("03-sound", in: output)
             perform("bookmark")
+            ratingChoices = .zero
             perform("practice")
-            try await settle()
+            try await capture("03a-rating", in: output, changedFrom: "03-sound")
+            guard !ratingChoices.isEmpty, !navigationStrip.isEmpty,
+                  ratingChoices.minY >= 0, ratingChoices.maxY <= navigationStrip.minY + 1,
+                  model.notebook.saved.contains("饭"), model.notebook.reviewed == 0 else {
+                throw Failure.wrongState("Review choices hidden or prematurely graded")
+            }
             perform("good")
             try await settle()
             let stored = try Notebook(directory: model.directory)
@@ -481,7 +650,10 @@ enum Walk {
             guard model.notebook.seen.contains(first.text) else { throw Failure.wrongState("card flip") }
             perform("card.good")
             try await capture("05d-next", in: output)
-            guard model.notebook.nextReview(of: first.text, skill: first.skill) != nil,
+            let comparisons = try DeviceFiles.read(FormPractice.self, in: model.studyFolder, file: "forms.json")
+            guard model.issue == nil, comparisons == model.formPractice,
+                  comparisons?.evidence(for: first.text)?.helped == 1,
+                  model.notebook.nextReview(of: first.text, skill: first.skill) != nil,
                   try Notebook(directory: model.directory).nextReview(of: first.text, skill: first.skill) != nil,
                   model.notebook.nextReview(of: "饭") == beforeCards.nextReview(of: "饭") else {
                 throw Failure.wrongState("card rating")
@@ -741,6 +913,7 @@ enum Walk {
                   model.notebook.marks.last?.action == "rate.write", model.notebook.marks.last?.text == "木",
                   model.notebook.marks.count == practiced.count + 5 else { throw Failure.wrongState("writing rating") }
             try await readingWalk(model, in: output)
+            try await taiwanWalk(model, in: output)
             try "ok".write(to: output.appendingPathComponent("done"), atomically: true, encoding: .utf8)
         } catch {
             try? String(describing: error).write(to: output.appendingPathComponent("failed"), atomically: true, encoding: .utf8)

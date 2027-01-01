@@ -5,6 +5,7 @@ import Foundation
 public struct WordOccurrence: Equatable, Sendable {
     public let text: String
     public let index: Int
+    public init(text: String, index: Int) { self.text = text; self.index = index }
 }
 
 public struct ListeningPrompt: Equatable, Sendable {
@@ -24,13 +25,17 @@ extension Library {
     /// Prefer short words in the library's teaching order. An optional
     /// headword example must use the reading we are actually practicing.
     public func example(for letter: String, reading: String? = nil, meaning: String? = nil,
-                        excluding: String? = nil) -> WordOccurrence? {
-        guard let target = reading ?? items[letter]?.reading else { return nil }
+                        excluding: String? = nil, printed: String? = nil, traditional: Bool = false,
+                        taiwanVoice: Bool = false) -> WordOccurrence? {
+        guard let base = items[letter] else { return nil }
+        let target = reading ?? (taiwanVoice ? base.taiwanReading : base.reading)
         for key in uses[letter] ?? [] where key != excluding && (2...6).contains(key.count) {
             guard let item = items[key] else { continue }
-            let sounds = item.syllables
+            let sounds = taiwanVoice ? item.taiwanReading.split(separator: " ").map(String.init) : item.syllables
+            let shown = traditional ? item.traditional : item.text
             if let i = item.letters.indices.first(where: { i in
-                guard item.letters[i] == letter, sounds[i] == target else { return false }
+                guard item.letters[i] == letter, sounds.indices.contains(i), sounds[i] == target else { return false }
+                if let printed, String(shown.dropFirst(i).prefix(1)) != printed { return false }
                 guard let meaning else { return true }
                 let sense = self.meaning(of: item, at: i)
                 // 米 has two dictionary senses. Its first example 米饭
@@ -170,6 +175,12 @@ public struct CardContext: Equatable, Sendable {
     public let meaning: String
     public let spoken: String
     public let instruction: String
+
+    public func printed(key: String, face: String, order: ReadingOrder) -> String {
+        let localized = Scripts.glyph(key, within: WordOccurrence(text: word, index: index))
+        let traditional = key == localized ? order.traditional : face == localized
+        return traditional ? Scripts.traditional(word) : word
+    }
 }
 
 extension Library {
@@ -293,6 +304,10 @@ public struct StudyPrompt: Equatable, Sendable {
     public let source: BookmarkSource?
     public let context: CardContext?
     public let lastReview: Date?
+
+    public var traditional: String {
+        Scripts.glyph(card.text, within: context.map { WordOccurrence(text: $0.word, index: $0.index) })
+    }
 
     public init(_ card: Flashcard, in library: Library, notebook: Notebook) {
         self.card = card

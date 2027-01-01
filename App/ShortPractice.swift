@@ -87,7 +87,7 @@ private struct PairPractice: View {
                         if word == key { shown = true }
                     } label: {
                         HStack(spacing: 12) {
-                            Text(word).font(.chinese(29)).multilineTextAlignment(.leading)
+                            Text(model.spelling(word)).font(model.hanFont(29)).multilineTextAlignment(.leading)
                             Spacer()
                             if last == word {
                                 Image(systemName: word == key ? "checkmark" : "arrow.counterclockwise")
@@ -103,7 +103,7 @@ private struct PairPractice: View {
             }
             if !listen || shown {
                 if listen {
-                    Label(key, systemImage: "checkmark.circle").font(.title3).foregroundStyle(Color.jade)
+                    Label(model.spelling(key), systemImage: "checkmark.circle").font(.title3).foregroundStyle(Color.jade)
                 } else {
                     Text("Say each one aloud. Listen again and follow the tone shapes.")
                         .foregroundStyle(Color.secondaryInk)
@@ -112,19 +112,22 @@ private struct PairPractice: View {
                     if let item = model.library.items[word] {
                         VStack(alignment: .leading, spacing: 11) {
                             HStack {
-                                Highlight(word, match: pair.accent ?? word, at: pair.position(in: word))
-                                    .font(.chinese(28))
-                                    .accessibilityLabel(pair.position(in: word).map {
-                                        "\(word), character \($0 + 1) highlighted"
-                                    } ?? word)
+                                let printed = model.spelling(word)
+                                let index = pair.position(in: word)
+                                let accent = pair.accent.map { model.spelling($0, within: word, at: index) }
+                                Highlight(printed, match: accent ?? printed, at: index)
+                                    .font(model.hanFont(28))
+                                    .accessibilityLabel(index.map {
+                                        "\(printed), character \($0 + 1) highlighted"
+                                    } ?? printed)
                                 Spacer()
-                                Tool("speaker.wave.2", "Hear \(word)", "pair.\(word)") { model.say(word) }
+                                Tool("speaker.wave.2", "Hear \(printed)", "pair.\(word)") { model.say(word) }
                                     .foregroundStyle(Color.jade)
                             }
                             let position = item.syllables.contains("r") ? nil : pair.position(in: word)
-                            PinyinLine(item.displayReading, accent: position).foregroundStyle(Color.jade).font(.headline)
+                            PinyinLine(model.useLocalReading ? item.taiwanReading : item.displayReading, accent: position).foregroundStyle(Color.jade).font(.headline)
                             Text(item.meaning).font(.body).fixedSize(horizontal: false, vertical: true)
-                            ToneLine(reading: item.reading)
+                            ToneLine(reading: model.pronunciation(item))
                         }.padding(15).background(Color.slip, in: RoundedRectangle(cornerRadius: 15))
                     }
                 }

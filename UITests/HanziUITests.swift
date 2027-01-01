@@ -30,8 +30,30 @@ final class HanziUITests: XCTestCase {
         tap("part.1")
         XCTAssertTrue(element("part.1").isSelected)
         tap("save")
-        tap("practice")
-        tap("rate.Good")
+        // iOS can report isHittable for a sliver of a button at a scroll
+        // boundary. Reveal the whole row before tapping at its center.
+        let practice = element("practice")
+        XCTAssertTrue(practice.waitForExistence(timeout: 8))
+        let tabs = element("tab.Cards")
+        XCTAssertTrue(tabs.exists)
+        let bottom = tabs.frame.minY
+        let viewport = app.scrollViews.firstMatch.frame
+        XCTAssertLessThanOrEqual(viewport.maxY, bottom + 1)
+        if practice.frame.maxY > bottom {
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.68))
+            let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.38))
+            from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.2)
+        }
+        XCTAssertGreaterThanOrEqual(practice.frame.minY, viewport.minY)
+        XCTAssertLessThanOrEqual(practice.frame.maxY, bottom + 1)
+        XCTAssertTrue(practice.isHittable)
+        practice.tap()
+        let rating = element("rate.Good")
+        XCTAssertTrue(rating.waitForExistence(timeout: 5))
+        XCTAssertGreaterThanOrEqual(rating.frame.minY, viewport.minY)
+        XCTAssertLessThanOrEqual(rating.frame.maxY, bottom + 1)
+        XCTAssertTrue(rating.isHittable)
+        rating.tap()
         XCTAssertTrue(element("review.saved").waitForExistence(timeout: 5))
         tap("tab.Cards")
         tap("cards.start")
@@ -260,5 +282,50 @@ extension HanziUITests {
         XCTAssertTrue(find("hints.layer.pinyin").waitForExistence(timeout: 6))
         XCTAssertFalse(find("hints.layer.meaning").exists)
         XCTAssertFalse(find("card.rate.Good").exists)
+    }
+}
+
+extension HanziUITests {
+    @MainActor
+    func testTaiwanFormsAndUnrecordedPreview() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-hanzi-walk", "-clear-example", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        func find(_ id: String) -> XCUIElement {
+            app.descendants(matching: .any).matching(identifier: id).firstMatch
+        }
+        func tap(_ id: String) {
+            let target = find(id)
+            XCTAssertTrue(target.waitForExistence(timeout: 12), id)
+            for _ in 0..<5 where !target.isHittable {
+                if target.frame.midY > 0 && target.frame.midY < app.frame.midY { app.swipeDown(velocity: .slow) }
+                else { app.swipeUp(velocity: .slow) }
+            }
+            XCTAssertTrue(target.isHittable, id)
+            target.tap()
+        }
+        XCTAssertTrue(find("tab.Cards").waitForExistence(timeout: 25))
+        tap("tab.Cards")
+        tap("cards.taiwan")
+        tap("course.language")
+        tap("language.taiwan")
+        tap("back")
+        tap("course.alerts")
+        tap("alerts.preview")
+        XCTAssertFalse(find("quiz.answer").exists)
+        tap("quiz.choice.1")
+        XCTAssertTrue(find("quiz.answer").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Preview only. No practice recorded."].exists)
+        tap("preview.close")
+        tap("back")
+        tap("back")
+        tap("tab.Explore")
+        XCTAssertFalse(find("form.simplified").exists)
+        tap("reveal")
+        XCTAssertTrue(find("form.simplified").waitForExistence(timeout: 5))
+        tap("form.simplified")
+        XCTAssertTrue(find("forms.close").waitForExistence(timeout: 5))
+        tap("forms.close")
     }
 }
