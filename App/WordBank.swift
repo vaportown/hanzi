@@ -167,7 +167,7 @@ struct WordBank: View {
             let line = word.line
             LabelLine("\(position + 1) of \(queue.count)", tint: .jade)
             if !revealed {
-                Text(promptEnglish ? line.english : line.face(model.preferences.order))
+                Text(promptEnglish ? word.speakingPrompt : line.face(model.preferences.order))
                     .font(promptEnglish ? .book(31) : model.hanFont(47))
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity, minHeight: 190)

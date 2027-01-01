@@ -197,3 +197,26 @@ private let library = Result {
     }
     #expect(practice.evidence(for: "頭髮")?.independent == 2)
 }
+
+@Test func listeningAnswersPrintTheReviewedLineAtTheSpokenPosition() throws {
+    let lib = try library.get()
+    for key in lib.order {
+        let prompt = lib.listeningPrompt(for: key)
+        let text = prompt.spoken
+        if lib.items[text] == nil {
+            #expect(Scripts.sentence(text) != nil, "Missing parallel line for \(text)")
+            if key.count > 1 && !text.hasPrefix(key) {
+                let pinned = key + "。" + text
+                #expect(Scripts.sentence(pinned) == Scripts.traditional(key) + "。" + ReadingOrder.taiwan.heading(text))
+            }
+        }
+        if let target = prompt.occurrence {
+            let line = ReadingOrder.taiwan.heading(text)
+            let glyph = Scripts.glyph(key, within: target)
+            #expect(String(line.dropFirst(target.index).prefix(1)) == glyph, "\(key) in \(line)")
+        }
+    }
+    #expect(ReadingOrder.taiwan.heading("有点远") == "有點遠")
+    #expect(ReadingOrder.simplified.heading("有点远") == "有点远")
+    #expect(ReadingOrder.compare.heading("它是一只猫。") == "它是一隻貓。")
+}

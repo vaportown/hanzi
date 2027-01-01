@@ -268,11 +268,11 @@ struct CardSettings: View {
                         Text("No reminder").tag(0)
                         ForEach([3, 5, 10, 15, 20], id: \.self) { n in Text("\(n) min").tag(n) }
                     }
-                    Toggle(everyday ? "Include words and phrases" : "Add words after their characters", isOn: $words)
+                    Toggle(everyday ? "Introduce words and phrases" : "Add words after their characters", isOn: $words)
                     Toggle("Prioritize bookmarks", isOn: $savedFirst)
                 } footer: {
                     Text(everyday
-                        ? "Practice \(Deck.everyday.count) everyday cards, your bookmarks and your chosen topic. Other cards keep their dates. Turn off Everyday basics to include the full walk."
+                        ? "Practice \(Deck.everyday.count) everyday cards, your bookmarks, and your chosen topic. Other cards keep their dates. Turn off Everyday basics to include the full walk."
                         : "Add words once you know their characters. Turn on Everyday basics for short, useful expressions from day one.")
                     Text("Due reviews come first. Reading, listening, and writing share one daily allowance.")
                 }
@@ -853,7 +853,7 @@ struct CardBack: View {
                 if spoken != card.text {
                     VStack(alignment: .leading, spacing: 6) {
                         LabelLine(card.skill == .listen ? "What you heard" : "In your reading")
-                        let heard = model.spelling(spoken)
+                        let heard = model.order.heading(spoken)
                         let term = model.spelling(card.text, within: context?.word, at: context?.index)
                         Highlight(heard, match: term, at: context?.index).font(model.hanFont(24))
                         if let word = model.library.items[spoken] {

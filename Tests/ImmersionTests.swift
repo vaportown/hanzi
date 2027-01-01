@@ -390,3 +390,31 @@ private let folder = URL(fileURLWithPath: #filePath)
         #expect(library.writingModel(String(glyph)) != nil, "\(glyph)")
     }
 }
+
+@Test func sayItHidesTheWrittenAnswerAndResumingHonorsTheActiveDeck() throws {
+    for word in Taiwan.words {
+        #expect(!word.speakingPrompt.isEmpty)
+        #expect(!word.speakingPrompt.unicodeScalars.contains { $0.properties.isIdeographic })
+    }
+    let platform = try #require(Taiwan.word("word.1.月臺", privateStudy: false))
+    #expect(platform.speakingPrompt == "train platform")
+    #expect(platform.line.matches("月台"))
+
+    let library = try Library.bundled(at: folder)
+    let other = "画蛇添足"
+    var book = Notebook()
+    try book.apply(Mark(other, "rate", value: Recall.good.rawValue, at: day))
+    let due = try #require(book.nextReview(of: other))
+    let focus = ReviewFocus.reading(key: other, lastReview: day, word: nil, index: nil, face: other, preview: false)
+    var session = StudySession(minutes: 30, scene: 1)
+    var record = CourseRecord(privateStudy: false)
+    session.prepareReview(in: record, at: due) { focus }
+    session.revealed = true
+    record.checkpoint(session)
+    let restored = try #require(record.resume?.focus)
+    #expect(restored.available(in: book, library: library, options: .init(everyday: false), at: due))
+    #expect(!restored.available(in: book, library: library, at: due))
+    try book.apply(Mark(other, "save", at: due))
+    #expect(restored.available(in: book, library: library, at: due))
+    #expect(book.nextReview(of: other) == due)
+}

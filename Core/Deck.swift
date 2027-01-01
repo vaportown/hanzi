@@ -132,54 +132,58 @@ public enum Deck {
         guard budget > 0 else { return [] }
         let reading = notebook.practicing(.read)
         let saved = notebook.saved
-        let chosen = options.prioritizeSaved || options.source == .saved
-        let bookmarks = chosen && !saved.isEmpty ? library.order.filter { saved.contains($0) } : []
-        // Avoid walking the dictionary for each tab and practice shortcut
-        // on a new notebook. These piles only use graduated readings.
+        let prioritize = options.prioritizeSaved || options.source == .saved
+        let bookmarks = (prioritize || options.everyday) && !saved.isEmpty
+            ? library.order.filter { saved.contains($0) } : []
+        // Keep the same eligible texts across skills. Priority changes the
+        // order of saved cards, never their membership in the beginner set.
+        let order: [String]
+        if options.source == .saved {
+            order = bookmarks
+        } else if options.everyday {
+            let basics = options.words ? everyday : everydayCharacters
+            var seen = Set<String>()
+            let topical = options.startingWords + basics
+            let entries = prioritize ? bookmarks + topical : topical + bookmarks
+            order = entries.filter { seen.insert($0).inserted }
+        } else {
+            order = bookmarks.isEmpty ? library.order : bookmarks + library.order.filter { !saved.contains($0) }
+        }
+        // Listening and writing only use graduated readings.
         let graduated = reading.keys.contains { notebook.settled($0) }
         var piles = [Skill: [String]]()
         if options.skills.contains(.read) {
-            var picks = Array(bookmarks.filter { reading[$0] == nil }.prefix(budget))
-            if options.source == .walk && picks.count < budget {
+            if options.everyday || options.source == .saved {
+                piles[.read] = Array(order.lazy.filter { library.items[$0] != nil && reading[$0] == nil }.prefix(budget))
+            } else {
+                var picks = Array(bookmarks.filter { reading[$0] == nil }.prefix(budget))
                 for key in options.startingWords where picks.count < budget {
                     guard library.items[key] != nil, reading[key] == nil, !picks.contains(key) else { continue }
                     picks.append(key)
                 }
                 let priority = Set(picks)
-                if options.everyday {
-                    for key in everyday {
-                        if picks.count >= budget { break }
-                        guard (options.words || key.count == 1), library.items[key] != nil,
-                              reading[key] == nil, !priority.contains(key) else { continue }
-                        picks.append(key)
-                    }
-                } else {
-                    let characters = library.characters.lazy.filter { reading[$0] == nil && !priority.contains($0) }
-                    let candidates = options.words && graduated ? library.order : []
-                    let words = candidates.lazy.filter { text in
-                        guard text.count > 1, reading[text] == nil,
-                              !priority.contains(text), library.items[text]?.kind == .word else { return false }
-                        return text.allSatisfy { notebook.settled(String($0)) }
-                    }
-                    var c = characters.makeIterator(), w = words.makeIterator()
-                    while picks.count < budget {
-                        let a = c.next(), b = w.next()
-                        if a == nil && b == nil { break }
-                        if let a { picks.append(a) }
-                        if let b { picks.append(b) }
-                    }
+                let characters = library.characters.lazy.filter { reading[$0] == nil && !priority.contains($0) }
+                let candidates = options.words && graduated ? library.order : []
+                let words = candidates.lazy.filter { text in
+                    guard text.count > 1, reading[text] == nil,
+                          !priority.contains(text), library.items[text]?.kind == .word else { return false }
+                    return text.allSatisfy { notebook.settled(String($0)) }
                 }
+                var c = characters.makeIterator(), w = words.makeIterator()
+                while picks.count < budget {
+                    let a = c.next(), b = w.next()
+                    if a == nil && b == nil { break }
+                    if let a { picks.append(a) }
+                    if let b { picks.append(b) }
+                }
+                piles[.read] = picks
             }
-            piles[.read] = picks
         }
         for skill in [Skill.listen, .write] where graduated && options.skills.contains(skill) {
             let known = notebook.practicing(skill)
-            let pool = options.everyday ? everyday : library.order
-            let source = options.source == .saved ? bookmarks :
-                (bookmarks.isEmpty ? pool : bookmarks + pool.filter { !saved.contains($0) })
-            piles[skill] = Array(source.lazy.filter { text in
+            piles[skill] = Array(order.lazy.filter { text in
                 known[text] == nil && notebook.settled(text) && library.items[text] != nil &&
-                (text.count == 1 || (skill != .write && (options.words || !options.everyday || saved.contains(text))))
+                (text.count == 1 || skill != .write)
             }.prefix(budget))
         }
         // Take turns. Reverse the secondary skills on alternate rounds so

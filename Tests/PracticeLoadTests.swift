@@ -434,3 +434,31 @@ private let start = Date(timeIntervalSince1970: 1_780_000_000)
     #expect(!lib.teachingUses(of: "等", basicsOnly: true).contains("二等座"))
     #expect(lib.teachingUses(of: "等").contains("二等座"))
 }
+
+@Test func topicAndBookmarkPreferencesApplyAcrossNewCardSkills() throws {
+    let lib = try sample.get()
+    var book = Notebook()
+    let word = "接你"
+    let saved = "画蛇添足"
+    try book.apply(Mark(saved, "save", at: start))
+    var options = DeckOptions(skills: [.read], prioritizeSaved: false, startingWords: [word, word])
+    #expect(!Deck.everyday.contains(word))
+    #expect(Deck.fresh(book, in: lib, options: options, at: start).first?.text == word)
+    let tomorrow = start.addingTimeInterval(86400)
+    try book.apply(Mark(word, "rate", value: Recall.easy.rawValue, at: start))
+    options.skills = [.listen]
+    #expect(Deck.fresh(book, in: lib, options: options, at: tomorrow).map(\.text) == [word])
+    options.source = .saved
+    #expect(Deck.fresh(book, in: lib, options: options, at: tomorrow).isEmpty)
+    options.source = .walk
+    options.skills = [.read]
+    for key in Deck.everyday {
+        try book.apply(Mark(key, "rate", value: Recall.good.rawValue, at: start))
+    }
+    #expect(Deck.fresh(book, in: lib, options: options, at: tomorrow).map(\.text) == [saved])
+    try book.apply(Mark(saved, "rate", value: Recall.easy.rawValue, at: start))
+    options.skills = [.listen]
+    #expect(Deck.fresh(book, in: lib, options: options, at: tomorrow).map(\.text) == [word, saved])
+    options.prioritizeSaved = true
+    #expect(Deck.fresh(book, in: lib, options: options, at: tomorrow).map(\.text) == [saved, word])
+}

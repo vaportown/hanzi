@@ -134,6 +134,15 @@ public struct CourseWord: Identifiable, Sendable {
 
     public var id: String { "word.\(topic.rawValue).\(line.traditional)" }
 
+    /// Hide a spelling or usage note in the English-to-Mandarin direction.
+    /// Keep the complete gloss, including other names, on the answer.
+    public var speakingPrompt: String {
+        let text = line.english
+        guard text.unicodeScalars.contains(where: { $0.properties.isIdeographic }),
+              let comma = text.firstIndex(of: ",") else { return text }
+        return String(text[..<comma])
+    }
+
     /// Examples are optional context for a word, never another scheduled item.
     public var sentence: MandarinLine? { Self.examples[line.traditional] }
 
@@ -470,8 +479,10 @@ public enum ReviewFocus: Codable, Sendable, Equatable {
         return word
     }
 
-    public func available(in notebook: Notebook, library: Library, at now: Date = .now) -> Bool {
+    public func available(in notebook: Notebook, library: Library, options: DeckOptions = DeckOptions(),
+                          at now: Date = .now) -> Bool {
         guard case let .reading(key, last, word, index, face, _, printedWord) = self,
+              options.includes(key, saved: notebook.saved),
               let due = notebook.nextReview(of: key), due <= now, library.items[key] != nil else { return false }
         let current = StudyPrompt(Flashcard(key, .read), in: library, notebook: notebook)
         return current.lastReview == last && current.context?.word == word && current.context?.index == index
