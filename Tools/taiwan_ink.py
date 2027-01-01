@@ -14,7 +14,7 @@ def build(source):
     folder = ROOT / "Core/Taiwan"
     corpus = (folder / "Forms.tsv").read_text().splitlines()[1:]
     chars = set("".join(row.split("\t")[1] for row in corpus))
-    for name in ["Words.tsv", "Help.tsv", "Conversations.json", "Stories.tsv", "Scenes.tsv", "Cues.tsv",
+    for name in ["Words.tsv", "Variants.tsv", "Help.tsv", "Conversations.json", "Stories.tsv", "Scenes.tsv", "Cues.tsv",
                  "Sentences.tsv", "../../Ambient/Prompts.tsv"]:
         chars.update(re.findall(r"[\u3400-\u9fff]", (folder / name).read_text()))
     chars -= set(json.loads((ROOT / "Library/ink.json").read_text())["strokes"])

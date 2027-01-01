@@ -18,6 +18,10 @@ struct EverydayQuiz: View {
     @State private var retry = false
     @State private var lastChoice: PracticeResponse?
     @Environment(\.dynamicTypeSize) private var size
+    @Environment(\.colorScheme) private var scheme
+    private var action: Color {
+        scheme == .dark ? Color(red: 0.54, green: 0.82, blue: 0.73) : Color(red: 0.05, green: 0.41, blue: 0.36)
+    }
     @AccessibilityFocusState private var feedback: Bool
     private var finished: Bool { revealed || prior != nil }
     private var line: String { quiz.prompt(traditional: traditional) }
@@ -42,17 +46,25 @@ struct EverydayQuiz: View {
                             ForEach(quiz.choices.indices, id: \.self) { i in
                                 Button { choose(i) } label: {
                                     Text(quiz.choices[i]).font(.body.weight(.medium))
+                                        .foregroundStyle(scheme == .dark ? Color.black : Color.white)
+                                        .multilineTextAlignment(.center)
                                         .frame(maxWidth: .infinity, minHeight: 44)
                                 }
                                 .buttonStyle(.borderedProminent).accessibilityIdentifier("quiz.choice.\(i)")
                             }
                         }
-                        HStack {
-                            Button(quiz.recallOnly ? "Reveal answer" : "Show me") { revealed = true; retry = false; feedback = true }
-                                .accessibilityIdentifier("quiz.reveal")
-                            Spacer()
-                            Button("Skip") { skipped = true }.foregroundStyle(.secondary)
-                        }.frame(minHeight: 44)
+                        let tools = size.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) :
+                            AnyLayout(HStackLayout())
+                        tools {
+                            Button { revealed = true; retry = false; feedback = true } label: {
+                                Text(quiz.recallOnly ? "Reveal answer" : "Show me").frame(minHeight: 44)
+                            }
+                            .accessibilityIdentifier("quiz.reveal")
+                            if !size.isAccessibilitySize { Spacer() }
+                            Button { skipped = true } label: {
+                                Text("Skip").frame(minWidth: 44, minHeight: 44)
+                            }
+                        }.foregroundStyle(action)
                     } else {
                         let correct = answer.map { $0 == quiz.answer }
                         Label(quiz.correct, systemImage: correct == true ? "checkmark.circle.fill" :
@@ -96,7 +108,7 @@ struct EverydayQuiz: View {
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(16)
-        }.tint(Color(red: 0.05, green: 0.41, blue: 0.36))
+        }.tint(action)
     }
 
     private func choose(_ i: Int) {

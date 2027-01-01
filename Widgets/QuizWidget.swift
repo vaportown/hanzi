@@ -37,6 +37,7 @@ struct QuestionEntry: TimelineEntry {
     var revealed = false
     var done = false
     var sample = false
+    var enabled = false
 }
 
 struct PracticeTimeline: TimelineProvider {
@@ -55,18 +56,12 @@ struct PracticeTimeline: TimelineProvider {
         guard let ledger = try? PracticeStore.shared?.read(), ledger.widgetEnabled else {
             return [QuestionEntry(date: now)]
         }
-        let items = ledger.invitations.filter { $0.source == .widget && $0.expiry > now }.sorted { $0.fire < $1.fire }
-        var rows = [QuestionEntry]()
-        for invitation in items {
-            let start = max(now, invitation.fire)
-            guard ledger.active(invitation.id, now: start) != nil else { continue }
-            rows.append(QuestionEntry(date: start, invitation: invitation,
-                revealed: ledger.widgetRevealed == invitation.id,
-                done: ledger.receipts.contains { $0.id == invitation.id }))
+        return ledger.widgetTimeline(from: now).map { moment in
+            guard let item = moment.item else { return QuestionEntry(date: moment.date, enabled: true) }
+            return QuestionEntry(date: moment.date, invitation: item,
+                                 revealed: ledger.widgetRevealed == item.id,
+                                 done: ledger.receipts.contains { $0.id == item.id }, enabled: true)
         }
-        if rows.first?.date != now { rows.insert(QuestionEntry(date: now), at: 0) }
-        if let last = rows.last?.invitation { rows.append(QuestionEntry(date: last.expiry)) }
-        return rows
     }
 }
 
@@ -86,9 +81,9 @@ struct QuizWidgetView: View {
             } else {
                 VStack(alignment: .leading, spacing: 7) {
                     Label("Hanzi", systemImage: "character.book.closed").font(.headline)
-                    Text(entry.sample ? "先別出站，在站裡等我。" : "One everyday question")
+                    Text(entry.sample ? "先別出站，在站裡等我。" : entry.enabled ? "No question due" : "One everyday question")
                         .font(.system(.title3, design: .serif))
-                    Text(entry.sample ? "Where will you wait?" : "Set up in Hanzi")
+                    Text(entry.sample ? "Where will you wait?" : entry.enabled ? "Refresh in Hanzi" : "Set up in Hanzi")
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

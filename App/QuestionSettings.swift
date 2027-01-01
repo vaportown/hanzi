@@ -31,7 +31,7 @@ struct QuestionSettings: View {
                 }.buttonStyle(ReadingAction(fill: .jade))
                     .accessibilityIdentifier("alerts.preview")
                     .walk("alerts.preview") { preview = true }
-                Text("No permission needed for the preview. A choice or self-check counts as practice. Your review dates stay the same.")
+                Text("Preview answers aren’t saved. Live answers count as practice and leave review dates alone.")
                     .font(.footnote).foregroundStyle(Color.secondaryInk)
             }
             Rule()
@@ -70,7 +70,7 @@ struct QuestionSettings: View {
             if draft.enabled {
                 schedule
             }
-            if draft.enabled || widget {
+            if draft.enabled || widget || controller.options.details {
                 Rule()
                 Toggle("Traditional prompts", isOn: $draft.traditional)
                 Toggle("Saved cards and terms only", isOn: $draft.savedOnly)
@@ -85,7 +85,7 @@ struct QuestionSettings: View {
             .disabled(applying || (draft.enabled && (!draft.allowed(draft.first) || draft.weekdays.isEmpty || invalidSecond)))
             .accessibilityIdentifier("alerts.save")
             if saved { Text("Settings saved on this device.").foregroundStyle(Color.jade) }
-            status
+            status.disabled(applying)
             Rule()
             Button("Clear everyday practice history", role: .destructive) { erase = true }
                 .frame(minHeight: 44)
@@ -175,23 +175,22 @@ struct QuestionSettings: View {
         if controller.options.enabled {
             if let until = controller.options.pausedUntil, until > Date() {
                 Text("Paused until \(until.formatted(date: .abbreviated, time: .shortened))")
-                Button("Resume questions") { draft.pausedUntil = nil; apply() }
+                Button("Resume questions") { revise { $0.pausedUntil = nil } }
             } else {
                 if let last = controller.scheduled.last {
                     Text("\(controller.scheduled.count) scheduled through \(last.formatted(date: .abbreviated, time: .shortened)).")
                 } else { Text("No eligible questions scheduled. Try a short lesson on empty days.") }
                 WordFlow(gap: 14) {
                     Button("Skip today") {
-                        draft.pausedUntil = Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: .now))
-                        apply()
+                        revise { $0.pausedUntil = Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: .now)) }
                     }
                     Button("Pause a week") {
-                        draft.pausedUntil = Calendar.current.date(byAdding: .day, value: 7, to: .now)
-                        apply()
+                        revise { $0.pausedUntil = Calendar.current.date(byAdding: .day, value: 7, to: .now) }
                     }
-                    Button("Turn off") { draft.enabled = false; apply() }
                 }.foregroundStyle(Color.jade).buttonStyle(.bordered)
             }
+            Button("Turn off") { revise { $0.enabled = false; $0.pausedUntil = nil } }
+                .frame(minHeight: 44).foregroundStyle(Color.jade)
         }
     }
 
@@ -204,16 +203,28 @@ struct QuestionSettings: View {
         }), displayedComponents: .hourAndMinute)
     }
 
-    private func apply() {
+    private func revise(_ update: (inout QuizOptions) -> Void) {
         guard !applying else { return }
+        // A pause must never opt into an unsaved banner, log or widget.
+        var saved = controller.options
+        update(&saved)
+        draft = saved
+        widget = controller.widget
+        apply(askPermission: false)
+    }
+
+    private func apply(askPermission: Bool = true) {
+        guard !applying else { return }
+        let draft = self.draft, widget = self.widget
         applying = true
         Task {
-            if draft.enabled && controller.status == .notDetermined {
+            if askPermission && draft.enabled && controller.status == .notDetermined {
                 await controller.authorize(model, proposed: draft, widget: widget)
             } else {
                 await controller.change(model, to: draft, widget: widget)
             }
-            draft = controller.options
+            self.draft = controller.options
+            self.widget = controller.widget
             saved = controller.notice == nil
             applying = false
         }

@@ -75,6 +75,10 @@ private struct PracticeWeek: View {
     @AppStorage("study.minutesGoal") private var goal = 30
     @State private var expanded = false
 
+    private func quizCount(_ count: Int) -> String {
+        count == 1 ? "1 quiz answer" : "\(count) quiz answers"
+    }
+
     var body: some View {
         let week = record.week(answers: record.privateStudy ? [:] : model.ambient.days)
         let minutes = week.reduce(0) { $0 + $1.minutes }
@@ -100,12 +104,13 @@ private struct PracticeWeek: View {
                         .frame(maxWidth: .infinity)
                         .accessibilityElement(children: .ignore)
                         .accessibilityLabel(day.date.formatted(.dateTime.weekday(.wide)) +
-                            ", \(day.minutes) minutes" + (record.privateStudy ? "" : ", \(day.answers) quiz answers"))
+                            ", \(day.minutes) \(day.minutes == 1 ? "minute" : "minutes")" +
+                            (record.privateStudy ? "" : ", " + quizCount(day.answers)))
                     }
                 }
                 Text("\(minutes) min · \(days) of 7 days at goal").font(.headline)
                 if !record.privateStudy {
-                    Label("\(answers) quiz answers", systemImage: "circle.fill")
+                    Label(quizCount(answers), systemImage: "circle.fill")
                         .font(.subheadline).foregroundStyle(Color.vermilion)
                     Picker("Daily session goal", selection: $goal) {
                         Text("30 min").tag(30)

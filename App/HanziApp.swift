@@ -7,7 +7,7 @@ import AVFAudio
 struct HanziApp: App {
     @UIApplicationDelegateAdaptor(NotificationDelegate.self) private var delegate
     var body: some Scene {
-        WindowGroup { Opening() }
+        WindowGroup { Opening().onOpenURL { EntryPoints.shared.receive($0) } }
     }
 }
 
@@ -455,7 +455,6 @@ struct Home: View {
             if let notice, model.issue == nil { model.issue = notice; model.course.notice = nil }
         }
         .sheet(isPresented: $bindings.searchVisible) { Lookup() }
-        .onOpenURL { EntryPoints.shared.receive($0) }
         .onChange(of: EntryPoints.shared.destination, initial: true) { _, destination in
             if let destination {
                 model.stopSpeaking()

@@ -41,7 +41,7 @@ struct SessionExchange: View {
                     model.stopSpeaking()
                     var next = session
                     if !next.practiced.contains(scene.id) { next.practiced.append(scene.id) }
-                    next.change(to: another.id)
+                    next.change(to: another.id, prior: record.revision(another.key))
                     session = next
                 } label: {
                     Label("Another scene", systemImage: "arrow.clockwise").frame(minHeight: 44)
@@ -153,11 +153,14 @@ struct SessionExchange: View {
         }
         if let due = record.due(scene.key), due > .now {
             Text("Review \(due.formatted(date: .abbreviated, time: .shortened))").foregroundStyle(Color.secondaryInk)
-        } else if session.spoke && session.decision != nil && !session.helped {
+        } else if session.graded {
+            Text("Rated. Start a new turn to review this conversation.").foregroundStyle(Color.secondaryInk)
+        } else if session.canRate(in: record) {
             Text("How well did you recall the exchange? This sets a date for this conversation.")
                 .font(.subheadline).foregroundStyle(Color.secondaryInk)
             CourseRatings { choice in
-                model.course.edit(personal) { $0.rate(scene, choice) }
+                var next = session
+                if model.course.submit(personal, { next.rate(choice, in: &$0) }) { session = next }
             }
         } else {
             Text("Practice without a grade. Try the scene later without the model reply.")

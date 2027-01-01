@@ -40,7 +40,7 @@ struct ImmersionScreen: View {
         let record = model.course.record(personal)
         let candidate = sceneID == 0 ? record.suggestions().first : Taiwan.scene(sceneID, privateStudy: personal)
         guard let scene = candidate, !record.hidden.contains(scene.topic) else { return }
-        start = StudySession(minutes: minutes, scene: scene.id)
+        start = StudySession(minutes: minutes, scene: scene.id, prior: record.revision(scene.key))
     }
 }
 
@@ -86,7 +86,8 @@ private struct ActiveSession: View {
             let form = model.formPractice.face(card.text, traditional: turn.traditional, order: model.order,
                                                hasPriorGrade: true)
             return .reading(key: card.text, lastReview: last, word: turn.context?.word,
-                            index: turn.context?.index, face: form.text, preview: form.preview)
+                            index: turn.context?.index, face: form.text, preview: form.preview,
+                            printedWord: turn.context?.printed(key: card.text, face: form.text, order: model.order))
         }
     }
 
@@ -189,21 +190,27 @@ private struct ActiveSession: View {
     @ViewBuilder private var recall: some View {
         if let focus = session.focus {
             switch focus {
-            case .word(let key):
-                if let word = Taiwan.word(key, privateStudy: personal), record.isDue(key) {
+            case .word:
+                if let word = focus.activeWord(in: record) {
                     Text("What does this mean?").font(.book(24))
                     if session.revealed {
                         PhrasePanel(line: word.line, heading: "Word bank")
                         CourseRatings { choice in
-                            if model.course.edit(personal, { $0.rate(word, choice) }) { nextReview() }
+                            guard focus.activeWord(in: record) != nil else { return }
+                            if model.course.submit(personal, { $0.rate(word, choice) }) { nextReview() }
                         }
                     } else { prompt(word.line.face(model.preferences.order)) }
                 } else { changed }
-            case let .reading(key, _, word, index, face, preview):
+            case let .reading(key, _, word, index, face, preview, printedWord):
                 if !personal, let item = model.library.items[key],
                    focus.available(in: model.notebook, library: model.library) {
                     let turn = StudyPrompt(Flashcard(key, .read), in: model.library, notebook: model.notebook)
                     Text(preview ? "Meet the other form" : "Due in Cards").font(.book(24))
+                    if let printedWord, let index {
+                        Highlight(printedWord, match: face, at: index).font(model.hanFont(24))
+                            .accessibilityLabel("In \(printedWord), character \(index + 1)")
+                            .accessibilityIdentifier("session.occurrence")
+                    }
                     if session.revealed {
                         Text(face).font(model.hanFont(40))
                         Text(model.pronunciation(item, in: word, at: index)).foregroundStyle(Color.jade)

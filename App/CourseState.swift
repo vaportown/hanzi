@@ -52,6 +52,13 @@ import HanziKit
 
     func record(_ isPrivate: Bool) -> CourseRecord { isPrivate ? personal : everyday }
 
+    @discardableResult func submit(_ isPrivate: Bool, _ action: (inout CourseRecord) -> Bool) -> Bool {
+        var changed = false
+        let saved = edit(isPrivate) { changed = action(&$0) }
+        if saved && !changed { notice = "This turn changed. Start a new turn to rate it." }
+        return saved && changed
+    }
+
     @discardableResult func edit(_ isPrivate: Bool, _ update: (inout CourseRecord) -> Void) -> Bool {
         guard !isPrivate || opened else { return false }
         var state = record(isPrivate)

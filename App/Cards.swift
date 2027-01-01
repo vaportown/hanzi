@@ -654,7 +654,7 @@ struct CardFront: View {
                     Text("NEW").font(.caption2.weight(.heavy)).tracking(1.2).foregroundStyle(Color.vermilion)
                 }
                 Spacer()
-                if !flipped && form.preview {
+                if !flipped && form.preview && card.skill == .write {
                     Button("Use Simplified") {
                         lines = []
                         form = FormTurn(text: card.text, preview: false)
@@ -698,7 +698,14 @@ struct CardFront: View {
         }
     }
 
-    private var word: String? { model.library.example(for: card.text)?.text }
+    private var writingExample: (text: String, sound: String)? {
+        let traditional = form.text != card.text || (model.library.supportsForms && model.preferences.writeTraditional && item.traditional == card.text)
+        guard let word = model.library.example(for: card.text, meaning: item.meaning, printed: form.text,
+                                                traditional: traditional, taiwanVoice: model.useLocalReading),
+              let term = model.library.items[word.text] else { return nil }
+        let phrase = traditional ? term.traditional : term.text
+        return (phrase.replacingOccurrences(of: form.text, with: "〇"), model.pronunciation(term))
+    }
 
     @ViewBuilder private var reading: some View {
         let compactAnswer = typeSize.isAccessibilitySize && flipped
@@ -713,8 +720,7 @@ struct CardFront: View {
         if !flipped {
             let context = turn.context
             if let context {
-                let original = form.text == item.text && turn.traditional != item.text
-                let word = original ? context.word : model.spelling(context.word)
+                let word = context.printed(key: card.text, face: form.text, order: model.order)
                 Highlight(word, match: form.text, at: context.index).font(model.hanFont(23))
                     .accessibilityLabel("In \(word), character \(context.index + 1)")
                     .accessibilityIdentifier("card.occurrence")
@@ -774,9 +780,9 @@ struct CardFront: View {
                     Image(systemName: "speaker.wave.2").frame(width: 44, height: 44)
                 }.buttonStyle(.plain).foregroundStyle(Color.jade).accessibilityLabel("Hear it")
             }
-            if let word {
-                Text(word.replacingOccurrences(of: card.text, with: "〇")).font(.chinese(26))
-                    .accessibilityLabel("In the word " + (model.library.items[word]?.reading ?? ""))
+            if let word = writingExample {
+                Text(word.text).font(model.hanFont(26))
+                    .accessibilityLabel("In the word " + word.sound)
             }
         }
         if let brush = model.library.writingModel(form.text) {
@@ -922,10 +928,12 @@ struct CardBack: View {
                     if let entry = model.library.items[term] {
                         Button { model.open(term) } label: {
                         HStack(spacing: 12) {
-                            Highlight(term, match: item.text).font(.chinese(22))
+                            let position = entry.position(of: item.text, at: nil)
+                            let match = model.spelling(item.text, within: term, at: position)
+                            Highlight(model.spelling(term), match: match, at: position).font(model.hanFont(22))
                             Spacer()
                             VStack(alignment: .trailing, spacing: 1) {
-                                Text(entry.displayReading).font(.footnote).foregroundStyle(Color.jade)
+                                Text(model.useLocalReading ? entry.taiwanReading : entry.displayReading).font(.footnote).foregroundStyle(Color.jade)
                                 Text(entry.meaning).font(.caption).foregroundStyle(Color.secondaryInk)
                             }.multilineTextAlignment(.trailing)
                         }.padding(.vertical, 5).frame(minHeight: 44).contentShape(Rectangle())

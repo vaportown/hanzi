@@ -97,11 +97,11 @@ struct ComparisonPractice: View {
     }
 
     @ViewBuilder private func studyCard(_ item: Reading) -> some View {
-        PrintedText(text: item.text, face: .sign, size: min(72, 245 / CGFloat(item.text.count)))
+        PrintedText(text: model.spelling(item.text), face: .sign, size: min(72, 245 / CGFloat(item.text.count)))
             .frame(maxWidth: .infinity, minHeight: 135)
             .background(Color.slip, in: RoundedRectangle(cornerRadius: 16))
         if turned {
-            PinyinLine(item.displayReading).font(.title2).foregroundStyle(Color.jade)
+            PinyinLine(model.useLocalReading ? item.taiwanReading : item.displayReading).font(.title2).foregroundStyle(Color.jade)
             Text(item.meaning).font(.book(24)).fixedSize(horizontal: false, vertical: true)
         } else {
             Button("Show answer") { turned = true }.buttonStyle(ReadingAction())
@@ -118,7 +118,7 @@ struct ComparisonPractice: View {
     }
 
     @ViewBuilder private func sceneStudy(_ scene: Passage, _ decision: Decision) -> some View {
-        Text(scene.text).font(.chinese(26)).fixedSize(horizontal: false, vertical: true)
+        Text(scene.shown(model.order)).font(model.hanFont(26)).fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading).padding(16)
             .background(Color.slip, in: RoundedRectangle(cornerRadius: 15))
         Button { hints += 1; model.say(scene.text) } label: {

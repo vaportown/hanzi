@@ -159,7 +159,7 @@ final class NotificationDelegate: NSObject, UIApplicationDelegate, UNUserNotific
         }
         let library = model.library
         let course = model.course.everyday
-        let reserved: Set<String> = model.local.progress.pilot == nil ? [] : ReadingRoom.reservedPracticeWords
+        let reserved: Set<String> = model.local.progress.pilot == nil ? [] : ReadingRoom.reservedQuizRotations
         let due = (model.notebook.ambientReadings(in: library, savedOnly: settings.savedOnly)
             + course.ambientWords(savedOnly: settings.savedOnly)).filter { card in
                 guard let quiz = PublicQuiz.byTarget[card.target]?.first else { return false }
@@ -229,7 +229,12 @@ struct OpenQuestion: View {
             TopBar("Everyday Mandarin") {}
             if let state, let invitation = state.active(id), let quiz = invitation.quiz {
                 EverydayQuiz(quiz: quiz, traditional: invitation.traditional, invitation: invitation,
-                             prior: state.receipts.first { $0.id == id }) { model.ambient.load(model) }
+                             prior: state.receipts.first { $0.id == id }) {
+                    model.ambient.load(model)
+                    if invitation.source == .widget {
+                        WidgetCenter.shared.reloadTimelines(ofKind: "town.vapor.hanzi.practice")
+                    }
+                }
             } else {
                 ContentUnavailableView("Question unavailable", systemImage: "clock",
                                        description: Text("Open a new question in Everyday practice. Your review dates are unchanged."))

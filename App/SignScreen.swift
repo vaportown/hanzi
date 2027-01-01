@@ -267,7 +267,8 @@ struct SignScreen: View {
         let all = model.library.segments(in: String(input.prefix(limit)))
         let keys = model.library.signMatches(all)
         let local = Taiwan.signTerms(in: input).filter { model.library.key(for: $0.source) == nil }
-        let misses = all.filter { !$0.known }.map(\.text).joined()
+        let variants = all.filter(\.hasVariant).compactMap { Scripts.variant($0.text) }
+        let misses = all.filter { !$0.known && !$0.hasVariant }.map(\.text).joined()
             .unicodeScalars.filter { $0.properties.isIdeographic }
         if !local.isEmpty {
             LabelLine("On a Taiwan sign", tint: .jade)
@@ -282,7 +283,12 @@ struct SignScreen: View {
                 }.tint(.jade)
             }
         }
-        if keys.isEmpty && local.isEmpty {
+        if !variants.isEmpty {
+            ForEach(Array(variants.indices.prefix(12)), id: \.self) { i in
+                VariantPanel(note: variants[i])
+            }
+        }
+        if keys.isEmpty && local.isEmpty && variants.isEmpty {
             ContentUnavailableView {
                 Label("No matches yet", systemImage: "text.magnifyingglass")
             } description: {

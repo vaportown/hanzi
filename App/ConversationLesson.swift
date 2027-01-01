@@ -148,7 +148,7 @@ struct ConversationLesson: View {
             Text("Rate the conversation you recalled before seeing the model. Only this conversation’s date changes.")
                 .font(.subheadline).foregroundStyle(Color.secondaryInk)
             CourseRatings { choice in
-                if model.course.edit(personal, { $0.rate(scene, choice) }) { graded = true }
+                if model.course.submit(personal, { $0.rate(scene, choice) }) { graded = true }
             }
         }
         if let date = record.due(scene.key), date > Date() {

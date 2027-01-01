@@ -53,14 +53,14 @@ struct WordBank: View {
                         Text("Say it").tag(true)
                     }.pickerStyle(.segmented)
                     Button { begin(due) } label: {
-                        Label("Practice \(min(10, due.count)) terms", systemImage: "rectangle.on.rectangle.angled")
+                        Label(due.count == 1 ? "Practice 1 term" : "Practice \(min(10, due.count)) terms", systemImage: "rectangle.on.rectangle.angled")
                     }.buttonStyle(ReadingAction(fill: .jade)).accessibilityIdentifier("bank.practice")
                     Text("Due terms first, then saved or new words. This word bank has its own review dates.")
                         .font(.footnote).foregroundStyle(Color.secondaryInk)
                 } else if !words.isEmpty {
                     Text("These terms are all caught up. Tap any word to compare and listen.").foregroundStyle(Color.secondaryInk)
                 }
-                LabelLine("\(words.count) terms", tint: .jade)
+                LabelLine(words.count == 1 ? "1 term" : "\(words.count) terms", tint: .jade)
                 if words.isEmpty {
                     ContentUnavailableView("No matching words", systemImage: "text.magnifyingglass",
                                            description: Text(savedOnly ? "Try all terms or save a word first." : "Try a shorter search."))
@@ -142,7 +142,7 @@ struct WordBank: View {
                 PhrasePanel(line: line)
                 if record.isDue(word.id) {
                     CourseRatings { choice in
-                        if model.course.edit(personal, { $0.rate(word, choice) }) { next() }
+                        if model.course.submit(personal, { $0.rate(word, choice) }) { next() }
                     }
                 }
             }

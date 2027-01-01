@@ -53,6 +53,10 @@ public struct FormPractice: Codable, Equatable, Sendable {
     public func evidence(for glyph: String) -> Evidence? { encounters[glyph] }
     public var contrasts: [String] { encounters.filter { $0.value.contrast }.keys.sorted() }
 
+    public func firstComparison(_ key: String, shown: String, hasPriorGrade: Bool) -> Bool {
+        key != shown && hasPriorGrade && encounters[shown] == nil
+    }
+
     /// The first encounter with a changed form on an already graded card
     /// is a comparison only. Neither a preview nor a hint consumes a turn.
     public func face(_ key: String, traditional: String, order: ReadingOrder, hasPriorGrade: Bool) -> FormTurn {
@@ -62,7 +66,7 @@ public struct FormPractice: Codable, Equatable, Sendable {
         let count = turns[key, default: 0]
         let chooseTraditional = order == .taiwan ? count % 3 != 2 : count.isMultiple(of: 2)
         let face = chooseTraditional ? traditional : key
-        return FormTurn(text: face, preview: hasPriorGrade && chooseTraditional && encounters[face] == nil)
+        return FormTurn(text: face, preview: firstComparison(key, shown: face, hasPriorGrade: hasPriorGrade))
     }
 
     public mutating func record(_ key: String, shown: String, result: Recall?, assisted: Bool,

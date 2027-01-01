@@ -55,6 +55,15 @@ private func card(_ word: String, _ due: Date) -> DueReading {
     #expect(book.ambientReadings(in: lib, savedOnly: true).isEmpty)
 }
 
+@Test func comparisonMaterialsStayOutOfIncidentalFeedbackAndReplies() throws {
+    let excluded = ReadingRoom.reservedQuizRotations
+    for id in [6, 10, 11, 14, 22, 24, 30] {
+        let quiz = try #require(PublicQuiz.find(id))
+        #expect(excluded.contains(quiz.rotation), "quiz \(id)")
+    }
+    #expect(!excluded.contains("饭"))
+}
+
 @Test func oldestDueStableReservationsAndNoPrematureStarter() throws {
     var options = settings()
     options.second = 15 * 60
@@ -100,7 +109,50 @@ private func card(_ word: String, _ due: Date) -> DueReading {
     options.first = 8 * 60
     options.weekdays.remove(localTime.component(.weekday, from: morning))
     options.pausedUntil = morning.addingTimeInterval(30 * hour)
-    #expect(ledger.reconcile(options, due: [], edition: 14, widget: false, now: morning, calendar: localTime).count == 1)
+    #expect(ledger.reconcile(options, due: [], edition: 14, widget: false, now: morning, calendar: localTime).count == 3)
+}
+
+@Test func theNextWeekStartsWithAnUpcomingSlotEvenAfterAPause() throws {
+    var options = settings()
+    options.week = true
+    let evening = morning.addingTimeInterval(11 * hour)
+    let tomorrow = try #require(localTime.date(byAdding: .day, value: 1, to: morning))
+    var ledger = PracticeLedger()
+    let week = ledger.reconcile(options, due: [], edition: 14, widget: false, now: evening, calendar: localTime)
+    #expect(week.count == 7)
+    #expect(week.first?.fire == tomorrow.addingTimeInterval(hour))
+    let pauseEnd = try #require(localTime.date(byAdding: .day, value: 7, to: evening))
+    options.pausedUntil = pauseEnd
+    let after = ledger.reconcile(options, due: [], edition: 14, widget: false, now: evening, calendar: localTime)
+    #expect(after.count == 7)
+    #expect(after.allSatisfy { $0.fire >= pauseEnd })
+    #expect(after.first?.fire == pauseEnd.addingTimeInterval(14 * hour))
+    #expect(ledger.active(week[0].id, now: week[0].fire, calendar: localTime) == nil)
+    #expect(ledger.active(after[0].id, now: after[0].fire, calendar: localTime) != nil)
+    options.pausedUntil = tomorrow.addingTimeInterval(hour)
+    #expect(ledger.reconcile(options, due: [], edition: 14, widget: false, now: evening, calendar: localTime).first?.fire == options.pausedUntil)
+}
+
+@Test func sparseWidgetScheduleShowsEmptyDaysAndExpiresAtMidnight() throws {
+    var options = settings()
+    options.enabled = false
+    options.savedOnly = true
+    let midnight = localTime.startOfDay(for: morning)
+    let nextDay = midnight.addingTimeInterval(24 * hour)
+    let later = midnight.addingTimeInterval(72 * hour)
+    var ledger = PracticeLedger()
+    ledger.reconcile(options, due: [card("饭", morning), card("面", later)], edition: 14,
+                     widget: true, now: morning, calendar: localTime)
+    let plan = ledger.widgetTimeline(from: morning, calendar: localTime)
+    #expect(plan.map(\.date) == [morning, nextDay, later, later.addingTimeInterval(24 * hour)])
+    #expect(plan.map { $0.item?.due?.target } == ["饭", nil, "面", nil])
+    let gap = ledger.widgetTimeline(from: nextDay, calendar: localTime)
+    #expect(gap.first?.item == nil && gap.first?.date == nextDay)
+    var second = PracticeLedger()
+    second.reconcile(options, due: [card("饭", morning), card("面", nextDay)], edition: 14,
+                     widget: true, now: morning, calendar: localTime)
+    #expect(second.widgetTimeline(from: morning, calendar: localTime).map(\.date) ==
+            [morning, nextDay, nextDay.addingTimeInterval(24 * hour)])
 }
 
 @Test func sevenDaysOfflineFirstAnswerWinsDetailConsentAndExpiry() throws {

@@ -11,18 +11,18 @@ private struct HintMaterial {
     let association: Association?
     let near: [String]
 
-    @MainActor init(_ item: Reading, context key: String?, at position: Int?, model: ReaderModel) {
+    @MainActor init(_ item: Reading, context key: String?, at position: Int?, face: String, traditional: Bool, model: ReaderModel) {
         let library = model.library
         self.item = item
         let word = key.flatMap { library.items[$0] }
         let i = word?.position(of: item.text, at: position)
         context = word
         index = i
-        let sound = i.flatMap { index in word?.syllables[index] } ?? item.reading
         reading = model.pronunciation(item, in: key, at: i)
         meaning = i.flatMap { index in word.map { library.meaning(of: $0, at: index) } } ?? item.meaning
         association = Association.cue(for: item.text, in: library, context: key, at: position)
-        example = library.example(for: item.text, reading: sound, meaning: meaning, excluding: key)
+        example = library.example(for: item.text, reading: reading, meaning: meaning, excluding: key,
+                                  printed: face, traditional: traditional, taiwanVoice: model.useLocalReading)
         let exact = library.picture(for: item.text, within: key, at: position)
         let fallback = key == nil ? example.flatMap {
             library.picture(for: item.text, within: $0.text, at: $0.index)
@@ -92,14 +92,19 @@ struct HintShelf: View {
 
     private var face: String { shown ?? model.spelling(item.text, within: context, at: position) }
 
+    private var traditional: Bool {
+        let local = Scripts.glyph(item.text, within: context.flatMap { word in
+            position.map { WordOccurrence(text: word, index: $0) }
+        })
+        return local == item.text ? model.order.traditional : face == local
+    }
+
     private func printWord(_ key: String) -> String {
-        if face != item.text { return Scripts.traditional(key) }
-        if shown != nil && item.traditional != item.text { return key }
-        return model.spelling(key)
+        traditional ? Scripts.traditional(key) : key
     }
 
     var body: some View {
-        let material = HintMaterial(item, context: context, at: position, model: model)
+        let material = HintMaterial(item, context: context, at: position, face: face, traditional: traditional, model: model)
         let options = HintOptions(encoded)
         let available = usage == .listening
             ? material.available.intersection([.association, .rhythm, .picture, .meaning, .pinyin])
@@ -400,11 +405,14 @@ private struct ShapeHint: View {
                         Text(selected.role.title).font(.caption.weight(.medium)).foregroundStyle(tint)
                     }
                 }
-                let family = (model.library.families[selected.symbol] ?? []).filter { $0 != key }
+                let traditional = model.order.traditional && Scripts.traditional(key) == key
+                let families = traditional ? model.library.traditionalFamilies : model.library.families
+                let family = (families[selected.symbol] ?? []).map { traditional ? Scripts.traditional($0) : $0 }
+                    .filter { $0 != key }
                 if !family.isEmpty {
                     WordFlow(gap: 12) {
                         ForEach(Array(family.prefix(4)), id: \.self) { letter in
-                            let shared = model.library.forms[letter]?.parts.firstIndex { $0.symbol == selected.symbol }
+                            let shared = model.library.writingModel(letter)?.parts.firstIndex { $0.symbol == selected.symbol }
                             PrintedText(text: letter, face: .brush, size: 40, part: shared, tint: tint)
                         }
                     }.accessibilityLabel("Also seen in " + family.prefix(4).joined(separator: ", "))

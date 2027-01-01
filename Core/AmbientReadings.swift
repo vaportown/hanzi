@@ -7,6 +7,20 @@ extension ReadingRoom {
     public static let reservedPracticeWords: Set<String> = Set(passages.filter(\.heldOut).flatMap {
         [$0.focus, $0.related].compactMap { $0 }
     })
+
+    public static let reservedQuizRotations: Set<String> = {
+        let spellings = Set(reservedPracticeWords.flatMap { key in
+            [key] + (Scripts.entry(key)?.spellings ?? [])
+        })
+        return Set(PublicQuiz.approved.compactMap { quiz in
+            let fields = [quiz.simplified, quiz.traditional, quiz.question, quiz.reply, quiz.english,
+                          quiz.why, quiz.lesson ?? ""] + quiz.choices
+            guard reservedPracticeWords.contains(quiz.rotation) ||
+                  fields.contains(where: { field in spellings.contains(where: { field.contains($0) }) })
+            else { return nil }
+            return quiz.rotation
+        })
+    }()
 }
 
 extension Notebook {

@@ -187,7 +187,7 @@ struct WordInspector: View {
                 .font(.chinese(21)).fixedSize(horizontal: false, vertical: true)
                 .accessibilityLabel("\(shown), selected \(selected), position \(offset + 1)")
                 .accessibilityIdentifier("inspect.line")
-            if span.text.count > 1 {
+            if span.text.count > 1 && model.library.items[span.key] != nil {
                 let letters = Array(surface)
                 WordFlow(gap: 5) {
                     Button { part = nil } label: {
@@ -210,7 +210,9 @@ struct WordInspector: View {
                     }
                 }.buttonStyle(.plain).tactile(.selection, trigger: part)
             }
-            if let item = model.library.items[key] {
+            if model.library.items[key] == nil, let note = Scripts.variant(span.text) {
+                VariantPanel(note: note)
+            } else if let item = model.library.items[key] {
                 PrintedText(text: selected, face: .sign, size: key.count == 1 ? 90 : min(58, 280 / CGFloat(key.count)))
                     .frame(maxWidth: .infinity, minHeight: 80)
                 HintShelf(item: item, context: position?.text, position: position?.index, shown: selected, usage: .scene) {

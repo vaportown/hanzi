@@ -36,8 +36,8 @@ public struct PassageLine: Decodable, Hashable, Sendable {
         var spans = [WordSpan]()
         let groups = literal == true ? [words[...]] : words.split(separator: "|")
         for group in groups {
-            for span in library.segments(in: String(group)) {
-                spans.append(WordSpan(text: span.text, key: span.key, first: offset, known: span.known))
+            for span in library.segments(in: String(group), includeVariants: literal == true) {
+                spans.append(WordSpan(text: span.text, key: span.key, first: offset, known: span.known || span.hasVariant))
                 offset += span.text.count
             }
         }
@@ -104,6 +104,10 @@ public struct Passage: Decodable, Hashable, Identifiable, Sendable {
     public let parent: Int?
 
     public var text: String { lines.map(\.text).joined(separator: "\n") }
+
+    public func shown(_ order: ReadingOrder) -> String {
+        lines.map { $0.shown(order) }.joined(separator: "\n")
+    }
     /// Previously opened terms describe overlap without predicting mastery.
     public func distinctTerms(in library: Library) -> Set<String> {
         Set(lines.flatMap { $0.spans(in: library) }.filter(\.known).map(\.key))

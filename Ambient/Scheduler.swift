@@ -84,11 +84,43 @@ public struct PracticeLedger: Codable, Equatable, Sendable {
         widgetRevealed = id
     }
 
+    public struct WidgetMoment: Sendable {
+        public let date: Date
+        public let item: Invitation?
+    }
+
+    /// Expiration has to be a timeline entry of its own on a day with
+    /// no question. System refreshes can occur much later than midnight.
+    public func widgetTimeline(from now: Date, calendar: Calendar = .current) -> [WidgetMoment] {
+        let items = invitations.filter { $0.source == .widget && $0.expiry > now }.sorted { $0.fire < $1.fire }
+        var entries = [WidgetMoment]()
+        var cursor = now
+        for item in items {
+            let start = max(item.fire, now)
+            guard let current = active(item.id, now: start, calendar: calendar) else { continue }
+            if start > cursor { entries.append(WidgetMoment(date: cursor, item: nil)) }
+            entries.append(WidgetMoment(date: start, item: current))
+            cursor = item.expiry
+        }
+        entries.append(WidgetMoment(date: cursor, item: nil))
+        return entries
+    }
+
     /// All times are local wall-clock times. Skip nonexistent times in a DST
     /// gap and choose the first occurrence of a repeated time. No catch-up.
     public func slots(from now: Date, calendar: Calendar = .current) -> [Date] {
         guard options.enabled else { return [] }
-        let start = calendar.startOfDay(for: now)
+        // Count eligible calendar days from the next plan, not a window
+        // already elapsed. A pause must also be able to end while offline.
+        let earliest = max(now, options.pausedUntil ?? now)
+        var start = calendar.startOfDay(for: earliest)
+        let current = calendar.component(.hour, from: earliest) * 60 + calendar.component(.minute, from: earliest)
+        guard let last = options.hours.max() else { return [] }
+        let exactEnd = earliest > now && earliest == calendar.dateInterval(of: .minute, for: earliest)?.start
+        if last < current || (last == current && !exactEnd) {
+            guard let next = calendar.date(byAdding: .day, value: 1, to: start) else { return [] }
+            start = next
+        }
         var result = [Date]()
         for i in 0..<(options.week ? 7 : 3) {
             guard let day = calendar.date(byAdding: .day, value: i, to: start),

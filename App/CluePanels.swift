@@ -52,7 +52,8 @@ struct SituationGraphic: View {
                 let line = changed ? scene.change : scene.reply
                 let note = changed ? sign.changed : sign.first
                 let graphic = changed ? sign.changedImage : sign.firstImage
-                let spoken = note.replacingOccurrences(of: "→", with: "，再")
+                let spoken = note.replacingOccurrences(of: "→ 再", with: "，再")
+                    .replacingOccurrences(of: "→", with: "，再")
                     .replacingOccurrences(of: "①", with: "第一張").replacingOccurrences(of: "②", with: "第二張")
                 let layout = size.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 15))
                     : AnyLayout(HStackLayout(spacing: 16))

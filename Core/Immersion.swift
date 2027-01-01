@@ -221,6 +221,7 @@ public struct CourseRecord: Codable, Sendable {
            scene.topic == topic { self.resume = nil }
     }
 
+    public func revision(_ key: String) -> UUID? { grades[key] }
     public func due(_ key: String) -> Date? { cards[key]?.due }
     public func isDue(_ key: String, at date: Date = .now) -> Bool { (cards[key]?.due ?? .distantPast) <= date }
 
@@ -239,8 +240,8 @@ public struct CourseRecord: Codable, Sendable {
               let response = try? Notebook.fsrs.next(card: cards[key] ?? Card(due: date), now: date, grade: score.rating)
         else { return false }
         cards[key] = response.card
+        grades[key] = UUID()
         if !privateStudy, key.hasPrefix("word.") {
-            grades[key] = UUID()
             vocabularyRevision = UUID()
         }
         practicing.insert(key)
@@ -349,21 +350,30 @@ public enum StudyBlock: Int, CaseIterable, Codable, Sendable {
 }
 
 public enum ReviewFocus: Codable, Sendable, Equatable {
-    case reading(key: String, lastReview: Date, word: String?, index: Int?, face: String, preview: Bool)
-    case word(String)
+    case reading(key: String, lastReview: Date, word: String?, index: Int?, face: String, preview: Bool,
+                 printedWord: String? = nil)
+    case word(String, prior: UUID?)
 
     public var key: String {
         switch self {
-        case .reading(let key, _, _, _, _, _): "read." + key
-        case .word(let id): id
+        case .reading(let key, _, _, _, _, _, _): "read." + key
+        case .word(let id, _): id
         }
     }
 
+    public func activeWord(in record: CourseRecord, at now: Date = .now) -> CourseWord? {
+        guard case let .word(id, prior) = self, record.revision(id) == prior, record.isDue(id, at: now),
+              let word = Taiwan.word(id, privateStudy: record.privateStudy),
+              !record.hidden.contains(word.topic) else { return nil }
+        return word
+    }
+
     public func available(in notebook: Notebook, library: Library, at now: Date = .now) -> Bool {
-        guard case let .reading(key, last, word, index, face, _) = self,
+        guard case let .reading(key, last, word, index, face, _, printedWord) = self,
               let due = notebook.nextReview(of: key), due <= now, library.items[key] != nil else { return false }
         let current = StudyPrompt(Flashcard(key, .read), in: library, notebook: notebook)
         return current.lastReview == last && current.context?.word == word && current.context?.index == index
+            && (printedWord == word || (library.supportsForms && printedWord == word.map(Scripts.traditional)))
             && (key == face || (library.supportsForms && current.traditional == face))
     }
 }
@@ -383,8 +393,11 @@ public struct StudySession: Codable, Sendable, Equatable {
     public var practiced = [Int]()
     public var helped = false
     public var listeningText = false
+    public private(set) var graded = false
+    private var prior: UUID?
 
-    public init(minutes: Int, scene: Int) {
+    public init(minutes: Int, scene: Int, prior: UUID? = nil) {
+        self.prior = prior
         self.minutes = [5, 30, 60].contains(minutes) ? minutes : 5
         self.scene = scene
     }
@@ -421,7 +434,7 @@ public struct StudySession: Codable, Sendable, Equatable {
         let choice = words.first { record.due($0.id) != nil || record.savedWords.contains($0.id) }
             ?? words.first { word in current.turns.contains { $0.traditional.contains(word.line.traditional) } }
             ?? words.first
-        focus = choice.map { .word($0.id) }
+        focus = choice.map { .word($0.id, prior: record.revision($0.id)) }
     }
 
     public mutating func finishReview() {
@@ -442,8 +455,26 @@ public struct StudySession: Codable, Sendable, Equatable {
         if next == .listen { decision = nil; spoke = false }
     }
 
-    public mutating func change(to id: Int) {
+    public func canRate(in record: CourseRecord, at date: Date = .now) -> Bool {
+        guard let turn = Taiwan.scene(scene, privateStudy: record.privateStudy), !record.hidden.contains(turn.topic),
+              let decision, turn.choices.indices.contains(decision) else { return false }
+        return block == .retell && spoke && !helped && !graded && record.revision(turn.key) == prior
+            && record.isDue(turn.key, at: date)
+    }
+
+    /// A resumed turn and its rating are a single file replacement.
+    public mutating func rate(_ score: Recall, in record: inout CourseRecord, at date: Date = .now) -> Bool {
+        guard canRate(in: record, at: date), let turn = Taiwan.scene(scene, privateStudy: record.privateStudy),
+              record.rate(turn, score, at: date) else { return false }
+        graded = true
+        record.checkpoint(self)
+        return true
+    }
+
+    public mutating func change(to id: Int, prior: UUID? = nil) {
         scene = id
+        self.prior = prior
+        graded = false
         helped = false
         decision = nil
         spoke = false

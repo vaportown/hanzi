@@ -9,6 +9,7 @@ struct SpotScreen: View {
     @State private var index = 0
     @State private var match: SceneMatch?
     @State private var grade: Recall?
+    @State private var compared = false
     @State private var initial: StampProgress?
 
     private func start() {
@@ -23,6 +24,7 @@ struct SpotScreen: View {
 
     private func loadScene() {
         grade = nil
+        compared = false
         match = scenes.indices.contains(index) ? SceneMatch(stamp: stamp, target: scenes[index]) : nil
     }
 
@@ -35,6 +37,14 @@ struct SpotScreen: View {
     private func choose(_ key: String) {
         guard var next = match else { return }
         next.choose(key, in: model.notebook, record: model.record)
+        if next.solved && !compared {
+            let form = model.spelling(key)
+            if model.library.supportsForms, model.formPractice.firstComparison(key, shown: form,
+                    hasPriorGrade: model.notebook.lastReview(of: key) != nil) {
+                compared = true
+                model.rememberForm(key, shown: form, result: nil, assisted: true)
+            }
+        }
         match = next
     }
 
@@ -54,7 +64,7 @@ struct SpotScreen: View {
                         solution(item, last: index + 1 == scenes.count)
                     } else {
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("You found \(selected)").font(.book(20))
+                            Text("You found \(model.spelling(selected))").font(.book(20))
                             Text(item.meaning).font(.body)
                             Text("Try another expression.").font(.subheadline).foregroundStyle(Color.secondaryInk)
                         }
@@ -107,7 +117,7 @@ struct SpotScreen: View {
                     else { choose(key) }
                 } label: {
                     HStack(spacing: 10) {
-                        Text(key).font(.chinese(key.count > 6 ? 23 : 28))
+                        Text(model.spelling(key)).font(model.hanFont(key.count > 6 ? 23 : 28))
                             .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 0)
                         if selected {
@@ -133,7 +143,7 @@ struct SpotScreen: View {
             Button { model.open(item.text) } label: {
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(item.displayReading).font(.subheadline).foregroundStyle(Color.jade)
+                        Text(model.useLocalReading ? item.taiwanReading : item.displayReading).font(.subheadline).foregroundStyle(Color.jade)
                         Text(item.meaning).font(.book(22))
                     }
                     Spacer()
@@ -143,7 +153,13 @@ struct SpotScreen: View {
             Button(action: advance) {
                 Label(last ? "See the stamp" : "Next scene", systemImage: last ? "seal" : "arrow.right")
             }.buttonStyle(ReadingAction()).accessibilityIdentifier("spot.next").walk("spot.next", advance)
-            RecallPanel(text: item.text, grade: $grade)
+            ScriptPair(item: item)
+            if compared {
+                Text("First comparison. Your review date stays the same.")
+                    .font(.subheadline).foregroundStyle(Color.secondaryInk)
+            } else {
+                RecallPanel(text: item.text, shown: model.spelling(item.text), assisted: true, grade: $grade)
+            }
         }
     }
 

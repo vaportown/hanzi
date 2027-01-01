@@ -14,6 +14,8 @@ struct ReaderScreen: View {
     @State private var step: Int?
     @State private var revealed = false
     @State private var grade: Recall?
+    @State private var compared = false
+    @State private var assisted = false
     @State private var brush: Brush?
 
     private var occurrence: Int? {
@@ -42,7 +44,7 @@ struct ReaderScreen: View {
                             study(item)
                             meaning(item)
                             parts
-                            RecallPanel(text: text, grade: $grade)
+                            rating
                         }.frame(maxWidth: 480)
                         VStack(alignment: .leading, spacing: 14) {
                             story(item)
@@ -55,7 +57,7 @@ struct ReaderScreen: View {
                     meaning(item)
                     parts
                     story(item)
-                    RecallPanel(text: text, grade: $grade)
+                    rating
                     connections(item, place: place)
                 } else {
                     locationLine(item: item, place: place)
@@ -121,9 +123,24 @@ struct ReaderScreen: View {
         }
     }
 
+    @ViewBuilder private var rating: some View {
+        if compared {
+            Text("First comparison. Your review date stays the same.")
+                .font(.subheadline).foregroundStyle(Color.secondaryInk)
+                .accessibilityIdentifier("reader.firstForm")
+        } else {
+            RecallPanel(text: text, shown: printed, assisted: assisted, grade: $grade)
+        }
+    }
+
     private func reveal() {
         guard !revealed else { return }
         if selected == nil, let brush { selected = brush.parts.indices.first }
+        if model.library.supportsForms, model.formPractice.firstComparison(text, shown: printed,
+                hasPriorGrade: model.notebook.lastReview(of: text) != nil) {
+            compared = true
+            model.rememberForm(text, shown: printed, result: nil, assisted: true)
+        }
         revealed = true
         model.record(Mark(text, "reveal"))
     }
@@ -142,7 +159,7 @@ struct ReaderScreen: View {
                     }.foregroundStyle(Color.jade).frame(minHeight: 40)
                 }.buttonStyle(.plain).accessibilityIdentifier("open.place")
             } else {
-                LabelLine(item.kind == .idiom ? "成语" : item.kind == .figure ? "Expression" : "Follow the strokes",
+                LabelLine(item.kind == .idiom ? model.spelling("成语") : item.kind == .figure ? "Expression" : "Follow the strokes",
                           tint: .jade)
             }
             if !stacked { Spacer(minLength: 6) }
@@ -153,7 +170,7 @@ struct ReaderScreen: View {
                         .frame(minHeight: 40)
                 }.buttonStyle(.plain)
             } else if let place {
-                Text(place.name).font(.chinese(18)).foregroundStyle(Color.secondaryInk)
+                Text(model.order.heading(place.name)).font(model.hanFont(18)).foregroundStyle(Color.secondaryInk)
             }
         }
     }
@@ -178,7 +195,8 @@ struct ReaderScreen: View {
                         .frame(minHeight: 44)
                 }.accessibilityIdentifier("reveal")
                     .walk("reveal") { reveal() }
-                HintShelf(item: entry, context: context, position: position, usage: .reader)
+                HintShelf(item: entry, context: context, position: occurrence, shown: printed, usage: .reader,
+                          requested: { _ in assisted = true })
                     .id(text)
             }
         }
@@ -244,8 +262,9 @@ struct ReaderScreen: View {
             LabelLine("In four beats")
             WordList(terms: sayings)
         }
-        if let family = model.library.families[text], !family.isEmpty {
-            LabelLine("Built with " + text)
+        let groups = model.order.traditional ? model.library.traditionalFamilies : model.library.families
+        if let family = groups[printed], !family.isEmpty {
+            LabelLine("Built with " + printed)
             GlyphStrip(keys: family)
         }
     }
@@ -253,7 +272,7 @@ struct ReaderScreen: View {
     @ViewBuilder private func wordConnections(_ item: Reading) -> some View {
         let inner = model.library.inside(item.text)
         if !inner.isEmpty {
-            LabelLine("Words inside " + item.text)
+            LabelLine("Words inside " + printed)
             WordList(terms: inner)
         }
         LabelLine("Character by character")
@@ -262,8 +281,8 @@ struct ReaderScreen: View {
                 let ch = item.letters[i]
                 Button { model.open(ch, within: item.text, at: i) } label: {
                     HStack(spacing: 15) {
-                        Text(ch).font(.chinese(31))
-                        Text(item.syllables[i]).foregroundStyle(Color.jade).font(.callout).lineLimit(1).minimumScaleFactor(0.7).layoutPriority(1)
+                        Text(model.spelling(ch, within: item.text, at: i)).font(model.hanFont(31))
+                        Text(model.pronunciation(item, in: item.text, at: i)).foregroundStyle(Color.jade).font(.callout).lineLimit(1).minimumScaleFactor(0.7).layoutPriority(1)
                         Spacer()
                         Text(model.library.meaning(of: item, at: i)).font(.subheadline).multilineTextAlignment(.trailing)
                         Image(systemName: "chevron.right").font(.caption2)
@@ -392,12 +411,19 @@ struct Origin: View {
 struct RecallPanel: View {
     @Environment(ReaderModel.self) private var model
     let text: String
+    let shown: String
+    let assisted: Bool
     @Binding var grade: Recall?
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var expanded = false
     private func schedule(_ choice: Recall) {
         guard grade == nil else { return }
-        if model.record(Mark(text, "rate", value: choice.rawValue)) { grade = choice }
+        if model.record(Mark(text, "rate", value: choice.rawValue)) {
+            grade = choice
+            if model.library.supportsForms {
+                model.rememberForm(text, shown: shown, result: choice, assisted: assisted)
+            }
+        }
     }
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {

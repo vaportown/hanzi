@@ -12,6 +12,21 @@ public enum ReadingOrder: String, Codable, CaseIterable, Sendable {
     public func face(_ key: String) -> String {
         traditional ? Scripts.traditional(key) : key
     }
+
+    public func heading(_ key: String) -> String {
+        traditional ? Scripts.sentence(key) ?? Scripts.traditional(key) : key
+    }
+}
+
+extension Place {
+    /// All Chinese terms in these editorial tips have individual entries.
+    /// Leave unfamiliar terms and the surrounding punctuation as printed.
+    public func tip(in order: ReadingOrder) -> String {
+        guard order.traditional else { return tip }
+        return tip.replacing(/[一-鿿]+/) { match in
+            Scripts.traditional(String(match.output))
+        }
+    }
 }
 
 public struct Forms: Sendable, Equatable {
@@ -21,7 +36,28 @@ public struct Forms: Sendable, Equatable {
     public let spellings: [String]
 }
 
+public struct VariantReading: Identifiable, Sendable {
+    public let example: String
+    public let line: MandarinLine
+    public var id: String { line.traditional }
+}
+
 public enum Scripts {
+    /// Some distinct meanings collapse onto one Simplified glyph. The
+    /// original card cannot stand in for the alternate sense on a sign.
+    public static let variants: [VariantReading] = TaiwanFiles.rows("Variants").compactMap { row in
+        guard row.count == 5 else { return nil }
+        return VariantReading(example: row[0], line: MandarinLine(row))
+    }
+    private static let variantKeys: [String: VariantReading] = {
+        var result = [String: VariantReading]()
+        for variant in variants {
+            result[variant.line.traditional] = variant
+            if variant.line.simplified.count > 1 { result[variant.line.simplified] = variant }
+        }
+        return result
+    }()
+    public static func variant(_ text: String) -> VariantReading? { variantKeys[text] }
     /// Only reviewed, same-length equivalents can refer back to a notebook
     /// item. A Taiwan *word* like 捷運 has its own identity, distinct from 地铁.
     private struct Index: Sendable {
@@ -39,7 +75,7 @@ public enum Scripts {
                 let spellings = ([row[1]] + other).filter { $0.count == key.count && $0 != key }
                 entries[key] = Forms(traditional: row[1], reading: row[2] == "-" ? nil : row[2],
                                      note: row[3] == "-" ? nil : row[3], spellings: spellings)
-                for alias in spellings { reverse[alias, default: []].insert(key) }
+                for alias in spellings where Scripts.variant(alias) == nil { reverse[alias, default: []].insert(key) }
             }
             forms = entries
             aliases = reverse.compactMapValues { $0.count == 1 ? $0.first : nil }

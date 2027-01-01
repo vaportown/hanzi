@@ -174,6 +174,61 @@ private let folder = URL(fileURLWithPath: #filePath)
     #expect(!session.revealed && session.reviewed == [card.key])
 }
 
+@Test func resumedSessionChecksPrintedOccurrenceAndOldWordGrades() throws {
+    let library = try Library.bundled(at: folder)
+    var book = Notebook()
+    let passage = try #require(ReadingRoom.passage(103))
+    let saved = try #require(passage.source(of: "还", line: 1, offset: 3))
+    try book.apply(Mark("还", "save", value: saved.value, at: day))
+    try book.apply(Mark("还", "rate", value: Recall.good.rawValue, at: day))
+    let due = try #require(book.nextReview(of: "还"))
+    let context = try #require(library.cardContext(Flashcard("还", .read), in: book))
+    let printed = context.printed(key: "还", face: "還", order: .simplified)
+    #expect(printed == "我還沒還書")
+    #expect(context.printed(key: "还", face: "还", order: .taiwan) == "我还没还书")
+    let focus = ReviewFocus.reading(key: "还", lastReview: day, word: context.word, index: context.index,
+                                    face: "還", preview: true, printedWord: printed)
+    let restored = try JSONDecoder().decode(ReviewFocus.self, from: JSONEncoder().encode(focus))
+    #expect(restored.available(in: book, library: library, at: due))
+    #expect(context.index == 3 && context.reading == "huán")
+    var session = StudySession(minutes: 30, scene: 10)
+    var record = CourseRecord(privateStudy: false)
+    session.prepareReview(in: record, at: day)
+    let active = try #require(session.focus)
+    let word = try #require(active.activeWord(in: record, at: day))
+    session.revealed = true
+    record.checkpoint(session)
+    record.rate(word, .again, at: day)
+    let later = try #require(record.due(word.id))
+    #expect(record.isDue(word.id, at: later))
+    #expect(record.resume?.focus?.activeWord(in: record, at: later) == nil)
+}
+
+@Test func oneRetellingCanBeRatedOnlyOnceEvenAfterItsNextDueDate() throws {
+    var record = CourseRecord(privateStudy: false)
+    let scene = try #require(Taiwan.scene(10, privateStudy: false))
+    var turn = StudySession(minutes: 30, scene: scene.id)
+    while !turn.isLast { turn.advance() }
+    #expect(!turn.canRate(in: record, at: day))
+    turn.spoke = true
+    turn.decision = 1
+    let before = turn
+    #expect(turn.canRate(in: record, at: day))
+    let success = turn.rate(.again, in: &record, at: day)
+    #expect(success)
+    let due = try #require(record.due(scene.key))
+    let saved = try JSONDecoder().decode(CourseRecord.self, from: JSONEncoder().encode(record))
+    var resumed = try #require(saved.resume)
+    #expect(resumed.graded)
+    #expect(!resumed.canRate(in: saved, at: due))
+    #expect(!before.canRate(in: saved, at: due))
+    let retry = resumed.rate(.good, in: &record, at: due)
+    #expect(!retry)
+    #expect(record.due(scene.key) == due)
+    resumed.change(to: 11)
+    #expect(!resumed.graded && !resumed.spoke && resumed.decision == nil)
+}
+
 @Test func studyBudgetsAndSessionResumeRespectScope() {
     for minutes in [5, 30, 60] {
         var session = StudySession(minutes: minutes, scene: 5)

@@ -49,9 +49,93 @@ private let library = Result {
     #expect(lib.items["消息"]?.taiwanReading == "xiāo xí")
     #expect(lib.key(for: "捷運") != "地铁")
     #expect(lib.key(for: "站台") == lib.key(for: "站臺"))
-    #expect(lib.key(for: "髮") == "发")
+    #expect(lib.key(for: "髮") == nil)
     #expect(lib.search("麵").first == "面")
     #expect(lib.writingModel("飯")?.paths.count != lib.writingModel("饭")?.paths.count)
+}
+
+@Test func distinctSensesNeverOpenOrGradeTheWrongStandaloneCharacter() throws {
+    let lib = try library.get()
+    #expect(Scripts.variants.count == 17)
+    for note in Scripts.variants {
+        let shown = note.line.traditional
+        #expect(note.line.zhuyin != nil)
+        #expect(note.line.writing != nil)
+        #expect(lib.key(for: shown) == nil)
+        #expect(!lib.search(shown).contains(note.line.simplified))
+        let fields = lib.segments(in: shown)
+        #expect(fields.first?.hasVariant == true)
+        #expect(lib.signMatches(fields).isEmpty)
+        let literal = PassageLine(literal: shown)
+        #expect(literal.spans(in: lib).first?.known == true)
+        #expect(literal.spans(in: lib).first?.key == shown)
+        for glyph in shown + note.line.simplified { #expect(lib.writingModel(String(glyph)) != nil) }
+    }
+    for (glyph, sound) in ["髮": "fǎ", "隻": "zhī", "幹": "gàn", "皇后": "huáng hòu",
+                           "干活": "gàn huó", "公里": "gōng lǐ"] {
+        #expect(Scripts.variant(glyph)?.line.pinyin == sound)
+    }
+    let sign = "髮 頭髮 發票 幹活 乾洗 皇后 以後 公里 裡面"
+    let fragments = lib.segments(in: sign)
+    #expect(fragments.map(\.text).joined() == sign)
+    #expect(lib.signMatches(fragments).map(\.key) == ["头发", "发票", "干洗", "以后", "里面"])
+    #expect(lib.key(for: "裏") == "里")
+    #expect(lib.key(for: "賬") == "账")
+}
+
+@Test func headingsAndReadingTextUseWholeTermsWithoutRewritingSigns() throws {
+    let lib = try library.get()
+    for place in lib.places {
+        #expect((Scripts.entry(place.name)?.traditional ?? Scripts.sentence(place.name)) != nil, "\(place.id)")
+        #expect(ReadingOrder.simplified.heading(place.name) == place.name)
+        #expect(place.tip(in: .simplified) == place.tip)
+        for word in place.tip.matches(of: /[一-鿿]+/) {
+            #expect(Scripts.entry(String(word.output)) != nil, "\(word.output)")
+        }
+    }
+    #expect(ReadingOrder.taiwan.heading("面馆") == "麵館")
+    #expect(ReadingOrder.taiwan.heading("收银台") == "收銀檯")
+    #expect(ReadingOrder.compare.heading("今日菜单") == "今日菜單")
+    #expect(lib.places.first { $0.id == "shops" }?.tip(in: .taiwan).contains("店, 館") == true)
+    for scene in ReadingRoom.passages {
+        #expect(scene.shown(.simplified) == scene.text)
+        #expect(scene.shown(.taiwan).count == scene.text.count)
+    }
+    #expect(PassageLine(literal: "今日菜单").shown(.taiwan) == "今日菜单")
+}
+
+@Test func familyMembersExamplesAndReadingsFollowThePrintedCharacter() throws {
+    let lib = try library.get()
+    #expect(lib.families["口"]?.contains("叶") == true)
+    #expect(lib.traditionalFamilies["口"]?.contains("叶") == false)
+    #expect(lib.traditionalFamilies["口"]?.contains("后") == false)
+    #expect(lib.traditionalFamilies["門"]?.isEmpty == false)
+    #expect(lib.traditionalFamilies["飠"]?.contains("饭") == true)
+    #expect(lib.traditionalFamilies["釒"]?.isEmpty == false)
+    #expect(lib.component("飠")?.full == "食")
+    #expect(lib.component("釒")?.full == "金")
+    #expect(lib.component("馬")?.reading == "mǎ")
+    #expect(lib.component("門")?.reading == "mén")
+    #expect(lib.component("髮") == nil)
+    for (component, keys) in lib.traditionalFamilies {
+        #expect(Set(keys).count == keys.count)
+        for key in keys {
+            let printed = Scripts.traditional(key)
+            let model = try #require(lib.writingModel(printed))
+            #expect(model.parts.contains { $0.symbol == component }, "\(component) in \(printed)")
+        }
+    }
+    for key in lib.characters {
+        let item = try #require(lib.items[key])
+        let glyph = item.traditional
+        if let use = lib.example(for: key, meaning: item.meaning, printed: glyph, traditional: true, taiwanVoice: true) {
+            let word = try #require(lib.items[use.text])
+            #expect(String(word.traditional.dropFirst(use.index).prefix(1)) == glyph)
+            #expect(word.taiwanReading.split(separator: " ")[use.index] == item.taiwanReading)
+        }
+    }
+    #expect(lib.example(for: "圳", printed: "圳", traditional: true, taiwanVoice: true)?.text != "深圳")
+    #expect(lib.example(for: "烟", printed: "煙", traditional: true, taiwanVoice: true)?.text != "禁止吸烟")
 }
 
 @Test func traditionalSourceKeepsRangesPricesAndRepeatedReadings() throws {

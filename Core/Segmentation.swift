@@ -5,10 +5,12 @@ public struct Fragment: Equatable, Sendable {
     public let known: Bool
     /// The source spelling stays visible and preserves its exact offsets.
     public let key: String
+    public let hasVariant: Bool
 
-    init(text: String, known: Bool, key: String? = nil) {
+    init(text: String, known: Bool, key: String? = nil, hasVariant: Bool = false) {
         self.text = text
         self.known = known
+        self.hasVariant = hasVariant
         self.key = key ?? text
     }
 }
@@ -17,14 +19,14 @@ extension Library {
     /// Prefer a complete expression. A leading 从 before a front entrance
     /// points at a place. Keep 从前 available for stories. A line break or a price can't silently join
     /// unrelated words. Unrecognized runs survive verbatim so readers can correct OCR.
-    public func segments(in input: String) -> [Fragment] {
+    public func segments(in input: String, includeVariants: Bool = true) -> [Fragment] {
         var spans = [Fragment]()
         var unknown = ""
         let letters = Array(input)
         var start = 0
         while start < letters.count {
             var matched = 0
-            if key(for: String(letters[start])) != nil {
+            if letters[start].unicodeScalars.first?.properties.isIdeographic == true {
                 for width in stride(from: min(16, letters.count - start), through: 1, by: -1) {
                     let candidate = String(letters[start..<(start + width)])
                     if let key = key(for: candidate) {
@@ -35,6 +37,14 @@ extension Library {
                             unknown = ""
                         }
                         spans.append(Fragment(text: candidate, known: true, key: key))
+                        matched = width
+                        break
+                    } else if includeVariants, supportsForms, Scripts.variant(candidate) != nil {
+                        if !unknown.isEmpty {
+                            spans.append(Fragment(text: unknown, known: false))
+                            unknown = ""
+                        }
+                        spans.append(Fragment(text: candidate, known: false, hasVariant: true))
                         matched = width
                         break
                     }

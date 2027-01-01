@@ -99,7 +99,9 @@ struct LanguageSettings: View {
                 if !model.formPractice.contrasts.isEmpty {
                     LabelLine("Compare again")
                     ForEach(model.formPractice.contrasts, id: \.self) { glyph in
-                        if let key = model.library.key(for: glyph), let item = model.library.items[key] {
+                        if let variant = Scripts.variant(glyph) {
+                            VariantPanel(note: variant)
+                        } else if let key = model.library.key(for: glyph), let item = model.library.items[key] {
                             ScriptPair(item: item, showBoth: true)
                         }
                     }
@@ -245,7 +247,9 @@ struct FormDetail: View {
                 Text("Shape comparison only. Your card dates stay the same.").font(.footnote).foregroundStyle(Color.secondaryInk)
             } else { Text("There is no stroke model for this spelling.") }
             if !model.protectedStudy && readings.isEmpty, let stats = model.formPractice.evidence(for: traditionalFirst ? traditional : key) {
-                Text("\(stats.independent) independent recall days · \(stats.helped) previews or hints")
+                let days = stats.independent == 1 ? "1 independent recall day" : "\(stats.independent) independent recall days"
+                let helped = stats.helped == 1 ? "1 preview or hint" : "\(stats.helped) previews or hints"
+                Text(days + " · " + helped)
                     .font(.footnote).foregroundStyle(Color.secondaryInk)
             }
         }
@@ -256,5 +260,16 @@ struct FormDetail: View {
         .onAppear { traditionalFirst = initial == traditional }
         .onChange(of: glyph) { step = nil; selected = 0; lines = []; result = nil }
         .foregroundStyle(Color.ink).tint(.jade)
+    }
+}
+
+struct VariantPanel: View {
+    let note: VariantReading
+    var body: some View {
+        VStack(alignment: .leading, spacing: 7) {
+            PhrasePanel(line: note.line, heading: "On a sign · " + note.example)
+            Text("This meaning has no separate review card. Compare both spellings here.")
+                .font(.footnote).foregroundStyle(Color.secondaryInk)
+        }
     }
 }

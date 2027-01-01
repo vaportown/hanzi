@@ -174,6 +174,7 @@ public struct Library: Sendable {
     public let cells: [String]
     public let width: Int
     public let families: [String: [String]]
+    public let traditionalFamilies: [String: [String]]
     public let uses: [String: [String]]
     public let placeFor: [String: Int]
     private let searchKeys: [String: String]
@@ -228,6 +229,7 @@ public struct Library: Sendable {
             }
         }
         characters = sequence
+        traditionalFamilies = supportsForms ? Self.traditionalFamilies(sequence, forms: forms) : [:]
         order = sequence + terms
         uses = related
         families = family.mapValues { group in
@@ -240,7 +242,7 @@ public struct Library: Sendable {
             let roman = Self.fold(entry.reading)
             var fields = [entry.text, roman, roman.replacingOccurrences(of: " ", with: "")]
             if supportsForms, let pair = Scripts.entry(entry.text) {
-                fields += pair.spellings
+                fields += pair.spellings.filter { Scripts.variant($0) == nil }
                 if let local = pair.reading {
                     fields += [Self.fold(local), Self.fold(local).replacingOccurrences(of: " ", with: "")]
                 }
