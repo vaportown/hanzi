@@ -671,7 +671,7 @@
           "image": "105a-silent.png"
         },
         {
-          "action": "Advance one line, go back, then close the cards.",
+          "action": "Advance one line.",
           "expect": "The welcome to Harbin replaces the first line. Moving through the toast never requests speech or a grade.",
           "image": "105b-line.png"
         },
@@ -682,7 +682,7 @@
         },
         {
           "action": "Advance through the remaining lines and choose Done.",
-          "expect": "The toast is back in study mode. No audio starts and no reply receives a grade.",
+          "expect": "The full toast reappears with a Study lines button. No audio starts and no reply receives a grade.",
           "image": "105d-done.png"
         },
         {
