@@ -53,6 +53,25 @@ def runtime():
     return max(available)[1:]
 
 
+def wait_for_build(child, log, *, controls):
+    # Compiling UI tests overlaps first boot on hosted Macs. At 1,000s
+    # allow up to 400s more only if Xcode wrote output in the last 500s.
+    # Keep one compiler and the original deadline for local walks.
+    previous = 0
+    elapsed = 0
+    waits = (500, 500, 400) if controls else (1000,)
+    for index, seconds in enumerate(waits):
+        try:
+            return child.wait(timeout=seconds)
+        except subprocess.TimeoutExpired:
+            elapsed += seconds
+            size = log.stat().st_size
+            if index == len(waits) - 1 or (index > 0 and size <= previous):
+                raise SystemExit(f"Simulator build timed out after {elapsed} seconds. See {log}.") from None
+            report(f"Compiling after {elapsed} seconds. Xcode wrote {size} bytes to {log}.")
+            previous = size
+
+
 def build(derived, *, controls=False):
     # Read the same checked-in project we distribute. XcodeGen uses the local
     # checkout directory for a package label, which would dirty a clean walk.
@@ -65,8 +84,14 @@ def build(derived, *, controls=False):
     out = derived / "walk-build.log"
     derived.mkdir(exist_ok=True, parents=True)
     with out.open("w") as log:
-        result = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=1000)
-    if result.returncode:
+        child = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
+        try:
+            status = wait_for_build(child, out, controls=controls)
+        finally:
+            if child.poll() is None:
+                child.kill()
+                child.wait(timeout=10)
+    if status:
         errors = [s[:300] for s in out.read_text().splitlines() if "error:" in s]
         raise SystemExit("\n".join(errors[:20]) or out.read_text()[-1800:])
     return derived / "Build/Products/Debug-iphonesimulator/Hanzi.app"
