@@ -10,6 +10,7 @@ public struct Brush {
 
     let outlines: [String]
     let selection: [Int]
+    var landmark: StrokeLandmark?
 
     public init(strokes: [String], parts: [Part]) throws {
         try self.init(outlines: strokes, selection: Array(strokes.indices), parts: parts)
@@ -99,6 +100,8 @@ public struct Brush {
 extension Library {
     public func brush(for text: String) -> Brush? {
         guard let paths = strokes[text], let form = forms[text] else { return nil }
-        return try? Brush(strokes: paths, parts: form.parts)
+        var brush = try? Brush(strokes: paths, parts: form.parts)
+        brush?.landmark = StrokeLandmark(rawValue: text)
+        return brush
     }
 }

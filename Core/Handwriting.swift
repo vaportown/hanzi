@@ -17,10 +17,17 @@ public struct WritingGrid: Sendable {
     }
 }
 
+/// A small gap or junction can carry more information than the average
+/// distance between two strokes. Only apply these checks to whole forms.
+enum StrokeLandmark: String {
+    case atBar = "己", aboveBar = "已", apart = "八", together = "入"
+}
+
 /// All feedback refers to the reference stroke number. A stroke can have
 /// the right shape but run backwards. Order is evaluated independently.
 public enum StrokeFeedback: Equatable, Sendable {
     case matched, missing, backwards, short, long, position, shape
+    case atBar, aboveBar, apart, together
 }
 
 public struct Handwriting: Sendable, Equatable {
@@ -28,11 +35,40 @@ public struct Handwriting: Sendable, Equatable {
     public let coverage, precision: Double
     /// Drawn stroke to reference stroke, at most once each.
     public let matches: [Int?]
-    public let feedback: [StrokeFeedback]
+    public private(set) var feedback: [StrokeFeedback]
     /// An explicitly supplied counterpart, never a general OCR guess.
     public internal(set) var closerForm: String?
     /// From the normalized model square back to the learner’s original square.
     public internal(set) var modelToInk = CGAffineTransform.identity
+
+    /// Read relationships in the writer's coordinates. Requiring a complete,
+    /// ordered assignment prevents an extra mark from supplying a landmark.
+    mutating func check(_ landmark: StrokeLandmark, in lines: [[CGPoint]]) {
+        guard drawn == expected, score >= 0.5, !feedback.contains(.backwards),
+              matches == lines.indices.map(Optional.some) else { return }
+        switch landmark {
+        case .atBar, .aboveBar:
+            guard lines.count == 3, let top = lines[0].first, let bar = lines[1].first,
+                  let start = lines[2].first else { return }
+            let height = bar.y - top.y
+            guard height > 0.05 else { return }
+            let rise = (bar.y - start.y) / height
+            // The printed tips extend a little beyond the junction. Leave
+            // room between a touch and a crossing for a wobbly pen.
+            if landmark == .atBar, rise > 0.41 { feedback[2] = .atBar }
+            if landmark == .aboveBar, rise < 0.33 || rise > 0.92 { feedback[2] = .aboveBar }
+        case .apart, .together:
+            guard lines.count == 2, let start = lines[0].first, let left = lines[0].last,
+                  let right = lines[1].last, right.x - left.x > 0.15 else { return }
+            // The first stroke of 入 meets the side of the second stroke.
+            // Use its entire path even when a quick flick has only two points.
+            let distances = Brush.resample(lines[1], count: 32).map { hypot(start.x - $0.x, start.y - $0.y) }
+            guard let distance = distances.min() else { return }
+            let gap = distance / (right.x - left.x)
+            if landmark == .apart, gap < 0.055 { feedback[0] = .apart }
+            if landmark == .together, gap > 0.12 { feedback[0] = .together }
+        }
+    }
 
     public var score: Double {
         coverage + precision == 0 ? 0 : 2 * coverage * precision / (coverage + precision)
@@ -86,6 +122,7 @@ extension Brush {
         let target = guide ?? approximateSketch(in: square)
         guard !target.contains(where: \.isEmpty) else { return emptyMatch(drawn.count) }
         var result = StrokeMatcher.compare(ink, to: target, directed: guide != nil)
+        if let landmark, guide != nil { result.check(landmark, in: ink) }
         // A beginner may write 饭 when prompted for 飯. Only name the
         // counterpart when a complete, ordered drawing favors it by a margin.
         if let other, other.brush.paths.count == drawn.count, result.score < 0.94 {

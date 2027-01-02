@@ -1142,6 +1142,44 @@ enum Walk {
         }
     }
 
+    private static func openingWalk(_ model: ReaderModel, in output: URL) async throws {
+        model.select(.cards)
+        model.route = []
+        model.preferences = StudyPreferences()
+        var book = Notebook()
+        let earlier = Date.now.addingTimeInterval(-120)
+        try book.apply(Mark("已", "save", at: earlier))
+        try book.apply(Mark("已", "rate", value: Recall.easy.rawValue, at: earlier))
+        try model.adopt(book)
+        try await settle()
+        perform("cards.writing")
+        try await settle()
+        guard study.first == Flashcard("已", .write, isNew: true) else {
+            throw Failure.wrongState("writing 已")
+        }
+        perform("card.lowerStart")
+        try await settle()
+        perform("card.flip")
+        try await capture("135-opening", in: output)
+        guard let first = ink.result, first.focus == 2, first.feedback[2] == .aboveBar,
+              first.suggestion == .hard, ink.lines.count == 3,
+              WritingResult.firstTry(first) == "Stroke 3 needed a different start" else {
+            throw Failure.wrongState("distinguish 已 from 己")
+        }
+        let kept = Array(ink.lines.prefix(2))
+        perform("card.repair")
+        try await capture("136-opening-fix", in: output)
+        guard ink.repair == 2, ink.lines == kept else { throw Failure.wrongState("replace only stroke 3") }
+        perform("card.replace")
+        try await settle()
+        perform("card.flip")
+        try await capture("137-opening-repaired", in: output)
+        guard ink.lines.starts(with: kept), ink.result?.suggestion == .good, ink.first == first,
+              ink.suggestion == .hard, model.notebook.marks == book.marks else {
+            throw Failure.wrongState("opening repair changed the first try")
+        }
+    }
+
     static func run(_ model: ReaderModel) async {
         await preview(model)
         guard running else { return }
@@ -1493,6 +1531,7 @@ enum Walk {
             try await phraseWalk(model, in: output)
             try await practiceWalk(model, in: output)
             try await interruptionWalk(model, in: output)
+            try await openingWalk(model, in: output)
             try "ok".write(to: output.appendingPathComponent("done"), atomically: true, encoding: .utf8)
         } catch {
             try? String(describing: error).write(to: output.appendingPathComponent("failed"), atomically: true, encoding: .utf8)

@@ -463,6 +463,11 @@ struct StudyScreen: View {
                 writing.lines = Array(brush.sketch(in: WritingGrid.square).prefix(1))
             }
         }
+        .walk("card.lowerStart") {
+            if let other = model.library.writingModel("己") {
+                writing.lines = other.sketch(in: WritingGrid.square)
+            }
+        }
         .walk("card.miss") {
             if let brush = model.library.writingModel(form.text), brush.paths.count > 1 {
                 let shift = CGAffineTransform(a: 0.78, b: 0, c: 0, d: 0.78, tx: 0.15, ty: 0.09)

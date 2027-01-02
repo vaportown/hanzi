@@ -33,7 +33,8 @@ struct WritingQuiz: View {
                 }
                 .accessibilityElement(children: .combine)
                 if let first = round.first, first != result {
-                    Text("First try · " + WritingResult.describe(first))
+                    Text("First try · " + WritingResult.firstTry(first))
+                        .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                         .font(.footnote).foregroundStyle(Color.secondaryInk)
                         .accessibilityIdentifier("card.firstTry")
                 }
@@ -239,6 +240,25 @@ struct WritingResult: View {
         .accessibilityIdentifier("card.inkPart.\(index)")
     }
 
+    static func firstTry(_ result: Handwriting) -> String {
+        if let other = result.closerForm { return "Closer to \(other)" }
+        if !result.missing.isEmpty { return describe(result) }
+        if let extra = result.extra.first { return "Extra stroke \(extra + 1)" }
+        guard let i = result.focus else { return describe(result) }
+        let stroke = "Stroke \(i + 1)"
+        switch result.feedback[i] {
+        case .aboveBar, .atBar, .position: return "\(stroke) needed a different start"
+        case .apart: return "The strokes touched"
+        case .together: return "The strokes were apart"
+        case .short: return "\(stroke) was short"
+        case .long: return "\(stroke) was long"
+        case .backwards: return "\(stroke) went the other way"
+        case .shape: return "Check the shape of stroke \(i + 1)"
+        case .matched: return "Check the stroke order"
+        case .missing: return describe(result)
+        }
+    }
+
     static func describe(_ result: Handwriting) -> String {
         let found = result.expected - result.missing.count
         let unit = result.expected == 1 ? "stroke" : "strokes"
@@ -267,6 +287,10 @@ struct WritingResult: View {
         case .long: return "Try a shorter \(stroke)."
         case .position: return "Check where \(stroke) starts."
         case .shape: return "Follow the shape of \(stroke)."
+        case .atBar: return "In 己, start stroke 3 at the middle line."
+        case .aboveBar: return "In 已, start stroke 3 between the two horizontal lines."
+        case .apart: return "In 八, leave a gap between the two strokes."
+        case .together: return "In 入, stroke 1 meets stroke 2 below the top."
         case .matched:
             if let change = result.orderChange {
                 return "Try stroke \(change.earlier + 1) before stroke \(change.later + 1)."

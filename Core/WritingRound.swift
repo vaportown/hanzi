@@ -24,7 +24,7 @@ public struct WritingRound: Equatable, Sendable {
         if repair != nil && lines.count != retained + 1 { return false }
         // A short bar on a small character can be shorter than the pad’s
         // usual tap threshold. Measure it at the scale of the repair guide.
-        let minimum = 0.035 * min(1, abs(guideTransform.a))
+        let minimum = 0.035 * min(1, abs(guideTransform.a), abs(guideTransform.d))
         return lines.dropFirst(protectedPrefix).contains { line in
             guard let start = line.first else { return false }
             return line.contains { hypot($0.x - start.x, $0.y - start.y) > minimum }

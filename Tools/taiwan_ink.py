@@ -10,33 +10,47 @@ GRAPHICS = "a28c478b5178e98f67f510b2d52fde08a69dc664654ef43498253b9b764d46ee"
 DICTIONARY = "744bb05d5b0742e9ee35c37791f94d56a173349b3367569e7ca11e510364d203"
 
 
+def fit_strokes(glyph, destination, donor, count, transform):
+    """Move the outlines and center lines together, preserving the pen order."""
+    # All coordinates in these pinned outlines are absolute.
+    def fit_outline(path):
+        tokens = iter(path.split())
+        output = []
+        for item in tokens:
+            if item in ("M", "L", "Q", "C", "Z"):
+                output.append(item)
+            else:
+                output.extend(map(str, transform(float(item), float(next(tokens)))))
+        return " ".join(output)
+
+    stop = destination + count
+    glyph["strokes"][destination:stop] = [fit_outline(path) for path in donor["strokes"][:count]]
+    glyph["medians"][destination:stop] = [
+        [transform(x, y) for x, y in line] for line in donor["medians"][:count]
+    ]
+
+
 def writing_graphics(source, chars):
-    data = load(source / "graphics.txt", GRAPHICS, set(chars) | {"入"})
+    data = load(source / "graphics.txt", GRAPHICS, set(chars) | {"入", "王", "所"})
     if "內" in data:
-        # Both source glyphs use the short final mark of 内. In the Taiwan
-        # form the long, right-falling stroke of 入 rises above the frame.
-        # Keep the frame. Fit the two paths and medians of the same typeface's
-        # 入 together. See https://dict.variants.moe.edu.tw/dictView.jsp?ID=2683
-        def fit(x, y):
-            return [237 + round(float(x) * 0.51), 176 + round(float(y) * 0.94)]
-
-        def inset(path):
-            # The pinned outlines contain absolute M, L, Q, and C coordinates.
-            tokens = iter(path.split())
-            output = []
-            for item in tokens:
-                if item in ("M", "L", "Q", "C", "Z"):
-                    output.append(item)
-                else:
-                    output.extend(map(str, fit(item, next(tokens))))
-            return " ".join(output)
-
-        entry = data["入"]
-        frame = data["內"]
-        if len(entry["strokes"]) != 2 or len(frame["strokes"]) != 4:
+        # Keep the frame and fit 入, with its long final stroke above the top.
+        # https://dict.variants.moe.edu.tw/dictView.jsp?ID=2683
+        if len(data["入"]["strokes"]) != 2 or len(data["內"]["strokes"]) != 4:
             raise ValueError("Review the stroke order for 內")
-        frame["strokes"][2:] = [inset(path) for path in entry["strokes"]]
-        frame["medians"][2:] = [[fit(x, y) for x, y in line] for line in entry["medians"]]
+        fit_strokes(data["內"], 2, data["入"], 2, lambda x, y: [237 + round(x * 0.51), 176 + round(y * 0.94)])
+    if "戶" in data:
+        # The source repeats the dot and order of 户. The left side of 所 has
+        # both left-falling strokes of 戶, followed by the turn and lower bar.
+        # https://dict.variants.moe.edu.tw/dictView.jsp?ID=16592
+        if len(data["所"]["strokes"]) != 8 or len(data["戶"]["strokes"]) != 4:
+            raise ValueError("Review the stroke order for 戶")
+        fit_strokes(data["戶"], 0, data["所"], 4, lambda x, y: [55 + round(x * 1.7), round(y * 1.09) - 44])
+    if "丟" in data:
+        # The top of 丟 is 王. Its first stroke moves to the right.
+        # https://dict.variants.moe.edu.tw/dictView.jsp?ID=144
+        if len(data["王"]["strokes"]) != 4 or len(data["丟"]["strokes"]) != 6:
+            raise ValueError("Review the stroke order for 丟")
+        fit_strokes(data["丟"], 0, data["王"], 1, lambda x, y: [round(x) + 8, round(y) + 53])
     return data
 
 
@@ -67,7 +81,7 @@ def build(source):
     data = {
         "notice": "Arphic Technology Co., Ltd. © 1999. Arphic Public License. "
                   "Make Me a Hanzi graphics subset reformatted by Hanzi on 2027-01-01. "
-                  "Hanzi fitted 入 to the frame of 內 for Taiwan on 2027-01-02. "
+                  "Hanzi adapted 入 for 內, 所 for 戶, and 王 for 丟 on 2027-01-02. "
                   "No warranty. See Library/Notices/ARPHICPL.TXT. Grouping from Make Me a Hanzi "
                   "dictionary under LGPL 3 or later. See Library/Notices/MakeMeAHanzi.txt.",
         "glyphs": glyphs,

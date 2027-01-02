@@ -899,6 +899,21 @@
           "action": "Keep the same entry and select Taiwan first.",
           "expect": "In 內, the long right-falling stroke of 入 starts above the frame. Both forms stay ungraded.",
           "image": "134-inside-tw.png"
+        },
+        {
+          "action": "Write 己 when asked for 已 and check the answer.",
+          "expect": "The three strokes are present. Hanzi points out where stroke 3 should begin and suggests Hard.",
+          "image": "135-opening.png"
+        },
+        {
+          "action": "Tap Fix stroke 3.",
+          "expect": "Strokes 1 and 2 stay on the pad. The guide starts between the horizontal lines.",
+          "image": "136-opening-fix.png"
+        },
+        {
+          "action": "Draw the replacement and check again.",
+          "expect": "All strokes match. The rating suggestion reflects the first try. The repair leaves the review date alone.",
+          "image": "137-opening-repaired.png"
         }
       ],
       "run": [
