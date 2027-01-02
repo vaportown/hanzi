@@ -914,6 +914,21 @@
           "action": "Draw the replacement and check again.",
           "expect": "All strokes match. The rating suggestion reflects the first try. The repair leaves the review date alone.",
           "image": "137-opening-repaired.png"
+        },
+        {
+          "action": "Write 八 when asked for 入, the first character of 入口.",
+          "expect": "The two strokes are present. Hanzi explains where they meet in 入.",
+          "image": "138-enter.png"
+        },
+        {
+          "action": "Tap Fix stroke 1.",
+          "expect": "The circle starts on the side of the stroke you kept. Follow the arrow down to the left.",
+          "image": "139-enter-fix.png"
+        },
+        {
+          "action": "Check the correction.",
+          "expect": "The two strokes meet. The first suggestion stays Hard and the rating awaits your choice.",
+          "image": "140-enter-repaired.png"
         }
       ],
       "run": [

@@ -463,8 +463,9 @@ struct StudyScreen: View {
                 writing.lines = Array(brush.sketch(in: WritingGrid.square).prefix(1))
             }
         }
-        .walk("card.lowerStart") {
-            if let other = model.library.writingModel("己") {
+        .walk("card.nearMiss") {
+            let mistake = form.text == "入" ? "八" : "己"
+            if let other = model.library.writingModel(mistake) {
                 writing.lines = other.sketch(in: WritingGrid.square)
             }
         }

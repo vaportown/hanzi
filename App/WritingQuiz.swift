@@ -249,7 +249,7 @@ struct WritingResult: View {
         switch result.feedback[i] {
         case .aboveBar, .atBar, .position: return "\(stroke) needed a different start"
         case .apart: return "The strokes were too close"
-        case .together: return "The strokes were apart"
+        case .together: return "Stroke 1 missed the side of stroke 2"
         case .short: return "\(stroke) was short"
         case .long: return "\(stroke) was long"
         case .backwards: return "\(stroke) went the other way"

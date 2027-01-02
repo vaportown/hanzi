@@ -1142,46 +1142,58 @@ enum Walk {
         }
     }
 
-    private static func openingWalk(_ model: ReaderModel, in output: URL) async throws {
+    private static func openingWalk(_ model: ReaderModel, in output: URL, target: String,
+                                    stroke: Int, cue: StrokeFeedback, summary: String) async throws {
         model.select(.cards)
         model.route = []
         model.preferences = StudyPreferences()
+        try await settle()
         var book = Notebook()
         let earlier = Date.now.addingTimeInterval(-120)
-        try book.apply(Mark("已", "save", at: earlier))
-        try book.apply(Mark("已", "rate", value: Recall.easy.rawValue, at: earlier))
+        try book.apply(Mark(target, "save", at: earlier))
+        try book.apply(Mark(target, "rate", value: Recall.easy.rawValue, at: earlier))
         try model.adopt(book)
         try await settle()
         perform("cards.writing")
         try await settle()
-        guard study.first == Flashcard("已", .write, isNew: true) else {
-            throw Failure.wrongState("writing 已")
+        guard study.first == Flashcard(target, .write, isNew: true) else {
+            throw Failure.wrongState("writing " + target)
         }
-        perform("card.lowerStart")
+        perform("card.nearMiss")
         try await settle()
         perform("card.flip")
-        try await capture("135-opening", in: output)
+        if cue == .aboveBar { try await capture("135-opening", in: output) }
+        else { try await capture("138-enter", in: output) }
         let revealed = model.notebook.marks
         guard revealed.dropLast().elementsEqual(book.marks), revealed.last?.action == "reveal",
-              revealed.last?.text == "已" else {
-            throw Failure.wrongState("checking 已 should reveal it once without a rating")
+              revealed.last?.text == target else {
+            throw Failure.wrongState("checking \(target) should reveal it once without a rating")
         }
-        guard let first = ink.result, first.focus == 2, first.feedback[2] == .aboveBar,
-              first.suggestion == .hard, ink.lines.count == 3,
-              WritingResult.firstTry(first) == "Stroke 3 needed a different start" else {
-            throw Failure.wrongState("distinguish 已 from 己")
+        let index = stroke - 1
+        guard let first = ink.result, first.focus == index, first.feedback[index] == cue,
+              first.suggestion == .hard, ink.lines.count == first.expected, ink.lines.indices.contains(index),
+              WritingResult.firstTry(first) == summary else {
+            throw Failure.wrongState("missing cue for \(target) stroke \(stroke)")
         }
-        let kept = Array(ink.lines.prefix(2))
+        var kept = ink.lines
+        kept.remove(at: index)
         perform("card.repair")
-        try await capture("136-opening-fix", in: output)
-        guard ink.repair == 2, ink.lines == kept else { throw Failure.wrongState("replace only stroke 3") }
+        if cue == .aboveBar { try await capture("136-opening-fix", in: output) }
+        else { try await capture("139-enter-fix", in: output) }
+        guard ink.repair == index, ink.lines == kept else {
+            throw Failure.wrongState("replace only \(target) stroke \(stroke)")
+        }
         perform("card.replace")
         try await settle()
         perform("card.flip")
-        try await capture("137-opening-repaired", in: output)
-        guard ink.lines.starts(with: kept), ink.result?.suggestion == .good, ink.first == first,
+        if cue == .aboveBar { try await capture("137-opening-repaired", in: output) }
+        else { try await capture("140-enter-repaired", in: output) }
+        var repaired = ink.lines
+        guard repaired.indices.contains(index) else { throw Failure.wrongState("missing replacement") }
+        repaired.remove(at: index)
+        guard repaired == kept, ink.result?.suggestion == .good, ink.first == first,
               ink.suggestion == .hard, model.notebook.marks == revealed else {
-            throw Failure.wrongState("opening repair changed the first try")
+            throw Failure.wrongState("repair changed the first try or kept strokes of " + target)
         }
     }
 
@@ -1536,7 +1548,10 @@ enum Walk {
             try await phraseWalk(model, in: output)
             try await practiceWalk(model, in: output)
             try await interruptionWalk(model, in: output)
-            try await openingWalk(model, in: output)
+            try await openingWalk(model, in: output, target: "已", stroke: 3, cue: .aboveBar,
+                                  summary: "Stroke 3 needed a different start")
+            try await openingWalk(model, in: output, target: "入", stroke: 1, cue: .together,
+                                  summary: "Stroke 1 missed the side of stroke 2")
             try "ok".write(to: output.appendingPathComponent("done"), atomically: true, encoding: .utf8)
         } catch {
             try? String(describing: error).write(to: output.appendingPathComponent("failed"), atomically: true, encoding: .utf8)
