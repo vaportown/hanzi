@@ -1144,10 +1144,15 @@ enum Walk {
 
     private static func openingWalk(_ model: ReaderModel, in output: URL, target: String,
                                     stroke: Int, cue: StrokeFeedback, summary: String) async throws {
-        model.select(.cards)
+        // Each example starts with its own notebook. Tapping the active
+        // tab on an ungraded correction would ask to discard the drawing.
+        if model.tab != .cards { model.select(.cards) }
         model.route = []
         model.preferences = StudyPreferences()
         try await settle()
+        guard !model.confirmLeavingInk, !model.writingInProgress else {
+            throw Failure.wrongState("previous drawing covered " + target)
+        }
         var book = Notebook()
         let earlier = Date.now.addingTimeInterval(-120)
         try book.apply(Mark(target, "save", at: earlier))
@@ -1156,7 +1161,7 @@ enum Walk {
         try await settle()
         perform("cards.writing")
         try await settle()
-        guard study.first == Flashcard(target, .write, isNew: true) else {
+        guard !model.confirmLeavingInk, study.first == Flashcard(target, .write, isNew: true) else {
             throw Failure.wrongState("writing " + target)
         }
         perform("card.nearMiss")
