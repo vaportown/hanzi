@@ -26,6 +26,8 @@ enum Walk {
     static var silentText = CGRect.zero
     static var silentViewport = CGRect.zero
     static var cardViewport = CGRect.zero
+    static var repairButton = CGRect.zero
+    static var repairGrid = CGRect.zero
     static var ratingChoices = CGRect.zero
     static var navigationStrip = CGRect.zero
     static var cardClues: [Clue: CGRect] = [:]
@@ -857,11 +859,15 @@ enum Walk {
         }
         perform("card.miss")
         try await settle()
+        repairButton = .zero
         perform("card.flip")
         try await capture("114-parts", in: output)
+        try checkRepairFrame(repairButton, "Fix stroke 2")
+        repairGrid = .zero
         guard ink.result?.missing == [1], ink.suggestion == .hard else { throw Failure.wrongState("partial credit") }
         perform("card.repair")
         try await capture("115-fix", in: output)
+        try checkRepairFrame(repairGrid, "Correction for 清")
         guard ink.repair == 1, ink.lines.count == 10, !ink.guideTransform.isIdentity else {
             throw Failure.wrongState("preserve good strokes and match their placement")
         }
@@ -1142,6 +1148,12 @@ enum Walk {
         }
     }
 
+    private static func checkRepairFrame(_ frame: CGRect, _ name: String) throws {
+        guard !frame.isEmpty, cardViewport.insetBy(dx: -1, dy: -1).contains(frame) else {
+            throw Failure.wrongState("\(name) \(frame) outside card \(cardViewport)")
+        }
+    }
+
     private static func openingWalk(_ model: ReaderModel, in output: URL, target: String,
                                     stroke: Int, cue: StrokeFeedback, summary: String) async throws {
         // Each example starts with its own notebook. Tapping the active
@@ -1166,10 +1178,13 @@ enum Walk {
         }
         perform("card.nearMiss")
         try await settle()
+        repairButton = .zero
         perform("card.flip")
         if cue == .aboveBar { try await capture("135-opening", in: output) }
         else if cue == .onTopBar { try await capture("141-noon", in: output) }
         else { try await capture("138-enter", in: output) }
+        try checkRepairFrame(repairButton, "Fix stroke \(stroke) of " + target)
+        repairGrid = .zero
         let revealed = model.notebook.marks
         guard revealed.dropLast().elementsEqual(book.marks), revealed.last?.action == "reveal",
               revealed.last?.text == target else {
@@ -1187,6 +1202,7 @@ enum Walk {
         if cue == .aboveBar { try await capture("136-opening-fix", in: output) }
         else if cue == .onTopBar { try await capture("142-noon-fix", in: output) }
         else { try await capture("139-enter-fix", in: output) }
+        try checkRepairFrame(repairGrid, "Correction for " + target)
         guard ink.repair == index, ink.lines == kept else {
             throw Failure.wrongState("replace only \(target) stroke \(stroke)")
         }

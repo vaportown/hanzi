@@ -11,8 +11,13 @@ struct WritingQuiz: View {
     @Binding var flipped: Bool
     @Environment(ReaderModel.self) private var model
     @Environment(\.horizontalSizeClass) private var width
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var header: CGFloat = 108
     @State private var replay = 0
+
+    private var shortCard: Bool {
+        available < 480 || (typeSize.isAccessibilitySize && width != .regular)
+    }
 
     var body: some View {
         if let result = round.result, flipped {
@@ -25,7 +30,7 @@ struct WritingQuiz: View {
                 }, retry: {
                     round.restart()
                     flipped = false
-                })
+                }, compact: shortCard)
                 HStack(spacing: 14) {
                     Text(printed).font(.custom(traditional ? "Songti TC" : "Songti SC", size: 40, relativeTo: .body))
                     Text(model.pronunciation(item)).foregroundStyle(Color.jade)
@@ -44,9 +49,16 @@ struct WritingQuiz: View {
             VStack(spacing: 8) {
                 VStack(spacing: 5) {
                     if let index = round.repair {
-                        Text("Replace stroke \(index + 1)").font(.book(22))
-                        Text(round.repairComplete && !round.canCheck ? "Undo the dot and draw the stroke." : "The other strokes stay in place.")
-                            .font(.subheadline).multilineTextAlignment(.center).foregroundStyle(Color.secondaryInk)
+                        // The active guide names the stroke and describes the
+                        // movement. Leave room for the grid and undo controls.
+                        let invalid = round.repairComplete && !round.canCheck
+                        if !shortCard || guide == nil || round.hint == .hidden {
+                            Text("Replace stroke \(index + 1)").font(.book(22))
+                        }
+                        if !shortCard || invalid {
+                            Text(invalid ? "Undo the dot and draw the stroke." : "The other strokes stay in place.")
+                                .font(.subheadline).multilineTextAlignment(.center).foregroundStyle(Color.secondaryInk)
+                        }
                     } else {
                         question
                     }
@@ -60,6 +72,11 @@ struct WritingQuiz: View {
                            side: min(width == .regular ? 520 : 380, max(185, available - header - 86)),
                            retained: round.protectedPrefix, locked: round.repairComplete)
                     .id(replay)
+                    #if DEBUG && targetEnvironment(simulator)
+                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+                        if Walk.running && round.repair != nil { Walk.repairGrid = frame }
+                    }
+                    #endif
                 if round.repair != nil {
                     Button("Start over") { round.restart() }.frame(minHeight: 44).foregroundStyle(Color.jade)
                 }
@@ -128,6 +145,7 @@ struct WritingResult: View {
     var repair: ((Int) -> Void)?
     var remove: ((Int) -> Void)?
     var retry: (() -> Void)?
+    var compact = false
     @State private var selected: Int?
 
     private var focus: Int? {
@@ -148,11 +166,42 @@ struct WritingResult: View {
         return piece.symbol
     }
 
+    private var replacement: Int? {
+        guard let index = focus, result.feedback[index].canRepair,
+              lines.count < 64 || result.matches.contains(index) else { return nil }
+        return index
+    }
+
+    private func fix(_ index: Int, _ action: @escaping (Int) -> Void) -> some View {
+        Button { action(index) } label: {
+            Label("Fix stroke \(index + 1)", systemImage: "pencil.and.outline").frame(minHeight: 44)
+        }
+        .font(.subheadline.weight(.semibold)).foregroundStyle(Color.jade)
+        .accessibilityIdentifier("card.repair")
+        .walk("card.repair") { action(index) }
+        #if DEBUG && targetEnvironment(simulator)
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+            if Walk.running { Walk.repairButton = frame }
+        }
+        #endif
+    }
+
     var body: some View {
+        let early = compact && selected == nil
         VStack(spacing: 9) {
-            Text(Self.describe(result)).font(.headline)
-                .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("card.writing.result")
+            if early, let index = replacement, let repair {
+                WordFlow(gap: 18, lineGap: 2, centered: true) {
+                    Text("\(result.expected - result.missing.count)/\(result.expected)").font(.headline)
+                        .monospacedDigit()
+                        .accessibilityLabel(Self.describe(result))
+                        .accessibilityIdentifier("card.writing.result")
+                    fix(index, repair)
+                }
+            } else {
+                Text(Self.describe(result)).font(.headline)
+                    .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("card.writing.result")
+            }
             Text(advice).font(.subheadline)
                 .foregroundStyle(result.focus == nil && result.extra.isEmpty && result.closerForm == nil ? Color.jade : Color.ink)
                 .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
@@ -182,13 +231,8 @@ struct WritingResult: View {
             }
             if let retry {
                 WordFlow(gap: 16, lineGap: 6, centered: true) {
-                    if let index = focus, let repair, result.feedback[index] != .matched,
-                       lines.count < 64 || result.matches.contains(index) {
-                        Button { repair(index) } label: {
-                            Label("Fix stroke \(index + 1)", systemImage: "pencil.and.outline").frame(minHeight: 44)
-                        }
-                        .accessibilityIdentifier("card.repair")
-                        .walk("card.repair") { repair(index) }
+                    if let index = replacement, let repair {
+                        if !early { fix(index, repair) }
                     } else if selected == nil, let index = result.extra.first, lines.count > 1, let remove {
                         Button { remove(index) } label: {
                             Label("Remove extra stroke \(index + 1)", systemImage: "eraser").frame(minHeight: 44)
@@ -248,6 +292,8 @@ struct WritingResult: View {
         let stroke = "Stroke \(i + 1)"
         switch result.feedback[i] {
         case .aboveBar, .atBar, .onTopBar, .throughTopBar, .position: return "\(stroke) needed a different start"
+        case .crossTopBar: return "Stroke 4 missed the top line"
+        case .makeRoom: return "The top line needed more space above it"
         case .apart: return "The strokes were too close"
         case .together: return "Stroke 1 missed the side of stroke 2"
         case .short: return "\(stroke) was short"
@@ -291,6 +337,8 @@ struct WritingResult: View {
         case .aboveBar: return "In 已, start stroke 3 between the two horizontal lines."
         case .onTopBar: return "In 午 (noon), start stroke 4 on the top line."
         case .throughTopBar: return "In 牛 (cow), start stroke 4 above the top line."
+        case .crossTopBar: return "In 牛, draw stroke 4 down through both lines."
+        case .makeRoom: return "Write 牛 a little lower so stroke 4 can start above the top line."
         case .apart: return "In 八, leave a gap between the two strokes."
         case .together: return "In 入, stroke 1 meets stroke 2 below the top."
         case .matched:

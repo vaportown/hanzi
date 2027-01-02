@@ -78,7 +78,7 @@ public struct WritingRound: Equatable, Sendable {
     /// Keep the rest of the learner's ink. A pure order mistake needs
     /// another attempt from the beginning, not a replacement stroke.
     public var repairable: Int? {
-        guard let result, let target = result.focus, result.feedback[target] != .matched,
+        guard let result, let target = result.focus, result.feedback[target].canRepair,
               result.matches.count == lines.count else { return nil }
         return target
     }
@@ -86,7 +86,7 @@ public struct WritingRound: Equatable, Sendable {
     public mutating func fixStroke(_ focus: Int? = nil, directed: Bool = true) {
         guard let result, let target = focus ?? repairable,
               result.matches.count == lines.count, result.feedback.indices.contains(target),
-              result.feedback[target] != .matched else { return }
+              result.feedback[target].canRepair else { return }
         let original = result.matches.firstIndex(of: target)
         guard lines.count < 64 || original != nil else { return }
         insertion = original ?? result.matches.firstIndex { ($0 ?? -1) > target } ?? lines.count
@@ -149,9 +149,9 @@ public struct WritingRound: Equatable, Sendable {
             return movingStart(to: contact)
         case .onTopBar, .throughTopBar:
             guard repair == 3, insertion == 3, retained == 3,
-                  let bars = StrokeLandmark.bars(lines, at: start.x) else { return points }
-            let y = landmark == .onTopBar ? bars.top : max(0, bars.top - 0.75 * bars.spacing)
-            guard abs(y - start.y) < 0.32 * guideTransform.d else { return points }
+                  let bars = StrokeLandmark.bars(lines, at: start.x, scale: guideTransform.d),
+                  let y = landmark == .onTopBar ? bars.top : bars.projectingTip,
+                  abs(y - start.y) < 0.32 * guideTransform.d else { return points }
             return movingStart(to: CGPoint(x: start.x, y: y))
         case .atBar, .aboveBar:
             guard repair == 2, insertion == 2, retained == 2,
