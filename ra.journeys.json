@@ -481,7 +481,17 @@
           "image": "67-personal.png"
         },
         {
-          "action": "Keep the text explicitly and open the saved excerpt.",
+          "action": "Keep the text on this device and tap View excerpts.",
+          "expect": "The order appears once. Back to sign returns to the reader you came from.",
+          "image": "67a-excerpts.png"
+        },
+        {
+          "action": "Tap Back to sign.",
+          "expect": "Both dishes and prices remain in the reader. There is one sign open, and View excerpts is available again.",
+          "image": "67b-sign.png"
+        },
+        {
+          "action": "Return to the list and open the saved excerpt.",
           "expect": "Both prices remain on this device outside the notebook.",
           "image": "68-excerpt.png"
         },

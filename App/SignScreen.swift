@@ -180,7 +180,12 @@ struct SignScreen: View {
                             .frame(minHeight: 44)
                     }.accessibilityIdentifier("sign.context").walk("sign.context") { inspect.toggle() }
                     if model.local.clippings.contains(where: { $0.text == input.trimmingCharacters(in: .whitespacesAndNewlines) }) {
-                        Button("View excerpts") { model.route.append(.clippings) }.frame(minHeight: 44)
+                        Button(model.route.contains(.clippings) ? "Back to excerpts" : "View excerpts") {
+                            model.route.append(.clippings)
+                        }
+                        .frame(minHeight: 44)
+                        .accessibilityIdentifier("sign.excerpts")
+                        .walk("sign.excerpts") { model.route.append(.clippings) }
                     } else if Clipping(input) != nil {
                         Button {
                             editing = false

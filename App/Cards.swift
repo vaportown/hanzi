@@ -711,6 +711,13 @@ struct StudyScreen: View {
             .walk("card.defer") { deferForm(card) }
     }
 
+    private var ratingColumns: Int {
+        // The wide answer has room for four choices through Accessibility Large.
+        // Keep the comparison in view when the keyboard or tab bar takes space.
+        if width == .regular && typeSize <= .accessibility2 { return 4 }
+        return typeSize >= .xxLarge ? 2 : 4
+    }
+
     @ViewBuilder private func controls(_ card: Flashcard) -> some View {
         VStack(spacing: 8) {
             if writing.practiceOnly {
@@ -735,7 +742,7 @@ struct StudyScreen: View {
                 Text(card.skill.isWriting ? "Rate your first try" : help.isEmpty ? "How easily did you know it?" : "Rate your first recall")
                     .font(.footnote).foregroundStyle(Color.secondaryInk)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6),
-                                         count: typeSize >= .xxLarge ? 2 : 4), spacing: 6) {
+                                         count: ratingColumns), spacing: 6) {
                     ForEach(Recall.allCases, id: \.self) { choice in
                         let suggested = writing.suggestion == choice
                         Button { rate(choice) } label: {

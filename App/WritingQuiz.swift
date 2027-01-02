@@ -16,7 +16,9 @@ struct WritingQuiz: View {
     @State private var replay = 0
 
     private var shortCard: Bool {
-        available < 480 || (typeSize.isAccessibilitySize && width != .regular)
+        // Keep the correction beside the count while the ratings appear.
+        // In landscape they can change the available height during layout.
+        available < 480 || typeSize.isAccessibilitySize
     }
 
     var body: some View {

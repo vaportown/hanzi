@@ -415,8 +415,26 @@ enum Walk {
         try await settle()
         guard let clip = try LocalReading(directory: model.directory).clippings.first,
               clip.text == "牛肉面 28元   蛋炒饭 18元" else { throw Failure.wrongState("excerpt") }
-        model.route = [.excerpt(clip.id)]
+        let marks = model.notebook.marks
+        perform("sign.excerpts")
+        try await capture("67a-excerpts", in: output, changedFrom: "67-personal")
+        guard model.route == [.camera, .clippings] else { throw Failure.wrongState("saved list from sign") }
+        perform("clips.sign")
+        try await capture("67b-sign", in: output, changedFrom: "67a-excerpts")
+        guard model.route == [.camera] else { throw Failure.wrongState("sign opened twice") }
+        // This control only exists while the input matches the saved text.
+        perform("sign.excerpts")
+        try await settle()
+        guard model.route == [.camera, .clippings], model.local.clippings == [clip],
+              model.notebook.marks == marks else { throw Failure.wrongState("lost sign or repeated excerpt") }
+        model.route.append(.excerpt(clip.id))
         try await capture("68-excerpt", in: output)
+        let start: [Destination] = [.readings, .clippings]
+        guard Destination.trail(start + [.camera, .clippings]) == start,
+              Destination.trail([.camera, .camera]) == [.camera],
+              Destination.trail([.camera, .read("饭", nil, false), .camera]) == [.camera] else {
+            throw Failure.wrongState("sign or excerpts added an extra back step")
+        }
         var pilot = ReadingPilot(baseline: [:], seed: 5)
         let past = Date.now.addingTimeInterval(-9 * 86_400)
         let family = pilot.order[0]
