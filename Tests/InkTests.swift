@@ -304,7 +304,7 @@ private let square = WritingGrid.square
         attempt.lines = lines.map { line in line.map { CGPoint(x: 0.15 + 0.4 * $0.x, y: 0.4 * $0.y + offset) } }
         attempt.check(cow)
         if offset == -0.12 {
-            #expect(attempt.first?.feedback[3] == .makeRoom)
+            #expect(attempt.first?.needsRoomAbove == true)
             #expect(attempt.repairable == nil)
             attempt.fixStroke(3)
             #expect(attempt.repair == nil)
@@ -318,6 +318,68 @@ private let square = WritingGrid.square
             attempt.check(cow)
             #expect(attempt.result?.feedback[3] == .matched)
         }
+    }
+}
+
+@Test func smallOpeningsSurviveAnUnevenChangeOfSize() throws {
+    let library = try sample.get()
+    for (key, wrong, size) in [("己", "已", 0.16), ("已", "己", 0.15)] {
+        let form = try #require(library.writingModel(key))
+        let other = try #require(library.writingModel(wrong))
+        let lines = form.sketch(in: square).map { line in line.map {
+            CGPoint(x: 0.25 + 0.18 * $0.x, y: 0.40 + size * $0.y)
+        } }
+        #expect(form.compare(lines, in: square).suggestion == .good)
+        var turn = WritingRound()
+        turn.lines = lines
+        turn.check(other)
+        #expect(turn.first?.suggestion != .good)
+        #expect(turn.repairable == 2)
+        turn.fixStroke()
+        if let guide = turn.guidePath(other) {
+            turn.lines.append(guide.points)
+            turn.check(other)
+        }
+        #expect(turn.result?.suggestion == .good)
+    }
+}
+
+@Test func aShortBarCanMissTheMiddleOfACurvedVertical() throws {
+    let cow = try #require(try sample.get().writingModel("牛"))
+    var turn = WritingRound()
+    turn.lines = cow.sketch(in: square)
+    turn.lines[1] = [CGPoint(x: 0.225, y: 0.32), CGPoint(x: 0.468, y: 0.30)]
+    let original = turn.lines[3]
+    turn.check(cow)
+    #expect(turn.repairable == 1)
+    turn.fixStroke()
+    let guide = try #require(turn.guidePath(cow))
+    turn.lines.append(guide.points)
+    turn.check(cow)
+    #expect(turn.lines[3] == original)
+    #expect(turn.result?.suggestion == .good)
+}
+
+@Test func aMissingOrReversedVerticalStillNeedsRoom() throws {
+    let cow = try #require(try sample.get().writingModel("牛"))
+    let paths = cow.sketch(in: square)
+    let tip = try #require(paths[3].first)
+    let end = try #require(paths[3].last)
+    let bars = try #require(StrokeLandmark.bars(paths, at: tip.x, scale: 1))
+    for missing in [false, true] {
+        var lines = Array(paths.prefix(3))
+        if !missing { lines.append([end, CGPoint(x: tip.x, y: bars.top)]) }
+        var turn = WritingRound()
+        turn.lines = lines.map { line in line.map { CGPoint(x: 0.15 + 0.4 * $0.x, y: 0.4 * $0.y - 0.12) } }
+        turn.check(cow)
+        let first = try #require(turn.first)
+        #expect(first.missing == (missing ? [3] : []))
+        #expect(first.feedback[3] == (missing ? .missing : .backwards))
+        #expect(turn.repairable == nil)
+        turn.fixStroke(3)
+        #expect(turn.repair == nil)
+        #expect(turn.result == first)
+        #expect(turn.first == first)
     }
 }
 

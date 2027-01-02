@@ -167,7 +167,7 @@ struct WritingResult: View {
     }
 
     private var replacement: Int? {
-        guard let index = focus, result.feedback[index].canRepair,
+        guard let index = focus, result.canRepair(index),
               lines.count < 64 || result.matches.contains(index) else { return nil }
         return index
     }
@@ -293,7 +293,6 @@ struct WritingResult: View {
         switch result.feedback[i] {
         case .aboveBar, .atBar, .onTopBar, .throughTopBar, .position: return "\(stroke) needed a different start"
         case .crossTopBar: return "Stroke 4 missed the top line"
-        case .makeRoom: return "The top line needed more space above it"
         case .apart: return "The strokes were too close"
         case .together: return "Stroke 1 missed the side of stroke 2"
         case .short: return "\(stroke) was short"
@@ -320,6 +319,9 @@ struct WritingResult: View {
             if let extra = result.extra.first { return "Check your stroke \(extra + 1). It may be extra." }
             return "All strokes match in order."
         }
+        if result.needsRoomAbove && i == 3 {
+            return "Write the character a little lower to leave room above the top line."
+        }
         let suffix: String
         if brush.parts.count > 1, let part = brush.partIndex(for: i) {
             suffix = " in \(partName(part))"
@@ -338,7 +340,6 @@ struct WritingResult: View {
         case .onTopBar: return "In 午 (noon), start stroke 4 on the top line."
         case .throughTopBar: return "In 牛 (cow), start stroke 4 above the top line."
         case .crossTopBar: return "In 牛, draw stroke 4 down through both lines."
-        case .makeRoom: return "Write 牛 a little lower so stroke 4 can start above the top line."
         case .apart: return "In 八, leave a gap between the two strokes."
         case .together: return "In 入, stroke 1 meets stroke 2 below the top."
         case .matched:
