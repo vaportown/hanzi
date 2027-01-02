@@ -102,6 +102,29 @@ enum StrokeMatcher {
                                                       ty: box.midY - goal.midY / scale)
             best = candidate
         }
+        if best.focus != nil {
+            // A missing stroke can be the leftmost point of the whole
+            // character (the second stroke of 清). Place the repair using
+            // the same set of sound strokes on each side. Changing the
+            // guide must not change the score or the original assignment.
+            let anchors = best.matches.indices.filter { i in
+                guard let j = best.matches[i] else { return false }
+                return best.feedback[j] == .matched
+            }
+            if anchors.count >= 2 {
+                let known = extent(anchors.compactMap { i in best.matches[i].map { target[$0] } })
+                let observed = extent(anchors.map { ink[$0] })
+                let width = max(known.width, known.height)
+                if width >= 0.35 {
+                    let size = max(observed.width, observed.height) / width
+                    if (0.65...1.5).contains(size / best.modelToInk.a) {
+                        best.modelToInk = CGAffineTransform(a: size, b: 0, c: 0, d: size,
+                                                           tx: observed.midX - known.midX * size,
+                                                           ty: observed.midY - known.midY * size)
+                    }
+                }
+            }
+        }
         return best
     }
 

@@ -202,7 +202,7 @@ struct ReaderScreen: View {
                     .walk("reveal") { reveal() }
                 HintShelf(item: entry, context: context, position: occurrence, shown: printed, usage: .reader,
                           requested: { _ in assisted = true })
-                    .id(text)
+                    .id(printed)
             }
         }
         .frame(maxWidth: .infinity)
@@ -445,7 +445,11 @@ struct RecallPanel: View {
         VStack(alignment: .leading, spacing: 8) {
             if !current, let date = model.notebook.nextReview(of: text) {
                 Label {
-                    Text("Returns \(date, style: .relative) from now").font(.subheadline)
+                    if date <= .now {
+                        Text("Due for review").font(.subheadline)
+                    } else {
+                        Text("Returns \(date, style: .relative) from now").font(.subheadline)
+                    }
                 } icon: { Image(systemName: "checkmark.circle") }
                 .foregroundStyle(Color.jade).accessibilityIdentifier("review.saved")
             } else if !current {

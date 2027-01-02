@@ -874,6 +874,16 @@
           "action": "Reveal 饭 in Explore, review it elsewhere, and return. Change the script to Traditional from another tab.",
           "expect": "The old answer cannot be rated twice. 飯 starts face down and needs its own reveal.",
           "image": "129-changed.png"
+        },
+        {
+          "action": "Open 车 in Explore and ask for pinyin.",
+          "expect": "The clue shows chē. The answer stays hidden and the notebook stays unchanged.",
+          "image": "130-pinyin.png"
+        },
+        {
+          "action": "Go to Notebook, select the Taiwan preset, and return to Explore.",
+          "expect": "車 appears with its hints closed. No review or reveal has been recorded.",
+          "image": "131-clean.png"
         }
       ],
       "run": [

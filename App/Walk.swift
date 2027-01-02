@@ -29,6 +29,7 @@ enum Walk {
     static var ratingChoices = CGRect.zero
     static var navigationStrip = CGRect.zero
     static var cardClues: [Clue: CGRect] = [:]
+    static var readerClues: [Clue]?
     static let listening = running || (ReaderModel.rehearsal && ProcessInfo.processInfo.arguments.contains("-show-card"))
 
     static func receive(_ key: String, action: @escaping () -> Void) -> some ViewModifier {
@@ -1066,6 +1067,29 @@ enum Walk {
         try await settle()
         guard model.notebook.marks.count == reviewed.count + 1, model.notebook.marks.last?.action == "reveal" else {
             throw Failure.wrongState("new form did not need a fresh reveal")
+        }
+
+        model.preferences = StudyPreferences()
+        model.showHome("车")
+        try await settle()
+        let beforeClue = model.notebook.marks
+        perform("hints.pinyin")
+        try await capture("130-pinyin", in: output)
+        readerClues = nil
+        perform("reader.inspectClues")
+        guard readerClues == [.pinyin], model.spelling("车") == "车" else {
+            throw Failure.wrongState("pinyin clue before script change")
+        }
+        perform("nav.Notebook")
+        try await settle()
+        model.preferences.chooseTaiwan()
+        try await settle()
+        perform("nav.Explore")
+        try await capture("131-clean", in: output)
+        readerClues = nil
+        perform("reader.inspectClues")
+        guard readerClues == [], model.spelling("车") == "車", model.notebook.marks == beforeClue else {
+            throw Failure.wrongState("clue carried over to a new form")
         }
     }
 

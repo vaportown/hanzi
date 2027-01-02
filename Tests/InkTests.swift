@@ -484,3 +484,31 @@ private let square = WritingGrid.square
     #expect(paired >= 700 && identified >= paired * 98 / 100)
     #expect(checks >= 18_000 && accepted.isEmpty)
 }
+
+@Test func aShortStrokeCanBeRepairedAtTheSizeOfTheLearnersWriting() throws {
+    let library = try sample.get()
+    let samples: [(String, Int, CGFloat)] = [("飯", 4, 0.30), ("麵", 3, 0.55), ("鹽", 17, 0.55)]
+    for (key, index, scale) in samples {
+        let brush = try #require(library.writingModel(key))
+        let offset = (1 - scale) / 2
+        let transform = CGAffineTransform(a: scale, b: 0, c: 0, d: scale, tx: offset, ty: offset)
+        var attempt = WritingRound()
+        attempt.lines = brush.sketch(in: square).map { line in line.map { $0.applying(transform) } }
+        attempt.lines.remove(at: index)
+        attempt.check(brush)
+        #expect(attempt.first?.missing == [index])
+        attempt.fixStroke(index)
+        let guide = try #require(attempt.guidePath(brush))
+        let start = try #require(guide.points.first)
+        #expect(guide.points.allSatisfy { hypot($0.x - start.x, $0.y - start.y) < 0.035 })
+        attempt.lines.append([start, start])
+        #expect(!attempt.canCheck)
+        _ = attempt.lines.popLast()
+        attempt.lines.append(guide.points)
+        #expect(attempt.canCheck)
+        attempt.check(brush)
+        #expect(attempt.result?.suggestion == .good)
+        #expect(attempt.first?.missing == [index])
+        #expect(attempt.suggestion != .good)
+    }
+}
