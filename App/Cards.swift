@@ -464,6 +464,13 @@ struct StudyScreen: View {
             }
         }
         .walk("card.nearMiss") {
+            if form.text == "午", let brush = model.library.writingModel("午") {
+                var lines = brush.sketch(in: WritingGrid.square)
+                guard lines.count == 4, let end = lines[3].last else { return }
+                lines[3] = [CGPoint(x: 0.49, y: 0.09), end]
+                writing.lines = lines
+                return
+            }
             let mistake = form.text == "入" ? "八" : "己"
             if let other = model.library.writingModel(mistake) {
                 writing.lines = other.sketch(in: WritingGrid.square)

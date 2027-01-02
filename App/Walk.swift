@@ -1168,6 +1168,7 @@ enum Walk {
         try await settle()
         perform("card.flip")
         if cue == .aboveBar { try await capture("135-opening", in: output) }
+        else if cue == .onTopBar { try await capture("141-noon", in: output) }
         else { try await capture("138-enter", in: output) }
         let revealed = model.notebook.marks
         guard revealed.dropLast().elementsEqual(book.marks), revealed.last?.action == "reveal",
@@ -1184,6 +1185,7 @@ enum Walk {
         kept.remove(at: index)
         perform("card.repair")
         if cue == .aboveBar { try await capture("136-opening-fix", in: output) }
+        else if cue == .onTopBar { try await capture("142-noon-fix", in: output) }
         else { try await capture("139-enter-fix", in: output) }
         guard ink.repair == index, ink.lines == kept else {
             throw Failure.wrongState("replace only \(target) stroke \(stroke)")
@@ -1192,6 +1194,7 @@ enum Walk {
         try await settle()
         perform("card.flip")
         if cue == .aboveBar { try await capture("137-opening-repaired", in: output) }
+        else if cue == .onTopBar { try await capture("143-noon-repaired", in: output) }
         else { try await capture("140-enter-repaired", in: output) }
         var repaired = ink.lines
         guard repaired.indices.contains(index) else { throw Failure.wrongState("missing replacement") }
@@ -1557,6 +1560,8 @@ enum Walk {
                                   summary: "Stroke 3 needed a different start")
             try await openingWalk(model, in: output, target: "入", stroke: 1, cue: .together,
                                   summary: "Stroke 1 missed the side of stroke 2")
+            try await openingWalk(model, in: output, target: "午", stroke: 4, cue: .onTopBar,
+                                  summary: "Stroke 4 needed a different start")
             try "ok".write(to: output.appendingPathComponent("done"), atomically: true, encoding: .utf8)
         } catch {
             try? String(describing: error).write(to: output.appendingPathComponent("failed"), atomically: true, encoding: .utf8)

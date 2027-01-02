@@ -247,7 +247,7 @@ struct WritingResult: View {
         guard let i = result.focus else { return describe(result) }
         let stroke = "Stroke \(i + 1)"
         switch result.feedback[i] {
-        case .aboveBar, .atBar, .position: return "\(stroke) needed a different start"
+        case .aboveBar, .atBar, .onTopBar, .throughTopBar, .position: return "\(stroke) needed a different start"
         case .apart: return "The strokes were too close"
         case .together: return "Stroke 1 missed the side of stroke 2"
         case .short: return "\(stroke) was short"
@@ -289,6 +289,8 @@ struct WritingResult: View {
         case .shape: return "Follow the shape of \(stroke)."
         case .atBar: return "In 己, start stroke 3 at the middle line."
         case .aboveBar: return "In 已, start stroke 3 between the two horizontal lines."
+        case .onTopBar: return "In 午 (noon), start stroke 4 on the top line."
+        case .throughTopBar: return "In 牛 (cow), start stroke 4 above the top line."
         case .apart: return "In 八, leave a gap between the two strokes."
         case .together: return "In 入, stroke 1 meets stroke 2 below the top."
         case .matched:

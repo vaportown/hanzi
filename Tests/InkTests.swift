@@ -140,6 +140,104 @@ private let square = WritingGrid.square
     }
 }
 
+/// Independently plotted strokes. Only the start of the vertical changes.
+/// The top line slopes so measuring from its left endpoint is misleading.
+@Test func theVerticalSeparatesNoonFromCow() throws {
+    let library = try sample.get()
+    let noon = try #require(library.writingModel("午"))
+    let cow = try #require(library.writingModel("牛"))
+    for (size, x, y) in [(1.0, 0.0, 0.0), (0.46, 0.15, 0.37)] {
+        for (start, expected, other) in [(0.28, noon, cow), (0.10, cow, noon)] {
+            let paths: [[(Double, Double)]] = [
+                [(0.31, 0.14), (0.19, 0.39)],
+                [(0.31, 0.32), (0.49, 0.28), (0.71, 0.26)],
+                [(0.14, 0.57), (0.83, 0.54)],
+                [(0.49, start), (0.50, 0.89)]
+            ]
+            let ink = paths.map { line in line.map { CGPoint(x: x + size * $0.0, y: y + size * $0.1) } }
+            let right = expected.compare(ink, in: square)
+            #expect(right.suggestion == .good, "Expected a match at \(start), got \(right.feedback)")
+            var turn = WritingRound()
+            turn.lines = ink
+            turn.check(other)
+            let first = try #require(turn.first)
+            #expect(first.suggestion != .good)
+            #expect(first.focus == 3)
+            #expect(turn.repairable == 3)
+            #expect(first.feedback[3] == (start < 0.2 ? .onTopBar : .throughTopBar))
+            turn.fixStroke()
+            let guide = try #require(turn.guidePath(other))
+            let tip = try #require(guide.points.first)
+            let bars = try #require(StrokeLandmark.bars(ink, at: tip.x))
+            let rise = (bars.top - tip.y) / bars.spacing
+            #expect(start < 0.2 ? abs(rise) < 0.01 : rise > 0.5)
+            turn.lines.append(guide.points)
+            turn.check(other)
+            #expect(turn.lines.prefix(3).elementsEqual(ink.prefix(3)))
+            #expect(turn.result?.feedback[3] == .matched)
+            #expect(turn.first == first)
+        }
+    }
+}
+
+@Test func theTopLineFollowsThePenAndRespectsDirection() throws {
+    let library = try sample.get()
+    let noon = try #require(library.writingModel("午"))
+    let cow = try #require(library.writingModel("牛"))
+    for (target, cue) in [(noon, StrokeFeedback.onTopBar), (cow, .throughTopBar)] {
+        var lines = target.sketch(in: square)
+        let end = try #require(lines[3].last)
+        let x = try #require(lines[3].first?.x)
+        let bars = try #require(StrokeLandmark.bars(lines, at: x))
+        // Keep enough of the vertical to test an intentional miss as
+        // well as normal overshoot and a slightly short printed start.
+        for (rise, projects) in [(0.22, false), (0.48, true)] {
+            let top = CGPoint(x: x, y: bars.top - rise * bars.spacing)
+            lines[3] = [top, end]
+            let result = target.compare(lines, in: square)
+            let needsAdvice = cue == .onTopBar ? projects : !projects
+            #expect((result.feedback[3] == cue) == needsAdvice)
+            lines[3].reverse()
+            #expect(target.compare(lines, in: square).feedback[3] == .backwards)
+            lines[3].reverse()
+            lines.append(lines[0])
+            #expect(!target.compare(lines, in: square).feedback.contains(cue))
+            lines.removeLast()
+        }
+    }
+
+    var lines = noon.sketch(in: square)
+    let end = try #require(lines[3].last)
+    lines[3] = [CGPoint(x: 0.49, y: 0.09), end]
+    var turn = WritingRound()
+    turn.lines = lines
+    turn.check(noon)
+    #expect(turn.suggestion == .hard)
+    #expect(turn.first?.feedback[3] == .onTopBar)
+    turn.fixStroke()
+    let guide = try #require(turn.guidePath(noon))
+    turn.lines.append(guide.points)
+    turn.check(noon)
+    #expect(turn.result?.suggestion == .good)
+    #expect(turn.suggestion == .hard)
+}
+
+@Test func aVerticalBesideTheTopLineCannotPassForEitherForm() throws {
+    let library = try sample.get()
+    for key in ["午", "牛"] {
+        let target = try #require(library.writingModel(key))
+        var lines = target.sketch(in: square)
+        let tip = try #require(lines[3].first)
+        let top = try #require(lines[1].first)
+        let end = try #require(lines[1].last)
+        lines[1] = [CGPoint(x: tip.x + 0.02, y: top.y), end]
+        let result = target.compare(lines, in: square)
+        #expect(result.suggestion != .good)
+        #expect(!result.feedback.contains(.onTopBar))
+        #expect(!result.feedback.contains(.throughTopBar))
+    }
+}
+
 @Test func touchingInTheMiddleDoesNotCountAsAnOpening() throws {
     let library = try sample.get()
     let eight = try #require(library.writingModel("八"))

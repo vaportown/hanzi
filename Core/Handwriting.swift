@@ -21,6 +21,21 @@ public struct WritingGrid: Sendable {
 /// distance between two strokes. Only apply these checks to whole forms.
 enum StrokeLandmark: String {
     case atBar = "己", aboveBar = "已", apart = "八", together = "入"
+    case onTopBar = "午", throughTopBar = "牛"
+
+    /// Measure the tops of vertical strokes at their actual x position.
+    /// A tilted horizontal may start higher or lower than its intersection.
+    static func bars(_ lines: [[CGPoint]], at x: CGFloat) -> (top: CGFloat, spacing: CGFloat)? {
+        func height(_ line: [CGPoint]) -> CGFloat? {
+            for (a, b) in zip(line, line.dropFirst()) where a.x <= x && x <= b.x && b.x > a.x {
+                return a.y + (b.y - a.y) * ((x - a.x) / (b.x - a.x))
+            }
+            return nil
+        }
+        guard lines.count >= 3, let upper = height(lines[1]), let lower = height(lines[2]),
+              lower - upper > 0.05 else { return nil }
+        return (upper, lower - upper)
+    }
 
     /// Find a point on the upper side of the descending stroke, excluding
     /// its tip. The check and the replacement arrow use the same junction.
@@ -35,7 +50,14 @@ enum StrokeLandmark: String {
 /// the right shape but run backwards. Order is evaluated independently.
 public enum StrokeFeedback: Equatable, Sendable {
     case matched, missing, backwards, short, long, position, shape
-    case atBar, aboveBar, apart, together
+    case atBar, aboveBar, apart, together, onTopBar, throughTopBar
+
+    fileprivate var distinguishesForm: Bool {
+        switch self {
+        case .atBar, .aboveBar, .apart, .together, .onTopBar, .throughTopBar: return true
+        default: return false
+        }
+    }
 }
 
 public struct Handwriting: Sendable, Equatable {
@@ -66,6 +88,19 @@ public struct Handwriting: Sendable, Equatable {
             // single drawing cannot pass for both characters.
             if landmark == .atBar, !(-0.25..<0.375).contains(rise) { feedback[2] = .atBar }
             if landmark == .aboveBar, !(0.375...0.92).contains(rise) { feedback[2] = .aboveBar }
+        case .onTopBar, .throughTopBar:
+            guard lines.count == 4, let start = lines[3].first else { return }
+            guard let bars = StrokeLandmark.bars(lines, at: start.x) else {
+                // A vertical beside a short bar has no reliable crossing.
+                // Ask for a position check without guessing which form it is.
+                if feedback.allSatisfy({ $0 == .matched }) { feedback[3] = .position }
+                return
+            }
+            // Use the writer's spacing. Allow a little overlap in 午, but
+            // the same start cannot also count as a projecting tip in 牛.
+            let rise = (bars.top - start.y) / bars.spacing
+            if landmark == .onTopBar, !(-0.32..<0.35).contains(rise) { feedback[3] = .onTopBar }
+            if landmark == .throughTopBar, rise < 0.35 { feedback[3] = .throughTopBar }
         case .apart, .together:
             guard lines.count == 2, let start = lines[0].first, let left = lines[0].last,
                   let right = lines[1].last, right.x - left.x > 0.15 else { return }
@@ -110,7 +145,9 @@ public struct Handwriting: Sendable, Equatable {
     }
 
     public var focus: Int? {
-        missing.first ?? feedback.firstIndex(where: { $0 != .matched }) ?? orderChange?.earlier
+        // Teach the distinction between characters before fine adjustments.
+        missing.first ?? feedback.firstIndex(where: \.distinguishesForm)
+            ?? feedback.firstIndex(where: { $0 != .matched }) ?? orderChange?.earlier
     }
 
     /// A starting point for the learner's own rating, never applied for them.
