@@ -6,7 +6,7 @@ import HanziKit
 struct CardPreferences {
     var newPerDay = 8
     var listening = true
-    var writing = false
+    var writing = true
     var words = true
     var everyday = true
     var speak = true
@@ -27,13 +27,13 @@ struct CardPreferences {
         return value
     }
 
-    func options(source: DeckOptions.Source = .walk, writingOnly: Bool = false) -> DeckOptions {
+    func options(source: DeckOptions.Source = .walk, writingOnly: Bool = false, traditional: Bool = false) -> DeckOptions {
         var skills: Set<Skill> = writingOnly ? [.write] : [.read]
         if !writingOnly && listening { skills.insert(.listen) }
         if !writingOnly && writing { skills.insert(.write) }
         let focus = ReadingRoom.starters(for: topic).flatMap { [$0.focus, $0.related].compactMap { $0 } }
         return DeckOptions(newPerDay: newPerDay, skills: skills, words: words, source: source,
-                           prioritizeSaved: savedFirst, startingWords: focus, everyday: everyday)
+                           prioritizeSaved: savedFirst, startingWords: focus, everyday: everyday, writeTraditional: traditional)
     }
 }
 
@@ -59,7 +59,7 @@ struct CardsScreen: View {
     @State private var hints = false
     @AppStorage("cards.new") private var newPerDay = 8
     @AppStorage("cards.listen") private var listening = true
-    @AppStorage("cards.write") private var writing = false
+    @AppStorage("cards.write") private var writing = true
     @AppStorage("cards.words") private var words = true
     @AppStorage("cards.everyday") private var everyday = true
     @AppStorage("cards.savedFirst") private var savedFirst = true
@@ -80,9 +80,9 @@ struct CardsScreen: View {
             TimelineView(.periodic(from: .now, by: 60)) { clock in
                 let book = model.notebook
                 let library = model.library
-                let daily = Deck.queue(book, in: library, options: preferences.options(), at: clock.date)
+                let daily = Deck.queue(book, in: library, options: preferences.options(traditional: model.preferences.writeTraditional), at: clock.date)
                 let fresh = daily.filter(\.isNew).count
-                let more = daily.isEmpty ? Deck.fresh(book, in: library, options: preferences.options(), at: clock.date, extra: 5) : []
+                let more = daily.isEmpty ? Deck.fresh(book, in: library, options: preferences.options(traditional: model.preferences.writeTraditional), at: clock.date, extra: 5) : []
                 VStack(alignment: .leading, spacing: 18) {
                     VStack(alignment: .leading, spacing: 12) {
                         WordFlow(gap: 12, lineGap: 3) {
@@ -110,6 +110,7 @@ struct CardsScreen: View {
                             }
                             .buttonStyle(ReadingAction(fill: .jade))
                             .accessibilityIdentifier("cards.start")
+                            .walk("cards.start") { model.route.append(.study(.daily)) }
                         } else if !more.isEmpty {
                             Button { model.route.append(.study(.extra)) } label: {
                                 Label("Learn \(more.count) more", systemImage: "plus")
@@ -118,6 +119,20 @@ struct CardsScreen: View {
                     }
                     .padding(18).background(Color.slip, in: RoundedRectangle(cornerRadius: 16))
 
+                    let writeOptions = preferences.options(writingOnly: true, traditional: model.preferences.writeTraditional)
+                    let strokes = Deck.queue(book, in: library, options: writeOptions, at: clock.date)
+                    let bonusWriting = strokes.isEmpty
+                        ? Deck.fresh(book, in: library, options: writeOptions, at: clock.date, extra: 5) : []
+                    if !strokes.isEmpty || !bonusWriting.isEmpty {
+                        let script = model.preferences.writeTraditional && library.supportsForms ? "Traditional" : "Simplified"
+                        let detail = strokes.isEmpty
+                            ? "\(script) · \(bonusWriting.count) beyond today’s limit"
+                            : "\(script) · \(strokes.count) ready"
+                        StudyLink(title: "Write from memory", detail: detail, symbol: "pencil.and.scribble",
+                                  id: "cards.writing") {
+                            model.route.append(.study(strokes.isEmpty ? .extraWriting : .writing))
+                        }
+                    }
                     if model.ambient.practices > 0 {
                         Label(model.ambient.practices == 1 ? "1 everyday answer today" : "\(model.ambient.practices) everyday answers today", systemImage: "checkmark.circle")
                             .font(.subheadline).foregroundStyle(Color.jade)
@@ -131,7 +146,7 @@ struct CardsScreen: View {
                              icon: "bell", key: "cards.ambient") { model.route.append(.notificationOptions) }
 
                     LabelLine("Practice another way")
-                    let savedOptions = preferences.options(source: .saved)
+                    let savedOptions = preferences.options(source: .saved, traditional: model.preferences.writeTraditional)
                     let saved = Deck.queue(book, in: library, options: savedOptions, at: clock.date)
                     let bonusSaved = saved.isEmpty && !book.saved.isEmpty
                         ? Deck.fresh(book, in: library, options: savedOptions, at: clock.date, extra: 5) : []
@@ -141,19 +156,6 @@ struct CardsScreen: View {
                                  : "\(saved.count) from your bookmarks.",
                                  icon: "bookmark", key: "cards.saved") {
                             model.route.append(.study(saved.isEmpty ? .extraSaved : .saved))
-                        }
-                        Rule()
-                    }
-                    let writeOptions = preferences.options(writingOnly: true)
-                    let writing = Deck.queue(book, in: library, options: writeOptions, at: clock.date)
-                    let bonusWriting = writing.isEmpty
-                        ? Deck.fresh(book, in: library, options: writeOptions, at: clock.date, extra: 5) : []
-                    if !writing.isEmpty || !bonusWriting.isEmpty {
-                        shortcut("Write from memory", detail: writing.isEmpty
-                                 ? "Write \(bonusWriting.count) beyond today’s limit."
-                                 : "\(writing.count) ready. Draw with a finger or Apple Pencil.",
-                                 icon: "pencil.and.scribble", key: "cards.writing") {
-                            model.route.append(.study(writing.isEmpty ? .extraWriting : .writing))
                         }
                         Rule()
                     }
@@ -189,10 +191,11 @@ struct CardsScreen: View {
     }
 
     private func upcoming(_ book: Notebook, now: Date) -> String {
-        let options = preferences.options()
-        let next = options.skills.flatMap { skill in
-            book.practicing(skill).compactMap { key, date in
-                date > now && options.includes(key, saved: book.saved) ? date : nil
+        let options = preferences.options(traditional: model.preferences.writeTraditional)
+        let next = Skill.allCases.filter { options.skills.contains($0.isWriting ? .write : $0) }.flatMap { skill in
+            book.practicing(skill).compactMap { key, date -> Date? in
+                if skill.isWriting && skill != options.writingSkill(for: key, in: model.library) { return nil }
+                return date > now && options.includes(key, saved: book.saved) ? date : nil
             }
         }.min()
         guard let next else { return "Choose a topic, save a word, or adjust your deck in Card settings." }
@@ -221,26 +224,29 @@ struct CardsScreen: View {
     }
 
     private func practiceTotals(_ book: Notebook) -> some View {
-        HStack(spacing: 0) {
-            ForEach(Skill.allCases, id: \.self) { skill in
+        let skills: [Skill] = book.practicing(.writeTraditional).isEmpty ? [.read, .listen, .write] : Skill.allCases
+        return HStack(spacing: 0) {
+            ForEach(skills, id: \.self) { skill in
                 VStack(spacing: 2) {
                     Text("\(book.practicing(skill).count)").font(.book(24)).monospacedDigit()
-                    Text(skill.title).font(.caption).foregroundStyle(Color.secondaryInk)
+                    Text(skill.title).font(.caption).foregroundStyle(Color.secondaryInk).multilineTextAlignment(.center)
                 }.frame(maxWidth: .infinity)
             }
         }
         .padding(.vertical, 6)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(Skill.allCases.map { "\(book.practicing($0).count) in \($0.title.lowercased()) practice" }
+        .accessibilityLabel(skills.map { "\(book.practicing($0).count) in \($0.title.lowercased()) practice" }
             .joined(separator: ", "))
     }
 }
 
 struct CardSettings: View {
+    @Environment(ReaderModel.self) private var model
+    @AppStorage("cards.swipe") private var swipe = true
     @Environment(\.dismiss) private var dismiss
     @AppStorage("cards.new") private var newPerDay = 8
     @AppStorage("cards.listen") private var listening = true
-    @AppStorage("cards.write") private var writing = false
+    @AppStorage("cards.write") private var writing = true
     @AppStorage("cards.words") private var words = true
     @AppStorage("cards.everyday") private var everyday = true
     @AppStorage("cards.savedFirst") private var savedFirst = true
@@ -250,6 +256,7 @@ struct CardSettings: View {
     @State private var hints = false
 
     var body: some View {
+        @Bindable var settings = model
         NavigationStack {
             Form {
                 Section {
@@ -266,7 +273,7 @@ struct CardSettings: View {
                     }
                     Picker("Time to pause", selection: $minutes) {
                         Text("No reminder").tag(0)
-                        ForEach([3, 5, 10, 15, 20], id: \.self) { n in Text("\(n) min").tag(n) }
+                        ForEach([3, 5, 10, 15, 20, 30, 45, 60], id: \.self) { n in Text("\(n) min").tag(n) }
                     }
                     Toggle(everyday ? "Introduce words and phrases" : "Add words after their characters", isOn: $words)
                     Toggle("Prioritize bookmarks", isOn: $savedFirst)
@@ -278,11 +285,22 @@ struct CardSettings: View {
                 }
                 Section {
                     Toggle("Listening cards", isOn: $listening)
-                    Toggle("Writing cards every day", isOn: $writing)
+                    Toggle("Mix writing into daily cards", isOn: $writing)
+                        .accessibilityIdentifier("cards.mixWriting")
+                    if model.library.supportsForms {
+                        Toggle("Write in Traditional", isOn: $settings.preferences.writeTraditional)
+                            .accessibilityIdentifier("cards.traditional")
+                    }
                 } header: {
                     Text("Ways of knowing")
                 } footer: {
-                    Text("Listening and writing follow the first reading steps. You can also choose Write from memory once a character is ready.")
+                    Text("Write from memory is available from day one. Reading and handwriting have separate review dates. When the shape changes, each script gets its own writing date. Listening follows reading.")
+                }
+                Section {
+                    Toggle("Swipe cards", isOn: $swipe)
+                        .accessibilityIdentifier("cards.swipe")
+                } footer: {
+                    Text("Swipe right to reveal a card or left to move it to the end. After you reveal it, swipe left for Again or right for Good. Writing uses buttons.")
                 }
                 Section {
                     Toggle("Say the answer when a card turns", isOn: $speak)
@@ -310,8 +328,10 @@ struct StudyScreen: View {
     @State private var flipped = false
     @State private var started = false
     @State private var finished = 0
-    @State private var attempt: Handwriting?
-    @State private var lines = [[CGPoint]]()
+    @State private var writing = WritingRound()
+    @State private var moved = 0
+    @State private var skipped = 0
+    @AppStorage("cards.swipe") private var swipe = true
     @State private var visited = Set<String>()
     @State private var help = Set<Clue>()
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -325,10 +345,11 @@ struct StudyScreen: View {
     @State private var otherForm = false
     @State private var previews = 0
     @AppStorage("cards.minutes") private var minutes = 0
-    private let preferences = CardPreferences.current
+    @State private var preferences = CardPreferences.current
+    @State private var traditional = false
 
     private var options: DeckOptions {
-        preferences.options(source: kind.savedOnly ? .saved : .walk, writingOnly: kind.writingOnly)
+        preferences.options(source: kind.savedOnly ? .saved : .walk, writingOnly: kind.writingOnly, traditional: traditional)
     }
 
     private var extra: [Flashcard] {
@@ -345,12 +366,22 @@ struct StudyScreen: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            TopBar(kind.title) {
+            TopBar(kind.title, back: {
+                if writing.lines.isEmpty { dismiss() }
+                else { model.confirmLeavingInk = true }
+            }) {
                 if index < queue.count {
                     Text(progress).lineLimit(2).minimumScaleFactor(0.7)
                         .font(.subheadline.monospacedDigit()).foregroundStyle(Color.secondaryInk)
                         .padding(.trailing, 8).accessibilityIdentifier("study.progress")
-                    if flipped, let turn, turn.card == queue[index] {
+                    if !flipped && queue[index].skill.isWriting && writing.lines.isEmpty && writing.first == nil {
+                        Button("Skip", action: skipWriting)
+                            .font(.subheadline.weight(.medium)).foregroundStyle(Color.jade)
+                            .frame(minWidth: 46, minHeight: 44)
+                            .accessibilityHint("Move on without recording a writing grade.")
+                            .accessibilityIdentifier("card.skipWriting")
+                            .walk("card.skipWriting", skipWriting)
+                    } else if flipped, let turn, turn.card == queue[index] {
                         SaveTool(text: turn.card.text, source: turn.source, identifier: "card.save")
                     }
                 }
@@ -358,32 +389,43 @@ struct StudyScreen: View {
             if tick >= 0, index < queue.count, !waiting(queue[index]),
                let turn, turn.card == queue[index], let item = model.library.items[turn.card.text] {
                 let card = turn.card
-                ScrollView {
-                    let regular = width == .regular
-                    let layout = regular ? AnyLayout(HStackLayout(alignment: .top, spacing: 28))
-                        : AnyLayout(VStackLayout(spacing: 22))
-                    layout {
-                        CardFront(turn: turn, item: item, flipped: flipped, lines: $lines, attempt: attempt,
-                                  face: face, help: $help, form: $form, otherForm: $otherForm)
-                            .frame(maxWidth: regular ? 460 : .infinity)
-                        if flipped {
-                            CardBack(turn: turn, item: item, printed: form.text)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .transition(.opacity)
+                GeometryReader { area in
+                    ScrollView {
+                        let regular = width == .regular && area.size.width >= 700
+                        let layout = regular ? AnyLayout(HStackLayout(alignment: .top, spacing: 28))
+                            : AnyLayout(VStackLayout(spacing: 22))
+                        layout {
+                            let choices = swipe ? gestures(card) : nil
+                            CardFront(turn: turn, item: item, flipped: $flipped, writing: $writing,
+                                      available: area.size.height, traditional: traditional, choices: choices,
+                                      stacked: resting.count > 1, perform: swipeAction(card, options: choices),
+                                      face: face, help: $help, form: form, otherForm: $otherForm)
+                                .frame(maxWidth: regular ? 460 : .infinity)
+                            if flipped {
+                                if card.skill.isWriting && !regular {
+                                    DisclosureGroup("Meaning and examples") {
+                                        CardBack(turn: turn, item: item, printed: form.text).padding(.top, 12)
+                                    }.tint(.jade)
+                                } else {
+                                    CardBack(turn: turn, item: item, printed: form.text)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .transition(.opacity)
+                                }
+                            }
                         }
+                        .padding(.horizontal, 22).padding(.vertical, 12)
+                        .frame(maxWidth: regular ? 1100 : .infinity)
+                        .frame(maxWidth: .infinity)
                     }
-                    .padding(.horizontal, 22).padding(.vertical, 12)
-                    .frame(maxWidth: regular ? 1100 : .infinity)
-                    .frame(maxWidth: .infinity)
+                    .scrollIndicators(.hidden)
+                    #if DEBUG && targetEnvironment(simulator)
+                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { bounds in
+                        if Walk.running { Walk.cardViewport = bounds }
+                    }
+                    #endif
+                    .modifier(FollowHints())
+                    .id(card.id + String(finished) + (flipped ? ".answer" : ".prompt"))
                 }
-                .scrollIndicators(.hidden)
-                #if DEBUG && targetEnvironment(simulator)
-                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { bounds in
-                    if Walk.running { Walk.cardViewport = bounds }
-                }
-                #endif
-                .modifier(FollowHints())
-                .id(card.id + String(finished) + (flipped ? ".answer" : ".prompt"))
                 controls(card)
             } else {
                 summary
@@ -393,25 +435,58 @@ struct StudyScreen: View {
         .toolbar(.hidden, for: .navigationBar)
         .navigationBarBackButtonHidden(true)
         .onAppear {
-            guard !started else { return }
+            guard !started else { reconcile(); return }
             started = true
+            traditional = model.preferences.writeTraditional && model.library.supportsForms
             queue = kind.bonus ? extra : Deck.queue(model.notebook, in: model.library, options: options)
             if kind.bonus { bonus = Set(queue.map(\.id)) }
             prompt()
         }
         .onDisappear { model.stopSpeaking() }
         .onChange(of: model.notebook.marks.count) { reconcile() }
+        .onChange(of: writing.lines.isEmpty, initial: true) { _, empty in model.writingInProgress = !empty }
+        .tactile(.selection, trigger: moved)
         .modifier(StudyPause(minutes: minutes, inProgress: index < queue.count))
         .tactile(.impact(weight: .light, intensity: 0.6), trigger: flipped) { _, turned in turned }
         .tactile(.selection, trigger: finished)
         #if DEBUG && targetEnvironment(simulator)
-        .onChange(of: queue, initial: true) { _, next in Walk.study = Array(next.dropFirst(index)) }
-        .onChange(of: attempt) { _, next in Walk.written = next }
+        .onChange(of: resting, initial: true) { _, next in Walk.study = next }
+        .onChange(of: writing, initial: true) { _, state in Walk.ink = state }
+        .walk("card.slideLeft") { simulateDrag(-175) }
+        .walk("card.slideRight") { simulateDrag(175) }
+        .walk("card.halfway") { simulateDrag(44) }
+        .walk("card.firstLine") {
+            if let brush = model.library.writingModel(form.text) {
+                writing.lines = Array(brush.sketch(in: WritingGrid.square).prefix(1))
+            }
+        }
+        .walk("card.miss") {
+            if let brush = model.library.writingModel(form.text), brush.paths.count > 1 {
+                writing.lines = brush.sketch(in: WritingGrid.square)
+                writing.lines.remove(at: 1)
+            }
+        }
+        .walk("card.replace") {
+            if let brush = model.library.writingModel(form.text), let i = writing.repair {
+                writing.lines.append(brush.sketch(in: WritingGrid.square)[i])
+            }
+        }
+        .onChange(of: writing.result) { _, next in Walk.written = next }
+        .walk("card.later") { later() }
+        .walk("card.inkHint") { writingHint() }
+        .walk("card.counterpart") {
+            if let turn, let other = model.library.alternateModel(for: turn.card.text, printed: form.text) {
+                writing.lines = other.brush.sketch(in: WritingGrid.square)
+            }
+        }
+        .walk("card.retry") { writing.restart(); flipped = false }
+        .walk("card.again") { rate(.again) }
+        .walk("card.hard") { rate(.hard) }
         .walk("card.flip") { flip() }
         .walk("card.good") { rate(.good) }
         .walk("card.sample") {
             if index < queue.count, let brush = model.library.writingModel(form.text) {
-                lines = brush.sketch(in: WritingGrid.square)
+                writing.lines = brush.sketch(in: WritingGrid.square)
             }
         }
         #endif
@@ -427,9 +502,8 @@ struct StudyScreen: View {
         if card.skill == .read && model.library.supportsForms {
             form = model.formPractice.face(card.text, traditional: traditional, order: model.order,
                                            hasPriorGrade: next.lastReview != nil)
-        } else if card.skill == .write, model.library.supportsForms, model.preferences.writeTraditional,
-                  traditional != card.text, model.library.writingModel(traditional) != nil {
-            form = FormTurn(text: traditional, preview: true)
+        } else if card.skill == .writeTraditional {
+            form = FormTurn(text: traditional, preview: false)
         } else {
             form = FormTurn(text: card.skill == .listen && model.order.traditional ? traditional : card.text,
                             preview: false)
@@ -451,8 +525,7 @@ struct StudyScreen: View {
             model.stopSpeaking()
             help.removeAll()
             flipped = false
-            lines = []
-            attempt = nil
+            writing = WritingRound()
             advance()
         }
     }
@@ -464,12 +537,81 @@ struct StudyScreen: View {
         return last == turn.lastReview && !waiting(card) && (!card.isNew || last == nil)
     }
 
+    #if DEBUG && targetEnvironment(simulator)
+    private func simulateDrag(_ distance: CGFloat) {
+        guard index < queue.count, let menu = gestures(queue[index]),
+              let action = menu.action(for: CGSize(width: distance, height: 5), width: 320) else { return }
+        swipeAction(queue[index], options: menu)(action)
+    }
+    #endif
+
+    private var pairedWriting: Int? {
+        guard index < queue.count, queue[index].isNew, queue[index].skill == .read else { return nil }
+        return queue[(index + 1)...].firstIndex {
+            $0.skill.isWriting && $0.isNew && $0.text == queue[index].text
+        }
+    }
+
+    private var canMove: Bool {
+        guard help.isEmpty, !otherForm, index + 1 < queue.count else { return false }
+        let paired = pairedWriting
+        return queue.indices.dropFirst(index + 1).contains { $0 != paired && !waiting(queue[$0]) }
+    }
+
+    private func gestures(_ card: Flashcard) -> CardSwipe? {
+        CardSwipe(skill: card.skill, answered: flipped, canGrade: !form.preview && !otherForm, canMove: canMove)
+    }
+
+    private func swipeAction(_ card: Flashcard, options: CardSwipe?) -> (CardSwipe.Action) -> Void {
+        let generation = finished + moved
+        return { action in
+            guard swipe, generation == finished + moved, index < queue.count, queue[index] == card,
+                  let options, options == gestures(card), action == options.left || action == options.right else { return }
+            switch action {
+            case .later: later()
+            case .reveal: flip()
+            case .again: rate(.again)
+            case .good: rate(.good)
+            }
+        }
+    }
+
+    private func later() {
+        guard !flipped, canMove, !queue[index].skill.isWriting else { return }
+        model.stopSpeaking()
+        let follow = pairedWriting.map { queue.remove(at: $0) }
+        let movedCard = queue.remove(at: index)
+        queue.append(movedCard)
+        if let follow { queue.append(follow) }
+        moved += 1
+        help.removeAll()
+        advance()
+    }
+
+    private func skipWriting() {
+        guard index < queue.count, !flipped, queue[index].skill.isWriting,
+              writing.lines.isEmpty, writing.first == nil else { return }
+        model.stopSpeaking()
+        skipped += 1
+        queue.remove(at: index)
+        writing = WritingRound()
+        advance()
+    }
+
+    private func writingHint() {
+        guard !flipped, index < queue.count, queue[index].skill.isWriting,
+              let brush = model.library.writingModel(form.text) else { return }
+        writing.requestHint(directed: brush.guide(in: WritingGrid.square) != nil)
+    }
+
     private func flip() {
         guard index < queue.count, !flipped else { return }
         guard mayStudy(queue[index]) else { reconcile(); return }
         let card = queue[index]
-        if card.skill == .write, let brush = model.library.writingModel(form.text) {
-            attempt = brush.compare(lines, in: WritingGrid.square)
+        if card.skill.isWriting {
+            guard let brush = model.library.writingModel(form.text) else { return }
+            writing.check(brush, contrasting: model.library.alternateModel(for: card.text, printed: form.text))
+            guard writing.result != nil else { return }
         }
         withAnimation(reduced ? nil : .easeOut(duration: 0.18)) { flipped = true }
         if preferences.speak && card.skill != .listen {
@@ -482,7 +624,7 @@ struct StudyScreen: View {
         guard index < queue.count, flipped else { return }
         let card = queue[index]
         guard mayStudy(card) else { reconcile(); return }
-        guard !form.preview, !otherForm else { return }
+        guard !form.preview, !otherForm, !card.skill.isWriting || writing.permits(choice) else { return }
         guard model.record(Mark(card.text, card.skill.action, value: choice.rawValue)) else { return }
         if card.skill == .read, model.library.supportsForms {
             model.rememberForm(card.text, shown: form.text, result: choice, assisted: !help.isEmpty)
@@ -496,7 +638,7 @@ struct StudyScreen: View {
     }
 
     private func deferForm(_ card: Flashcard) {
-        guard flipped, (form.preview || otherForm), index < queue.count, queue[index] == card else { return }
+        guard flipped, (form.preview || otherForm || writing.assisted), index < queue.count, queue[index] == card else { return }
         if card.skill == .read {
             model.rememberForm(card.text, shown: form.text, result: nil, assisted: true)
         }
@@ -511,8 +653,7 @@ struct StudyScreen: View {
         finished += 1
         index += 1
         flipped = false
-        attempt = nil
-        lines = []
+        writing = WritingRound()
         advance()
     }
 
@@ -540,14 +681,26 @@ struct StudyScreen: View {
                 Text("Practice only. This review stays due.").font(.footnote).foregroundStyle(Color.secondaryInk)
                 Button("Continue without grading") { deferForm(card) }
                     .buttonStyle(ReadingAction(fill: .jade)).accessibilityIdentifier("card.defer")
+            } else if flipped && writing.assisted {
+                Text("Guided practice").font(.footnote).foregroundStyle(Color.secondaryInk)
+                HStack {
+                    Button("Again") { rate(.again) }
+                        .frame(minWidth: 70, minHeight: 48)
+                        .foregroundStyle(Color.vermilion)
+                        .accessibilityIdentifier("card.rate.Again")
+                    Button("Skip rating") { deferForm(card) }
+                        .buttonStyle(ReadingAction(fill: .jade))
+                        .accessibilityHint("Continue without changing the review date.")
+                        .accessibilityIdentifier("card.defer")
+                }
             } else if flipped {
                 let preview = model.notebook.preview(card.text, now: .now, skill: card.skill)
-                Text(card.skill == .write ? "How well did you write it?" : help.isEmpty ? "How easily did you know it?" : "Recall before hints")
+                Text(card.skill.isWriting ? "Rate your first try" : help.isEmpty ? "How easily did you know it?" : "Recall before hints")
                     .font(.footnote).foregroundStyle(Color.secondaryInk)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6),
                                          count: typeSize >= .xxLarge ? 2 : 4), spacing: 6) {
                     ForEach(Recall.allCases, id: \.self) { choice in
-                        let suggested = attempt?.suggestion == choice
+                        let suggested = writing.suggestion == choice
                         Button { rate(choice) } label: {
                             VStack(spacing: 3) {
                                 Text(choice.title).font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.62)
@@ -569,13 +722,38 @@ struct StudyScreen: View {
                     }
                 }
             } else {
-                Button(action: flip) {
-                    Label(card.skill == .write ? "Check" : "Show answer",
-                          systemImage: card.skill == .write ? "checkmark.circle" : "arrow.turn.down.right")
+                HStack(spacing: 12) {
+                    if card.skill.isWriting {
+                        if writing.hint == .outline {
+                            Button("Hide guide") { writing.hideGuide() }
+                                .accessibilityIdentifier("card.hideGuide")
+                                .frame(minWidth: 76, minHeight: 48)
+                        } else {
+                            Button(action: writingHint) {
+                                Label(writing.hint == .hidden ? "Hint" : "More", systemImage: "lightbulb")
+                                    .frame(minWidth: 76, minHeight: 48)
+                            }
+                            .accessibilityLabel(writing.hint == .hidden ? "Writing hint" : "Next writing hint")
+                            .accessibilityHint("Using a hint before your first check makes this guided practice.")
+                            .accessibilityIdentifier("card.inkHint")
+                        }
+                    } else if canMove {
+                        Button("Later", action: later)
+                            .frame(minWidth: 68, minHeight: 48)
+                            .accessibilityHint("Move this card to the end without grading.")
+                            .accessibilityIdentifier("card.later")
+                    }
+                    let enabled = !card.skill.isWriting || writing.canCheck
+                    Button(action: flip) {
+                        Label(card.skill.isWriting ? "Check" : "Show answer",
+                              systemImage: card.skill.isWriting ? "checkmark.circle" : "arrow.turn.down.right")
+                    }
+                    .buttonStyle(ReadingAction())
+                    .disabled(!enabled).opacity(enabled ? 1 : 0.5)
+                    .keyboardShortcut(.space, modifiers: [])
+                    .accessibilityIdentifier("card.flip")
                 }
-                .buttonStyle(ReadingAction())
-                .keyboardShortcut(.space, modifiers: [])
-                .accessibilityIdentifier("card.flip")
+                .font(.subheadline.weight(.medium)).foregroundStyle(Color.jade)
             }
         }
         .padding(.horizontal, 22).padding(.top, 10).padding(.bottom, 12)
@@ -601,46 +779,50 @@ struct StudyScreen: View {
 
     private var summary: some View {
         ScrollView {
-        VStack(spacing: 16) {
-            Spacer()
-            Seal(size: 54)
-            Text(finished == 0 && resting.isEmpty ? "Nothing to study here yet" : "Done for now").font(.book(30))
-            if !resting.isEmpty {
-                TimelineView(.periodic(from: .now, by: 5)) { clock in
-                    let due = resting.compactMap { model.notebook.nextReview(of: $0.text, skill: $0.skill) }.min()
-                    if let due, due > clock.date {
-                        Text("\(resting.count) learning \(resting.count == 1 ? "card returns" : "cards return") in \(Self.interval(until: due, from: clock.date)).")
-                            .font(.subheadline).foregroundStyle(Color.jade)
-                    } else {
-                        Button { tick += 1; advance() } label: { Label("Continue", systemImage: "arrow.right") }
-                            .buttonStyle(ReadingAction()).frame(maxWidth: 320)
+            VStack(spacing: 16) {
+                Spacer()
+                Seal(size: 54)
+                Text(finished == 0 && skipped == 0 && resting.isEmpty ? "Nothing to study here yet" : "Done for now").font(.book(30))
+                if !resting.isEmpty {
+                    TimelineView(.periodic(from: .now, by: 5)) { clock in
+                        let due = resting.compactMap { model.notebook.nextReview(of: $0.text, skill: $0.skill) }.min()
+                        if let due, due > clock.date {
+                            Text("\(resting.count) learning \(resting.count == 1 ? "card returns" : "cards return") in \(Self.interval(until: due, from: clock.date)).")
+                                .font(.subheadline).foregroundStyle(Color.jade)
+                        } else {
+                            Button { tick += 1; advance() } label: { Label("Continue", systemImage: "arrow.right") }
+                                .buttonStyle(ReadingAction()).frame(maxWidth: 320)
+                        }
                     }
                 }
+                if skipped > 0 {
+                    Text("\(skipped) writing \(skipped == 1 ? "card" : "cards") skipped. Review dates stayed the same.")
+                        .font(.subheadline).foregroundStyle(Color.secondaryInk).multilineTextAlignment(.center)
+                }
+                Text(finished == 0 ? (skipped > 0 ? "Return to Cards to try again." : "Read a few characters in Explore, or add more new cards in settings.")
+                     : "\(visited.count) \(visited.count == 1 ? "card" : "cards") studied. Each one comes back when it’s due.")
+                    .multilineTextAlignment(.center).foregroundStyle(Color.secondaryInk)
+                if previews > 0 {
+                    Text("\(previews) without grading").font(.subheadline).foregroundStyle(Color.jade)
+                }
+                if finished > visited.count {
+                    let count = finished - visited.count
+                    Text("\(count) \(count == 1 ? "repeat" : "repeats")").foregroundStyle(Color.secondaryInk)
+                }
+                let additional = extra
+                if !additional.isEmpty {
+                    Button {
+                        bonus.formUnion(additional.map(\.id))
+                        queue += additional
+                        advance()
+                    } label: { Label("Learn \(additional.count) more", systemImage: "plus") }
+                        .buttonStyle(ReadingAction()).frame(maxWidth: 320)
+                        .accessibilityIdentifier("study.more")
+                }
+                Button("Back to cards") { dismiss() }.frame(minHeight: 44)
+                Spacer()
             }
-            Text(finished == 0 ? "Read a few characters in Explore, or add more new cards in settings."
-                 : "\(visited.count) \(visited.count == 1 ? "card" : "cards") studied. Each one comes back when it’s due.")
-                .multilineTextAlignment(.center).foregroundStyle(Color.secondaryInk)
-            if previews > 0 {
-                Text("\(previews) without grading").font(.subheadline).foregroundStyle(Color.jade)
-            }
-            if finished > visited.count {
-                let count = finished - visited.count
-                Text("\(count) \(count == 1 ? "repeat" : "repeats")").foregroundStyle(Color.secondaryInk)
-            }
-            let additional = extra
-            if !additional.isEmpty {
-                Button {
-                    bonus.formUnion(additional.map(\.id))
-                    queue += additional
-                    advance()
-                } label: { Label("Learn \(additional.count) more", systemImage: "plus") }
-                    .buttonStyle(ReadingAction()).frame(maxWidth: 320)
-                    .accessibilityIdentifier("study.more")
-            }
-            Button("Back to cards") { dismiss() }.frame(minHeight: 44)
-            Spacer()
-        }
-        .padding(28).frame(maxWidth: .infinity)
+            .padding(28).frame(maxWidth: .infinity)
         }
     }
 }
@@ -651,43 +833,45 @@ struct CardFront: View {
     let turn: StudyPrompt
     private var card: Flashcard { turn.card }
     let item: Reading
-    let flipped: Bool
-    @Binding var lines: [[CGPoint]]
-    let attempt: Handwriting?
+    @Binding var flipped: Bool
+    @Binding var writing: WritingRound
+    let available: CGFloat
+    let traditional: Bool
+    let choices: CardSwipe?
+    let stacked: Bool
+    let perform: (CardSwipe.Action) -> Void
     @Environment(ReaderModel.self) private var model
     let face: PrintFace
     @Binding var help: Set<Clue>
-    @Binding var form: FormTurn
+    let form: FormTurn
     @Binding var otherForm: Bool
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        VStack(spacing: 16) {
-            HStack {
-                Label(card.skill.title, systemImage: symbol).font(.caption.weight(.bold))
-                    .foregroundStyle(Color.jade)
-                if card.isNew {
-                    Text("NEW").font(.caption2.weight(.heavy)).tracking(1.2).foregroundStyle(Color.vermilion)
-                }
-                Spacer()
-                if !flipped && form.preview && card.skill == .write {
-                    Button("Use Simplified") {
-                        lines = []
-                        form = FormTurn(text: card.text, preview: false)
+        VStack(spacing: card.skill.isWriting ? 8 : 16) {
+            if !card.skill.isWriting && !(flipped && typeSize.isAccessibilitySize) {
+                HStack {
+                    Label(card.skill.title, systemImage: symbol).font(.caption.weight(.bold))
+                        .foregroundStyle(Color.jade)
+                    if card.isNew {
+                        Text("NEW").font(.caption2.weight(.heavy)).tracking(1.2).foregroundStyle(Color.vermilion)
                     }
-                        .font(.subheadline).foregroundStyle(Color.jade).frame(minHeight: 44)
-                        .accessibilityIdentifier("card.useOriginal")
+                    Spacer()
                 }
-            }
-            if !flipped && form.preview {
-                Text(card.skill == .write ? "Traditional handwriting practice" : "First look at this form")
-                    .font(.subheadline).foregroundStyle(Color.secondaryInk)
+                if !flipped && form.preview {
+                    Text("First look at this form")
+                        .font(.subheadline).foregroundStyle(Color.secondaryInk)
+                }
             }
             switch card.skill {
             case .read: reading
             case .listen: listening
-            case .write: writing
+            case .write, .writeTraditional:
+                if let brush = model.library.writingModel(form.text) {
+                    WritingQuiz(brush: brush, item: item, printed: form.text, traditional: traditional,
+                                available: available, round: $writing, flipped: $flipped)
+                }
             }
             if flipped && width == .regular, let pin = turn.source,
                let scene = ReadingRoom.passage(pin.passage) {
@@ -711,17 +895,8 @@ struct CardFront: View {
         switch card.skill {
         case .read: "eye"
         case .listen: "ear"
-        case .write: "pencil.tip"
+        case .write, .writeTraditional: "pencil.tip"
         }
-    }
-
-    private var writingExample: (text: String, sound: String)? {
-        let traditional = form.text != card.text || (model.library.supportsForms && model.preferences.writeTraditional && item.traditional == card.text)
-        guard let word = model.library.example(for: card.text, meaning: item.meaning, printed: form.text,
-                                                traditional: traditional, taiwanVoice: model.useLocalReading),
-              let term = model.library.items[word.text] else { return nil }
-        let phrase = traditional ? term.traditional : term.text
-        return (phrase.replacingOccurrences(of: form.text, with: "〇"), model.pronunciation(term))
     }
 
     @ViewBuilder private var reading: some View {
@@ -729,11 +904,11 @@ struct CardFront: View {
         let natural: CGFloat = card.text.count == 1 ? 150 : card.text.count <= 3 ? 76 : max(34, min(52, 300 / CGFloat(card.text.count)))
         let size = compactAnswer ? min(natural, 74) : natural
         let space: CGFloat = typeSize.isAccessibilitySize ? 160 : 218
-        PrintedText(text: form.text, face: face, size: size)
-            .frame(maxWidth: .infinity, minHeight: compactAnswer ? 84 : flipped ? 130 : space)
-            .background(Color.slip, in: RoundedRectangle(cornerRadius: 18))
-            .overlay { RoundedRectangle(cornerRadius: 18).stroke(Color.rule, lineWidth: 0.7) }
-            .accessibilityIdentifier("card.text")
+        SwipeCard(choices: choices, stacked: stacked, perform: perform) {
+            PrintedText(text: form.text, face: face, size: size)
+                .frame(maxWidth: .infinity, minHeight: compactAnswer ? 80 : flipped ? 116 : space)
+                .accessibilityIdentifier("card.text")
+        }
         if !flipped {
             let context = turn.context
             if let context {
@@ -764,53 +939,29 @@ struct CardFront: View {
         let context = turn.context
         let prompt = model.library.listeningPrompt(for: card.text)
         let spoken = context?.spoken ?? prompt.spoken
-        VStack(spacing: 14) {
-            if flipped {
-                Text(form.text).font(model.hanFont(card.text.count == 1 ? 120 : 60))
-                    .lineLimit(3).minimumScaleFactor(0.55)
-            } else {
-                Image(systemName: "waveform").font(.system(size: 64, weight: .light)).foregroundStyle(Color.jade)
-                    .accessibilityHidden(true)
-                Text(context?.instruction ?? prompt.focus).font(.book(22)).multilineTextAlignment(.center).padding(.horizontal, 10)
-            }
-            WordFlow(gap: 12, centered: true) {
-                Button { model.say(spoken) } label: {
-                    Label("Play", systemImage: "speaker.wave.2.fill").frame(minWidth: 110, minHeight: 46)
-                }.buttonStyle(.borderedProminent).tint(.jade).accessibilityIdentifier("card.play")
-                Button { model.say(spoken, slowly: true) } label: {
-                    Label("Slowly", systemImage: "tortoise").frame(minHeight: 46)
-                }.buttonStyle(.bordered).tint(.jade)
-            }
+        SwipeCard(choices: choices, stacked: stacked, perform: perform) {
+            VStack(spacing: 14) {
+                if flipped {
+                    Text(form.text).font(model.hanFont(card.text.count == 1 ? 120 : 60))
+                        .lineLimit(3).minimumScaleFactor(0.55)
+                } else {
+                    Image(systemName: "waveform").font(.system(size: 64, weight: .light)).foregroundStyle(Color.jade)
+                        .accessibilityHidden(true)
+                    Text(context?.instruction ?? prompt.focus).font(.book(22)).multilineTextAlignment(.center).padding(.horizontal, 10)
+                }
+            }.frame(maxWidth: .infinity, minHeight: 160)
         }
-        .frame(maxWidth: .infinity, minHeight: 230)
-        .background(Color.slip, in: RoundedRectangle(cornerRadius: 18))
-        .overlay { RoundedRectangle(cornerRadius: 18).stroke(Color.rule, lineWidth: 0.7) }
+        WordFlow(gap: 12, centered: true) {
+            Button { model.say(spoken) } label: {
+                Label("Play", systemImage: "speaker.wave.2.fill").frame(minWidth: 110, minHeight: 46)
+            }.buttonStyle(.borderedProminent).tint(.jade).accessibilityIdentifier("card.play")
+            Button { model.say(spoken, slowly: true) } label: {
+                Label("Slowly", systemImage: "tortoise").frame(minHeight: 46)
+            }.buttonStyle(.bordered).tint(.jade)
+        }
         if !flipped {
             HintShelf(item: item, context: context?.word, position: context?.index,
                       usage: .listening, requested: { help.insert($0) })
-        }
-    }
-
-    @ViewBuilder private var writing: some View {
-        VStack(spacing: 6) {
-            Text(flipped ? item.meaning : item.meaning.replacingOccurrences(of: card.text, with: "〇")).font(.book(28)).multilineTextAlignment(.center)
-            HStack(spacing: 10) {
-                Text(model.pronunciation(item)).font(.title3).foregroundStyle(Color.jade)
-                Button { model.say(card.text) } label: {
-                    Image(systemName: "speaker.wave.2").frame(width: 44, height: 44)
-                }.buttonStyle(.plain).foregroundStyle(Color.jade).accessibilityLabel("Hear it")
-            }
-            if let word = writingExample {
-                Text(word.text).font(model.hanFont(26))
-                    .accessibilityLabel("In the word " + word.sound)
-            }
-        }
-        if let brush = model.library.writingModel(form.text) {
-            if flipped, let attempt {
-                WritingResult(brush: brush, lines: lines, result: attempt)
-            } else {
-                WritingPad(lines: $lines)
-            }
         }
     }
 
@@ -826,7 +977,7 @@ struct CardBack: View {
     @State private var selected: Int?
     @State private var step: Int?
     @State private var tracing = false
-    @State private var traced = [[CGPoint]]()
+    @State private var trace = WritingRound()
 
     var body: some View {
         let brush = item.kind == .character ? model.library.writingModel(printed) : nil
@@ -868,18 +1019,26 @@ struct CardBack: View {
                     .font(.subheadline).foregroundStyle(Color.secondaryInk)
             }
             if let source = turn.source { OriginalLineLink(key: item.text, source: source) }
-            if card.skill != .write { ShortPractice(key: item.text, context: context) }
+            if !card.skill.isWriting { ShortPractice(key: item.text, context: context) }
             let note = context.flatMap { model.library.items[$0.word]?.note } ?? item.note
             if printed != item.text { LabelLine("Simplified reading tip") }
             Text(note).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
-            if let brush, card.skill != .write {
+            if let brush, !card.skill.isWriting {
                 if tracing {
                     VStack(alignment: .leading, spacing: 8) {
-                        LabelLine("Trace it from memory", tint: .jade)
-                        WritingPad(lines: $traced)
-                        if !traced.isEmpty {
-                            let result = brush.compare(traced, in: WritingGrid.square)
-                            Text(WritingResult.describe(result)).font(.footnote).foregroundStyle(Color.secondaryInk)
+                        LabelLine("Writing practice", tint: .jade)
+                        Text("This comparison leaves your writing date alone.")
+                            .font(.footnote).foregroundStyle(Color.secondaryInk)
+                        if let result = trace.result {
+                            WritingResult(brush: brush, lines: trace.lines, result: result)
+                            Button("Try again") { trace.restart() }
+                                .buttonStyle(ReadingAction()).accessibilityIdentifier("card.traceRetry")
+                        } else {
+                            WritingPad(lines: $trace.lines, ghost: brush)
+                            Button("Compare strokes") { trace.check(brush) }
+                                .buttonStyle(ReadingAction())
+                                .disabled(!trace.canCheck).opacity(trace.canCheck ? 1 : 0.5)
+                                .accessibilityIdentifier("card.traceCheck")
                         }
                     }
                 } else {
@@ -887,7 +1046,7 @@ struct CardBack: View {
                         .frame(maxWidth: 240).frame(maxWidth: .infinity)
                 }
                 HStack {
-                    Button { tracing.toggle(); traced = [] } label: {
+                    Button { tracing.toggle(); trace = WritingRound() } label: {
                         Label(tracing ? "Show the model" : "Try writing it", systemImage: tracing ? "eye" : "pencil.tip")
                             .frame(minHeight: 44)
                     }.accessibilityIdentifier("card.trace")
@@ -910,6 +1069,7 @@ struct CardBack: View {
             Button { model.open(item.text, within: context?.word, at: context?.index) } label: {
                 Label("Explore", systemImage: "book.pages").frame(maxWidth: .infinity, minHeight: 44)
             }.buttonStyle(.bordered).tint(.jade).accessibilityIdentifier("card.explore")
+                .walk("card.explore") { model.open(item.text, within: context?.word, at: context?.index) }
         }
         .onAppear {
             #if DEBUG && targetEnvironment(simulator)
@@ -963,162 +1123,6 @@ struct CardBack: View {
                     }
                 }
             }
-        }
-    }
-}
-
-/// A resizable practice grid shared by cards, tracing, and component practice.
-struct WritingPad: View {
-    @Binding var lines: [[CGPoint]]
-    var ghost: Brush? = nil
-    @State private var current = [CGPoint]()
-    @GestureState private var drawing = false
-
-    var body: some View {
-        VStack(spacing: 8) {
-            GeometryReader { proxy in
-                let size = proxy.size
-                Canvas { context, size in
-                    Grid.draw(in: &context, size: size)
-                    guard let grid = WritingGrid(size: size) else { return }
-                    if let ghost {
-                        let t = ghost.transform(in: WritingGrid.square).concatenating(grid.toScreen)
-                        for path in ghost.paths { context.fill(Path(path).applying(t), with: .color(.jade.opacity(0.13))) }
-                    }
-                    let width = max(5, size.width * 0.04)
-                    for line in lines { Self.stroke(line, on: grid, in: &context, width: width) }
-                    Self.stroke(current, on: grid, in: &context, width: width)
-                }
-                .contentShape(Rectangle())
-                .gesture(DragGesture(minimumDistance: 0, coordinateSpace: .local)
-                    .updating($drawing) { _, active, _ in active = true }
-                    .onChanged { value in
-                        guard let grid = WritingGrid(size: size) else { return }
-                        current.append(value.location.applying(grid.toGrid))
-                    }
-                    .onEnded { _ in
-                        if !current.isEmpty { lines.append(current) }
-                        current = []
-                    })
-                // A canceled drag never calls onEnded. Discard only that partial stroke.
-                .onChange(of: drawing) { _, active in if !active { current = [] } }
-            }
-            .aspectRatio(1, contentMode: .fit)
-            .frame(maxWidth: 360)
-            .background(Color.slip, in: RoundedRectangle(cornerRadius: 14))
-            .overlay { RoundedRectangle(cornerRadius: 14).stroke(Color.rule, lineWidth: 0.8) }
-            .accessibilityLabel("Writing area")
-            .accessibilityHint("Draw the character one stroke at a time")
-            .accessibilityIdentifier("card.pad")
-            WordFlow(gap: 18, lineGap: 4, centered: true) {
-                Button(action: undo) {
-                    Label("Undo", systemImage: "arrow.uturn.backward").fixedSize().frame(minHeight: 44)
-                }
-                .disabled(lines.isEmpty).accessibilityIdentifier("card.undo")
-                .walk("card.undo", undo)
-                Button(action: clear) {
-                    Label("Clear", systemImage: "trash").fixedSize().frame(minHeight: 44)
-                }
-                .disabled(lines.isEmpty).accessibilityIdentifier("card.clear")
-                .walk("card.clear", clear)
-                Text("\(lines.count) \(lines.count == 1 ? "stroke" : "strokes")").monospacedDigit()
-                    .fixedSize().foregroundStyle(Color.secondaryInk)
-            }
-            .font(.subheadline.weight(.medium))
-            .foregroundStyle(lines.isEmpty ? Color.secondaryInk : Color.jade)
-            .frame(maxWidth: 360)
-            .tactile(.selection, trigger: lines.count) { old, new in new < old }
-        }
-        .frame(maxWidth: .infinity)
-        #if DEBUG && targetEnvironment(simulator)
-        .onChange(of: lines.count, initial: true) { _, count in Walk.strokes = count }
-        #endif
-    }
-
-    private func undo() { _ = lines.popLast() }
-    private func clear() { lines = [] }
-
-    static func stroke(_ line: [CGPoint], on grid: WritingGrid, in context: inout GraphicsContext, width: CGFloat) {
-        guard let first = line.first?.applying(grid.toScreen) else { return }
-        if line.count == 1 {
-            context.fill(Path(ellipseIn: CGRect(x: first.x - width / 2, y: first.y - width / 2, width: width, height: width)),
-                         with: .color(Color.ink))
-            return
-        }
-        var path = Path()
-        path.move(to: first)
-        for p in line.dropFirst() { path.addLine(to: p.applying(grid.toScreen)) }
-        context.stroke(path, with: .color(Color.ink), style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
-    }
-}
-
-private enum Grid {
-    static func draw(in context: inout GraphicsContext, size: CGSize) {
-        let rect = CGRect(origin: .zero, size: size).insetBy(dx: 6, dy: 6)
-        var rules = Path()
-        for (a, b) in [(CGPoint(x: rect.midX, y: rect.minY), CGPoint(x: rect.midX, y: rect.maxY)),
-                       (CGPoint(x: rect.minX, y: rect.midY), CGPoint(x: rect.maxX, y: rect.midY)),
-                       (CGPoint(x: rect.minX, y: rect.minY), CGPoint(x: rect.maxX, y: rect.maxY)),
-                       (CGPoint(x: rect.minX, y: rect.maxY), CGPoint(x: rect.maxX, y: rect.minY))] {
-            rules.move(to: a)
-            rules.addLine(to: b)
-        }
-        context.stroke(rules, with: .color(.rule.opacity(0.9)), style: StrokeStyle(lineWidth: 0.7, dash: [3, 4]))
-    }
-}
-
-/// Your attempt beside the model, with any missing strokes in red.
-struct WritingResult: View {
-    let brush: Brush
-    let lines: [[CGPoint]]
-    let result: Handwriting
-
-    var body: some View {
-        VStack(spacing: 10) {
-            HStack(spacing: 12) {
-                panel("Yours") { context, size in
-                    guard let grid = WritingGrid(size: size, inset: 12) else { return }
-                    for line in lines { WritingPad.stroke(line, on: grid, in: &context, width: max(3, size.width * 0.04)) }
-                }
-                panel("Model") { context, size in
-                    let t = brush.transform(in: CGRect(origin: .zero, size: size).insetBy(dx: 12, dy: 12))
-                    let missing = Set(result.missing)
-                    for (i, path) in brush.paths.enumerated() {
-                        context.fill(Path(path).applying(t), with: .color(missing.contains(i) ? .vermilion : .ink))
-                    }
-                }
-            }
-            Text(Self.describe(result)).font(.subheadline).multilineTextAlignment(.center)
-                .accessibilityIdentifier("card.writing.result")
-        }
-        .frame(maxWidth: 460)
-    }
-
-    static func describe(_ result: Handwriting) -> String {
-        guard result.drawn > 0 else { return "Nothing drawn yet. Compare with the model, then rate yourself." }
-        var parts = ["Shape \(Int((result.score * 100).rounded()))%"]
-        parts.append(result.drawn == result.expected ? "\(result.expected) strokes"
-                     : "\(result.drawn) of \(result.expected) strokes")
-        if !result.missing.isEmpty {
-            parts.append("\(result.missing.count) missing in red")
-        } else if result.outOfOrder > 0 {
-            parts.append("check the stroke order")
-        } else if result.drawn == result.expected {
-            parts.append("in order")
-        }
-        return parts.joined(separator: " · ")
-    }
-
-    private func panel(_ title: String, _ draw: @escaping (inout GraphicsContext, CGSize) -> Void) -> some View {
-        VStack(spacing: 4) {
-            Canvas { context, size in
-                Grid.draw(in: &context, size: size)
-                draw(&context, size)
-            }
-            .aspectRatio(1, contentMode: .fit)
-            .background(Color.slip, in: RoundedRectangle(cornerRadius: 12))
-            .overlay { RoundedRectangle(cornerRadius: 12).stroke(Color.rule, lineWidth: 0.7) }
-            LabelLine(title)
         }
     }
 }

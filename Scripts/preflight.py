@@ -12,6 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "Tools"))
 from forms import cues, groups
+from guides import validate as validate_guides
 from verify import EXTENSIONS, GROUP, GROUPS
 
 
@@ -145,6 +146,7 @@ def library():
         require(len(data) == item["size"] <= 16_777_216
                 and sha256(data).hexdigest() == item["sha256"], f"Check {name} digest or size")
     dictionary = read("Library/dictionary.json")
+    validate_guides(read("Core/Taiwan/Guides.json")["guides"])
     ink = read("Library/ink.json")["strokes"]
     require(ink.keys() == dictionary["forms"].keys(), "Missing character outlines")
     overrides = groups({c: len(strokes) for c, strokes in ink.items()})

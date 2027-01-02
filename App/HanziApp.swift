@@ -49,6 +49,32 @@ enum Destination: Hashable {
     case excerpt(UUID)
 }
 
+extension Destination {
+    var isStudy: Bool {
+        if case .study = self { return true }
+        return false
+    }
+
+    private var isLookup: Bool {
+        switch self {
+        case .read, .place, .family, .sayings, .stamp, .spot, .stamps, .listen: true
+        default: false
+        }
+    }
+
+    /// Keep the entry point and the two most recent lookups. An exact
+    /// revisit goes back to that view, including its occurrence in a word.
+    static func trail(_ path: [Destination]) -> [Destination] {
+        guard let last = path.last, last.isLookup else { return path }
+        let start = path.lastIndex { !$0.isLookup }.map { $0 + 1 } ?? 0
+        if let index = path[start...].dropLast().firstIndex(of: last) {
+            return Array(path.prefix(index + 1))
+        }
+        guard path.count - start > 3 else { return path }
+        return Array(path.prefix(start + 1)) + path.suffix(2)
+    }
+}
+
 enum SectionTab: String, CaseIterable {
     case cards = "Cards"
     case explore = "Explore"
@@ -143,7 +169,48 @@ private struct Opening: View {
     var formsIntact = true
     var local = LocalReading()
     private(set) var localIntact = true
-    var route = [Destination]()
+    private var paths = [SectionTab: [Destination]]()
+    var route: [Destination] {
+        get { paths[tab] ?? [] }
+        set { paths[tab] = Destination.trail(newValue) }
+    }
+    var confirmLeavingInk = false
+    var writingInProgress = false
+
+    func path(for section: SectionTab) -> Binding<[Destination]> {
+        Binding(get: { self.paths[section] ?? [] }, set: { next in
+            // A tab leaving the screen must not pop the destination in a
+            // different tab or rewrite its own saved path.
+            if self.tab == section && self.route != next { self.route = next }
+        })
+    }
+
+    func select(_ section: SectionTab) {
+        stopSpeaking()
+        searchVisible = false
+        if section == tab {
+            if writingInProgress && route.contains(where: \.isStudy) {
+                confirmLeavingInk = true
+            } else {
+                route = []
+            }
+        } else {
+            if protectedStudy { route = []; course.close() }
+            tab = section
+        }
+    }
+
+    var studyReturn: Int? {
+        guard let index = route.lastIndex(where: \.isStudy), index + 1 < route.count else { return nil }
+        return index
+    }
+
+    func resumeCard() {
+        guard let index = studyReturn, !protectedStudy else { return }
+        stopSpeaking()
+        route = Array(route.prefix(index + 1))
+    }
+
     var tab = ReaderModel.rehearsal ? SectionTab.explore : .cards
     private(set) var homeText = "饭"
     private(set) var homeExample: WordOccurrence?
@@ -367,34 +434,19 @@ struct Home: View {
         !scene.heldOut || (model.local.progress.due(scene) ?? .distantFuture) <= .now
     }
 
-    var body: some View {
-        @Bindable var bindings = model
-        NavigationStack(path: $bindings.route) {
-            // Keep every root scroll view inside the area above the tabs.
-            // A safe-area inset lets hit targets scroll underneath the strip.
-            VStack(spacing: 0) {
-                Group {
-                    switch model.tab {
-                    case .explore:
-                        ReaderScreen(text: model.homeText, context: model.homeExample?.text, position: model.homeExample?.index, home: true)
-                            .id(model.homeText + (model.homeExample?.text ?? "") + String(model.homeExample?.index ?? -1))
-                    case .places: PlacesScreen()
-                    case .cards: CardsScreen()
-                    case .notebook: NotebookScreen()
-                    }
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .clipped()
-                if !model.protectedStudy {
-                    NavigationStrip()
-                        .fixedSize(horizontal: false, vertical: true)
-                        #if DEBUG && targetEnvironment(simulator)
-                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { bounds in
-                            if Walk.running { Walk.navigationStrip = bounds }
-                        }
-                        #endif
+    private func sectionStack(_ section: SectionTab) -> some View {
+        NavigationStack(path: model.path(for: section)) {
+            Group {
+                switch section {
+                case .explore:
+                    ReaderScreen(text: model.homeText, context: model.homeExample?.text, position: model.homeExample?.index, home: true)
+                        .id(model.homeText + (model.homeExample?.text ?? "") + String(model.homeExample?.index ?? -1))
+                case .places: PlacesScreen()
+                case .cards: CardsScreen()
+                case .notebook: NotebookScreen()
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color.paper.ignoresSafeArea())
             .navigationDestination(for: Destination.self) { item in
                 switch item {
@@ -468,6 +520,61 @@ struct Home: View {
             }
             .toolbar(.hidden, for: .navigationBar)
         }
+        .toolbar(.hidden, for: .tabBar)
+        #if DEBUG && targetEnvironment(simulator)
+        .environment(\.walkSection, section)
+        #endif
+    }
+
+    var body: some View {
+        @Bindable var bindings = model
+        VStack(spacing: 0) {
+            TabView(selection: $bindings.tab) {
+                ForEach(SectionTab.allCases, id: \.self) { section in
+                    sectionStack(section).tag(section)
+                }
+            }
+            .clipped()
+            if model.protectedStudy {
+                Button {
+                    model.select(model.tab)
+                } label: {
+                    Label("Close and return to \(model.tab.rawValue)", systemImage: "xmark.circle")
+                        .font(.subheadline.weight(.medium)).frame(maxWidth: .infinity, minHeight: 46)
+                }
+                .accessibilityIdentifier("nav.closePrivate")
+                .walk("nav.closePrivate") { model.select(model.tab) }
+                .foregroundStyle(Color.jade)
+            } else {
+                if model.studyReturn != nil {
+                    Button(action: model.resumeCard) {
+                        Label("Back to card", systemImage: "rectangle.on.rectangle.angled")
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(Color.jade)
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .background(Color.jade.opacity(0.08))
+                    }
+                    .accessibilityIdentifier("nav.card")
+                    .walk("nav.card", model.resumeCard)
+                }
+                NavigationStrip()
+                    .fixedSize(horizontal: false, vertical: true)
+                    #if DEBUG && targetEnvironment(simulator)
+                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { bounds in
+                        if Walk.running { Walk.navigationStrip = bounds }
+                    }
+                    #endif
+            }
+        }
+        .background(Color.paper.ignoresSafeArea())
+        .alert("Leave this drawing?", isPresented: $bindings.confirmLeavingInk) {
+            Button("Keep writing", role: .cancel) {}
+            Button("Discard drawing", role: .destructive) { model.route = [] }
+        } message: {
+            Text("Your drawing will be discarded. This card stays ungraded.")
+        }
+        .onChange(of: model.route.contains(where: \.isStudy)) { _, active in
+            if !active && model.tab == .cards { model.writingInProgress = false }
+        }
         .accessibilityHidden(phase != .active && model.protectedStudy)
         .overlay {
             if phase != .active && model.protectedStudy {
@@ -485,7 +592,14 @@ struct Home: View {
             if let destination {
                 model.stopSpeaking()
                 model.searchVisible = false
-                model.route = [destination]
+                // A link can arrive from a notification, a widget, or a
+                // shortcut. Replace previous lookups, keeping the card and
+                // its transient ink alive. Leave sensitive screens entirely.
+                if !model.protectedStudy, let index = model.route.lastIndex(where: \.isStudy) {
+                    model.route = Array(model.route.prefix(index + 1)) + [destination]
+                } else {
+                    model.route = [destination]
+                }
                 EntryPoints.shared.destination = nil
             }
         }
@@ -537,7 +651,7 @@ struct NavigationStrip: View {
             ForEach(SectionTab.allCases, id: \.self) { tab in
                 let selected = model.tab == tab
                 Button {
-                    model.tab = tab
+                    model.select(tab)
                 } label: {
                     VStack(spacing: 5) {
                         Image(systemName: tab.symbol)
@@ -551,6 +665,8 @@ struct NavigationStrip: View {
                     .foregroundStyle(selected ? Color.vermilion : Color.secondaryInk)
                     .contentShape(Rectangle())
                 }
+                .walk("nav." + tab.rawValue) { model.select(tab) }
+                .accessibilityHint(selected && !model.route.isEmpty ? "Return to the start of \(tab.rawValue)" : "")
                 .accessibilityLabel(tab.rawValue)
                 .accessibilityIdentifier("tab." + tab.rawValue)
                 .accessibilityAddTraits(selected ? .isSelected : [])

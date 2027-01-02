@@ -8,8 +8,18 @@ public struct Brush {
     public let parts: [Part]
     public let bounds: CGRect
 
+    let outlines: [String]
+    let selection: [Int]
+
     public init(strokes: [String], parts: [Part]) throws {
-        let paths = try strokes.map(Self.path)
+        try self.init(outlines: strokes, selection: Array(strokes.indices), parts: parts)
+    }
+
+    init(outlines: [String], selection: [Int], parts: [Part]) throws {
+        guard selection.allSatisfy(outlines.indices.contains) else { throw PackError.badStroke }
+        self.outlines = outlines
+        self.selection = selection
+        let paths = try selection.map { try Self.path(outlines[$0]) }
         self.paths = paths
         self.parts = parts
         self.bounds = paths.reduce(CGRect.null) { $0.union($1.boundingBoxOfPath) }

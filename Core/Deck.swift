@@ -30,10 +30,11 @@ public struct DeckOptions: Sendable, Equatable {
     public var source: Source
     public var prioritizeSaved: Bool
     public var startingWords: [String]
+    public var writeTraditional: Bool
 
     public init(newPerDay: Int = 8, skills: Set<Skill> = [.read, .listen], words: Bool = true,
                 source: Source = .walk, prioritizeSaved: Bool = true, startingWords: [String] = [],
-                everyday: Bool = true) {
+                everyday: Bool = true, writeTraditional: Bool = false) {
         self.newPerDay = newPerDay
         self.skills = skills
         self.words = words
@@ -41,6 +42,13 @@ public struct DeckOptions: Sendable, Equatable {
         self.source = source
         self.prioritizeSaved = prioritizeSaved
         self.startingWords = startingWords
+        self.writeTraditional = writeTraditional
+    }
+
+    /// Shared glyphs have one writing schedule. Changed glyphs keep the
+    /// original bookmark key but have separate Simplified and Traditional dates.
+    public func writingSkill(for text: String, in library: Library) -> Skill {
+        writeTraditional && library.supportsForms && Scripts.traditional(text) != text ? .writeTraditional : .write
     }
 
     /// A filter on the session only. Switching back to the full walk must
@@ -112,10 +120,11 @@ public enum Deck {
     public static func queue(_ notebook: Notebook, in library: Library, options: DeckOptions,
                              at now: Date = .now, calendar: Calendar = .current) -> [Flashcard] {
         var due = [(Date, Flashcard)]()
-        for skill in Skill.allCases where options.skills.contains(skill) {
+        for skill in Skill.allCases where options.skills.contains(skill.isWriting ? .write : skill) {
             let dates = notebook.practicing(skill)
             for text in notebook.due(at: now, in: library, skill: skill) {
                 guard options.includes(text, saved: notebook.saved) else { continue }
+                if skill.isWriting && (text.count != 1 || skill != options.writingSkill(for: text, in: library)) { continue }
                 due.append((dates[text] ?? now, Flashcard(text, skill)))
             }
         }
@@ -149,7 +158,7 @@ public enum Deck {
         } else {
             order = bookmarks.isEmpty ? library.order : bookmarks + library.order.filter { !saved.contains($0) }
         }
-        // Listening and writing only use graduated readings.
+        // Listening and multi-character expansion follow graduated readings.
         let graduated = reading.keys.contains { notebook.settled($0) }
         var piles = [Skill: [String]]()
         if options.skills.contains(.read) {
@@ -179,12 +188,32 @@ public enum Deck {
                 piles[.read] = picks
             }
         }
-        for skill in [Skill.listen, .write] where graduated && options.skills.contains(skill) {
-            let known = notebook.practicing(skill)
-            piles[skill] = Array(order.lazy.filter { text in
-                known[text] == nil && notebook.settled(text) && library.items[text] != nil &&
-                (text.count == 1 || skill != .write)
+        if graduated && options.skills.contains(.listen) {
+            let known = notebook.practicing(.listen)
+            piles[.listen] = Array(order.lazy.filter { text in
+                known[text] == nil && notebook.settled(text) && library.items[text] != nil
             }.prefix(budget))
+        }
+        let mixed = options.skills.contains(.read) && options.skills.contains(.write)
+        if options.skills.contains(.write) {
+            // Start with characters the learner reads. A dedicated writing
+            // session also offers familiar shapes on the very first day.
+            let eligible = order.filter { key in
+                key.count == 1 && library.strokes[key] != nil &&
+                    notebook.lastReview(of: key, skill: options.writingSkill(for: key, in: library)) == nil
+            }
+            var ready = eligible.filter { notebook.settled($0) }
+            ready += eligible.filter { reading[$0] != nil && !notebook.settled($0) }
+            if !mixed {
+                let starters = ["一", "二", "人", "大", "十", "木", "口", "三", "上", "下"]
+                let permitted = Set(eligible)
+                ready += eligible.filter { (prioritize && saved.contains($0)) || notebook.seen.contains($0) }
+                ready += starters.filter(permitted.contains)
+                ready += eligible
+            }
+            var seen = Set<String>()
+            let limit = mixed && piles[.read]?.isEmpty == false ? (budget + 3) / 4 : budget
+            piles[.write] = Array(ready.filter { seen.insert($0).inserted }.prefix(limit))
         }
         // Take turns. Reverse the secondary skills on alternate rounds so
         // writing gets a turn in a five-card session. Empty piles cost nothing.
@@ -192,6 +221,7 @@ public enum Deck {
         var cards = [Flashcard]()
         let introduced = Skill.allCases.reduce(0) { $0 + notebook.practicing($1).count }
         var offset = budget < 3 ? introduced : used
+        if mixed && !graduated && budget >= 3 { offset = 0 }
         while cards.count < budget {
             guard let step = cycle.indices.first(where: {
                 !(piles[cycle[(offset + $0) % cycle.count]]?.isEmpty ?? true)
@@ -199,9 +229,21 @@ public enum Deck {
             offset += step
             let skill = cycle[offset % cycle.count]
             if let key = piles[skill]?.removeFirst() {
-                cards.append(Flashcard(key, skill, isNew: true))
+                let selected = skill == .write ? options.writingSkill(for: key, in: library) : skill
+                cards.append(Flashcard(key, selected, isNew: true))
             }
             offset += 1
+        }
+        // On day one, separate the first reading from its writing prompt
+        // by two other cards. This uses a place inside the shared allowance.
+        if mixed, cards.count >= 4, !cards.contains(where: { $0.skill.isWriting }),
+           let first = cards.prefix(3).first(where: {
+               $0.skill == .read && $0.text.count == 1 &&
+               notebook.lastReview(of: $0.text, skill: options.writingSkill(for: $0.text, in: library)) == nil
+           }), let index = cards.firstIndex(of: first), index + 3 < budget {
+            if cards.count == budget { cards.removeLast() }
+            cards.insert(Flashcard(first.text, options.writingSkill(for: first.text, in: library), isNew: true),
+                         at: min(index + 3, cards.count))
         }
         return cards
     }
@@ -223,6 +265,34 @@ public enum Deck {
             guard left > 0 else { return false }
             left -= 1
             return true
+        }
+    }
+}
+
+/// Character counts for the notebook. Each side has its own denominator.
+/// A saved phrase, an ungraded reveal, or a practice trace adds no evidence.
+public struct CharacterProgress: Equatable, Sendable {
+    public struct Counts: Equatable, Sendable {
+        public fileprivate(set) var started = 0
+        public fileprivate(set) var inReview = 0
+    }
+
+    public private(set) var reading = Counts()
+    public private(set) var writing = Counts()
+    public private(set) var both = 0
+    public var readingOnly: Int { reading.inReview - both }
+
+    public init(_ notebook: Notebook, in library: Library, traditional: Bool) {
+        let options = DeckOptions(writeTraditional: traditional)
+        for key in library.characters {
+            let skill = options.writingSkill(for: key, in: library)
+            let reads = notebook.settled(key)
+            let writes = notebook.settled(key, skill: skill)
+            if notebook.lastReview(of: key) != nil { reading.started += 1 }
+            if notebook.lastReview(of: key, skill: skill) != nil { writing.started += 1 }
+            if reads { reading.inReview += 1 }
+            if writes { writing.inReview += 1 }
+            if reads && writes { both += 1 }
         }
     }
 }

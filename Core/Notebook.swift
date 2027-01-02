@@ -26,13 +26,16 @@ public enum Recall: Int, CaseIterable, Sendable {
 /// Each way of knowing keeps its own FSRS schedule. Reading keeps the
 /// original "rate" action so earlier notebooks and builds stay compatible.
 public enum Skill: String, CaseIterable, Sendable, Hashable {
-    case read, listen, write
+    case read, listen, write, writeTraditional
+
+    public var isWriting: Bool { self == .write || self == .writeTraditional }
 
     public var action: String {
         switch self {
         case .read: "rate"
         case .listen: "rate.listen"
         case .write: "rate.write"
+        case .writeTraditional: "rate.write.traditional"
         }
     }
 
@@ -46,6 +49,7 @@ public enum Skill: String, CaseIterable, Sendable, Hashable {
         case .read: "Read"
         case .listen: "Listen"
         case .write: "Write"
+        case .writeTraditional: "Write Traditional"
         }
     }
 }
@@ -181,7 +185,7 @@ public struct Notebook: Sendable {
             if seen.insert(mark.text).inserted { firstRead[mark.text] = mark.date }
         case "save": saved.insert(mark.text)
         case "remove": saved.remove(mark.text)
-        case Skill.read.action, Skill.listen.action, Skill.write.action:
+        case Skill.read.action, Skill.listen.action, Skill.write.action, Skill.writeTraditional.action:
             guard let skill = Skill(action: mark.action), let value = mark.value,
                   let grade = Recall(rawValue: value) else { throw NotebookError.invalidBackup }
             let card = schedules[skill]?[mark.text] ?? Card(due: mark.date)

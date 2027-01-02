@@ -15,7 +15,7 @@ Choose **Scripts and sound → Use Taiwan Mandarin**. This puts Traditional firs
 
 - **Taiwan first** gives a changed reading card two Traditional turns for every Simplified turn. **Compare** alternates and shows the pair together after reveal. **Simplified first** keeps the original face.
 - A familiar reading gets an ungraded introduction the first time its other spelling comes up. A rating changes one date for that reading. Assistance and repeat attempts on the same day stay separate from independent evidence about a form.
-- Tap the other form to compare strokes. The handwriting setting is separate. Practice on a changed shape leaves your original writing schedule alone.
+- Tap the other form to compare strokes without grading. For a quiz, turn on **Write in Traditional** and open **Cards → Write from memory**. 飯 and 饭 keep separate writing dates. Shared shapes such as 木 keep one. The original writing history stays with Simplified and shared shapes.
 - Try 頭髮 and 發票. Both simplify to words with 发. Try 牛肉麵 and 對面. One means noodles and the other means opposite. 台 and 臺 can both appear on signs. A local term like 捷運 has its own course entry. The word bank searches both scripts, English, pinyin with or without tone marks, and Zhuyin.
 
 ## Pick a session
@@ -67,7 +67,7 @@ A deliberate choice or self-check counts once. Seeing a banner, revealing an ans
 | [Paired forms](../Core/Taiwan/Forms.tsv) | 3,795 entries. 2,220 change spelling and 1,575 keep it. 210 have reading overrides, 371 have usage notes, and 50 have additional spellings. |
 | [Separate meanings](../Core/Taiwan/Variants.tsv) | 17 ungraded references for spellings such as 髮, 幹, 隻, and 皇后. |
 | [Parallel lines](../Core/Taiwan/Sentences.tsv) | Place headings, examples, and reading lines preserve the selected position, including repeated characters. |
-| [Writing models](../Tools/taiwan_ink.py) | 996 base models and 825 additional models. Stroke groups show visible shapes. A shape hint alone says nothing about a character’s origin. |
+| [Writing models](../Tools/taiwan_ink.py) | 996 base models and 825 additional models, with [guides](../Tools/guides.py) for 18,470 strokes. Stroke groups show visible shapes. A shape hint alone says nothing about a character’s origin. |
 | [Visual comparisons](../Core/Taiwan/Scenes.tsv) | Two versions of each of 84 scenes. The library also has 1,175 picture hints for 2,281 targets and 85 [contrast exercises](../Core/Taiwan/Cues.tsv). |
 | [Daily cards](../Core/Deck.swift) | 394 entries. The whole reader remains searchable. Saved entries and selected topics can extend daily practice. |
 | Everyday | 45 conversations and 419 terms across questions, transport, meals, neighborhood life, numbers, and time. Basics covers 320 terms. Two original stories have three parts each. |
@@ -85,7 +85,7 @@ Check Taiwan readings against the [Ministry of Education dictionary](https://dic
 
 ## Test a build
 
-Use the [project checks](../AGENTS.md) and inspect checkpoints 72 through 108 in both text sizes. The walk uses a synthetic notebook, muted playback requests, and an in-app preview of the same SwiftUI quiz as the [notification extension](https://developer.apple.com/documentation/usernotificationsui/customizing-the-appearance-of-notifications). Check system delivery separately.
+Use the [project checks](../AGENTS.md) and inspect checkpoints 72 through 124 in both text sizes. The walk uses a synthetic notebook, muted playback requests, and an in-app preview of the same SwiftUI quiz as the [notification extension](https://developer.apple.com/documentation/usernotificationsui/customizing-the-appearance-of-notifications). Check system delivery separately.
 
 - On a clean installation and an upgrade, find the second 還 in 我還沒還書. Open its saved source. Switch scripts, restart, and check the position and review date. Try both handwriting forms.
 - In airplane mode with a downloaded Taiwan voice, try a reply, a correction, a pause, and a resume. Check 說, 還, 長, and the number of an exit in context. Repeat with VoiceOver and large text on a compact phone and an iPad.

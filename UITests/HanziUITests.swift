@@ -2,6 +2,85 @@ import XCTest
 
 final class HanziUITests: XCTestCase {
     @MainActor
+    func testDrawAcrossTabsAndSwipeTheDeck() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-hanzi-walk", "-clear-example", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        func find(_ id: String) -> XCUIElement {
+            app.descendants(matching: .any).matching(identifier: id).firstMatch
+        }
+        func tap(_ id: String) {
+            let button = find(id)
+            XCTAssertTrue(button.waitForExistence(timeout: 10), id)
+            XCTAssertTrue(button.isHittable, id)
+            button.tap()
+        }
+        func draw(_ start: CGVector, _ finish: CGVector) {
+            let pad = find("card.pad")
+            XCTAssertTrue(pad.waitForExistence(timeout: 6))
+            let point = pad.coordinate(withNormalizedOffset: start)
+            point.press(forDuration: 0.08, thenDragTo: pad.coordinate(withNormalizedOffset: finish),
+                        withVelocity: .slow, thenHoldForDuration: 0.05)
+        }
+        func move(_ right: Bool) {
+            let text = find("card.text")
+            XCTAssertTrue(text.waitForExistence(timeout: 6))
+            let y = (text.frame.midY - app.frame.minY) / app.frame.height
+            let a = app.coordinate(withNormalizedOffset: CGVector(dx: 0.22, dy: y))
+            let b = app.coordinate(withNormalizedOffset: CGVector(dx: 0.78, dy: y))
+            (right ? a : b).press(forDuration: 0.05, thenDragTo: right ? b : a,
+                                  withVelocity: .slow, thenHoldForDuration: 0.08)
+        }
+
+        XCTAssertTrue(find("tab.Cards").waitForExistence(timeout: 25))
+        tap("tab.Cards")
+        tap("cards.writing")
+        XCTAssertTrue(find("card.flip").waitForExistence(timeout: 6))
+        XCTAssertFalse(find("card.flip").isEnabled)
+        XCTAssertFalse(find("card.reading").exists)
+        draw(CGVector(dx: 0.52, dy: 0.2), CGVector(dx: 0.52, dy: 0.8))
+        XCTAssertTrue(app.staticTexts["1 stroke"].waitForExistence(timeout: 5))
+        XCTAssertFalse(find("card.skipWriting").exists)
+        tap("tab.Cards")
+        let keep = app.alerts.buttons["Keep writing"]
+        XCTAssertTrue(keep.waitForExistence(timeout: 6))
+        keep.tap()
+        XCTAssertTrue(app.staticTexts["1 stroke"].waitForExistence(timeout: 5))
+        tap("tab.Notebook")
+        XCTAssertTrue(find("settings").waitForExistence(timeout: 6))
+        tap("tab.Cards")
+        XCTAssertTrue(app.staticTexts["1 stroke"].waitForExistence(timeout: 5))
+        tap("card.undo")
+        XCTAssertTrue(find("card.skipWriting").waitForExistence(timeout: 6))
+        XCTAssertFalse(find("card.flip").isEnabled)
+        tap("card.inkHint")
+        XCTAssertTrue(find("card.inkClue").waitForExistence(timeout: 6))
+        tap("card.inkHint")
+        tap("card.inkHint")
+        draw(CGVector(dx: 0.15, dy: 0.52), CGVector(dx: 0.85, dy: 0.48))
+        XCTAssertTrue(find("card.flip").isEnabled)
+        tap("card.flip")
+        XCTAssertTrue(find("card.writing.result").waitForExistence(timeout: 6))
+        XCTAssertTrue(find("card.rate.Again").exists)
+        XCTAssertFalse(find("card.rate.Good").exists)
+        tap("card.defer")
+        tap("back")
+        tap("cards.start")
+        XCTAssertTrue(find("card.text").waitForExistence(timeout: 6))
+        XCTAssertEqual(find("card.text").label, "米")
+        move(false)
+        XCTAssertEqual(find("card.text").label, "饭")
+        XCTAssertFalse(find("card.reading").exists)
+        move(true)
+        XCTAssertTrue(find("card.reading").waitForExistence(timeout: 6))
+        move(true)
+        XCTAssertTrue(find("card.flip").waitForExistence(timeout: 6))
+        XCTAssertFalse(find("card.reading").exists)
+        XCTAssertEqual(find("card.text").label, "你")
+    }
+
+    @MainActor
     func testTapPracticeAndRecover() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
