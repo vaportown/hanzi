@@ -689,6 +689,15 @@ struct StudyScreen: View {
 
     private var resting: [Flashcard] { index < queue.count ? Array(queue[index...]) : [] }
 
+    private func skipRating(_ card: Flashcard) -> some View {
+        Button("Skip rating") { deferForm(card) }
+            .buttonStyle(ReadingAction(fill: .jade))
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityHint("Continue without changing the review date.")
+            .accessibilityIdentifier("card.defer")
+            .walk("card.defer") { deferForm(card) }
+    }
+
     @ViewBuilder private func controls(_ card: Flashcard) -> some View {
         VStack(spacing: 8) {
             if writing.practiceOnly {
@@ -698,9 +707,7 @@ struct StudyScreen: View {
                 if !writing.practiceOnly {
                     Text("Practice only. This review stays due.").font(.footnote).foregroundStyle(Color.secondaryInk)
                 }
-                Button("Continue without grading") { deferForm(card) }
-                    .buttonStyle(ReadingAction(fill: .jade)).accessibilityIdentifier("card.defer")
-                    .walk("card.defer") { deferForm(card) }
+                skipRating(card)
             } else if flipped && writing.assisted {
                 Text("Guided practice").font(.footnote).foregroundStyle(Color.secondaryInk)
                 HStack {
@@ -708,10 +715,7 @@ struct StudyScreen: View {
                         .frame(minWidth: 70, minHeight: 48)
                         .foregroundStyle(Color.vermilion)
                         .accessibilityIdentifier("card.rate.Again")
-                    Button("Skip rating") { deferForm(card) }
-                        .buttonStyle(ReadingAction(fill: .jade))
-                        .accessibilityHint("Continue without changing the review date.")
-                        .accessibilityIdentifier("card.defer")
+                    skipRating(card)
                 }
             } else if flipped {
                 let preview = model.notebook.preview(card.text, now: .now, skill: card.skill)

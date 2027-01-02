@@ -83,6 +83,7 @@ final class HanziUITests: XCTestCase {
         XCTAssertTrue(find("card.writing.result").waitForExistence(timeout: 6))
         XCTAssertTrue(find("card.rate.Again").exists)
         XCTAssertFalse(find("card.rate.Good").exists)
+        XCTAssertEqual(find("card.defer").label, "Skip rating")
         tap("card.defer")
         tap("back")
         tap("cards.start")
