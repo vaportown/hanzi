@@ -242,7 +242,8 @@ def record(device, app, target, *, fresh_device=False):
                           ("124-other", "125-paused"), ("125-paused", "126-finished"),
                           ("126-finished", "127-practice"), ("127-practice", "128-ungraded"),
                           ("128-ungraded", "129-changed"), ("129-changed", "130-pinyin"),
-                          ("130-pinyin", "131-clean"), ("107-taiwan-work", "108-work-forms")]:
+                          ("130-pinyin", "131-clean"), ("131-clean", "132-helped"),
+                          ("107-taiwan-work", "108-work-forms")]:
         if (target / (before + ".png")).read_bytes() == (target / (after + ".png")).read_bytes():
             raise SystemExit(f"Reading view did not change from {before} to {after}")
     if photo:

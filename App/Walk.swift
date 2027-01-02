@@ -1091,6 +1091,43 @@ enum Walk {
         guard readerClues == [], model.spelling("车") == "車", model.notebook.marks == beforeClue else {
             throw Failure.wrongState("clue carried over to a new form")
         }
+
+        let prior = model.formPractice.evidence(for: "车")
+        let turn = model.formPractice.face("车", traditional: "車", order: .compare, hasPriorGrade: false)
+        perform("nav.Notebook")
+        try await settle()
+        model.preferences = StudyPreferences()
+        try await settle()
+        perform("nav.Explore")
+        try await settle()
+        perform("reveal")
+        try await settle()
+        perform("practice")
+        try await settle()
+        perform("good")
+        try await capture("132-helped", in: output)
+        let after = model.formPractice
+        guard model.notebook.marks.count == beforeClue.count + 2,
+              model.notebook.marks.last?.text == "车", model.notebook.marks.last?.action == "rate",
+              let evidence = after.evidence(for: "车"),
+              evidence.helped == (prior?.helped ?? 0) + 1,
+              evidence.independent == (prior?.independent ?? 0),
+              after.face("车", traditional: "車", order: .compare, hasPriorGrade: false) == turn else {
+            throw Failure.wrongState("script round trip erased assistance")
+        }
+        model.showHome("水")
+        try await settle()
+        perform("reveal")
+        try await settle()
+        perform("practice")
+        try await settle()
+        perform("good")
+        try await settle()
+        guard let water = model.formPractice.evidence(for: "水"),
+              water.helped == (after.evidence(for: "水")?.helped ?? 0), water.independent >= 1,
+              model.notebook.marks.last?.text == "水", model.notebook.marks.last?.action == "rate" else {
+            throw Failure.wrongState("help leaked into a different reading")
+        }
     }
 
     static func run(_ model: ReaderModel) async {

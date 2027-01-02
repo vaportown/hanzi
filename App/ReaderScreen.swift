@@ -92,10 +92,12 @@ struct ReaderScreen: View {
             brush = library.writingModel(printed)
         }
         .onChange(of: printed) {
+            // The hint closes, but this is the same question. Seeing the
+            // answer or asking for help carries through a script round trip.
+            if answer != nil { assisted = true }
             answer = nil
             grade = nil
             compared = false
-            assisted = false
             selected = nil
             step = nil
             brush = library.writingModel(printed)

@@ -884,6 +884,11 @@
           "action": "Go to Notebook, select the Taiwan preset, and return to Explore.",
           "expect": "車 appears with its hints closed. No review or reveal has been recorded.",
           "image": "131-clean.png"
+        },
+        {
+          "action": "Switch back to Simplified for the same entry. Reveal 车, rate Good, then read 水 without a hint.",
+          "expect": "The chosen rating saves. The earlier hint counts as help on 车 and leaves the script rotation alone. 水 earns its own unaided credit.",
+          "image": "132-helped.png"
         }
       ],
       "run": [
