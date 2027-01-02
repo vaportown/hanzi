@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  NotificationTimeoutSeconds: 1200
+  NotificationTimeoutSeconds: 1500
 
 jobs:
   verify:
@@ -40,8 +40,8 @@ jobs:
 
   read:
     runs-on: xcode-27
-    # Allow a cold simulator one bounded retry of its data directory query.
-    timeout-minutes: 38
+    # Include cold compilation, the replay, and all five serial gesture tests.
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

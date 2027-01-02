@@ -14,7 +14,10 @@ ROOT = Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
 # Match the journey that started this build, even if another edit adds a checkpoint.
 STEPS = json.loads((ROOT / "ra.journeys.json").read_text())["journeys"]["follow-the-rice"]["steps"]
-os.environ.setdefault("NotificationTimeoutSeconds", "1200")
+# Five serial touch tests share a simulator. Keep the outer deadline
+# beyond xcodebuild's so its failure reaches the walk before cleanup.
+GESTURE_SECONDS = 22 * 60
+os.environ.setdefault("NotificationTimeoutSeconds", "1500")
 xcode = Path("/Applications/Xcode.app/Contents/Developer")
 if xcode.exists():
     os.environ.setdefault("DEVELOPER_DIR", str(xcode))
@@ -275,7 +278,7 @@ def main():
         record(device, app, target, fresh_device=True)
         if controls:
             report("Running the gesture suite on the same dedicated hosted device")
-            subprocess.run([sys.executable, "Scripts/controls.py", device, derived], check=True, timeout=710)
+            subprocess.run([sys.executable, "Scripts/controls.py", device, derived], check=True, timeout=GESTURE_SECONDS + 30)
     finally:
         try:
             sim("shutdown", device, timeout=90)
