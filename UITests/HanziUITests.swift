@@ -1,11 +1,13 @@
 import XCTest
 
 final class HanziUITests: XCTestCase {
+    private enum ScrollTarget { case automatic, above, below }
+
     /// Each accessibility query traverses the hosted simulator's view tree.
     /// Wait only if needed and stop scrolling as soon as the target is ready.
     @MainActor
     private func tapVisible(_ target: XCUIElement, id: String, in app: XCUIApplication,
-                            timeout: TimeInterval, swipes: Int, upOnly: Bool = false) {
+                            timeout: TimeInterval, swipes: Int, scroll: ScrollTarget = .automatic) {
         guard target.exists || target.waitForExistence(timeout: timeout) else {
             XCTFail("Missing \(id)")
             return
@@ -16,8 +18,12 @@ final class HanziUITests: XCTestCase {
                 return
             }
             guard attempt < swipes else { break }
-            let y = target.frame.midY
-            if !upOnly && y > 0 && y < app.frame.midY { app.swipeDown(velocity: .slow) }
+            // Buttons above a preserved scroll position can have a negative
+            // midpoint. A lazy row without a frame needs an explicit direction.
+            let frame = target.frame
+            let above = scroll == .above ||
+                (scroll == .automatic && !frame.isEmpty && frame.midY < app.frame.midY)
+            if above { app.swipeDown(velocity: .slow) }
             else { app.swipeUp(velocity: .slow) }
         }
         XCTFail("Could not tap \(id)")
@@ -113,7 +119,7 @@ final class HanziUITests: XCTestCase {
             app.descendants(matching: .any).matching(identifier: id).firstMatch
         }
         func tap(_ id: String) {
-            tapVisible(element(id), id: id, in: app, timeout: 10, swipes: 3, upOnly: true)
+            tapVisible(element(id), id: id, in: app, timeout: 10, swipes: 3, scroll: .below)
         }
 
         XCTAssertTrue(element("ink.饭").waitForExistence(timeout: 25))
@@ -244,8 +250,20 @@ final class HanziUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(element("tab.Notebook").waitForExistence(timeout: 25))
         tap("tab.Notebook")
-        XCTAssertTrue(element("term.饭").waitForExistence(timeout: 5))
-        tap("notebook.stamps")
+        // Saved is a lazy list below Reading and writing and Ink stamps.
+        // Bring the row on screen, then distinguish a bookmark from a recent read.
+        let saved = element("term.饭")
+        for _ in 0..<3 {
+            if saved.exists && saved.isHittable { break }
+            app.swipeUp(velocity: .slow)
+        }
+        XCTAssertTrue(saved.waitForExistence(timeout: 5))
+        XCTAssertTrue(saved.isHittable)
+        saved.tap()
+        XCTAssertTrue(element("save").waitForExistence(timeout: 5))
+        XCTAssertEqual(element("save").label, "Remove bookmark")
+        tap("back")
+        tapVisible(element("notebook.stamps"), id: "notebook.stamps", in: app, timeout: 10, swipes: 3)
         tap("stamp.rice")
         tap("stamp.play")
         tap("picture.hint")
@@ -326,7 +344,8 @@ extension HanziUITests {
         tap("back")
         XCTAssertTrue(element("card.reading").waitForExistence(timeout: 5))
         tap("back")
-        tap("cards.start")
+        // Cards remembers where we opened Saved cards. Start is above it.
+        tapVisible(element("cards.start"), id: "cards.start", in: app, timeout: 10, swipes: 4, scroll: .above)
         XCTAssertTrue(element("card.occurrence").waitForExistence(timeout: 5))
         tap("card.flip")
         XCTAssertTrue(element("card.reading").waitForExistence(timeout: 5))
