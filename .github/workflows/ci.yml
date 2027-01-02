@@ -26,7 +26,9 @@ jobs:
           persist-credentials: false
       - run: python3 Scripts/ios_sdk.py
       - run: bash Scripts/preflight.sh
-      - name: Swift package tests and offline upgrade from the first parent
+      - name: Swift package tests, handwriting comparisons, and offline upgrade from the first parent
+        env:
+          HANZI_CHECK_INK: "1"
         run: python3 Scripts/test.py HEAD^1
       - name: Unsigned iPhone release build
         run: |
