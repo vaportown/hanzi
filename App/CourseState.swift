@@ -9,6 +9,9 @@ import HanziKit
     private(set) var opened = false
     private(set) var healthy = true
     var notice: String?
+    // A disappearing timer may checkpoint after its successor has started.
+    // Only the most recently presented timer can save or finish.
+    var activeTimer: UUID?
 
     init(root: URL) {
         directory = root.appendingPathComponent("Course", isDirectory: true)

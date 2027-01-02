@@ -16,6 +16,19 @@ private let square = WritingGrid.square
     #expect(Set(result.matches.compactMap { $0 }).count == result.matches.compactMap { $0 }.count)
     #expect(result.missing == [3])
     #expect(result.suggestion != .good)
+
+    let rice = try #require(try sample.get().writingModel("飯"))
+    let left = try #require(rice.parts.first { $0.symbol == "飠" })
+    let model = rice.sketch(in: square)
+    for offset in [CGPoint.zero, CGPoint(x: 0.004, y: 0.006)] {
+        var repeated = model
+        repeated[5] = model[4].map { CGPoint(x: $0.x + offset.x, y: $0.y + offset.y) }
+        let result = rice.compare(repeated, in: square)
+        #expect(result.suggestion != .good)
+        #expect(result.missing == [5])
+        #expect(result.extra.count == 1)
+        #expect(result.found(in: left) == 7)
+    }
 }
 
 @Test func drawingAcrossInReverseNeedsDirectionFeedback() throws {
@@ -372,4 +385,102 @@ private let square = WritingGrid.square
             #expect(target.compare(part, in: square, contrasting: other).closerForm == nil)
         }
     }
+}
+
+@Test func correctionGuideTracksSmallOffCenterInk() throws {
+    let brush = try #require(try sample.get().writingModel("清"))
+    let model = brush.sketch(in: square)
+    let transform = CGAffineTransform(a: 0.67, b: 0, c: 0, d: 0.67, tx: 0.22, ty: 0.07)
+    let shifted = model.map { line in line.map { $0.applying(transform) } }
+    var attempt = WritingRound()
+    attempt.lines = shifted
+    attempt.lines.remove(at: 1)
+    attempt.check(brush)
+    let first = try #require(attempt.result)
+    #expect(first.missing == [1])
+    attempt.fixStroke()
+    let path = try #require(attempt.guidePath(brush))
+    #expect(path.index == 1)
+    let start = try #require(path.points.first)
+    #expect(hypot(start.x - shifted[1][0].x, start.y - shifted[1][0].y) < 0.015)
+    attempt.requestHint(directed: true)
+    #expect(attempt.hint == .outline)
+    attempt.hideGuide()
+    #expect(attempt.guidePath(brush) == nil)
+    #expect(attempt.nextStroke(brush) == nil)
+    attempt.requestHint(directed: true)
+    #expect(attempt.guidePath(brush) == nil)
+    attempt.lines.append(path.points)
+    attempt.check(brush)
+    #expect(attempt.result?.feedback.allSatisfy { $0 == .matched } == true)
+    #expect(attempt.result?.suggestion == .good)
+    #expect(attempt.first == first)
+    #expect(attempt.suggestion == .hard)
+    attempt.restart()
+    #expect(attempt.guideTransform == .identity)
+}
+
+@Test func aSupersededDrawingKeepsItsInkWithoutAnyRatings() throws {
+    let brush = try #require(try sample.get().writingModel("木"))
+    var round = WritingRound()
+    #expect(!round.inProgress)
+    let lines = brush.sketch(in: square)
+    round.lines = lines
+    #expect(round.inProgress)
+    round.continueAsPractice()
+    round.check(brush)
+    #expect(round.lines == lines)
+    #expect(round.result?.suggestion == .good)
+    #expect(round.suggestion == nil)
+    #expect(Recall.allCases.allSatisfy { !round.permits($0) })
+    round.restart()
+    #expect(round.inProgress)
+    round.requestHint(directed: true)
+    round.lines = lines
+    round.check(brush)
+    #expect(Recall.allCases.allSatisfy { !round.permits($0) })
+}
+
+/// Compare alternate and unrelated shapes of the same stroke count as a
+/// separate negative control. These are reference paths, not human samples.
+@Test func similarLookingModelsRemainDistinct() throws {
+    guard ProcessInfo.processInfo.environment["HANZI_CHECK_INK"] == "1" else { return }
+    let library = try sample.get()
+    var spelling = [String: String]()
+    var groups = [Int: [String]]()
+    var forms = [String: Brush]()
+    var paired = 0, identified = 0, checks = 0
+    var accepted = [String]()
+    for key in library.characters {
+        for printed in Set([key, Scripts.traditional(key)]).sorted() {
+            let target = try #require(library.writingModel(printed))
+            if forms[printed] == nil {
+                forms[printed] = target
+                spelling[printed] = key
+                groups[target.paths.count, default: []].append(printed)
+            }
+            guard key != Scripts.traditional(key) else { continue }
+            let other = try #require(library.alternateModel(for: key, printed: printed))
+            paired += 1
+            let result = target.compare(other.brush.sketch(in: square), in: square, contrasting: other)
+            if result.closerForm == other.glyph { identified += 1 }
+            else { print("No distinction for \(printed) and \(other.glyph) · \(result.suggestion)") }
+            let original = target.compare(target.sketch(in: square), in: square, contrasting: other)
+            #expect(original.closerForm == nil && original.suggestion == .good)
+        }
+    }
+    let related = "大土士木千干用日口人入牛午王目好太白山小清林飯米可車門問言"
+    for key in Set(Deck.everydayCharacters + related.map(String.init)).sorted() {
+        guard let target = forms[key], let base = spelling[key] else { continue }
+        let contrast = library.alternateModel(for: base, printed: key)
+        for other in groups[target.paths.count, default: []] where key != other {
+            let ink = try #require(forms[other]).sketch(in: square)
+            let result = target.compare(ink, in: square, contrasting: contrast)
+            checks += 1
+            if result.suggestion == .good { accepted.append(key + " and " + other) }
+        }
+    }
+    print("Script cues \(identified)/\(paired). Same-count comparisons \(checks), Good \(accepted.count): \(accepted).")
+    #expect(paired >= 700 && identified >= paired * 98 / 100)
+    #expect(checks >= 18_000 && accepted.isEmpty)
 }

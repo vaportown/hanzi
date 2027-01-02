@@ -6,6 +6,7 @@ import HanziKit
 struct WritingPad: View {
     @Binding var lines: [[CGPoint]]
     var ghost: Brush?
+    var placement = CGAffineTransform.identity
     var guide: PenGuide?
     var side: CGFloat = 360
     var retained = 0
@@ -19,7 +20,7 @@ struct WritingPad: View {
                 Canvas { context, size in
                     PracticeGrid.draw(in: &context, size: size)
                     guard let grid = WritingGrid(size: size), let ghost else { return }
-                    let map = ghost.transform(in: WritingGrid.square).concatenating(grid.toScreen)
+                    let map = ghost.transform(in: WritingGrid.square).concatenating(placement).concatenating(grid.toScreen)
                     for path in ghost.paths {
                         context.fill(Path(path).applying(map), with: .color(.jade.opacity(0.18)))
                     }

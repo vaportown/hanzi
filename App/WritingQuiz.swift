@@ -39,7 +39,7 @@ struct WritingQuiz: View {
                 }
             }
         } else {
-            let guide = PenGuide(brush, index: round.nextStroke(brush), startOnly: round.hint == .start)
+            let guide = PenGuide(path: round.guidePath(brush), startOnly: round.hint == .start)
             VStack(spacing: 8) {
                 VStack(spacing: 5) {
                     if let index = round.repair {
@@ -55,7 +55,8 @@ struct WritingQuiz: View {
                 }
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { header = $0 }
                 WritingPad(lines: $round.lines, ghost: round.hint == .outline ? brush : nil,
-                           guide: guide, side: min(width == .regular ? 520 : 380, max(185, available - header - 86)),
+                           placement: round.guideTransform, guide: guide,
+                           side: min(width == .regular ? 520 : 380, max(185, available - header - 86)),
                            retained: round.protectedPrefix, locked: round.repairComplete)
                     .id(replay)
                 if round.repair != nil {
@@ -180,7 +181,8 @@ struct WritingResult: View {
             }
             if let retry {
                 WordFlow(gap: 16, lineGap: 6, centered: true) {
-                    if let index = focus, let repair, result.feedback[index] != .matched {
+                    if let index = focus, let repair, result.feedback[index] != .matched,
+                       lines.count < 64 || result.matches.contains(index) {
                         Button { repair(index) } label: {
                             Label("Fix stroke \(index + 1)", systemImage: "pencil.and.outline").frame(minHeight: 44)
                         }

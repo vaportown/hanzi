@@ -31,6 +31,8 @@ public struct Handwriting: Sendable, Equatable {
     public let feedback: [StrokeFeedback]
     /// An explicitly supplied counterpart, never a general OCR guess.
     public internal(set) var closerForm: String?
+    /// From the normalized model square back to the learner’s original square.
+    public internal(set) var modelToInk = CGAffineTransform.identity
 
     public var score: Double {
         coverage + precision == 0 ? 0 : 2 * coverage * precision / (coverage + precision)

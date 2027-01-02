@@ -26,6 +26,18 @@ enum StrokeMatcher {
             hypot(b.x - a.x, b.y - a.y)
         }
 
+        /// Two overlaid pen paths can be separately assigned to adjacent
+        /// horizontals. Compare their actual spacing to the model spacing
+        /// without penalizing a pair shifted together by the same amount.
+        func separation(from other: Line) -> CGFloat {
+            var forward = CGFloat.zero, reverse = CGFloat.zero
+            for i in samples.indices {
+                forward += Self.distance(samples[i], other.samples[i])
+                reverse += Self.distance(samples[i], other.samples[15 - i])
+            }
+            return min(forward, reverse) / 16
+        }
+
         func fit(_ given: Line, directed: Bool) -> Fit {
             let offset = Self.distance(center, given.center)
             guard offset < 0.24 else { return .reject }
@@ -83,8 +95,13 @@ enum StrokeMatcher {
             Line(line.map { CGPoint(x: goal.midX + ($0.x - box.midX) * scale,
                                     y: goal.midY + ($0.y - box.midY) * scale) })
         }
-        let candidate = measure(fitted, against: model, directed: directed)
-        if candidate.score > best.score { best = candidate }
+        var candidate = measure(fitted, against: model, directed: directed)
+        if candidate.score > best.score {
+            candidate.modelToInk = CGAffineTransform(a: 1 / scale, b: 0, c: 0, d: 1 / scale,
+                                                      tx: box.midX - goal.midX / scale,
+                                                      ty: box.midY - goal.midY / scale)
+            best = candidate
+        }
         return best
     }
 
@@ -105,8 +122,21 @@ enum StrokeMatcher {
         var matches = [Int?](repeating: nil, count: ink.count)
         var feedback = [StrokeFeedback](repeating: .missing, count: model.count)
         var total = 0.0
-        for i in ink.indices {
+        let order = ink.indices.sorted { i, j in
+            let a = assigned[i].map { costs[$0][i].cost } ?? Fit.unmatched
+            let b = assigned[j].map { costs[$0][j].cost } ?? Fit.unmatched
+            return a == b ? i < j : a < b
+        }
+        var credited = [(pen: Int, reference: Int)]()
+        for i in order {
             guard let j = assigned[i], costs[j][i].cost < Fit.unmatched else { continue }
+            let duplicate = credited.contains { pair in
+                let a = ink[i], b = ink[pair.pen]
+                guard hypot(a.center.x - b.center.x, a.center.y - b.center.y) < 0.04 else { return false }
+                return a.separation(from: b) < min(0.04, 0.35 * model[j].separation(from: model[pair.reference]))
+            }
+            guard !duplicate else { continue }
+            credited.append((i, j))
             let fit = costs[j][i]
             matches[i] = j
             feedback[j] = fit.feedback

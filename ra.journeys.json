@@ -849,6 +849,31 @@
           "action": "Try the Traditional writing prompt for cooked rice again. Draw the Simplified form.",
           "expect": "The comparison identifies 饭 as the closer form and asks for 飯. The card has no grade.",
           "image": "124-other.png"
+        },
+        {
+          "action": "Resume the paused listening block, study for a minute, change tabs, and follow the five-minute shortcut.",
+          "expect": "The shortcut offers the saved listening block before starting a new session.",
+          "image": "125-paused.png"
+        },
+        {
+          "action": "Resume the saved session, choose Finish here, and return to Cards.",
+          "expect": "The minute counts once. Cards returns to the course with no live or paused copy of the finished session.",
+          "image": "126-finished.png"
+        },
+        {
+          "action": "Start a writing card. While away, use the remaining new cards for today, then return.",
+          "expect": "The first stroke stays on the grid. A notice explains that the turn can continue as practice.",
+          "image": "127-practice.png"
+        },
+        {
+          "action": "Check the drawing, try to rate it, and continue without grading.",
+          "expect": "The comparison leaves the notebook and review dates unchanged. No extra new cards start.",
+          "image": "128-ungraded.png"
+        },
+        {
+          "action": "Reveal 饭 in Explore, review it elsewhere, and return. Change the script to Traditional from another tab.",
+          "expect": "The old answer cannot be rated twice. 飯 starts face down and needs its own reveal.",
+          "image": "129-changed.png"
         }
       ],
       "run": [

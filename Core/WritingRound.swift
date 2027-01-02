@@ -11,8 +11,10 @@ public struct WritingRound: Equatable, Sendable {
     public private(set) var first: Handwriting?
     public private(set) var result: Handwriting?
     public private(set) var assisted = false
+    public private(set) var practiceOnly = false
     public var lines = [[CGPoint]]()
     public private(set) var repair: Int?
+    public private(set) var guideTransform = CGAffineTransform.identity
     private var insertion = 0
     private var retained = 0
 
@@ -26,10 +28,15 @@ public struct WritingRound: Equatable, Sendable {
         }
     }
 
-    public var suggestion: Recall? { assisted ? .again : first?.suggestion }
+    /// Keep the pad open if a newer grade, a changed saved list, or the
+    /// daily limit removes this turn while the learner is drawing.
+    public var inProgress: Bool { !lines.isEmpty || first != nil || assisted }
+    public mutating func continueAsPractice() { practiceOnly = true }
+
+    public var suggestion: Recall? { practiceOnly ? nil : assisted ? .again : first?.suggestion }
 
     public func permits(_ rating: Recall) -> Bool {
-        result != nil && (!assisted || rating == .again)
+        !practiceOnly && result != nil && (!assisted || rating == .again)
     }
 
     public mutating func requestHint(directed: Bool) {
@@ -46,6 +53,7 @@ public struct WritingRound: Equatable, Sendable {
         result = nil
         hint = .hidden
         repair = nil
+        guideTransform = .identity
         lines = []
     }
 
@@ -57,6 +65,7 @@ public struct WritingRound: Equatable, Sendable {
             let replacement = lines.removeLast()
             lines.insert(replacement, at: min(insertion, lines.count))
             repair = nil
+            guideTransform = .identity
         }
         let comparison = brush.compare(lines, in: WritingGrid.square, contrasting: other)
         if first == nil { first = comparison }
@@ -76,10 +85,12 @@ public struct WritingRound: Equatable, Sendable {
               result.matches.count == lines.count, result.feedback.indices.contains(target),
               result.feedback[target] != .matched else { return }
         let original = result.matches.firstIndex(of: target)
+        guard lines.count < 64 || original != nil else { return }
         insertion = original ?? result.matches.firstIndex { ($0 ?? -1) > target } ?? lines.count
         if let original { lines.remove(at: original) }
         repair = target
         retained = lines.count
+        guideTransform = result.modelToInk
         hint = directed ? .stroke : .outline
         self.result = nil
     }
@@ -98,10 +109,16 @@ public struct WritingRound: Equatable, Sendable {
     public var protectedPrefix: Int { repair == nil ? 0 : retained }
 
     public func nextStroke(_ brush: Brush) -> Int? {
-        if let repair { return repair }
         guard hint.rawValue >= Hint.start.rawValue else { return nil }
+        if let repair { return repair }
         if lines.isEmpty { return brush.paths.indices.first }
         return brush.compare(lines, in: WritingGrid.square).missing.first
+    }
+
+    public func guidePath(_ brush: Brush) -> (index: Int, points: [CGPoint])? {
+        guard let index = nextStroke(brush), let guides = brush.guide(in: WritingGrid.square),
+              guides.indices.contains(index) else { return nil }
+        return (index, guides[index].map { $0.applying(guideTransform) })
     }
 }
 

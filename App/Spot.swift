@@ -9,6 +9,7 @@ struct SpotScreen: View {
     @State private var index = 0
     @State private var match: SceneMatch?
     @State private var grade: Recall?
+    @State private var answer: RecallAnchor?
     @State private var compared = false
     @State private var initial: StampProgress?
 
@@ -24,6 +25,7 @@ struct SpotScreen: View {
 
     private func loadScene() {
         grade = nil
+        answer = nil
         compared = false
         match = scenes.indices.contains(index) ? SceneMatch(stamp: stamp, target: scenes[index]) : nil
     }
@@ -37,8 +39,9 @@ struct SpotScreen: View {
     private func choose(_ key: String) {
         guard var next = match else { return }
         next.choose(key, in: model.notebook, record: model.record)
-        if next.solved && !compared {
+        if next.solved && answer == nil {
             let form = model.spelling(key)
+            answer = RecallAnchor(shown: form, lastReview: model.notebook.lastReview(of: key))
             if model.library.supportsForms, model.formPractice.firstComparison(key, shown: form,
                     hasPriorGrade: model.notebook.lastReview(of: key) != nil) {
                 compared = true
@@ -157,8 +160,8 @@ struct SpotScreen: View {
             if compared {
                 Text("First comparison. Your review date stays the same.")
                     .font(.subheadline).foregroundStyle(Color.secondaryInk)
-            } else {
-                RecallPanel(text: item.text, shown: model.spelling(item.text), assisted: true, grade: $grade)
+            } else if let answer, answer.shown == model.spelling(item.text) {
+                RecallPanel(text: item.text, answer: answer, assisted: true, grade: $grade)
             }
         }
     }

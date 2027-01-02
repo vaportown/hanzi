@@ -17,6 +17,8 @@ struct ConversationLesson: View {
     @State private var helped = false
     @State private var partner = false
     @State private var graded = false
+    @State private var started = false
+    @State private var prior: UUID?
     @AccessibilityFocusState private var stageFocus: Bool
 
     private var personal: Bool { scene.topic.isPrivate }
@@ -73,6 +75,11 @@ struct ConversationLesson: View {
                     .font(.footnote).foregroundStyle(Color.secondaryInk)
             }
         }.id(stage)
+            .onAppear {
+                guard !started else { return }
+                prior = record.revision(scene.key)
+                started = true
+            }
             .onChange(of: stage) { stageFocus = true }
             .onDisappear { model.stopSpeaking() }
     }
@@ -144,11 +151,13 @@ struct ConversationLesson: View {
                   systemImage: decision == scene.answer ? "checkmark.circle" : "arrow.uturn.backward.circle")
                 .foregroundStyle(Color.jade)
         }
-        if record.isDue(scene.key) && !graded && !helped {
+        if record.isDue(scene.key), prior == record.revision(scene.key), !graded, !helped {
             Text("Rate the conversation you recalled before seeing the model. Only this conversation’s date changes.")
                 .font(.subheadline).foregroundStyle(Color.secondaryInk)
             CourseRatings { choice in
-                if model.course.submit(personal, { $0.rate(scene, choice) }) { graded = true }
+                if model.course.submit(personal, { $0.revision(scene.key) == prior && $0.rate(scene, choice) }) {
+                    graded = true
+                }
             }
         }
         if let date = record.due(scene.key), date > Date() {

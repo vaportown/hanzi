@@ -861,7 +861,9 @@ enum Walk {
         guard ink.result?.missing == [1], ink.suggestion == .hard else { throw Failure.wrongState("partial credit") }
         perform("card.repair")
         try await capture("115-fix", in: output)
-        guard ink.repair == 1, ink.lines.count == 10 else { throw Failure.wrongState("preserve good strokes") }
+        guard ink.repair == 1, ink.lines.count == 10, !ink.guideTransform.isIdentity else {
+            throw Failure.wrongState("preserve good strokes and match their placement")
+        }
         perform("card.replace")
         try await settle()
         perform("card.flip")
@@ -953,6 +955,117 @@ enum Walk {
         guard ink.result?.closerForm == "饭", ink.suggestion != .good,
               model.notebook.nextReview(of: "饭", skill: .writeTraditional) == nil else {
             throw Failure.wrongState("other form feedback")
+        }
+    }
+
+    private static func interruptionWalk(_ model: ReaderModel, in output: URL) async throws {
+        model.route = [.taiwan]
+        try await settle()
+        let minutes = model.course.everyday.minutes(on: .now)
+        perform("course.resume")
+        try await settle()
+        perform("session.minute")
+        try await settle()
+        guard let timer = model.course.everyday.resume, timer.block == .listen, timer.elapsed == 60 else {
+            throw Failure.wrongState("timed practice checkpoint")
+        }
+        perform("nav.Notebook")
+        try await settle()
+        EntryPoints.shared.receive(URL(string: "hanzi://five")!)
+        try await capture("125-paused", in: output)
+        perform("session.restore")
+        try await settle()
+        perform("session.finish")
+        try await capture("126-finished", in: output)
+        perform("nav.Cards")
+        try await settle()
+        let saved = CourseState(root: model.root)
+        guard model.route == [.taiwan], saved.everyday.resume == nil,
+              saved.everyday.minutes(on: .now) == minutes + 1 else {
+            throw Failure.wrongState("stale timer restored a completed session")
+        }
+
+        // Start a new writing question, then use up the day's allowance
+        // elsewhere. The pad must survive without billing another new card.
+        model.route = []
+        try await settle()
+        model.preferences = StudyPreferences()
+        try model.adopt(Notebook())
+        try await settle()
+        perform("cards.writing")
+        try await settle()
+        perform("card.firstLine")
+        try await settle()
+        let lines = ink.lines
+        guard let first = study.first, first.isNew, first.skill.isWriting, lines.count == 1 else {
+            throw Failure.wrongState("new writing prompt")
+        }
+        perform("nav.Notebook")
+        try await settle()
+        for key in ["你", "我", "他", "她", "好", "看", "听", "说"] {
+            guard model.record(Mark(key, "rate", value: Recall.good.rawValue)) else {
+                throw Failure.wrongState("background review")
+            }
+        }
+        let marked = model.notebook.marks
+        perform("nav.Cards")
+        try await capture("127-practice", in: output)
+        guard study.first == first, ink.lines == lines, ink.practiceOnly else {
+            throw Failure.wrongState("lost pad when allowance changed")
+        }
+        perform("card.flip")
+        try await capture("128-ungraded", in: output)
+        perform("card.good")
+        try await settle()
+        guard ink.result != nil, !ink.permits(.good), model.notebook.marks == marked else {
+            throw Failure.wrongState("extra writing grade")
+        }
+        perform("card.defer")
+        try await settle()
+        guard study.isEmpty, model.notebook.marks == marked else { throw Failure.wrongState("practice left a mark") }
+
+        perform("nav.Explore")
+        try await settle()
+        model.route = []
+        model.showHome("水")
+        try await settle()
+        model.showHome("饭")
+        try await settle()
+        perform("reveal")
+        try await settle()
+        perform("practice")
+        try await settle()
+        guard model.notebook.seen.contains("饭"), model.notebook.lastReview(of: "饭") == nil else {
+            throw Failure.wrongState("reading before tab change")
+        }
+        perform("nav.Notebook")
+        try await settle()
+        guard model.record(Mark("饭", "rate", value: Recall.easy.rawValue)) else {
+            throw Failure.wrongState("reading from another tab")
+        }
+        let reviewed = model.notebook.marks
+        perform("nav.Explore")
+        try await settle()
+        perform("good")
+        try await settle()
+        guard model.notebook.marks == reviewed else { throw Failure.wrongState("stale reading accepted twice") }
+        perform("nav.Notebook")
+        try await settle()
+        model.preferences.chooseTaiwan()
+        try await settle()
+        perform("nav.Explore")
+        try await capture("129-changed", in: output)
+        perform("practice")
+        try await settle()
+        perform("good")
+        try await settle()
+        guard model.notebook.marks == reviewed, model.spelling("饭") == "飯" else {
+            throw Failure.wrongState("unseen Traditional form graded")
+        }
+        perform("reveal")
+        try await settle()
+        guard model.notebook.marks.count == reviewed.count + 1, model.notebook.marks.last?.action == "reveal" else {
+            throw Failure.wrongState("new form did not need a fresh reveal")
         }
     }
 
@@ -1306,6 +1419,7 @@ enum Walk {
             try await taiwanWalk(model, in: output)
             try await phraseWalk(model, in: output)
             try await practiceWalk(model, in: output)
+            try await interruptionWalk(model, in: output)
             try "ok".write(to: output.appendingPathComponent("done"), atomically: true, encoding: .utf8)
         } catch {
             try? String(describing: error).write(to: output.appendingPathComponent("failed"), atomically: true, encoding: .utf8)

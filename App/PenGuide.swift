@@ -14,10 +14,26 @@ struct PenGuide: Equatable {
         self.startOnly = startOnly
     }
 
+    init?(path: (index: Int, points: [CGPoint])?, startOnly: Bool) {
+        guard let path, path.points.count > 1 else { return nil }
+        self.index = path.index
+        line = path.points
+        self.startOnly = startOnly
+    }
+
     var description: String {
         let a = region(line[0])
         let b = region(line[line.count - 1])
-        if startOnly || a == b { return "Stroke \(index + 1) starts \(a)." }
+        if startOnly { return "Stroke \(index + 1) starts \(a)." }
+        if a == b, let end = line.last {
+            let dx = end.x - line[0].x, dy = end.y - line[0].y
+            let horizontal = dx < 0 ? "left" : "right"
+            let vertical = dy < 0 ? "up" : "down"
+            let direction = abs(dy) < abs(dx) * 0.35 ? horizontal :
+                abs(dx) < abs(dy) * 0.35 ? vertical : vertical + " and " + horizontal
+            if hypot(dx, dy) > 0.005 { return "Stroke \(index + 1) starts \(a). Move \(direction)." }
+            return "Stroke \(index + 1) starts \(a)."
+        }
         return "Stroke \(index + 1) starts \(a) and ends \(b)."
     }
 

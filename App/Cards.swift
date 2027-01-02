@@ -386,7 +386,7 @@ struct StudyScreen: View {
                     }
                 }
             }
-            if tick >= 0, index < queue.count, !waiting(queue[index]),
+            if tick >= 0, index < queue.count, writing.practiceOnly || !waiting(queue[index]),
                let turn, turn.card == queue[index], let item = model.library.items[turn.card.text] {
                 let card = turn.card
                 GeometryReader { area in
@@ -400,7 +400,7 @@ struct StudyScreen: View {
                                       available: area.size.height, traditional: traditional, choices: choices,
                                       stacked: resting.count > 1, perform: swipeAction(card, options: choices),
                                       face: face, help: $help, form: form, otherForm: $otherForm)
-                                .frame(maxWidth: regular ? 460 : .infinity)
+                                .frame(maxWidth: regular ? (flipped ? 460 : 540) : .infinity)
                             if flipped {
                                 if card.skill.isWriting && !regular {
                                     DisclosureGroup("Meaning and examples") {
@@ -413,6 +413,7 @@ struct StudyScreen: View {
                                 }
                             }
                         }
+                        .frame(minHeight: regular && !flipped ? area.size.height * 0.88 : nil)
                         .padding(.horizontal, 22).padding(.vertical, 12)
                         .frame(maxWidth: regular ? 1100 : .infinity)
                         .frame(maxWidth: .infinity)
@@ -443,7 +444,9 @@ struct StudyScreen: View {
             prompt()
         }
         .onDisappear { model.stopSpeaking() }
-        .onChange(of: model.notebook.marks.count) { reconcile() }
+        .onChange(of: model.notebook.marks.count) {
+            if model.tab == .cards, model.route.last == .study(kind) { reconcile() }
+        }
         .onChange(of: writing.lines.isEmpty, initial: true) { _, empty in model.writingInProgress = !empty }
         .tactile(.selection, trigger: moved)
         .modifier(StudyPause(minutes: minutes, inProgress: index < queue.count))
@@ -462,13 +465,14 @@ struct StudyScreen: View {
         }
         .walk("card.miss") {
             if let brush = model.library.writingModel(form.text), brush.paths.count > 1 {
-                writing.lines = brush.sketch(in: WritingGrid.square)
+                let shift = CGAffineTransform(a: 0.78, b: 0, c: 0, d: 0.78, tx: 0.15, ty: 0.09)
+                writing.lines = brush.sketch(in: WritingGrid.square).map { line in line.map { $0.applying(shift) } }
                 writing.lines.remove(at: 1)
             }
         }
         .walk("card.replace") {
-            if let brush = model.library.writingModel(form.text), let i = writing.repair {
-                writing.lines.append(brush.sketch(in: WritingGrid.square)[i])
+            if let brush = model.library.writingModel(form.text), let path = writing.guidePath(brush) {
+                writing.lines.append(path.points)
             }
         }
         .onChange(of: writing.result) { _, next in Walk.written = next }
@@ -520,6 +524,13 @@ struct StudyScreen: View {
         let updated = Deck.remaining(resting, notebook: model.notebook, options: options, extra: bonus)
         let revised = model.notebook.lastReview(of: current.text, skill: current.skill)
         let changed = updated.first != current || turn?.card != current || revised != turn?.lastReview
+        if current.skill.isWriting, turn?.card == current,
+           writing.practiceOnly || (changed && writing.inProgress) {
+            writing.continueAsPractice()
+            let next = updated.filter { $0.id != current.id }
+            queue = Array(queue.prefix(index + 1)) + next
+            return
+        }
         if updated != resting { queue = Array(queue.prefix(index)) + updated }
         if changed {
             model.stopSpeaking()
@@ -531,8 +542,8 @@ struct StudyScreen: View {
     }
 
     private func mayStudy(_ card: Flashcard) -> Bool {
-        guard let turn, turn.card == card,
-              options.includes(card.text, saved: model.notebook.saved) else { return false }
+        guard !writing.practiceOnly, let turn, turn.card == card,
+              !Deck.remaining([card], notebook: model.notebook, options: options, extra: bonus).isEmpty else { return false }
         let last = model.notebook.lastReview(of: card.text, skill: card.skill)
         return last == turn.lastReview && !waiting(card) && (!card.isNew || last == nil)
     }
@@ -606,7 +617,7 @@ struct StudyScreen: View {
 
     private func flip() {
         guard index < queue.count, !flipped else { return }
-        guard mayStudy(queue[index]) else { reconcile(); return }
+        guard writing.practiceOnly || mayStudy(queue[index]) else { reconcile(); return }
         let card = queue[index]
         if card.skill.isWriting {
             guard let brush = model.library.writingModel(form.text) else { return }
@@ -617,7 +628,9 @@ struct StudyScreen: View {
         if preferences.speak && card.skill != .listen {
             model.say(turn?.context?.spoken ?? card.text)
         }
-        if !model.notebook.seen.contains(card.text) { model.record(Mark(card.text, "reveal")) }
+        if !writing.practiceOnly && !model.notebook.seen.contains(card.text) {
+            model.record(Mark(card.text, "reveal"))
+        }
     }
 
     private func rate(_ choice: Recall) {
@@ -638,7 +651,8 @@ struct StudyScreen: View {
     }
 
     private func deferForm(_ card: Flashcard) {
-        guard flipped, (form.preview || otherForm || writing.assisted), index < queue.count, queue[index] == card else { return }
+        guard flipped, (form.preview || otherForm || writing.assisted || writing.practiceOnly),
+              index < queue.count, queue[index] == card else { return }
         if card.skill == .read {
             model.rememberForm(card.text, shown: form.text, result: nil, assisted: true)
         }
@@ -677,10 +691,16 @@ struct StudyScreen: View {
 
     @ViewBuilder private func controls(_ card: Flashcard) -> some View {
         VStack(spacing: 8) {
-            if flipped && (form.preview || otherForm) {
-                Text("Practice only. This review stays due.").font(.footnote).foregroundStyle(Color.secondaryInk)
+            if writing.practiceOnly {
+                Text("Review changed. Finish as practice.").font(.footnote).foregroundStyle(Color.secondaryInk)
+            }
+            if flipped && (form.preview || otherForm || writing.practiceOnly) {
+                if !writing.practiceOnly {
+                    Text("Practice only. This review stays due.").font(.footnote).foregroundStyle(Color.secondaryInk)
+                }
                 Button("Continue without grading") { deferForm(card) }
                     .buttonStyle(ReadingAction(fill: .jade)).accessibilityIdentifier("card.defer")
+                    .walk("card.defer") { deferForm(card) }
             } else if flipped && writing.assisted {
                 Text("Guided practice").font(.footnote).foregroundStyle(Color.secondaryInk)
                 HStack {
@@ -695,7 +715,7 @@ struct StudyScreen: View {
                 }
             } else if flipped {
                 let preview = model.notebook.preview(card.text, now: .now, skill: card.skill)
-                Text(card.skill.isWriting ? "Rate your first try" : help.isEmpty ? "How easily did you know it?" : "Recall before hints")
+                Text(card.skill.isWriting ? "Rate your first try" : help.isEmpty ? "How easily did you know it?" : "Rate your first recall")
                     .font(.footnote).foregroundStyle(Color.secondaryInk)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6),
                                          count: typeSize >= .xxLarge ? 2 : 4), spacing: 6) {
@@ -902,8 +922,9 @@ struct CardFront: View {
     @ViewBuilder private var reading: some View {
         let compactAnswer = typeSize.isAccessibilitySize && flipped
         let natural: CGFloat = card.text.count == 1 ? 150 : card.text.count <= 3 ? 76 : max(34, min(52, 300 / CGFloat(card.text.count)))
-        let size = compactAnswer ? min(natural, 74) : natural
-        let space: CGFloat = typeSize.isAccessibilitySize ? 160 : 218
+        let largePrompt = width == .regular && !flipped && !typeSize.isAccessibilitySize && available >= 540
+        let size = compactAnswer ? min(natural, 74) : largePrompt ? natural * 1.35 : natural
+        let space: CGFloat = typeSize.isAccessibilitySize ? 160 : largePrompt ? min(360, available * 0.44) : 218
         SwipeCard(choices: choices, stacked: stacked, perform: perform) {
             PrintedText(text: form.text, face: face, size: size)
                 .frame(maxWidth: .infinity, minHeight: compactAnswer ? 80 : flipped ? 116 : space)
@@ -1157,7 +1178,9 @@ private struct StudyPause: ViewModifier {
                 Button("Another \(minutes) minutes") { elapsed = .zero }
                 Button("Keep going", role: .cancel) { finished = true }
             } message: {
-                Text("Your grades are saved. You can leave this card without rating it.")
+                Text(model.writingInProgress
+                     ? "Finishing discards this drawing. Your grades stay saved."
+                     : "Your grades are saved. You can leave this card without rating it.")
             }
     }
 

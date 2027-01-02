@@ -55,6 +55,11 @@ extension Destination {
         return false
     }
 
+    var isTimedSession: Bool {
+        if case .immersion = self { return true }
+        return false
+    }
+
     private var isLookup: Bool {
         switch self {
         case .read, .place, .family, .sayings, .stamp, .spot, .stamps, .listen: true
@@ -195,7 +200,14 @@ private struct Opening: View {
                 route = []
             }
         } else {
-            if protectedStudy { route = []; course.close() }
+            if protectedStudy {
+                route = []
+                course.close()
+            } else if let timed = route.firstIndex(where: \.isTimedSession) {
+                // One saved session can be resumed from any section. Keep
+                // the screen beneath it, never a second live timer.
+                route = Array(route.prefix(timed))
+            }
             tab = section
         }
     }
@@ -529,7 +541,9 @@ struct Home: View {
     var body: some View {
         @Bindable var bindings = model
         VStack(spacing: 0) {
-            TabView(selection: $bindings.tab) {
+            TabView(selection: Binding(get: { model.tab }, set: { section in
+                if model.tab != section { model.select(section) }
+            })) {
                 ForEach(SectionTab.allCases, id: \.self) { section in
                     sectionStack(section).tag(section)
                 }

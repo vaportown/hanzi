@@ -12,7 +12,8 @@ struct ReaderScreen: View {
     @Environment(\.horizontalSizeClass) private var width
     @State private var selected: Int?
     @State private var step: Int?
-    @State private var revealed = false
+    @State private var answer: RecallAnchor?
+    private var revealed: Bool { answer?.shown == printed }
     @State private var grade: Recall?
     @State private var compared = false
     @State private var assisted = false
@@ -91,6 +92,10 @@ struct ReaderScreen: View {
             brush = library.writingModel(printed)
         }
         .onChange(of: printed) {
+            answer = nil
+            grade = nil
+            compared = false
+            assisted = false
             selected = nil
             step = nil
             brush = library.writingModel(printed)
@@ -128,8 +133,8 @@ struct ReaderScreen: View {
             Text("First comparison. Your review date stays the same.")
                 .font(.subheadline).foregroundStyle(Color.secondaryInk)
                 .accessibilityIdentifier("reader.firstForm")
-        } else {
-            RecallPanel(text: text, shown: printed, assisted: assisted, grade: $grade)
+        } else if let answer {
+            RecallPanel(text: text, answer: answer, assisted: assisted, grade: $grade)
         }
     }
 
@@ -141,7 +146,7 @@ struct ReaderScreen: View {
             compared = true
             model.rememberForm(text, shown: printed, result: nil, assisted: true)
         }
-        revealed = true
+        answer = RecallAnchor(shown: printed, lastReview: model.notebook.lastReview(of: text))
         model.record(Mark(text, "reveal"))
     }
 
@@ -408,32 +413,43 @@ struct Origin: View {
     }
 }
 
+/// A retained answer can outlive its original review when the learner
+/// visits a different tab, or a newer grade arrives from another device.
+struct RecallAnchor {
+    let shown: String
+    let lastReview: Date?
+}
+
 struct RecallPanel: View {
     @Environment(ReaderModel.self) private var model
     let text: String
-    let shown: String
+    let answer: RecallAnchor
     let assisted: Bool
     @Binding var grade: Recall?
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var expanded = false
     @Environment(\.hintScroll) private var scroller
     @Environment(\.accessibilityReduceMotion) private var reduced
+    private var current: Bool { grade == nil && model.notebook.lastReview(of: text) == answer.lastReview }
+
     private func schedule(_ choice: Recall) {
-        guard grade == nil else { return }
+        guard current else { return }
         if model.record(Mark(text, "rate", value: choice.rawValue)) {
             grade = choice
             if model.library.supportsForms {
-                model.rememberForm(text, shown: shown, result: choice, assisted: assisted)
+                model.rememberForm(text, shown: answer.shown, result: choice, assisted: assisted)
             }
         }
     }
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if grade != nil, let date = model.notebook.nextReview(of: text) {
+            if !current, let date = model.notebook.nextReview(of: text) {
                 Label {
                     Text("Returns \(date, style: .relative) from now").font(.subheadline)
                 } icon: { Image(systemName: "checkmark.circle") }
                 .foregroundStyle(Color.jade).accessibilityIdentifier("review.saved")
+            } else if !current {
+                Text("Review changed. Open this card again to rate it.").font(.subheadline)
             } else {
                 let due = model.notebook.nextReview(of: text).map { $0 <= .now } ?? false
                 Button { expanded.toggle() } label: {
@@ -477,7 +493,7 @@ struct RecallPanel: View {
         .task(id: expanded) {
             guard expanded else { return }
             await Task.yield()
-            guard !Task.isCancelled, grade == nil else { return }
+            guard !Task.isCancelled, current else { return }
             withAnimation(reduced ? nil : .easeOut(duration: 0.18)) {
                 scroller?.scrollTo("reader-rating", anchor: .center)
             }

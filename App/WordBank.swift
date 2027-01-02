@@ -49,7 +49,14 @@ struct WordBank: View {
     @State private var position = 0
     @State private var revealed = false
     @State private var promptEnglish = false
+    @State private var prior: UUID?
     @State private var practicing = false
+
+    private func reveal(_ word: CourseWord) {
+        guard !revealed else { return }
+        prior = record.revision(word.id)
+        revealed = true
+    }
 
     private var personal: Bool { topic?.isPrivate ?? false }
     private var record: CourseRecord { model.course.record(personal) }
@@ -172,14 +179,16 @@ struct WordBank: View {
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity, minHeight: 190)
                     .padding(16).background(Color.slip, in: RoundedRectangle(cornerRadius: 18))
-                Button("Show answer") { revealed = true }.buttonStyle(ReadingAction(fill: .jade))
+                Button("Show answer") { reveal(word) }.buttonStyle(ReadingAction(fill: .jade))
                     .accessibilityIdentifier("bank.reveal")
-                    .walk("bank.reveal") { revealed = true }
+                    .walk("bank.reveal") { reveal(word) }
             } else {
                 WordPanel(word: word)
-                if record.isDue(word.id) {
+                if record.isDue(word.id), prior == record.revision(word.id) {
                     CourseRatings { choice in
-                        if model.course.submit(personal, { $0.rate(word, choice) }) { next() }
+                        if model.course.submit(personal, { $0.revision(word.id) == prior && $0.rate(word, choice) }) {
+                            next()
+                        }
                     }
                 }
             }

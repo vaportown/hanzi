@@ -19,6 +19,7 @@ struct ImmersionScreen: View {
                     if let previous = model.course.record(personal).resume, sceneID == 0 {
                         Text("You have a paused session").font(.book(26))
                         Button("Resume \(previous.block.title.lowercased())") { start = previous }
+                            .walk("session.restore") { start = previous }
                             .buttonStyle(ReadingAction(fill: .jade))
                         Button("Replace it with five minutes") { begin() }.buttonStyle(.bordered).tint(.jade)
                         Text("Completed practice and card ratings stay saved.").font(.footnote)
@@ -53,18 +54,22 @@ private struct ActiveSession: View {
     @State private var paused = false
     @State private var ended = false
 
-    private var running: Bool { phase == .active && !paused && !ended && session.remaining > 0 }
+    @State private var timerID: UUID?
+    private var ownsTimer: Bool { timerID != nil && timerID == model.course.activeTimer }
+
+    private var running: Bool { ownsTimer && phase == .active && !paused && !ended && session.remaining > 0 }
     private var record: CourseRecord { model.course.record(personal) }
     private var scene: Conversation? { Taiwan.scene(session.scene, privateStudy: personal) }
 
     private func checkpoint() {
-        guard !ended, record.resume != session else { return }
+        guard ownsTimer, !ended, record.resume != session else { return }
         model.course.edit(personal) { $0.checkpoint(session) }
     }
 
     private func finish() {
-        guard !ended, model.course.edit(personal, { $0.finish(session) }) else { return }
+        guard ownsTimer, !ended, model.course.edit(personal, { $0.finish(session) }) else { return }
         ended = true
+        model.course.activeTimer = nil
         model.stopSpeaking()
         if !personal && record.minutes(on: .now) >= 30 { Task { await model.ambient.finished(model) } }
     }
@@ -133,6 +138,7 @@ private struct ActiveSession: View {
                     .walk("session.advance") { next() }
                 if !session.isLast {
                     Button("Finish here", action: finish).foregroundStyle(Color.secondaryInk)
+                        .walk("session.finish", finish)
                         .frame(minHeight: 44)
                 }
                 Text(personal && !model.course.saving ? "Your place lasts until you leave private lessons." :
@@ -140,7 +146,18 @@ private struct ActiveSession: View {
                     .font(.footnote).foregroundStyle(Color.secondaryInk)
             }
         }
-        .onAppear { prepare(); checkpoint() }
+        .onAppear {
+            if timerID == nil {
+                timerID = UUID()
+                model.course.activeTimer = timerID
+            }
+            guard ownsTimer else { return }
+            prepare()
+            checkpoint()
+        }
+        #if DEBUG && targetEnvironment(simulator)
+        .walk("session.minute") { session.study(for: 60); checkpoint() }
+        #endif
         .onChange(of: phase) { _, state in
             if state != .active { model.stopSpeaking(); checkpoint() }
         }
