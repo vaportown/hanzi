@@ -47,9 +47,13 @@ enum StrokeMatcher {
             // Equal arc lengths give the same weight to a quick flick and
             // a slowly written line. Compare both directions about the center.
             var forward = CGFloat.zero, reverse = CGFloat.zero, peak = CGFloat.zero
-            let dx = given.center.x - center.x, dy = given.center.y - center.y
+            // The model follows the center of a thick printed stroke. A pen
+            // may reach farther at either end. Remove a small length difference
+            // from the shape comparison and evaluate length separately below.
+            let scale = min(1.2, max(1 / 1.2, length / max(given.length, 0.001)))
             for i in samples.indices {
-                let aligned = CGPoint(x: given.samples[i].x - dx, y: given.samples[i].y - dy)
+                let aligned = CGPoint(x: center.x + (given.samples[i].x - given.center.x) * scale,
+                                      y: center.y + (given.samples[i].y - given.center.y) * scale)
                 let error = Self.distance(samples[i], aligned)
                 forward += error
                 peak = max(peak, error)
@@ -60,14 +64,14 @@ enum StrokeMatcher {
             let shape = residual / span
             let wrongWay = directed && reverse + 0.24 < forward && given.length > 0.055
             let lengthError = abs(length - given.length)
-            let cost = offset * 0.83 + residual * 0.80 + shape * 0.23 + lengthError * 0.14
+            let cost = offset * 0.74 + residual * 0.80 + shape * 0.23 + lengthError * 0.14
             let feedback: StrokeFeedback
             if wrongWay { feedback = .backwards }
-            else if !dot && ratio < 0.65 { feedback = .short }
-            else if ratio > 1.52 { feedback = .long }
+            else if !dot && ratio < 0.65 && lengthError > 0.11 { feedback = .short }
+            else if ratio > 1.52 && lengthError > 0.11 { feedback = .long }
             // A short hook can change the character, as in 干 and 于.
             else if shape > 0.16 || (forward <= reverse && peak > 0.155) { feedback = .shape }
-            else if offset > 0.103 { feedback = .position }
+            else if offset > 0.12 { feedback = .position }
             else { feedback = .matched }
             return Fit(cost: cost, feedback: feedback)
         }
@@ -77,7 +81,9 @@ enum StrokeMatcher {
         let cost: CGFloat
         let feedback: StrokeFeedback
         static let reject = Fit(cost: 1, feedback: .missing)
-        static let unmatched: CGFloat = 0.185
+        // Reserve "missing" for strokes with no plausible match. A close
+        // stroke can still need a correction and prevent a Good suggestion.
+        static let unmatched: CGFloat = 0.215
     }
 
     static func compare(_ ink: [[CGPoint]], to target: [[CGPoint]], directed: Bool) -> Handwriting {
@@ -91,18 +97,36 @@ enum StrokeMatcher {
         guard span > 0.08, max(goal.width, goal.height) > 0 else { return best }
         let scale = max(goal.width, goal.height) / span
         guard (0.30...5.0).contains(scale) else { return best }
-        let fitted = ink.map { line in
-            Line(line.map { CGPoint(x: goal.midX + ($0.x - box.midX) * scale,
-                                    y: goal.midY + ($0.y - box.midY) * scale) })
+        func fitted(x: CGFloat, y: CGFloat) -> Handwriting {
+            let transformed = ink.map { line in
+                Line(line.map { CGPoint(x: goal.midX + ($0.x - box.midX) * x,
+                                        y: goal.midY + ($0.y - box.midY) * y) })
+            }
+            var result = measure(transformed, against: model, directed: directed)
+            result.modelToInk = CGAffineTransform(a: 1 / x, b: 0, c: 0, d: 1 / y,
+                                                  tx: box.midX - goal.midX / x,
+                                                  ty: box.midY - goal.midY / y)
+            return result
         }
-        var candidate = measure(fitted, against: model, directed: directed)
-        if candidate.score > best.score {
-            candidate.modelToInk = CGAffineTransform(a: 1 / scale, b: 0, c: 0, d: 1 / scale,
-                                                      tx: box.midX - goal.midX / scale,
-                                                      ty: box.midY - goal.midY / scale)
-            best = candidate
+        let uniform = fitted(x: scale, y: scale)
+        if uniform.score > best.score { best = uniform }
+        // A learner can draw a wider 月 without stretching its height. Keep
+        // the uniform match as a candidate. Only try correcting the aspect
+        // of a full drawing with a meaningful extent along both axes.
+        if best.focus != nil, model.count >= 3, model.count == ink.count,
+           min(box.width, box.height) > 0.23 * span,
+           min(goal.width, goal.height) > 0.23 * max(goal.width, goal.height) {
+            let x = min(scale * 1.25, max(scale / 1.25, goal.width / box.width))
+            let y = min(scale * 1.25, max(scale / 1.25, goal.height / box.height))
+            if abs(x - y) > 0.02 * scale {
+                let adjusted = fitted(x: x, y: y)
+                if adjusted.score > best.score, adjusted.missing.count <= best.missing.count {
+                    best = adjusted
+                }
+            }
         }
-        if best.focus != nil {
+        // The balanced transform already maps both axes back to the pen.
+        if best.focus != nil, best.modelToInk.a == best.modelToInk.d {
             // A missing stroke can be the leftmost point of the whole
             // character (the second stroke of 清). Place the repair using
             // the same set of sound strokes on each side. Changing the

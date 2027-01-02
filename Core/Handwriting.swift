@@ -17,10 +17,25 @@ public struct WritingGrid: Sendable {
     }
 }
 
+/// A small gap or junction can carry more information than the average
+/// distance between two strokes. Only apply these checks to whole forms.
+enum StrokeLandmark: String {
+    case atBar = "己", aboveBar = "已", apart = "八", together = "入"
+
+    /// Find a point on the upper side of the descending stroke, excluding
+    /// its tip. The check and the replacement arrow use the same junction.
+    static func junction(on stroke: [CGPoint], near start: CGPoint) -> CGPoint? {
+        let side = Brush.resample(stroke, count: 65).dropFirst(6).prefix(36)
+        func distance(_ point: CGPoint) -> CGFloat { hypot(point.x - start.x, point.y - start.y) }
+        return side.min(by: { distance($0) < distance($1) })
+    }
+}
+
 /// All feedback refers to the reference stroke number. A stroke can have
 /// the right shape but run backwards. Order is evaluated independently.
 public enum StrokeFeedback: Equatable, Sendable {
     case matched, missing, backwards, short, long, position, shape
+    case atBar, aboveBar, apart, together
 }
 
 public struct Handwriting: Sendable, Equatable {
@@ -28,11 +43,48 @@ public struct Handwriting: Sendable, Equatable {
     public let coverage, precision: Double
     /// Drawn stroke to reference stroke, at most once each.
     public let matches: [Int?]
-    public let feedback: [StrokeFeedback]
+    public private(set) var feedback: [StrokeFeedback]
     /// An explicitly supplied counterpart, never a general OCR guess.
     public internal(set) var closerForm: String?
     /// From the normalized model square back to the learner’s original square.
     public internal(set) var modelToInk = CGAffineTransform.identity
+
+    /// Read relationships in the writer's coordinates. Requiring a complete,
+    /// ordered assignment prevents an extra mark from supplying a landmark.
+    mutating func check(_ landmark: StrokeLandmark, in lines: [[CGPoint]]) {
+        guard drawn == expected, score >= 0.5, !feedback.contains(.backwards),
+              matches == lines.indices.map(Optional.some) else { return }
+        switch landmark {
+        case .atBar, .aboveBar:
+            guard lines.count == 3, let top = lines[0].first, let bar = lines[1].first,
+                  let start = lines[2].first else { return }
+            let height = bar.y - top.y
+            guard height > 0.05 else { return }
+            let rise = (bar.y - start.y) / height
+            // The printed tip of 己 rises about a quarter of the way up.
+            // Keep some room for pen wobble, with a shared boundary so a
+            // single drawing cannot pass for both characters.
+            if landmark == .atBar, !(-0.25..<0.375).contains(rise) { feedback[2] = .atBar }
+            if landmark == .aboveBar, !(0.375...0.92).contains(rise) { feedback[2] = .aboveBar }
+        case .apart, .together:
+            guard lines.count == 2, let start = lines[0].first, let left = lines[0].last,
+                  let right = lines[1].last, right.x - left.x > 0.15 else { return }
+            // In 八 both strokes stay apart all the way down. In 入 the
+            // first stroke starts on the side of the second, below its tip.
+            // Sample by distance so a two-point flick can cross another line.
+            let radius = (right.x - left.x) * 0.06
+            if landmark == .apart {
+                let second = Brush.resample(lines[1], count: 65)
+                let touches = Brush.resample(lines[0], count: 49).contains { p in
+                    second.contains { hypot(p.x - $0.x, p.y - $0.y) < radius }
+                }
+                if touches { feedback[0] = .apart }
+            } else if let meeting = StrokeLandmark.junction(on: lines[1], near: start),
+                      hypot(start.x - meeting.x, start.y - meeting.y) >= radius {
+                feedback[0] = .together
+            }
+        }
+    }
 
     public var score: Double {
         coverage + precision == 0 ? 0 : 2 * coverage * precision / (coverage + precision)
@@ -86,6 +138,7 @@ extension Brush {
         let target = guide ?? approximateSketch(in: square)
         guard !target.contains(where: \.isEmpty) else { return emptyMatch(drawn.count) }
         var result = StrokeMatcher.compare(ink, to: target, directed: guide != nil)
+        if let landmark, guide != nil { result.check(landmark, in: ink) }
         // A beginner may write 饭 when prompted for 飯. Only name the
         // counterpart when a complete, ordered drawing favors it by a margin.
         if let other, other.brush.paths.count == drawn.count, result.score < 0.94 {

@@ -65,6 +65,190 @@ private let square = WritingGrid.square
     }
 }
 
+/// These points were drawn independently of the font. In both examples
+/// the horizontal strokes touch the frame instead of ending in its ink.
+@Test func broaderPenStrokesStillBelongToTheirComponents() throws {
+    let library = try sample.get()
+    let drawings: [String: [[[Int]]]] = [
+        "月": [[[27,13],[26,51],[22,74],[12,89]], [[27,14],[75,10],[76,88],[63,78]],
+              [[26,37],[66,36]], [[26,59],[68,58]]],
+        "車": [[[13,20],[84,18]], [[23,30],[25,61]], [[24,31],[76,28],[74,61]], [[25,45],[74,44]],
+              [[25,59],[74,57]], [[10,73],[90,70]], [[50,8],[50,92]]]
+    ]
+    for (key, points) in drawings {
+        let brush = try #require(library.writingModel(key))
+        for (size, x, y) in [(1.0, 0.0, 0.0), (0.45, 0.12, 0.4)] {
+            let lines = points.map { line in line.map {
+                CGPoint(x: x + size * Double($0[0]) / 100, y: y + size * Double($0[1]) / 100)
+            } }
+            let result = brush.compare(lines, in: square)
+            #expect(result.matches == lines.indices.map(Optional.some), "\(key) \(size)")
+            #expect(result.suggestion != .again, "\(key) \(size)")
+            for part in brush.parts {
+                #expect(result.found(in: part) == part.strokes.count)
+            }
+            var repeated = lines
+            repeated[3] = repeated[2]
+            #expect(brush.compare(repeated, in: square).suggestion != .good)
+        }
+    }
+}
+
+@Test func smallOpeningsCanChangeWhichCharacterWasWritten() throws {
+    let library = try sample.get()
+    for (key, other, index) in [("已", "己", 2), ("己", "已", 2), ("入", "八", 0), ("八", "入", 0)] {
+        let model = try #require(library.writingModel(key))
+        let variant = try #require(library.writingModel(other))
+        for size in [1.0, 0.48] {
+            let lines = variant.sketch(in: square).map { line in line.map {
+                CGPoint(x: size * $0.x + (1 - size) * 0.25, y: size * $0.y + (1 - size) * 0.7)
+            } }
+            let comparison = model.compare(lines, in: square)
+            #expect(comparison.suggestion != .good, "\(other) for \(key)")
+            #expect(comparison.feedback[index] != .matched, "\(other) for \(key)")
+            #expect(variant.compare(lines, in: square).suggestion == .good)
+        }
+    }
+}
+
+@Test func startingAtTheBarAndCrossingItNeedDifferentRepairs() throws {
+    let library = try sample.get()
+    for (target, other, cue) in [("已", "己", StrokeFeedback.aboveBar), ("己", "已", .atBar),
+                                 ("入", "八", .together), ("八", "入", .apart)] {
+        let brush = try #require(library.writingModel(target))
+        let mistaken = try #require(library.writingModel(other))
+        var turn = WritingRound()
+        turn.lines = mistaken.sketch(in: square)
+        turn.check(brush)
+        let first = try #require(turn.first)
+        let index = try #require(turn.repairable)
+        #expect(first.feedback[index] == cue)
+        #expect(first.suggestion == .hard)
+        let prior = turn.lines
+        turn.fixStroke()
+        let replacement = try #require(turn.guidePath(brush))
+        #expect(replacement.index == index)
+        turn.lines.append(replacement.points)
+        turn.check(brush)
+        #expect(turn.lines.count == prior.count)
+        for i in prior.indices where i != index { #expect(turn.lines[i] == prior[i]) }
+        #expect(turn.first == first)
+        #expect(turn.suggestion == .hard)
+        #expect(turn.result?.feedback[index] != cue)
+        let fixed = try #require(turn.result)
+        #expect(fixed.suggestion == .good, "\(target) after replacing stroke \(index + 1) had \(fixed.feedback)")
+    }
+}
+
+@Test func touchingInTheMiddleDoesNotCountAsAnOpening() throws {
+    let library = try sample.get()
+    let eight = try #require(library.writingModel("八"))
+    let cross = [[CGPoint(x: 0.51, y: 0.33), CGPoint(x: 0.35, y: 0.51),
+                  CGPoint(x: 0.18, y: 0.70), CGPoint(x: 0.05, y: 0.81)],
+                 [CGPoint(x: 0.36, y: 0.18), CGPoint(x: 0.56, y: 0.56),
+                  CGPoint(x: 0.74, y: 0.74), CGPoint(x: 0.95, y: 0.80)]]
+    let answer = eight.compare(cross, in: square)
+    #expect(answer.feedback[0] == .apart)
+    #expect(answer.suggestion != .good)
+}
+
+@Test func correctionStartsOnTheLineThatStayedOnThePad() throws {
+    let library = try sample.get()
+    let enter = try #require(library.writingModel("入"))
+    let eight = try #require(library.writingModel("八"))
+    let selfForm = try #require(library.writingModel("己"))
+    let already = try #require(library.writingModel("已"))
+    let original = selfForm.sketch(in: square)
+    var detached = original
+    detached[2] = [CGPoint(x: 0.18, y: 0.56)] + detached[2].dropFirst(3)
+    var shifted = original
+    shifted[1] = shifted[1].map { CGPoint(x: $0.x, y: $0.y + 0.09) }
+    let cases: [(Brush, [[CGPoint]], StrokeFeedback)] = [
+        (enter, eight.sketch(in: square), .together),
+        (selfForm, already.sketch(in: square), .atBar),
+        (selfForm, detached, .atBar), (selfForm, shifted, .atBar),
+        (already, original, .aboveBar)
+    ]
+    for (brush, lines, cue) in cases {
+        for size in [1.0, 0.45] {
+            var turn = WritingRound()
+            turn.lines = lines.map { line in line.map {
+                CGPoint(x: size * $0.x + (1 - size) * 0.2, y: size * $0.y + (1 - size) * 0.8)
+            } }
+            turn.check(brush)
+            let first = try #require(turn.first)
+            let index = try #require(turn.repairable, "\(cue) at \(size) had \(first.feedback)")
+            #expect(first.feedback[index] == cue)
+            turn.fixStroke()
+            let path = try #require(turn.guidePath(brush))
+            let start = try #require(path.points.first)
+            if cue == .together {
+                let retained = try #require(turn.lines.first)
+                let contact = Brush.resample(retained, count: 1024)
+                let distance = try #require(contact.map { hypot(start.x - $0.x, start.y - $0.y) }.min())
+                #expect(distance < 0.002 * size)
+            } else {
+                let bar = turn.lines[1][0]
+                let height = bar.y - turn.lines[0][0].y
+                let rise = (bar.y - start.y) / height
+                #expect(abs(rise - (cue == .atBar ? 0 : 0.5)) < 0.05)
+                #expect(abs(start.x - bar.x) < 0.02 * size)
+            }
+            turn.lines.append(path.points)
+            turn.check(brush)
+            let second = try #require(turn.result)
+            #expect(second.feedback[index] == .matched, "\(cue) at \(size) had \(second.feedback)")
+            #expect(turn.first == first && turn.suggestion == .hard)
+        }
+    }
+}
+
+@Test func gapsNeedACompleteOrderedDrawingAndAnIdentifiedModel() throws {
+    let library = try sample.get()
+    let key = try #require(library.writingModel("己"))
+    let other = try #require(library.writingModel("已"))
+    let lines = other.sketch(in: square)
+    for invalid in [Array(lines.prefix(2)), lines + [lines[0]], [lines[1], lines[0], lines[2]],
+                    [lines[0].reversed().map { $0 }, lines[1], lines[2]]] {
+        #expect(!key.compare(invalid, in: square).feedback.contains(.atBar))
+    }
+    let changed = try Brush(strokes: key.outlines.map { $0 + " " }, parts: key.parts)
+    #expect(changed.guide(in: square) == nil)
+    #expect(!changed.compare(lines, in: square).feedback.contains(.atBar))
+}
+
+@Test func traditionalDropStartsLikeTheTopOfWang() throws {
+    let library = try sample.get()
+    let traditional = try #require(library.writingModel("丟"))
+    let simplified = try #require(library.writingModel("丢"))
+    let first = try #require(traditional.guide(in: square)?.first)
+    let mainland = try #require(simplified.guide(in: square)?.first)
+    #expect(first.last!.x > first.first!.x + 0.35)
+    #expect(mainland.last!.x < mainland.first!.x)
+    #expect(traditional.parts.first?.symbol == "王")
+    #expect(traditional.compare(simplified.sketch(in: square), in: square).feedback.first == .backwards)
+    #expect(simplified.compare(traditional.sketch(in: square), in: square).feedback.first == .backwards)
+}
+
+@Test func householdStartsWithTwoLeftFallingStrokesInTaiwan() throws {
+    let library = try sample.get()
+    let traditional = try #require(library.writingModel("戶"))
+    let simplified = try #require(library.writingModel("户"))
+    let lines = try #require(traditional.guide(in: square))
+    let mainland = try #require(simplified.guide(in: square))
+    #expect(lines.count == 4 && mainland.count == 4)
+    #expect(lines[0].first!.x > lines[0].last!.x + 0.15)
+    #expect(lines[0].first!.y < lines[0].last!.y)
+    #expect(lines[1].last!.x < lines[1].first!.x)
+    #expect(lines[1].last!.y > lines[1].first!.y + 0.5)
+    #expect(lines[2].last!.x > lines[2].first!.x)
+    #expect(lines[3].last!.x > lines[3].first!.x)
+    #expect(mainland[0].last!.x > mainland[0].first!.x)
+    #expect(traditional.compare(mainland, in: square).suggestion != .good)
+    #expect(simplified.compare(lines, in: square).suggestion != .good)
+    #expect(traditional.parts.flatMap(\.strokes).sorted() == [0, 1, 2, 3])
+}
+
 @Test func similarSilhouettesWithDifferentProportionsGetFeedback() throws {
     let library = try sample.get()
     for (a, b) in [("土", "士"), ("士", "土"), ("木", "大"), ("人", "入"), ("日", "口"), ("牛", "午"),
@@ -490,8 +674,22 @@ private let square = WritingGrid.square
             #expect(original.closerForm == nil && original.suggestion == .good)
         }
     }
-    let related = "大土士木千干用日口人入牛午王目好太白山小清林飯米可車門問言"
-    for key in Set(Deck.everydayCharacters + related.map(String.init)).sorted() {
+    let related = "大土士木千干用日口人入牛午王目好太白山小清林飯米可車門問言已己八丟丢"
+    var targets = Set(Deck.everydayCharacters + related.map(String.init))
+    if ProcessInfo.processInfo.environment["HANZI_ALL_PAIRS"] == "1" {
+        let url = try #require(TaiwanFiles.resource("Models", type: "json"))
+        let model = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        let extras = try #require(model["glyphs"] as? [String: Any])
+        for key in extras.keys.sorted() where forms[key] == nil {
+            let brush = try #require(library.writingModel(key))
+            forms[key] = brush
+            spelling[key] = key
+            groups[brush.paths.count, default: []].append(key)
+        }
+        targets = Set(forms.keys)
+        #expect(targets.count >= 1_821)
+    }
+    for key in targets.sorted() {
         guard let target = forms[key], let base = spelling[key] else { continue }
         let contrast = library.alternateModel(for: base, printed: key)
         for other in groups[target.paths.count, default: []] where key != other {

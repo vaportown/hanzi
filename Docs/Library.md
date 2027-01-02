@@ -113,7 +113,13 @@ bash Scripts/preflight.sh
 
 Both writing tools use the same outlines and pen paths. The pinned source draws 内 and 內 with a short final mark. For 內, the generator keeps the frame and fits the two strokes of 入 from the same source to it. The right-falling stroke starts above the frame and passes through the top. Compare [Taiwan’s entry for 內](https://dict.variants.moe.edu.tw/dictView.jsp?ID=2683) and [the stroke order](https://stroke-order.learningweb.moe.edu.tw/dictMean.jsp?ID=20839&la=0).
 
+Check the first stroke of 戶 in 開戶 and the top of 丟. The pinned drawings begin like 户 and 丢. The Taiwan drawing for 戶 uses the first four strokes of 所, scaled to fill the square. Its first two strokes fall to the left. The first stroke of 丟 comes from 王 and runs to the right. Check the [entry for 戶](https://dict.variants.moe.edu.tw/dictView.jsp?ID=16592), [its stroke order](https://stroke-order.learningweb.moe.edu.tw/dictMean.jsp?ID=25142), and the [entry for 丟](https://dict.variants.moe.edu.tw/dictView.jsp?ID=144). All of these adjustments use the same licensed graphics.
+
 `guides.py` extracts the pen paths for those outlines. It rounds coordinates to the nearest unit and keys each group by the digest of its ordered outlines. If an update changes a shape, the reader compares its outlines without a direction hint until a matching guide ships. Run `HANZI_CHECK_INK=1 swift test --disable-automatic-resolution -j 4` to check missing, distorted, and reversed strokes across every bundled form.
+
+Use `HANZI_CHECK_INK=1 HANZI_ALL_PAIRS=1 swift test -c release --disable-automatic-resolution -j 4 --filter similarLookingModelsRemainDistinct` for every pair of distinct reference forms with the same stroke count. The normal sweep checks the beginner set and selected look-alikes against the reader. Both use reference paths. Try independent handwriting as well.
+
+When the pen reaches past a printed tip, the comparison measures length separately from shape. A complete drawing can stretch or shrink along one axis by up to a factor of 1.25. For [己](https://dict.variants.moe.edu.tw/dictView.jsp?ID=12656) and [已](https://dict.variants.moe.edu.tw/dictView.jsp?ID=12663), compare where stroke 3 starts relative to the two bars. For [八](https://dict.variants.moe.edu.tw/dictView.jsp?educode=A00285) and [入](https://dict.variants.moe.edu.tw/dictView.jsp?educode=A00281), check whether the first stroke meets the second. The app offers those cues only for a matching model with a complete, ordered drawing.
 
 ## Rebuild the book face
 

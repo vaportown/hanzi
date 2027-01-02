@@ -46,7 +46,7 @@ def build(source):
     output = {
         "notice": "Arphic Technology Co., Ltd. © 1999. Arphic Public License. "
                   "Make Me a Hanzi stroke medians subset reformatted by Hanzi on 2027-01-02. "
-                  "Hanzi fitted the paths of 入 to 內 on the same date. "
+                  "Hanzi adapted the pen paths of 入 for 內, 所 for 戶, and 王 for 丟 on the same date. "
                   "No warranty. See Library/Notices/ARPHICPL.TXT.",
         "guides": guides,
     }
