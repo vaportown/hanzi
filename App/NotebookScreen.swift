@@ -6,6 +6,7 @@ struct NotebookScreen: View {
     @AppStorage("pace") private var pace = 8
     @AppStorage("cards.everyday") private var everyday = true
     @State private var showPace = false
+    @State private var showSkills = false
     @State private var allSaved = false
     @State private var allRecent = false
 
@@ -27,6 +28,7 @@ struct NotebookScreen: View {
                 let today = book.today(at: clock.date)
                 VStack(alignment: .leading, spacing: 19) {
                     progress(count: encountered, today: today)
+                    skillProgress
                     if !due.isEmpty {
                         LabelLine("\(due.count) ready to revisit", tint: .vermilion)
                         WordList(terms: Array(due.prefix(6)), mode: .hanzi, practice: true)
@@ -91,6 +93,46 @@ struct NotebookScreen: View {
                 }
             }
         }
+    }
+
+    private var skillProgress: some View {
+        let traditional = model.preferences.writeTraditional && model.library.supportsForms
+        let script = traditional ? "Traditional" : "Simplified"
+        return DisclosureGroup(isExpanded: $showSkills) {
+            let progress = CharacterProgress(model.notebook, in: model.library, traditional: traditional)
+            VStack(alignment: .leading, spacing: 10) {
+                status("Reading", progress.reading)
+                status("Writing · " + script, progress.writing)
+                Text(progress.both == 1 ? "1 character in review for both skills." :
+                        "\(progress.both) characters in review for both skills.")
+                    .font(.subheadline.weight(.semibold))
+                if progress.readingOnly > 0 {
+                    let gap = progress.readingOnly
+                    Text("\(gap) \(gap == 1 ? "character is" : "characters are") further along in reading. Try Write from memory in Cards.")
+                        .font(.subheadline)
+                }
+                Text("A character moves into review after its learning steps. Writing counts use your chosen script. Shared shapes count in either script.")
+                    .font(.footnote).foregroundStyle(Color.secondaryInk)
+            }
+            .padding(.vertical, 8).frame(maxWidth: .infinity, alignment: .leading)
+        } label: {
+            Label("Reading and writing", systemImage: "pencil.line")
+                .font(.headline).frame(minHeight: 44)
+        }
+        .tint(.jade)
+        .accessibilityIdentifier("notebook.skills")
+        .walk("notebook.skills") { showSkills.toggle() }
+    }
+
+    private func status(_ title: String, _ count: CharacterProgress.Counts) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title).font(.subheadline.weight(.medium))
+            Text("\(count.inReview) in review · \(count.started - count.inReview) learning")
+                .font(.subheadline.monospacedDigit()).foregroundStyle(Color.secondaryInk)
+            ProgressView(value: Double(count.inReview), total: Double(max(1, count.started)))
+                .tint(.jade).accessibilityHidden(true)
+        }
+        .accessibilityElement(children: .combine)
     }
 
     @ViewBuilder private func progress(count: Int, today: Int) -> some View {

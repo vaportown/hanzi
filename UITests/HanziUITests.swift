@@ -1,6 +1,114 @@
 import XCTest
 
 final class HanziUITests: XCTestCase {
+    private enum ScrollTarget { case automatic, above, below }
+
+    /// Each accessibility query traverses the hosted simulator's view tree.
+    /// Wait only if needed and stop scrolling as soon as the target is ready.
+    @MainActor
+    private func tapVisible(_ target: XCUIElement, id: String, in app: XCUIApplication,
+                            timeout: TimeInterval, swipes: Int, scroll: ScrollTarget = .automatic) {
+        guard target.exists || target.waitForExistence(timeout: timeout) else {
+            XCTFail("Missing \(id)")
+            return
+        }
+        for attempt in 0...swipes {
+            if target.isHittable {
+                target.tap()
+                return
+            }
+            guard attempt < swipes else { break }
+            // Buttons above a preserved scroll position can have a negative
+            // midpoint. A lazy row without a frame needs an explicit direction.
+            let frame = target.frame
+            let above = scroll == .above ||
+                (scroll == .automatic && !frame.isEmpty && frame.midY < app.frame.midY)
+            if above { app.swipeDown(velocity: .slow) }
+            else { app.swipeUp(velocity: .slow) }
+        }
+        XCTFail("Could not tap \(id)")
+    }
+
+    @MainActor
+    func testDrawAcrossTabsAndSwipeTheDeck() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-hanzi-walk", "-clear-example", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        func find(_ id: String) -> XCUIElement {
+            app.descendants(matching: .any).matching(identifier: id).firstMatch
+        }
+        func tap(_ id: String) {
+            tapVisible(find(id), id: id, in: app, timeout: 10, swipes: 0)
+        }
+        func draw(_ start: CGVector, _ finish: CGVector) {
+            let pad = find("card.pad")
+            XCTAssertTrue(pad.waitForExistence(timeout: 6))
+            let point = pad.coordinate(withNormalizedOffset: start)
+            point.press(forDuration: 0.08, thenDragTo: pad.coordinate(withNormalizedOffset: finish),
+                        withVelocity: .slow, thenHoldForDuration: 0.05)
+        }
+        func move(_ right: Bool, short: Bool = false) {
+            let text = find("card.text")
+            XCTAssertTrue(text.waitForExistence(timeout: 6))
+            let y = (text.frame.midY - app.frame.minY) / app.frame.height
+            let a = app.coordinate(withNormalizedOffset: CGVector(dx: short ? 0.42 : 0.22, dy: y))
+            let b = app.coordinate(withNormalizedOffset: CGVector(dx: short ? 0.55 : 0.78, dy: y))
+            (right ? a : b).press(forDuration: 0.05, thenDragTo: right ? b : a,
+                                  withVelocity: .slow, thenHoldForDuration: 0.08)
+        }
+
+        XCTAssertTrue(find("tab.Cards").waitForExistence(timeout: 25))
+        tap("tab.Cards")
+        tap("cards.writing")
+        XCTAssertTrue(find("card.flip").waitForExistence(timeout: 6))
+        XCTAssertFalse(find("card.flip").isEnabled)
+        XCTAssertFalse(find("card.reading").exists)
+        draw(CGVector(dx: 0.52, dy: 0.2), CGVector(dx: 0.52, dy: 0.8))
+        XCTAssertTrue(app.staticTexts["1 stroke"].waitForExistence(timeout: 5))
+        XCTAssertFalse(find("card.skipWriting").exists)
+        tap("tab.Cards")
+        let keep = app.alerts.buttons["Keep writing"]
+        XCTAssertTrue(keep.waitForExistence(timeout: 6))
+        keep.tap()
+        XCTAssertTrue(app.staticTexts["1 stroke"].waitForExistence(timeout: 5))
+        tap("tab.Notebook")
+        XCTAssertTrue(find("settings").waitForExistence(timeout: 6))
+        tap("tab.Cards")
+        XCTAssertTrue(app.staticTexts["1 stroke"].waitForExistence(timeout: 5))
+        tap("card.undo")
+        XCTAssertTrue(find("card.skipWriting").waitForExistence(timeout: 6))
+        XCTAssertFalse(find("card.flip").isEnabled)
+        tap("card.inkHint")
+        XCTAssertTrue(find("card.inkClue").waitForExistence(timeout: 6))
+        tap("card.inkHint")
+        tap("card.inkHint")
+        draw(CGVector(dx: 0.15, dy: 0.52), CGVector(dx: 0.85, dy: 0.48))
+        XCTAssertTrue(find("card.flip").isEnabled)
+        tap("card.flip")
+        XCTAssertTrue(find("card.writing.result").waitForExistence(timeout: 6))
+        XCTAssertTrue(find("card.rate.Again").exists)
+        XCTAssertFalse(find("card.rate.Good").exists)
+        XCTAssertEqual(find("card.defer").label, "Skip rating")
+        tap("card.defer")
+        tap("back")
+        tap("cards.start")
+        XCTAssertTrue(find("card.text").waitForExistence(timeout: 6))
+        XCTAssertEqual(find("card.text").label, "米")
+        move(true, short: true)
+        XCTAssertEqual(find("card.text").label, "米")
+        XCTAssertFalse(find("card.reading").exists)
+        move(false)
+        XCTAssertEqual(find("card.text").label, "饭")
+        XCTAssertFalse(find("card.reading").exists)
+        move(true)
+        XCTAssertTrue(find("card.reading").waitForExistence(timeout: 6))
+        move(true)
+        XCTAssertTrue(find("card.flip").waitForExistence(timeout: 6))
+        XCTAssertFalse(find("card.reading").exists)
+        XCTAssertEqual(find("card.text").label, "你")
+    }
+
     @MainActor
     func testTapPracticeAndRecover() throws {
         continueAfterFailure = false
@@ -11,11 +119,7 @@ final class HanziUITests: XCTestCase {
             app.descendants(matching: .any).matching(identifier: id).firstMatch
         }
         func tap(_ id: String) {
-            let target = element(id)
-            XCTAssertTrue(target.waitForExistence(timeout: 10), id)
-            for _ in 0..<3 where !target.isHittable { app.swipeUp(velocity: .slow) }
-            XCTAssertTrue(target.isHittable, id)
-            target.tap()
+            tapVisible(element(id), id: id, in: app, timeout: 10, swipes: 3, scroll: .below)
         }
 
         XCTAssertTrue(element("ink.饭").waitForExistence(timeout: 25))
@@ -146,8 +250,20 @@ final class HanziUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(element("tab.Notebook").waitForExistence(timeout: 25))
         tap("tab.Notebook")
-        XCTAssertTrue(element("term.饭").waitForExistence(timeout: 5))
-        tap("notebook.stamps")
+        // Saved is a lazy list below Reading and writing and Ink stamps.
+        // Bring the row on screen, then distinguish a bookmark from a recent read.
+        let saved = element("term.饭")
+        for _ in 0..<3 {
+            if saved.exists && saved.isHittable { break }
+            app.swipeUp(velocity: .slow)
+        }
+        XCTAssertTrue(saved.waitForExistence(timeout: 5))
+        XCTAssertTrue(saved.isHittable)
+        saved.tap()
+        XCTAssertTrue(element("save").waitForExistence(timeout: 5))
+        XCTAssertEqual(element("save").label, "Remove bookmark")
+        tap("back")
+        tapVisible(element("notebook.stamps"), id: "notebook.stamps", in: app, timeout: 10, swipes: 3)
         tap("stamp.rice")
         tap("stamp.play")
         tap("picture.hint")
@@ -175,14 +291,7 @@ extension HanziUITests {
             app.descendants(matching: .any).matching(identifier: id).firstMatch
         }
         func tap(_ id: String) {
-            let target = element(id)
-            XCTAssertTrue(target.waitForExistence(timeout: 10), id)
-            for _ in 0..<4 where !target.isHittable {
-                if target.frame.midY < app.frame.midY { app.swipeDown(velocity: .slow) }
-                else { app.swipeUp(velocity: .slow) }
-            }
-            XCTAssertTrue(target.isHittable, id)
-            target.tap()
+            tapVisible(element(id), id: id, in: app, timeout: 10, swipes: 4)
         }
         XCTAssertTrue(element("tab.Cards").waitForExistence(timeout: 25))
         tap("tab.Cards")
@@ -235,7 +344,8 @@ extension HanziUITests {
         tap("back")
         XCTAssertTrue(element("card.reading").waitForExistence(timeout: 5))
         tap("back")
-        tap("cards.start")
+        // Cards remembers where we opened Saved cards. Start is above it.
+        tapVisible(element("cards.start"), id: "cards.start", in: app, timeout: 10, swipes: 4, scroll: .above)
         XCTAssertTrue(element("card.occurrence").waitForExistence(timeout: 5))
         tap("card.flip")
         XCTAssertTrue(element("card.reading").waitForExistence(timeout: 5))
@@ -259,14 +369,7 @@ extension HanziUITests {
             app.descendants(matching: .any).matching(identifier: id).firstMatch
         }
         func tap(_ id: String) {
-            let target = find(id)
-            XCTAssertTrue(target.waitForExistence(timeout: 12), id)
-            for _ in 0..<3 where !target.isHittable {
-                if target.frame.midY < app.frame.midY { app.swipeDown(velocity: .slow) }
-                else { app.swipeUp(velocity: .slow) }
-            }
-            XCTAssertTrue(target.isHittable, id)
-            target.tap()
+            tapVisible(find(id), id: id, in: app, timeout: 12, swipes: 3)
         }
         XCTAssertTrue(find("tab.Cards").waitForExistence(timeout: 25))
         tap("tab.Cards")
@@ -296,16 +399,11 @@ extension HanziUITests {
             app.descendants(matching: .any).matching(identifier: id).firstMatch
         }
         func tap(_ id: String) {
-            let target = find(id)
-            XCTAssertTrue(target.waitForExistence(timeout: 12), id)
-            for _ in 0..<5 where !target.isHittable {
-                if target.frame.midY > 0 && target.frame.midY < app.frame.midY { app.swipeDown(velocity: .slow) }
-                else { app.swipeUp(velocity: .slow) }
-            }
-            XCTAssertTrue(target.isHittable, id)
-            target.tap()
+            tapVisible(find(id), id: id, in: app, timeout: 12, swipes: 5)
         }
         XCTAssertTrue(find("tab.Cards").waitForExistence(timeout: 25))
+        tap("reveal")
+        XCTAssertTrue(find("meaning").waitForExistence(timeout: 5))
         tap("tab.Cards")
         tap("cards.taiwan")
         tap("course.language")
@@ -325,6 +423,7 @@ extension HanziUITests {
         tap("back")
         tap("tab.Explore")
         XCTAssertFalse(find("form.simplified").exists)
+        XCTAssertFalse(find("meaning").exists)
         tap("reveal")
         XCTAssertTrue(find("form.simplified").waitForExistence(timeout: 5))
         tap("form.simplified")

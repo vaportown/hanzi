@@ -204,6 +204,9 @@ struct HintShelf: View {
         .walk("hints.tone") { select(.rhythm) }
         .walk("hints.print") { select(.print) }
         .walk("hints.next") { if let next { select(next) } }
+        #if DEBUG && targetEnvironment(simulator)
+        .walk("reader.inspectClues") { if usage == .reader { Walk.readerClues = revealed } }
+        #endif
     }
 
     @ViewBuilder private func nextButton(_ cue: Clue?) -> some View {

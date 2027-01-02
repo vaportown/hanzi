@@ -87,6 +87,7 @@ class WalkTests(unittest.TestCase):
         self.assertEqual(test[test.index("-xctestrun") + 1], str(manifest))
         self.assertIn("platform=iOS Simulator,id=phone", test)
         self.assertTrue(run.call_args.kwargs["check"])
+        self.assertEqual(run.call_args.kwargs["timeout"], walk.GESTURE_SECONDS)
 
     def test_missing_or_ambiguous_test_run_stops_before_launch(self):
         with patch("subprocess.run") as run:
@@ -98,7 +99,7 @@ class WalkTests(unittest.TestCase):
             run.assert_not_called()
 
     def test_gesture_timeout_fails_the_walk_and_releases_the_phone(self):
-        timeout = subprocess.TimeoutExpired("controls.py", 710)
+        timeout = subprocess.TimeoutExpired("controls.py", walk.GESTURE_SECONDS + 30)
         with patch.dict(os.environ, HANZI_CI_CONTROLS="1", HANZI_WALK_DEVICE="", HANZI_DERIVED=str(self.derived)), \
                 patch.object(walk, "runtime", return_value=("model", "system")), \
                 patch.object(walk, "sim", return_value="phone") as sim, \
@@ -109,6 +110,7 @@ class WalkTests(unittest.TestCase):
                 walk.main()
         build.assert_called_once_with(self.derived, controls=True)
         self.assertEqual(run.call_args.args[0], [sys.executable, "Scripts/controls.py", "phone", self.derived])
+        self.assertEqual(run.call_args.kwargs["timeout"], walk.GESTURE_SECONDS + 30)
         self.assertEqual([invocation.args for invocation in sim.call_args_list[-2:]],
                          [("shutdown", "phone"), ("delete", "phone")])
 

@@ -18,6 +18,8 @@ Hanzi helps you read Mandarin you recognize by ear. On iPhone or iPad, open **Ca
 4. **Turn a card.** On **Cards**, tap **Start**. Try remembering the sound and meaning before asking for help. **Show answer** lets you compare your guess. Only a grade changes the review date.
 5. **Look inside 饭.** In **Explore**, tap **Picture** for a clue, then tap the three strokes on the left of 饭. They form 饣, the short form of 食. On the right, compare 反 *fǎn* with 饭 *fàn*. Follow 火 into 炒饭 for a cooking clue.
 
+Switch tabs to look something up without losing your place. Tap the selected tab again to return to its start. If you follow a word from an answer, **Back to card** takes you straight back. Private lessons have a separate close button.
+
 ## Learn both scripts
 
 Open **Cards → Taiwan → Scripts and sound** and choose **Use Taiwan Mandarin**. Read 我還沒還書. Tap the second 還 to hear *huán*, then compare it with 还. A saved word keeps its place and its review date when you switch. Turn on Zhuyin or practice handwriting separately. Try 頭髮 for hair and 發票 for a receipt. Both use 发 in Simplified Chinese.
@@ -52,19 +54,27 @@ The palette button opens **Hints & touch**. Tap **Try your hints** to test the o
 
 <p>
   <img src="Docs/voice.png" width="30%" alt="The familiar 牛肉面 remains visible with three spaces before it">
-  <img src="Docs/cards.png" width="30%" alt="A flashcard for 米 turned over: mǐ, rice, the brush character and four rating buttons">
+  <img src="Docs/cards.png" width="30%" alt="A revealed 米 card with mǐ, rice, swipe directions, and four rating buttons">
   <img src="Docs/story.png" width="30%" alt="The story of drawing feet on a snake and when to say 画蛇添足">
 </p>
 
 ## Flashcards, three ways
 
-**Read** cards show a character or word. After turning a card, open **What felt familiar?** to compare two sounds or pick out a word by ear. **Listen** cards hide the writing and play a word or line. **Write** cards give the meaning, pinyin, and a word with a space to fill. Draw on the grid with a finger or Apple Pencil. Compare your strokes with the model, then choose your own rating.
+**Read** cards show a character or word. After turning a card, open **What felt familiar?** to compare two sounds or pick out a word by ear. **Listen** cards hide the writing and play a word or line.
+
+On either face, the arrows name the swipe actions. Swipe right to reveal. Swipe left for **Later** when there’s another card to try. After the answer, left means **Again** and right means **Good**. Use the buttons for all four ratings or turn off **Swipe cards** in **Card settings**.
+
+Open **Cards → Write from memory** on your first day. Use the meaning, sound, and a word with a blank when available. Draw with a finger or Apple Pencil. Tap **Check**. If you miss the second stroke of 清, compare the three water strokes with the eight in 青. Tap **Fix stroke 2** to keep the rest of your drawing.
 
 <p>
-  <img src="Docs/writing.png" width="30%" alt="A handwritten 木 beside the model, with a 98% shape score, four strokes in order and Good suggested">
+  <img src="Docs/writing.png" width="30%" alt="清 beside the model. The comparison finds ten of eleven strokes and marks the missing stroke in 氵.">
+  <img src="Docs/repair.png" width="30%" alt="An arrow guides stroke 2 while the other ten strokes stay in place.">
+  <img src="Docs/guided.png" width="30%" alt="A guided copy of 飯 has all twelve strokes. The learner can choose Again or Skip rating.">
 </p>
 
-Once a character settles in reading, it can join listening and writing practice. Each skill has its own FSRS-6 schedule. Writing in daily cards is optional. You can also try **Write from memory** or use the practice grid on a character’s answer.
+**Hint** gives a stroke count. Ask for more to see where to start, follow a stroke, and trace the whole outline. A hint before your first check turns the attempt into guided practice. Choose **Again** or **Skip rating**. On an independent attempt, grade your first try. The comparison suggests a rating, and you decide. It can miss handwriting variations. If a complete drawing looks closer to the other script, the comparison points out that form.
+
+Each skill has its own FSRS-6 schedule. Listening follows familiar readings. Daily cards mix in writing unless you turn it off. Choose **Write in Traditional** in **Card settings**. 饭 and 飯 have separate writing dates. 木 has one. See how many characters have reached review in both skills in **Notebook → Reading and writing**. Tracing a revealed reading card leaves your writing dates alone.
 
 **Everyday basics** starts with 394 reading cards, including whole expressions such as 多少錢. Saved items and a topic you choose can join the set. To bring the full library back into daily practice, turn off **Card settings → Everyday basics**. Cards outside the set keep their review dates.
 
@@ -94,7 +104,7 @@ There are **72 stamps and 216 scenes**. In one, the same 还 appears twice in �
 
 Pictures are optional. Edition 14 has clues for 366 standalone characters, 1,566 expressions, and 349 specific character positions. Each one is chosen for its meaning in context. A hint for the whole word is labeled. Some meanings are better left without a picture.
 
-**Build 10** includes edition 14, paired forms, the Taiwan course, and both phrasebooks. The bundled library works offline. **Notebook → Settings → Check for updates** downloads new dictionary editions. Install the app update for the new reading screens and exercises.
+**Build 12** includes edition 14, paired forms, handwriting guides, the Taiwan course, and both phrasebooks. The bundled library works offline. **Notebook → Settings → Check for updates** downloads new dictionary editions. Install the app update for the new reading screens and exercises.
 
 Try **铁** at the station. Two expressions will get you somewhere. The third will get you a latte. On the way up to the café, look for **梯**. Can you pick out the stairs that move?
 

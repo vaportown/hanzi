@@ -1,0 +1,535 @@
+import CoreGraphics
+import Foundation
+import Testing
+@testable import HanziKit
+
+private let root = URL(fileURLWithPath: #filePath)
+    .deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Library")
+private let sample = Result { try Library.bundled(at: root) }
+private let square = WritingGrid.square
+
+@Test func aRepeatedStrokeCannotFillTwoSlots() throws {
+    let brush = try #require(try sample.get().writingModel("木"))
+    var strokes = brush.sketch(in: square)
+    strokes[3] = strokes[2]
+    let result = brush.compare(strokes, in: square)
+    #expect(Set(result.matches.compactMap { $0 }).count == result.matches.compactMap { $0 }.count)
+    #expect(result.missing == [3])
+    #expect(result.suggestion != .good)
+
+    let rice = try #require(try sample.get().writingModel("飯"))
+    let left = try #require(rice.parts.first { $0.symbol == "飠" })
+    let model = rice.sketch(in: square)
+    for offset in [CGPoint.zero, CGPoint(x: 0.004, y: 0.006)] {
+        var repeated = model
+        repeated[5] = model[4].map { CGPoint(x: $0.x + offset.x, y: $0.y + offset.y) }
+        let result = rice.compare(repeated, in: square)
+        #expect(result.suggestion != .good)
+        #expect(result.missing == [5])
+        #expect(result.extra.count == 1)
+        #expect(result.found(in: left) == 7)
+    }
+}
+
+@Test func drawingAcrossInReverseNeedsDirectionFeedback() throws {
+    let brush = try #require(try sample.get().writingModel("一"))
+    let result = brush.compare([Array(brush.sketch(in: square)[0].reversed())], in: square)
+    #expect(result.suggestion == .hard)
+    #expect(result.missing.isEmpty)
+}
+
+@Test func aCorrectLeftSideKeepsItsPlaceIfTheRightSideIsEmpty() throws {
+    let brush = try #require(try sample.get().writingModel("清"))
+    let water = Array(brush.sketch(in: square).prefix(3))
+    let result = brush.compare(water, in: square)
+    #expect(result.matches == [0, 1, 2])
+    #expect(result.missing == Array(3..<brush.paths.count))
+    #expect(result.suggestion == .again)
+}
+
+@Test func roughIndependentFingerDrawingsAllowDifferencesInSizeAndSlant() throws {
+    let library = try sample.get()
+    let examples: [String: [[[Int]]]] = [
+        "木": [[[18,34],[80,32]], [[50,4],[49,93]], [[48,36],[32,61],[6,81]], [[53,37],[73,63],[94,78]]],
+        "一": [[[17,52],[34,51],[68,49],[84,49]]],
+        "二": [[[26,29],[71,27]], [[9,74],[47,72],[91,69]]],
+        "大": [[[18,38],[83,36]], [[51,5],[49,41],[41,65],[27,81],[6,91]], [[51,41],[74,76],[92,86]]],
+        "人": [[[53,9],[47,36],[31,67],[5,88]], [[48,38],[67,66],[94,89]]],
+        "十": [[[9,42],[89,41]], [[50,6],[49,93]]]
+    ]
+    for (key, lines) in examples {
+        let brush = try #require(library.writingModel(key))
+        let drawing = lines.map { line in line.map { CGPoint(x: Double($0[0]) / 100, y: Double($0[1]) / 100) } }
+        let result = brush.compare(drawing, in: square)
+        #expect(result.suggestion == .good, "\(key) \(result)")
+    }
+}
+
+@Test func similarSilhouettesWithDifferentProportionsGetFeedback() throws {
+    let library = try sample.get()
+    for (a, b) in [("土", "士"), ("士", "土"), ("木", "大"), ("人", "入"), ("日", "口"), ("牛", "午"),
+                   ("干", "于"), ("风", "凤"), ("几", "儿")] {
+        let target = try #require(library.writingModel(a))
+        let given = try #require(library.writingModel(b))
+        let result = target.compare(given.sketch(in: square), in: square)
+        #expect(result.suggestion != .good, "\(a) vs \(b) \(result)")
+    }
+}
+
+@Test func theWaterStrokesAndBlueSideReceiveSeparateFeedback() throws {
+    let brush = try #require(try sample.get().writingModel("清"))
+    let water = try #require(brush.parts.first { $0.symbol == "氵" })
+    let blue = try #require(brush.parts.first { $0.symbol == "青" })
+    var ink = brush.sketch(in: square)
+    ink.remove(at: 1)
+    let result = brush.compare(ink, in: square)
+    #expect(result.missing == [1])
+    #expect(result.focus == 1)
+    #expect(result.found(in: water) == 2)
+    #expect(result.found(in: blue) == blue.strokes.count)
+    #expect(result.suggestion == .hard)
+}
+
+@Test func inkChecksIgnoreInvalidGeometryWithoutClaimingSuccess() throws {
+    let brush = try #require(try sample.get().writingModel("木"))
+    let lines = brush.sketch(in: square)
+    for attempt in [lines + [[CGPoint(x: CGFloat.nan, y: 0)]],
+                    [[CGPoint(x: 1, y: CGFloat.infinity)]], Array(repeating: lines[0], count: 75)] {
+        let result = brush.compare(attempt, in: square)
+        #expect(result.suggestion == .again)
+        #expect(result.score == 0)
+        #expect(result.missing == Array(lines.indices))
+    }
+    #expect(brush.compare(lines, in: .zero).suggestion == .again)
+}
+
+@Test func eachInkModelHasMatchingPathsAndStrokeNumbers() throws {
+    let library = try sample.get()
+    let models = try #require(TaiwanFiles.resource("Models", type: "json"))
+    let extra = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: models)) as? [String: Any])
+    let glyphs = try #require(extra["glyphs"] as? [String: Any])
+    let keys = Set(library.characters).union(glyphs.keys)
+    let verify = ProcessInfo.processInfo.environment["HANZI_CHECK_INK"] == "1"
+    var total = 0, omissions = 0, good = 0, direction = 0, rough = 0, reversed = 0
+    for key in keys.sorted() {
+        let brush = try #require(library.writingModel(key))
+        let guides = try #require(brush.guide(in: square), "\(key)")
+        #expect(guides.count == brush.paths.count)
+        total += guides.count
+        if !verify { continue }
+        let exact = brush.compare(guides, in: square)
+        #expect(exact.matches == Array(guides.indices).map(Optional.some), "\(key) \(exact.matches)")
+        #expect(exact.suggestion == .good)
+        var lines = guides
+        let position = guides.count / 2
+        lines.remove(at: position)
+        let gap = brush.compare(lines, in: square)
+        if gap.missing == [position] { omissions += 1 }
+        #expect(gap.suggestion != .good)
+        lines = guides
+        for i in lines.indices {
+            for j in lines[i].indices {
+                let point = lines[i][j]
+                let x = point.x + 0.05 * (point.y - 0.5) + sin(Double(j + i)) * 0.012
+                let y = 0.96 * point.y + cos(Double(j * 2 + i)) * 0.012
+                lines[i][j] = CGPoint(x: x * 0.67 + 0.22, y: y * 0.67 + 0.07)
+            }
+        }
+        let changed = brush.compare(lines, in: square)
+        if changed.suggestion == .good { good += 1 }
+        if changed.matches == exact.matches { rough += 1 }
+        if let i = guides.indices.first(where: {
+            let a = guides[$0].first!, b = guides[$0].last!
+            return hypot(a.x - b.x, a.y - b.y) > 0.25
+        }) {
+            lines = guides
+            lines[i].reverse()
+            reversed += 1
+            let result = brush.compare(lines, in: square)
+            if result.feedback[i] == .backwards { direction += 1 }
+            #expect(result.suggestion != .good, "\(key) \(i)")
+        }
+    }
+    if verify {
+        print("Synthetic checks on \(keys.count) forms, \(total) strokes. Correct gap \(omissions), rough assignment \(rough), rough Good \(good), direction \(direction)/\(reversed).")
+        #expect(omissions == keys.count)
+        #expect(rough >= keys.count * 98 / 100)
+        #expect(good >= keys.count * 95 / 100)
+        #expect(direction == reversed)
+    }
+}
+
+@Test func firstDayWritingFitsInsideTheDailyBudgetAndFollowsItsReading() throws {
+    let library = try sample.get()
+    let mixed = DeckOptions(skills: [.read, .listen, .write])
+    let deck = Deck.fresh(Notebook(), in: library, options: mixed)
+    #expect(deck.count == 8)
+    #expect(deck[0] == Flashcard("米", .read, isNew: true))
+    #expect(deck[3] == Flashcard("米", .write, isNew: true))
+    let writing = DeckOptions(skills: [.write])
+    let first = Deck.fresh(Notebook(), in: library, options: writing)
+    #expect(first.count == 8)
+    #expect(first.map(\.text).prefix(4) == ["一", "二", "人", "大"])
+    #expect(Set(first.map(\.id)).count == 8)
+    #expect(Deck.fresh(Notebook(), in: library, options: .init(skills: [.write], source: .saved)).isEmpty)
+    #expect(Deck.fresh(Notebook(), in: library, options: .init(newPerDay: 0, skills: [.write])).isEmpty)
+    #expect(Deck.fresh(Notebook(), in: library, options: .init(skills: [.read])).allSatisfy { $0.skill == .read })
+}
+
+@Test func changedHandwritingFormsReviewIndependentlyAndSurviveBackup() throws {
+    let library = try sample.get()
+    let now = Date(timeIntervalSince1970: 1_780_000_000)
+    var book = Notebook()
+    let simple = DeckOptions(skills: [.write], source: .saved)
+    let local = DeckOptions(skills: [.write], source: .saved, writeTraditional: true)
+    try book.apply(Mark("饭", "save", at: now))
+    try book.apply(Mark("饭", "rate", value: Recall.easy.rawValue, at: now))
+    let reading = book.nextReview(of: "饭")
+    #expect(Deck.queue(book, in: library, options: local, at: now) == [Flashcard("饭", .writeTraditional, isNew: true)])
+    try book.apply(Mark("饭", "rate.write", value: Recall.hard.rawValue, at: now))
+    let prior = book.nextReview(of: "饭", skill: .write)
+    let new = try #require(Deck.queue(book, in: library, options: local, at: now).first)
+    let prompt = StudyPrompt(new, in: library, notebook: book)
+    #expect(prompt.lastReview == nil)
+    #expect(prompt.traditional == "飯")
+    #expect(prompt.context == nil)
+    try book.apply(Mark("饭", new.skill.action, value: Recall.again.rawValue, at: now))
+    let restored = try Notebook().merging(book.backup())
+    let due = try #require(restored.nextReview(of: "饭", skill: .writeTraditional))
+    #expect(restored.nextReview(of: "饭", skill: .write) == prior)
+    #expect(restored.nextReview(of: "饭") == reading)
+    #expect(restored.introducedToday(.writeTraditional, at: now) == 1)
+    #expect(Deck.queue(restored, in: library, options: simple, at: due).isEmpty)
+    #expect(Deck.queue(restored, in: library, options: local, at: due) == [Flashcard("饭", .writeTraditional)])
+    #expect(Deck.remaining([new], notebook: restored, options: local, at: due).isEmpty)
+    #expect(local.writingSkill(for: "木", in: library) == .write)
+    #expect(restored.saved == ["饭"])
+    #expect(restored.practicing(.listen).isEmpty)
+    #expect(restored.reviewed == 1)
+}
+
+@Test func writingNeedsInkAndRepairKeepsFirstAttemptAndCorrectParts() throws {
+    let brush = try #require(try sample.get().writingModel("清"))
+    let reference = brush.sketch(in: square)
+    var round = WritingRound()
+    round.check(brush)
+    #expect(!round.permits(.good))
+    round.lines = [[.zero]]
+    #expect(!round.canCheck)
+    round.lines = reference
+    round.lines.remove(at: 1)
+    round.check(brush)
+    #expect(round.first?.missing == [1])
+    #expect(round.permits(.hard))
+    let partial = round.lines
+    round.fixStroke()
+    #expect(!round.canCheck)
+    #expect(round.repair == 1)
+    #expect(round.lines == partial)
+    #expect(round.protectedPrefix == partial.count)
+    round.lines.append([.zero])
+    #expect(!round.canCheck)
+    round.check(brush)
+    #expect(round.result == nil)
+    _ = round.lines.popLast()
+    round.lines.append(reference[1])
+    #expect(round.repairComplete)
+    round.check(brush)
+    #expect(round.lines == reference)
+    #expect(round.result?.suggestion == .good)
+    #expect(round.first?.suggestion == .hard)
+    #expect(round.suggestion == .hard)
+    round.restart()
+    #expect(!round.canCheck)
+    #expect(!round.permits(.good))
+    round.requestHint(directed: true)
+    round.lines = reference
+    round.check(brush)
+    #expect(round.first?.suggestion == .hard)
+    #expect(round.permits(.hard))
+}
+
+@Test func aGuidedCopyNeverBecomesIndependentByClearingOrRetrying() throws {
+    let brush = try #require(try sample.get().writingModel("飯"))
+    let sample = brush.sketch(in: square)
+    var turn = WritingRound()
+    #expect(turn.nextStroke(brush) == nil)
+    turn.requestHint(directed: true)
+    #expect(turn.hint == .count)
+    #expect(turn.nextStroke(brush) == nil)
+    turn.requestHint(directed: true)
+    #expect(turn.hint == .start)
+    #expect(turn.nextStroke(brush) == 0)
+    turn.lines.append(sample[0])
+    turn.requestHint(directed: true)
+    #expect(turn.hint == .stroke)
+    #expect(turn.nextStroke(brush) == 1)
+    turn.requestHint(directed: true)
+    #expect(turn.hint == .outline)
+    turn.hideGuide()
+    #expect(turn.lines == [sample[0]])
+    turn.restart()
+    turn.lines = sample
+    turn.check(brush)
+    #expect(turn.result?.suggestion == .good)
+    #expect(turn.suggestion == .again)
+    #expect(turn.permits(.again))
+    #expect(!turn.permits(.easy))
+    #expect(!turn.permits(.good))
+    #expect(!turn.permits(.hard))
+    turn.restart()
+    turn.lines = sample
+    turn.check(brush)
+    #expect(!turn.permits(.good))
+}
+
+@Test func swipesRespectTheCardSideAndLeaveInkAndScrollingAlone() throws {
+    let swipe = try #require(CardSwipe(skill: .read, answered: false, canGrade: true, canMove: true))
+    let right = CGSize(width: 129, height: -4), left = CGSize(width: -129, height: 1)
+    #expect(swipe.action(for: right, width: 320) == .reveal)
+    #expect(swipe.action(for: left, width: 320) == .later)
+    #expect(swipe.action(for: CGSize(width: -52, height: 2), width: 320) == nil)
+    #expect(swipe.action(for: CGSize(width: 150, height: 130), width: 320) == nil)
+    #expect(swipe.action(for: right, width: 0) == nil)
+    #expect(swipe.action(for: CGSize(width: CGFloat.nan, height: 2), width: 320) == nil)
+    let back = try #require(CardSwipe(skill: .listen, answered: true, canGrade: true, canMove: false))
+    #expect(back.action(for: left, width: 320) == .again)
+    #expect(back.action(for: right, width: 320) == .good)
+    #expect(CardSwipe(skill: .read, answered: true, canGrade: false, canMove: true) == nil)
+    #expect(CardSwipe(skill: .listen, answered: false, canGrade: true, canMove: false)?.left == nil)
+    for skill in [Skill.write, .writeTraditional] {
+        for back in [true, false] {
+            #expect(CardSwipe(skill: skill, answered: back, canGrade: true, canMove: true) == nil)
+        }
+    }
+}
+
+@Test func characterCountsSeparateReadingFromWritingAndExcludeWholeWords() throws {
+    let library = try sample.get()
+    var book = Notebook()
+    try book.apply(Mark("你好", "rate", value: Recall.easy.rawValue))
+    try book.apply(Mark("好", "reveal"))
+    try book.apply(Mark("清", "rate", value: Recall.again.rawValue))
+    for key in ["饭", "木"] {
+        try book.apply(Mark(key, "rate", value: Recall.easy.rawValue))
+        try book.apply(Mark(key, "rate.write", value: Recall.easy.rawValue))
+    }
+    try book.apply(Mark("饭", "rate.write.traditional", value: Recall.again.rawValue))
+    let simple = CharacterProgress(book, in: library, traditional: false)
+    let other = CharacterProgress(book, in: library, traditional: true)
+    #expect(simple.reading == other.reading)
+    #expect(simple.reading.started == 3)
+    #expect(simple.reading.inReview == 2)
+    #expect(simple.writing.started == 2)
+    #expect(simple.writing.inReview == 2)
+    #expect(simple.both == 2)
+    #expect(simple.readingOnly == 0)
+    #expect(other.writing.started == 2)
+    #expect(other.writing.inReview == 1)
+    #expect(other.both == 1)
+    #expect(other.readingOnly == 1)
+}
+
+@Test func selectionAndExtraInkRepairsNeverEraseAMatchedStroke() throws {
+    let brush = try #require(try sample.get().writingModel("清"))
+    let sample = brush.sketch(in: square)
+    var ink = WritingRound()
+    ink.lines = sample
+    ink.lines.remove(at: 6)
+    ink.lines.remove(at: 1)
+    ink.check(brush)
+    let first = try #require(ink.first)
+    #expect(first.missing == [1, 6])
+    ink.fixStroke(0)
+    ink.fixStroke(-1)
+    #expect(ink.result == first)
+    ink.fixStroke(6)
+    #expect(ink.repair == 6)
+    ink.lines.append(sample[6])
+    ink.check(brush)
+    #expect(ink.result?.missing == [1])
+    #expect(ink.first == first)
+    ink.restart()
+    ink.lines = sample + [sample[1]]
+    ink.check(brush)
+    let tooMany = try #require(ink.result)
+    #expect(tooMany.extra.count == 1)
+    ink.removeExtra(0, comparing: brush)
+    #expect(ink.result == tooMany)
+    ink.removeExtra(try #require(tooMany.extra.first), comparing: brush)
+    #expect(ink.lines == sample)
+    #expect(ink.result?.suggestion == .good)
+    #expect(ink.first == first)
+}
+
+@Test func aCompleteDrawingCanPointToTheOtherScriptWithoutAwardingGood() throws {
+    let library = try sample.get()
+    #expect(library.alternateModel(for: "木", printed: "木") == nil)
+    #expect(library.alternateModel(for: "发", printed: "髮") == nil)
+    for key in ["饭", "门", "丢", "车", "内"] {
+        for printed in [key, Scripts.traditional(key)] {
+            let target = try #require(library.writingModel(printed))
+            let other = try #require(library.alternateModel(for: key, printed: printed))
+            var turn = WritingRound()
+            turn.lines = other.brush.sketch(in: square)
+            turn.check(target, contrasting: other)
+            #expect(turn.result?.closerForm == other.glyph, "\(printed) compared with \(other.glyph)")
+            #expect(turn.suggestion != .good)
+            turn.restart()
+            turn.lines = target.sketch(in: square)
+            turn.check(target, contrasting: other)
+            #expect(turn.result?.closerForm == nil)
+            #expect(turn.result?.suggestion == .good)
+            #expect(turn.suggestion != .good)
+            let part = Array(other.brush.sketch(in: square).prefix(1))
+            #expect(target.compare(part, in: square, contrasting: other).closerForm == nil)
+        }
+    }
+}
+
+@Test func traditionalInsideHasTheLongRightFallingStrokeOfEnter() throws {
+    let library = try sample.get()
+    for key in ["內", "内"] {
+        let brush = try #require(library.writingModel(key))
+        let lines = try #require(brush.guide(in: square))
+        try #require(lines.count == 4)
+        let left = try #require(lines[2].first), leftEnd = try #require(lines[2].last)
+        let right = try #require(lines[3].first), rightEnd = try #require(lines[3].last)
+        #expect(left.x > leftEnd.x && right.x < rightEnd.x)
+        // The longer stroke begins above the frame.
+        let top = try #require(lines[1].first)
+        if key == "內" {
+            #expect(brush.parts.last?.symbol == "入")
+            #expect(right.y < top.y && right.y < left.y)
+            #expect(rightEnd.y > top.y)
+        } else {
+            #expect(left.y < top.y && right.y > top.y)
+        }
+    }
+}
+
+@Test func correctionGuideTracksSmallOffCenterInk() throws {
+    let brush = try #require(try sample.get().writingModel("清"))
+    let model = brush.sketch(in: square)
+    let transform = CGAffineTransform(a: 0.67, b: 0, c: 0, d: 0.67, tx: 0.22, ty: 0.07)
+    let shifted = model.map { line in line.map { $0.applying(transform) } }
+    var attempt = WritingRound()
+    attempt.lines = shifted
+    attempt.lines.remove(at: 1)
+    attempt.check(brush)
+    let first = try #require(attempt.result)
+    #expect(first.missing == [1])
+    attempt.fixStroke()
+    let path = try #require(attempt.guidePath(brush))
+    #expect(path.index == 1)
+    let start = try #require(path.points.first)
+    #expect(hypot(start.x - shifted[1][0].x, start.y - shifted[1][0].y) < 0.015)
+    attempt.requestHint(directed: true)
+    #expect(attempt.hint == .outline)
+    attempt.hideGuide()
+    #expect(attempt.guidePath(brush) == nil)
+    #expect(attempt.nextStroke(brush) == nil)
+    attempt.requestHint(directed: true)
+    #expect(attempt.guidePath(brush) == nil)
+    attempt.lines.append(path.points)
+    attempt.check(brush)
+    #expect(attempt.result?.feedback.allSatisfy { $0 == .matched } == true)
+    #expect(attempt.result?.suggestion == .good)
+    #expect(attempt.first == first)
+    #expect(attempt.suggestion == .hard)
+    attempt.restart()
+    #expect(attempt.guideTransform == .identity)
+}
+
+@Test func aSupersededDrawingKeepsItsInkWithoutAnyRatings() throws {
+    let brush = try #require(try sample.get().writingModel("木"))
+    var round = WritingRound()
+    #expect(!round.inProgress)
+    let lines = brush.sketch(in: square)
+    round.lines = lines
+    #expect(round.inProgress)
+    round.continueAsPractice()
+    round.check(brush)
+    #expect(round.lines == lines)
+    #expect(round.result?.suggestion == .good)
+    #expect(round.suggestion == nil)
+    #expect(Recall.allCases.allSatisfy { !round.permits($0) })
+    round.restart()
+    #expect(round.inProgress)
+    round.requestHint(directed: true)
+    round.lines = lines
+    round.check(brush)
+    #expect(Recall.allCases.allSatisfy { !round.permits($0) })
+}
+
+/// Compare alternate and unrelated shapes of the same stroke count as a
+/// separate negative control. These are reference paths, not human samples.
+@Test func similarLookingModelsRemainDistinct() throws {
+    guard ProcessInfo.processInfo.environment["HANZI_CHECK_INK"] == "1" else { return }
+    let library = try sample.get()
+    var spelling = [String: String]()
+    var groups = [Int: [String]]()
+    var forms = [String: Brush]()
+    var paired = 0, identified = 0, checks = 0
+    var accepted = [String]()
+    for key in library.characters {
+        for printed in Set([key, Scripts.traditional(key)]).sorted() {
+            let target = try #require(library.writingModel(printed))
+            if forms[printed] == nil {
+                forms[printed] = target
+                spelling[printed] = key
+                groups[target.paths.count, default: []].append(printed)
+            }
+            guard key != Scripts.traditional(key) else { continue }
+            let other = try #require(library.alternateModel(for: key, printed: printed))
+            paired += 1
+            let result = target.compare(other.brush.sketch(in: square), in: square, contrasting: other)
+            if result.closerForm == other.glyph { identified += 1 }
+            else { print("No distinction for \(printed) and \(other.glyph) · \(result.suggestion)") }
+            let original = target.compare(target.sketch(in: square), in: square, contrasting: other)
+            #expect(original.closerForm == nil && original.suggestion == .good)
+        }
+    }
+    let related = "大土士木千干用日口人入牛午王目好太白山小清林飯米可車門問言"
+    for key in Set(Deck.everydayCharacters + related.map(String.init)).sorted() {
+        guard let target = forms[key], let base = spelling[key] else { continue }
+        let contrast = library.alternateModel(for: base, printed: key)
+        for other in groups[target.paths.count, default: []] where key != other {
+            let ink = try #require(forms[other]).sketch(in: square)
+            let result = target.compare(ink, in: square, contrasting: contrast)
+            checks += 1
+            if result.suggestion == .good { accepted.append(key + " and " + other) }
+        }
+    }
+    print("Script cues \(identified)/\(paired). Same-count comparisons \(checks), Good \(accepted.count): \(accepted).")
+    #expect(paired >= 700 && identified == paired)
+    #expect(checks >= 18_000 && accepted.isEmpty)
+}
+
+@Test func aShortStrokeCanBeRepairedAtTheSizeOfTheLearnersWriting() throws {
+    let library = try sample.get()
+    let samples: [(String, Int, CGFloat)] = [("飯", 4, 0.30), ("麵", 3, 0.55), ("鹽", 17, 0.55)]
+    for (key, index, scale) in samples {
+        let brush = try #require(library.writingModel(key))
+        let offset = (1 - scale) / 2
+        let transform = CGAffineTransform(a: scale, b: 0, c: 0, d: scale, tx: offset, ty: offset)
+        var attempt = WritingRound()
+        attempt.lines = brush.sketch(in: square).map { line in line.map { $0.applying(transform) } }
+        attempt.lines.remove(at: index)
+        attempt.check(brush)
+        #expect(attempt.first?.missing == [index])
+        attempt.fixStroke(index)
+        let guide = try #require(attempt.guidePath(brush))
+        let start = try #require(guide.points.first)
+        #expect(guide.points.allSatisfy { hypot($0.x - start.x, $0.y - start.y) < 0.035 })
+        attempt.lines.append([start, start])
+        #expect(!attempt.canCheck)
+        _ = attempt.lines.popLast()
+        attempt.lines.append(guide.points)
+        #expect(attempt.canCheck)
+        attempt.check(brush)
+        #expect(attempt.result?.suggestion == .good)
+        #expect(attempt.first?.missing == [index])
+        #expect(attempt.suggestion != .good)
+    }
+}

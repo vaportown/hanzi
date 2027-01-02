@@ -17,103 +17,99 @@ public struct WritingGrid: Sendable {
     }
 }
 
-/// How closely a handwritten attempt follows the reference outline. Size and
-/// position are forgiven: the attempt is fitted to the character's own box.
+/// All feedback refers to the reference stroke number. A stroke can have
+/// the right shape but run backwards. Order is evaluated independently.
+public enum StrokeFeedback: Equatable, Sendable {
+    case matched, missing, backwards, short, long, position, shape
+}
+
 public struct Handwriting: Sendable, Equatable {
-    /// Strokes drawn and strokes in the reference.
     public let drawn, expected: Int
-    /// Share of the reference ink the attempt reached.
-    public let coverage: Double
-    /// Share of the attempt that lies on the reference ink.
-    public let precision: Double
-    /// For each drawn stroke, the reference stroke it follows best.
+    public let coverage, precision: Double
+    /// Drawn stroke to reference stroke, at most once each.
     public let matches: [Int?]
+    public let feedback: [StrokeFeedback]
+    /// An explicitly supplied counterpart, never a general OCR guess.
+    public internal(set) var closerForm: String?
+    /// From the normalized model square back to the learner’s original square.
+    public internal(set) var modelToInk = CGAffineTransform.identity
 
     public var score: Double {
         coverage + precision == 0 ? 0 : 2 * coverage * precision / (coverage + precision)
     }
 
-    /// Adjacent drawn strokes that follow the reference in reverse order.
+    public var missing: [Int] { feedback.indices.filter { feedback[$0] == .missing } }
+    public var extra: [Int] { matches.indices.filter { matches[$0] == nil } }
+
     public var outOfOrder: Int {
         let known = matches.compactMap { $0 }
         return zip(known, known.dropFirst()).filter { $0 > $1 }.count
     }
 
-    public var missing: [Int] {
-        let found = Set(matches.compactMap { $0 })
-        return (0..<expected).filter { !found.contains($0) }
+    public var orderChange: (earlier: Int, later: Int)? {
+        let known = matches.compactMap { $0 }
+        guard let pair = zip(known, known.dropFirst()).first(where: { $0 > $1 }) else { return nil }
+        return (pair.1, pair.0)
+    }
+
+    /// Preserve the part's own membership. A frame may finish after its contents.
+    public func found(in part: Part) -> Int {
+        part.strokes.filter { feedback.indices.contains($0) && feedback[$0] != .missing }.count
+    }
+
+    public var focus: Int? {
+        missing.first ?? feedback.firstIndex(where: { $0 != .matched }) ?? orderChange?.earlier
     }
 
     /// A starting point for the learner's own rating, never applied for them.
     public var suggestion: Recall {
-        if score >= 0.75 && drawn == expected && missing.isEmpty && outOfOrder == 0 { return .good }
-        if score >= 0.6 && missing.count <= 1 && abs(drawn - expected) <= 1 { return .hard }
+        if closerForm == nil && score >= 0.67 && drawn == expected && focus == nil { return .good }
+        if score >= 0.58 && missing.count <= 1 && extra.count <= 1 { return .hard }
         return .again
     }
 }
 
 extension Brush {
-    /// The square, in outline units, that holds the character with a margin.
-    var frame: CGRect {
-        let side = max(800, bounds.width, bounds.height) * 1.1
-        return CGRect(x: bounds.midX - side / 2, y: bounds.midY - side / 2, width: side, height: side)
-    }
-
-    /// Compare strokes drawn in `rect`, the same rect used for `transform(in:)`.
-    public func compare(_ strokes: [[CGPoint]], in rect: CGRect) -> Handwriting {
+    public func compare(_ strokes: [[CGPoint]], in rect: CGRect,
+                        contrasting other: (glyph: String, brush: Brush)? = nil) -> Handwriting {
         let drawn = strokes.filter { !$0.isEmpty }
-        guard !drawn.isEmpty, rect.width > 0, rect.height > 0 else {
-            return Handwriting(drawn: 0, expected: paths.count, coverage: 0, precision: 0, matches: [])
+        guard !drawn.isEmpty, drawn.count <= 64, paths.count <= 64,
+              rect.width > 0, rect.height > 0, rect.width.isFinite, rect.height.isFinite,
+              rect.midX.isFinite, rect.midY.isFinite else { return emptyMatch(drawn.count) }
+        let square = WritingGrid.square
+        let map = transform(in: rect).inverted().concatenating(transform(in: square))
+        let ink = drawn.map { $0.map { $0.applying(map) } }
+        guard ink.joined().allSatisfy({ abs($0.x) < 8 && abs($0.y) < 8 }) else {
+            return emptyMatch(drawn.count)
         }
-        let inverse = transform(in: rect).inverted()
-        var lines = drawn.map { $0.map { $0.applying(inverse) } }
-        // Fit the attempt to the reference box, keeping its proportions.
-        let points = lines.joined()
-        let xs = points.map(\.x), ys = points.map(\.y)
-        let box = CGRect(x: xs.min()!, y: ys.min()!, width: xs.max()! - xs.min()!, height: ys.max()! - ys.min()!)
-        let span = max(box.width, box.height), target = max(bounds.width, bounds.height)
-        if span > target * 0.05 {
-            let s = target / span
-            lines = lines.map { line in
-                line.map { CGPoint(x: bounds.midX + ($0.x - box.midX) * s, y: bounds.midY + ($0.y - box.midY) * s) }
+        let guide = guide(in: square)
+        let target = guide ?? approximateSketch(in: square)
+        guard !target.contains(where: \.isEmpty) else { return emptyMatch(drawn.count) }
+        var result = StrokeMatcher.compare(ink, to: target, directed: guide != nil)
+        // A beginner may write 饭 when prompted for 飯. Only name the
+        // counterpart when a complete, ordered drawing favors it by a margin.
+        if let other, other.brush.paths.count == drawn.count, result.score < 0.94 {
+            let paired = other.brush.compare(drawn, in: rect)
+            if paired.suggestion == .good, paired.score >= 0.72, paired.score > result.score + 0.06 {
+                result.closerForm = other.glyph
             }
         }
-        let side = frame.width
-        let reference = CGMutablePath()
-        for path in paths { reference.addPath(path) }
-        let strict = mask { $0.addPath(reference); $0.fillPath() }
-        let loose = mask { context in
-            context.addPath(reference); context.fillPath()
-            context.addPath(reference); context.setLineWidth(side * 0.06); context.strokePath()
-        }
-        let thin = mask { context in Self.draw(lines, in: context, width: side * 0.05) }
-        let thick = mask { context in Self.draw(lines, in: context, width: side * 0.13) }
-        func count(_ a: [UInt8], _ b: [UInt8]? = nil) -> Int {
-            var n = 0
-            for i in a.indices where a[i] > 127 && (b.map { $0[i] > 127 } ?? true) { n += 1 }
-            return n
-        }
-        let ink = count(strict), attempt = count(thin)
-        let coverage = ink == 0 ? 0 : Double(count(strict, thick)) / Double(ink)
-        let precision = attempt == 0 ? 0 : Double(count(thin, loose)) / Double(attempt)
-        let tolerance = side * 0.045
-        let outlines = paths.map { $0.copy(strokingWithWidth: 2 * tolerance, lineCap: .round, lineJoin: .round, miterLimit: 1) }
-        let matches: [Int?] = lines.map { line in
-            let samples = Self.resample(line, count: 12)
-            var best: (Int, Int)?
-            for i in paths.indices {
-                let hits = samples.filter { paths[i].contains($0) || outlines[i].contains($0) }.count
-                if hits * 2 >= samples.count, hits > (best?.1 ?? 0) { best = (i, hits) }
-            }
-            return best?.0
-        }
-        return Handwriting(drawn: drawn.count, expected: paths.count, coverage: coverage,
-                           precision: precision, matches: matches)
+        return result
     }
 
-    /// A rough centerline through each outline in drawing order, as a
-    /// careful writer might trace it inside `rect`.
+    private func emptyMatch(_ count: Int) -> Handwriting {
+        Handwriting(drawn: count, expected: paths.count, coverage: 0, precision: 0,
+                    matches: Array(repeating: nil, count: count),
+                    feedback: Array(repeating: .missing, count: paths.count))
+    }
+
     public func sketch(in rect: CGRect) -> [[CGPoint]] {
+        guide(in: rect) ?? approximateSketch(in: rect)
+    }
+
+    /// For an edition without matching guides, approximate centerlines
+    /// from its actual shapes. Never infer a direction from this fallback.
+    private func approximateSketch(in rect: CGRect) -> [[CGPoint]] {
         let t = transform(in: rect)
         return paths.map { path in
             let b = path.boundingBoxOfPath
@@ -134,39 +130,6 @@ extension Brush {
             }
             return line.map { $0.applying(t) }
         }
-    }
-
-    private static func draw(_ lines: [[CGPoint]], in context: CGContext, width: CGFloat) {
-        context.setLineWidth(width)
-        context.setLineCap(.round)
-        context.setLineJoin(.round)
-        for line in lines {
-            guard let first = line.first else { continue }
-            if line.count == 1 {
-                context.fillEllipse(in: CGRect(x: first.x - width / 2, y: first.y - width / 2, width: width, height: width))
-                continue
-            }
-            context.move(to: first)
-            for point in line.dropFirst() { context.addLine(to: point) }
-            context.strokePath()
-        }
-    }
-
-    /// An 8-bit coverage grid over `frame`.
-    private func mask(size: Int = 96, _ paint: (CGContext) -> Void) -> [UInt8] {
-        var pixels = [UInt8](repeating: 0, count: size * size)
-        pixels.withUnsafeMutableBytes { buffer in
-            guard let context = CGContext(data: buffer.baseAddress, width: size, height: size, bitsPerComponent: 8,
-                                          bytesPerRow: size, space: CGColorSpaceCreateDeviceGray(),
-                                          bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return }
-            let s = CGFloat(size) / frame.width
-            context.scaleBy(x: s, y: s)
-            context.translateBy(x: -frame.minX, y: -frame.minY)
-            context.setFillColor(gray: 1, alpha: 1)
-            context.setStrokeColor(gray: 1, alpha: 1)
-            paint(context)
-        }
-        return pixels
     }
 
     static func resample(_ line: [CGPoint], count: Int) -> [CGPoint] {

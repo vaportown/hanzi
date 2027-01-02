@@ -105,10 +105,15 @@ python Tools/review.py Readings
 python Tools/map.py "$SOURCES"
 python Tools/pack.py --edition 14
 python Tools/taiwan_ink.py "$SOURCES/makemeahanzi"
+python Tools/guides.py "$SOURCES/makemeahanzi"
 bash Scripts/preflight.sh
 ```
 
 `review.py` lists differences with pypinyin for a reader to resolve. It looks at each occurrence, including the two readings in 我还没还书. The numbers in brackets are one-based positions. With a packed dictionary it also compares component readings and flags possible conflicts between sound cues and the characters they describe. It never changes a reading by itself. Spoken neutral tones, context-dependent readings and erhua can differ from automatic suggestions. `forms.py` checks the two source digests and maps source stroke matches to component indices. Interleaved strokes in enclosing forms such as 国 stay with the correct part. Some forms stay whole where geometric cuts would imply a misleading origin. Each path belongs to exactly one selectable group.
+
+Both writing tools use the same outlines and pen paths. The pinned source draws 内 and 內 with a short final mark. For 內, the generator keeps the frame and fits the two strokes of 入 from the same source to it. The right-falling stroke starts above the frame and passes through the top. Compare [Taiwan’s entry for 內](https://dict.variants.moe.edu.tw/dictView.jsp?ID=2683) and [the stroke order](https://stroke-order.learningweb.moe.edu.tw/dictMean.jsp?ID=20839&la=0).
+
+`guides.py` extracts the pen paths for those outlines. It rounds coordinates to the nearest unit and keys each group by the digest of its ordered outlines. If an update changes a shape, the reader compares its outlines without a direction hint until a matching guide ships. Run `HANZI_CHECK_INK=1 swift test --disable-automatic-resolution -j 4` to check missing, distorted, and reversed strokes across every bundled form.
 
 ## Rebuild the book face
 
@@ -194,7 +199,7 @@ The notebook lives outside the edition. Replaying its small line-delimited JSON 
 ## Sources and rights
 
 - The application code, original English explanations, editorial files and artwork use [FSL-1.1-ALv2](../LICENSE). The mark is drawn by `node Design/mark.mjs` using parameterized Euler spirals and six pressure profiles. Regenerating the raster assets requires `rsvg-convert`.
-- [Make Me a Hanzi at the pinned revision](https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92) supplies the data subset. Its dictionary derives from Unihan and CJKlib. The selected and rearranged dictionary remains under LGPL-3.0-or-later. The stroke outlines derived from Arphic PL KaitiM GB and UKai remain under the Arphic Public License. This repository provides the modified output and the preparation tools. See [upstream notices](../Library/Notices/MakeMeAHanzi.txt), [LGPL](../Library/Notices/LGPL.txt), [GPL](../Library/Notices/GPL.txt) and [Arphic terms](../Library/Notices/ARPHICPL.TXT).
+- [Make Me a Hanzi at the pinned revision](https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92) supplies the data subset. Its dictionary derives from Unihan and CJKlib. The selected and rearranged dictionary remains under LGPL-3.0-or-later. The stroke outlines and pen paths derived from Arphic PL KaitiM GB and UKai remain under the Arphic Public License. This repository provides the modified output and the preparation tools. See [upstream notices](../Library/Notices/MakeMeAHanzi.txt), [LGPL](../Library/Notices/LGPL.txt), [GPL](../Library/Notices/GPL.txt) and [Arphic terms](../Library/Notices/ARPHICPL.TXT).
 - [OpenCC 1.4.2](https://github.com/BYVoid/OpenCC) supplied candidate spellings for editorial review. See its [authors](../Library/Notices/OpenCC-authors.txt) and [Apache 2.0 license](../Library/Notices/OpenCC-license.txt).
 - Hanzi Book is a renamed subset of Noto Serif CJK SC Regular 2.003 under the [SIL Open Font License](../Library/Notices/HanziBook.txt). The sign face uses the system font. Brush forms use the stroke outlines above.
 - SwiftFSRS is included under its [own license](../Library/Notices/FSRS.txt). All applicable notices are bundled and viewable in Notebook → Settings.

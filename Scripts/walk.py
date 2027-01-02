@@ -14,7 +14,10 @@ ROOT = Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
 # Match the journey that started this build, even if another edit adds a checkpoint.
 STEPS = json.loads((ROOT / "ra.journeys.json").read_text())["journeys"]["follow-the-rice"]["steps"]
-os.environ.setdefault("NotificationTimeoutSeconds", "1200")
+# Five serial touch tests share a simulator. Keep the outer deadline
+# beyond xcodebuild's so its failure reaches the walk before cleanup.
+GESTURE_SECONDS = 22 * 60
+os.environ.setdefault("NotificationTimeoutSeconds", "1500")
 xcode = Path("/Applications/Xcode.app/Contents/Developer")
 if xcode.exists():
     os.environ.setdefault("DEVELOPER_DIR", str(xcode))
@@ -229,6 +232,18 @@ def record(device, app, target, *, fresh_device=False):
                           ("105-toast", "105a-silent"), ("105a-silent", "105b-line"),
                           ("105b-line", "105c-thanks"), ("105c-thanks", "105d-done"),
                           ("105d-done", "106-job"), ("106-job", "107-taiwan-work"),
+                          ("58b-sense", "58b1-lookup"), ("58b1-lookup", "58b2-return"),
+                          ("109-deck", "110-later"), ("110-later", "111-reveal"),
+                          ("113-resume", "113a-link"), ("113a-link", "114-parts"),
+                          ("114-parts", "115-fix"), ("115-fix", "116-fixed"),
+                          ("117-traditional", "118-count"), ("118-count", "119-start"),
+                          ("119-start", "120-next"), ("120-next", "121-trace"), ("121-trace", "122-assisted"),
+                          ("122-assisted", "123-skills"), ("123-skills", "124-other"),
+                          ("124-other", "125-paused"), ("125-paused", "126-finished"),
+                          ("126-finished", "127-practice"), ("127-practice", "128-ungraded"),
+                          ("128-ungraded", "129-changed"), ("129-changed", "130-pinyin"),
+                          ("130-pinyin", "131-clean"), ("131-clean", "132-helped"),
+                          ("132-helped", "133-inside"), ("133-inside", "134-inside-tw"),
                           ("107-taiwan-work", "108-work-forms")]:
         if (target / (before + ".png")).read_bytes() == (target / (after + ".png")).read_bytes():
             raise SystemExit(f"Reading view did not change from {before} to {after}")
@@ -266,7 +281,7 @@ def main():
         record(device, app, target, fresh_device=True)
         if controls:
             report("Running the gesture suite on the same dedicated hosted device")
-            subprocess.run([sys.executable, "Scripts/controls.py", device, derived], check=True, timeout=710)
+            subprocess.run([sys.executable, "Scripts/controls.py", device, derived], check=True, timeout=GESTURE_SECONDS + 30)
     finally:
         try:
             sim("shutdown", device, timeout=90)

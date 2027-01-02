@@ -89,8 +89,8 @@ struct LanguageSettings: View {
                     .font(.footnote).foregroundStyle(Color.secondaryInk)
                 Toggle("Show Zhuyin after reveal", isOn: $state.preferences.showZhuyin)
                 Toggle("Show Taiwan usage notes", isOn: $state.preferences.taiwanUsage)
-                Toggle("Practice Traditional handwriting", isOn: $state.preferences.writeTraditional)
-                Text("Changed forms use a separate drawing for comparison. Practice a Traditional shape without grading your Simplified handwriting.")
+                Toggle("Write in Traditional", isOn: $state.preferences.writeTraditional)
+                Text("Writing cards track 飯 and 饭 separately. A shared shape like 木 has one writing date.")
                     .font(.footnote).foregroundStyle(Color.secondaryInk)
                 if let item = model.library.items["牛肉面"] { ScriptPair(item: item, showBoth: true) }
                 if !model.formsIntact {
@@ -228,8 +228,8 @@ struct FormDetail: View {
             }.pickerStyle(.segmented)
             if let modelInk = model.library.writingModel(glyph) {
                 if writing {
-                    if let result {
-                        WritingResult(brush: modelInk, lines: lines, result: result)
+                    if let result, result.expected == modelInk.paths.count {
+                        WritingResult(brush: modelInk, lines: lines, result: result).id(glyph)
                         Button("Try again") { self.result = nil; lines = [] }.buttonStyle(ReadingAction())
                     } else {
                         WritingPad(lines: $lines)

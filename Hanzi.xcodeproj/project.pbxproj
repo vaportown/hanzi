@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		02B6C7017B385D55D329CD20 /* WritingQuiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = E99AB85A251FBE0833E039EF /* WritingQuiz.swift */; };
 		036615BE12E8DD4A26B5231D /* Cards.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF06D44C877078C2FE020AD1 /* Cards.swift */; };
 		03D5986B8707D227F302AD3B /* FindByEar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D2AB9EC406351769DBBDD76 /* FindByEar.swift */; };
 		0515C695DFBB4309CA86FA10 /* QuizWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D02A11A497A373A6BCCEFB29 /* QuizWidget.swift */; };
@@ -32,6 +33,7 @@
 		64F45B66A2C5A2AEE485A1D9 /* family.png in Resources */ = {isa = PBXBuildFile; fileRef = 886B27D7180A1640FD04460A /* family.png */; };
 		69758341A82586BF8E272A8E /* Sync.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0F13C94FE585C9086DF0AF5 /* Sync.swift */; };
 		6A4A53A7C54C2FD1C04219A9 /* PassageScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = D55D1291311CABBE4CBF030B /* PassageScreen.swift */; };
+		6B41822C04C7D53290093B1B /* PenGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A7A2FEC1C7B912FE975305A /* PenGuide.swift */; };
 		6D32841D9DE2CB9470D67FBA /* SignScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A998644837421CAFDA2BC020 /* SignScreen.swift */; };
 		730F845957F11EE33A143100 /* CluePanels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 429F8DD606C984E41195BD48 /* CluePanels.swift */; };
 		746732104848F13A38D44D57 /* EverydayQuiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F867DBF14646437F8D0BE36 /* EverydayQuiz.swift */; };
@@ -45,6 +47,7 @@
 		8CA1936194CBD26D50FAC2E9 /* Spot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47B51AB87A9438B098CDE89B /* Spot.swift */; };
 		8E9A4423A5CDE7B5A3DB8784 /* Signs.json in Resources */ = {isa = PBXBuildFile; fileRef = 70BB76057BDE1A571FBDC4A4 /* Signs.json */; };
 		8EE1ACA76FACC33D30E30D93 /* CueDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ACE94B05C016FA47F833FA2 /* CueDesign.swift */; };
+		90D9BE2A9B857617307669FF /* WritingPad.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2C0822EAA4875E9A739C6FA /* WritingPad.swift */; };
 		951C965F50DDBCB3511B6DF2 /* Stamps.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9A12DD60D0F548DF4D04DCE /* Stamps.swift */; };
 		9EAF96B226DEDEC714562127 /* ShortPractice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56045EB8BD4D8E7FB1C5FF24 /* ShortPractice.swift */; };
 		A151B84A8994CCDDA734C792 /* HanziApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D31B84F41C07122EF5F2F7 /* HanziApp.swift */; };
@@ -64,6 +67,7 @@
 		CDF7988F51B869419D27FC14 /* StudyIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 930CF73A335F4B3972090D30 /* StudyIntent.swift */; };
 		D8D6F1F6592CBC3277D627C0 /* ConversationLesson.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653915CE8AB1D9102A0929D3 /* ConversationLesson.swift */; };
 		E3137AA8A297812A1ABF1647 /* ReaderScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = D05F9CFA463A782CE4C9A08E /* ReaderScreen.swift */; };
+		E7A6D8E5A44083CAB22359F6 /* SwipeCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3AA0397A240737A92BE3491 /* SwipeCard.swift */; };
 		E8D544AED0887FF62EBCBDA1 /* shops.png in Resources */ = {isa = PBXBuildFile; fileRef = CFFB4225B3C6769005516D52 /* shops.png */; };
 		E8DF2CFCF9BE915353A29005 /* rail.png in Resources */ = {isa = PBXBuildFile; fileRef = 47A16FEC37C5DEF187C46516 /* rail.png */; };
 		E96805AEA94F3756851283B1 /* PassageText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 622C6F32801E4AD2D1585191 /* PassageText.swift */; };
@@ -116,7 +120,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		110E4E0CADC26ECE5260C9A6 /* hanzi-beginner.pp9SNoHv */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "hanzi-beginner.pp9SNoHv"; path = .; sourceTree = SOURCE_ROOT; };
 		1FD996077D0BDA33F595D77B /* airport.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = airport.png; sourceTree = "<group>"; };
 		212E64BF4981EBEEAF059E74 /* HanziQuiz.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = HanziQuiz.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		217A764AAAAF845251F01A26 /* HintSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HintSettings.swift; sourceTree = "<group>"; };
@@ -138,6 +141,7 @@
 		47B51AB87A9438B098CDE89B /* Spot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Spot.swift; sourceTree = "<group>"; };
 		5208E6E6E923645532BEB783 /* NotebookScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookScreen.swift; sourceTree = "<group>"; };
 		56045EB8BD4D8E7FB1C5FF24 /* ShortPractice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortPractice.swift; sourceTree = "<group>"; };
+		5A7A2FEC1C7B912FE975305A /* PenGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PenGuide.swift; sourceTree = "<group>"; };
 		5FA4A8647F7012977428B94F /* HanziUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HanziUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		622C6F32801E4AD2D1585191 /* PassageText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassageText.swift; sourceTree = "<group>"; };
 		653915CE8AB1D9102A0929D3 /* ConversationLesson.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationLesson.swift; sourceTree = "<group>"; };
@@ -167,6 +171,7 @@
 		B4052F1756647B516EEA68E2 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		B5C24A52CEE1F6855DAE87D9 /* Listen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Listen.swift; sourceTree = "<group>"; };
 		B8FDFBB51682CA3A895273BA /* PrintedSign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintedSign.swift; sourceTree = "<group>"; };
+		C520D24B8001BDE39AEC151D /* hanzi */ = {isa = PBXFileReference; lastKnownFileType = folder; name = hanzi; path = .; sourceTree = SOURCE_ROOT; };
 		C5D31B84F41C07122EF5F2F7 /* HanziApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HanziApp.swift; sourceTree = "<group>"; };
 		C604F0CA1F7E359D5DE8E819 /* Excerpts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Excerpts.swift; sourceTree = "<group>"; };
 		CF06D44C877078C2FE020AD1 /* Cards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cards.swift; sourceTree = "<group>"; };
@@ -178,7 +183,10 @@
 		DCF6FA27E4D9CA72B9267E29 /* Pictures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pictures.swift; sourceTree = "<group>"; };
 		E037AE5B7733B9491A94D74F /* HanziWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = HanziWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		E0F13C94FE585C9086DF0AF5 /* Sync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sync.swift; sourceTree = "<group>"; };
+		E2C0822EAA4875E9A739C6FA /* WritingPad.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WritingPad.swift; sourceTree = "<group>"; };
+		E3AA0397A240737A92BE3491 /* SwipeCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeCard.swift; sourceTree = "<group>"; };
 		E41F65A5F28F5D27E3FF57DB /* TaiwanCourse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaiwanCourse.swift; sourceTree = "<group>"; };
+		E99AB85A251FBE0833E039EF /* WritingQuiz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WritingQuiz.swift; sourceTree = "<group>"; };
 		E9A12DD60D0F548DF4D04DCE /* Stamps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stamps.swift; sourceTree = "<group>"; };
 		EC3A1BF74C1ECBDDD6CC1DB0 /* WordBank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordBank.swift; sourceTree = "<group>"; };
 		F115D40FAED608D1FB32EF36 /* Library */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Library; sourceTree = SOURCE_ROOT; };
@@ -290,6 +298,7 @@
 				2A0ECF720CC988133C6A8846 /* PassageMaterial.swift */,
 				D55D1291311CABBE4CBF030B /* PassageScreen.swift */,
 				622C6F32801E4AD2D1585191 /* PassageText.swift */,
+				5A7A2FEC1C7B912FE975305A /* PenGuide.swift */,
 				3CBB398E740342201FD16706 /* Phrasebooks.swift */,
 				DCF6FA27E4D9CA72B9267E29 /* Pictures.swift */,
 				B8FDFBB51682CA3A895273BA /* PrintedSign.swift */,
@@ -306,11 +315,14 @@
 				E9A12DD60D0F548DF4D04DCE /* Stamps.swift */,
 				387BCBE95F3AB120F985DC31 /* Stories.swift */,
 				3A91237D6B40DE91DC1097CE /* Street.swift */,
+				E3AA0397A240737A92BE3491 /* SwipeCard.swift */,
 				E0F13C94FE585C9086DF0AF5 /* Sync.swift */,
 				E41F65A5F28F5D27E3FF57DB /* TaiwanCourse.swift */,
 				A6CA96965490C535F08B2C03 /* Type.swift */,
 				9D1E19219FBA1CA7514FC256 /* Walk.swift */,
 				EC3A1BF74C1ECBDDD6CC1DB0 /* WordBank.swift */,
+				E2C0822EAA4875E9A739C6FA /* WritingPad.swift */,
+				E99AB85A251FBE0833E039EF /* WritingQuiz.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -318,7 +330,7 @@
 		4EEBEE08962514C154C23EC1 /* Packages */ = {
 			isa = PBXGroup;
 			children = (
-				110E4E0CADC26ECE5260C9A6 /* hanzi-beginner.pp9SNoHv */,
+				C520D24B8001BDE39AEC151D /* hanzi */,
 			);
 			name = Packages;
 			sourceTree = "<group>";
@@ -558,6 +570,7 @@
 				3BBA848352E69B4B0A6E2809 /* PassageMaterial.swift in Sources */,
 				6A4A53A7C54C2FD1C04219A9 /* PassageScreen.swift in Sources */,
 				E96805AEA94F3756851283B1 /* PassageText.swift in Sources */,
+				6B41822C04C7D53290093B1B /* PenGuide.swift in Sources */,
 				63540871715B721CDC441B8F /* Phrasebooks.swift in Sources */,
 				7B3EDD85F6D1ADA29AE08573 /* Pictures.swift in Sources */,
 				760C8BCD599A82066009AD4E /* PrintedSign.swift in Sources */,
@@ -574,11 +587,14 @@
 				BF52F6205B60A4D579E9EE84 /* Stories.swift in Sources */,
 				F11FFA211CD8C11DF48DC276 /* Street.swift in Sources */,
 				B5757B58F7520C126AD9682E /* StudyIntent.swift in Sources */,
+				E7A6D8E5A44083CAB22359F6 /* SwipeCard.swift in Sources */,
 				69758341A82586BF8E272A8E /* Sync.swift in Sources */,
 				1FB5EE46C20E38BA56A7EB8C /* TaiwanCourse.swift in Sources */,
 				0E626E284C5A49E9E8DF027E /* Type.swift in Sources */,
 				C40FDD72F4621885C0A3AAC1 /* Walk.swift in Sources */,
 				31B9F261262153F9E27E52D5 /* WordBank.swift in Sources */,
+				90D9BE2A9B857617307669FF /* WritingPad.swift in Sources */,
+				02B6C7017B385D55D329CD20 /* WritingQuiz.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -728,7 +744,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -902,7 +918,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;

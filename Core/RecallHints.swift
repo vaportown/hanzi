@@ -241,7 +241,7 @@ extension Library {
 
     public func cardContext(_ card: Flashcard, in notebook: Notebook) -> CardContext? {
         let key = card.text
-        guard key.count == 1, let entry = items[key], card.skill != .write else { return nil }
+        guard key.count == 1, let entry = items[key], !card.skill.isWriting else { return nil }
         if let pin = notebook.source(for: key), let scene = ReadingRoom.passage(pin.passage),
            let position = scene.lines[pin.line].occurrence(at: pin.offset, in: self),
            let word = items[position.text] {
@@ -335,10 +335,10 @@ extension Library {
     public func component(of letter: String, index: Int) -> Brush? {
         guard let row = forms[letter], row.parts.indices.contains(index), let ink = strokes[letter] else { return nil }
         let target = row.parts[index]
-        let outlines = target.strokes.sorted().compactMap { ink.indices.contains($0) ? ink[$0] : nil }
-        guard !outlines.isEmpty else { return nil }
-        let one = Part(symbol: target.symbol, strokes: Array(outlines.indices), role: target.role, hint: target.hint)
-        return try? Brush(strokes: outlines, parts: [one])
+        let indices = target.strokes.sorted()
+        guard !indices.isEmpty else { return nil }
+        let one = Part(symbol: target.symbol, strokes: Array(indices.indices), role: target.role, hint: target.hint)
+        return try? Brush(outlines: ink, selection: indices, parts: [one])
     }
 }
 

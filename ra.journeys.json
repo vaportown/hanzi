@@ -42,12 +42,12 @@
         },
         {
           "action": "Open Cards.",
-          "expect": "Today shows reviews and new cards separately. A message invites you to read below Start. Writing waits for a settled character.",
+          "expect": "Today separates reviews and new cards. Write from memory sits below Start and displays the selected script.",
           "image": "05-cards.png"
         },
         {
           "action": "Start today’s cards.",
-          "expect": "米 appears alone on a card. In a word, Choose, and Hint are available. No pinyin, meaning, picture, or additional marks appear.",
+          "expect": "米 appears on a stack with Later and Reveal. The answer, sound, and meaning stay hidden.",
           "image": "05a-front.png"
         },
         {
@@ -342,12 +342,12 @@
         },
         {
           "action": "Write 木 stroke by stroke.",
-          "expect": "Four strokes of dark ink sit in the grid and the counter reads 4 strokes. Undo and Clear are enabled.",
+          "expect": "The counter reads 4 strokes. Undo and Clear drawing are available.",
           "image": "48a-drawn.png"
         },
         {
           "action": "Check the writing.",
-          "expect": "Your attempt sits beside the model with no strokes in red. The summary gives a shape score, 4 strokes and in order, and Good is outlined as the suggested rating.",
+          "expect": "The comparison shows 4 of 4 strokes in order. Good is the suggested first rating.",
           "image": "49-compare.png"
         },
         {
@@ -404,6 +404,16 @@
           "action": "Turn over the saved character.",
           "expect": "The answer starts with huán and the sense of giving something back. The original reading remains accessible.",
           "image": "58b-sense.png"
+        },
+        {
+          "action": "Explore the saved answer, compare the two positions of 还, and follow related words.",
+          "expect": "The entry point and two recent lookups sit above the saved answer. All four tabs and Back to card are available.",
+          "image": "58b1-lookup.png"
+        },
+        {
+          "action": "Visit Notebook, return to Cards, and tap Back to card.",
+          "expect": "The saved answer resumes at huán, the second 还. No grade changed.",
+          "image": "58b2-return.png"
         },
         {
           "action": "Open What felt familiar and choose The meaning.",
@@ -754,6 +764,141 @@
           "action": "Open the characters in the Taiwan reply.",
           "expect": "The first-person introduction uses the Taiwan wording in both scripts. Opening the writing sheet leaves the review date unchanged.",
           "image": "108-work-forms.png"
+        },
+        {
+          "action": "Open a fresh Cards session.",
+          "expect": "The first card shows 米. Its writing prompt follows two other cards within the same daily limit.",
+          "image": "109-deck.png"
+        },
+        {
+          "action": "Drag a short distance, then swipe left on the question.",
+          "expect": "The short drag cancels. The full swipe shows 饭 and moves both 米 prompts to the end without a grade.",
+          "image": "110-later.png"
+        },
+        {
+          "action": "Swipe right on the question.",
+          "expect": "The answer and rating controls appear. Swiping left after reveal records Again once.",
+          "image": "111-reveal.png"
+        },
+        {
+          "action": "Tap Cards again, save 清 in a rehearsal notebook, start Write from memory, and draw one stroke.",
+          "expect": "A blank check and a card swipe cannot grade writing. One stroke of ink appears.",
+          "image": "112-first.png"
+        },
+        {
+          "action": "Switch to Places and back to Cards.",
+          "expect": "The writing question and its first stroke survive the tab change.",
+          "image": "113-resume.png"
+        },
+        {
+          "action": "Open Everyday practice through its link, then tap Back to card.",
+          "expect": "Settings open above the unfinished writing card. Return to the same stroke without a grade.",
+          "image": "113a-link.png"
+        },
+        {
+          "action": "Finish 清 with the second water stroke missing and check.",
+          "expect": "The model points to stroke 2. The comparison finds two strokes in 氵 and all eight in 青.",
+          "image": "114-parts.png"
+        },
+        {
+          "action": "Choose Fix stroke 2.",
+          "expect": "Ten strokes stay in the square. The guide shows where to replace the missing stroke.",
+          "image": "115-fix.png"
+        },
+        {
+          "action": "Add the missing stroke and check again.",
+          "expect": "The correction matches all eleven strokes. Hard remains the suggestion for the first try. Only a writing rating changes the writing date.",
+          "image": "116-fixed.png"
+        },
+        {
+          "action": "Choose Traditional writing and open a saved rice card.",
+          "expect": "The prompt hides 飯 and keeps the Simplified date separate.",
+          "image": "117-traditional.png"
+        },
+        {
+          "action": "Request a writing hint.",
+          "expect": "The first hint gives a stroke and part count without showing the character.",
+          "image": "118-count.png"
+        },
+        {
+          "action": "Ask for another hint.",
+          "expect": "A circle marks the start of the first stroke.",
+          "image": "119-start.png"
+        },
+        {
+          "action": "Draw the first stroke and ask for the next hint.",
+          "expect": "The guide follows the second stroke without revealing the rest of the model.",
+          "image": "120-next.png"
+        },
+        {
+          "action": "Ask for the whole outline.",
+          "expect": "The guide reveals the shape of 飯. All previous ink stays on the grid.",
+          "image": "121-trace.png"
+        },
+        {
+          "action": "Trace the character and check the result.",
+          "expect": "An assisted answer can be marked Again or left ungraded. A Good shortcut has no effect. The date for writing 饭 stays unchanged.",
+          "image": "122-assisted.png"
+        },
+        {
+          "action": "Choose Again, skip the next blank pad, and expand Reading and writing in Notebook.",
+          "expect": "One character has reached review for reading. Its Traditional writing is in the learning steps. The skipped card has no grade.",
+          "image": "123-skills.png"
+        },
+        {
+          "action": "Try the Traditional writing prompt for cooked rice again. Draw the Simplified form.",
+          "expect": "The comparison identifies 饭 as the closer form and asks for 飯. The card has no grade.",
+          "image": "124-other.png"
+        },
+        {
+          "action": "Resume the paused listening block, study for a minute, change tabs, and follow the five-minute shortcut.",
+          "expect": "The shortcut offers the saved listening block before starting a new session.",
+          "image": "125-paused.png"
+        },
+        {
+          "action": "Resume the saved session, choose Finish here, and return to Cards.",
+          "expect": "The minute counts once. Cards returns to the course with no live or paused copy of the finished session.",
+          "image": "126-finished.png"
+        },
+        {
+          "action": "Start a writing card. While away, use the remaining new cards for today, then return.",
+          "expect": "The first stroke stays on the grid. A notice explains that the turn can continue as practice.",
+          "image": "127-practice.png"
+        },
+        {
+          "action": "Check the drawing, try to rate it, and continue without grading.",
+          "expect": "The comparison leaves the notebook and review dates unchanged. No extra new cards start.",
+          "image": "128-ungraded.png"
+        },
+        {
+          "action": "Reveal 饭 in Explore, review it elsewhere, and return. Change the script to Traditional from another tab.",
+          "expect": "The old answer cannot be rated twice. 飯 starts face down and needs its own reveal.",
+          "image": "129-changed.png"
+        },
+        {
+          "action": "Open 车 in Explore and ask for pinyin.",
+          "expect": "The clue shows chē. The answer stays hidden and the notebook stays unchanged.",
+          "image": "130-pinyin.png"
+        },
+        {
+          "action": "Go to Notebook, select the Taiwan preset, and return to Explore.",
+          "expect": "車 appears with its hints closed. No review or reveal has been recorded.",
+          "image": "131-clean.png"
+        },
+        {
+          "action": "Switch back to Simplified for the same entry. Reveal 车, rate Good, then read 水 without a hint.",
+          "expect": "The chosen rating saves. The earlier hint counts as help on 车 and leaves the script rotation alone. 水 earns its own unaided credit.",
+          "image": "132-helped.png"
+        },
+        {
+          "action": "Open 内 in Explore with Simplified first.",
+          "expect": "The left-falling stroke starts above the frame. The final mark on its right is short.",
+          "image": "133-inside.png"
+        },
+        {
+          "action": "Keep the same entry and select Taiwan first.",
+          "expect": "In 內, the long right-falling stroke of 入 starts above the frame. Both forms stay ungraded.",
+          "image": "134-inside-tw.png"
         }
       ],
       "run": [
@@ -871,7 +1016,18 @@
         "Core/Phrasebooks.swift",
         "Tests/PhrasebookTests.swift",
         "Core/Taiwan/Phrases.tsv",
-        "Core/Taiwan/PhraseSections.tsv"
+        "Core/Taiwan/PhraseSections.tsv",
+        "App/SwipeCard.swift",
+        "App/WritingPad.swift",
+        "App/WritingQuiz.swift",
+        "App/PenGuide.swift",
+        "Core/CardSwipe.swift",
+        "Core/WritingRound.swift",
+        "Core/StrokeGuide.swift",
+        "Core/StrokeMatcher.swift",
+        "Core/Taiwan/Guides.json",
+        "Tools/guides.py",
+        "Tests/InkTests.swift"
       ]
     }
   }
