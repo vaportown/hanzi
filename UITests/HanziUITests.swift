@@ -234,7 +234,11 @@ final class HanziUITests: XCTestCase {
         XCTAssertFalse(element("meaning").exists)
         tap("reveal")
         XCTAssertTrue(element("meaning").waitForExistence(timeout: 5))
-        tap("back")
+        // Return to the populated menu through search. A second sign reader
+        // would be blank and leave another Back step behind.
+        tap("search")
+        tap("lookup.scan")
+        XCTAssertTrue(element("term.牛肉面").waitForExistence(timeout: 8))
         tap("back")
         tap("tab.Notebook")
         tap("settings")

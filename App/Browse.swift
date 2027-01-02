@@ -30,7 +30,7 @@ struct Lookup: View {
                     dismiss()
                     model.route.append(.camera)
                 } label: {
-                    Label("Read a sign or photo", systemImage: "text.viewfinder")
+                    Label(model.route.contains(.camera) ? "Back to sign" : "Read a sign or photo", systemImage: "text.viewfinder")
                         .frame(maxWidth: .infinity, alignment: .leading).frame(minHeight: 56)
                         .foregroundStyle(Color.jade)
                 }.accessibilityIdentifier("lookup.scan")

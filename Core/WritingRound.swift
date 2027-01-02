@@ -78,15 +78,14 @@ public struct WritingRound: Equatable, Sendable {
     /// Keep the rest of the learner's ink. A pure order mistake needs
     /// another attempt from the beginning, not a replacement stroke.
     public var repairable: Int? {
-        guard let result, let target = result.focus, result.feedback[target] != .matched,
+        guard let result, let target = result.focus, result.canRepair(target),
               result.matches.count == lines.count else { return nil }
         return target
     }
 
     public mutating func fixStroke(_ focus: Int? = nil, directed: Bool = true) {
         guard let result, let target = focus ?? repairable,
-              result.matches.count == lines.count, result.feedback.indices.contains(target),
-              result.feedback[target] != .matched else { return }
+              result.matches.count == lines.count, result.canRepair(target) else { return }
         let original = result.matches.firstIndex(of: target)
         guard lines.count < 64 || original != nil else { return }
         insertion = original ?? result.matches.firstIndex { ($0 ?? -1) > target } ?? lines.count
@@ -136,14 +135,10 @@ public struct WritingRound: Equatable, Sendable {
         case .together where repair == 0 && insertion == 0 && retained == 1:
             guard let contact = StrokeLandmark.junction(on: lines[0], near: start),
                   hypot(contact.x - start.x, contact.y - start.y) < 0.18 * guideTransform.a else { return points }
-            // Move the start onto stroke 2 and taper towards the original end.
-            let path = Brush.resample(points, count: 25)
-            guard path.count > 1 else { return points }
-            return path.enumerated().map { i, p in
-                let weight = 1 - CGFloat(i) / CGFloat(path.count - 1)
-                return CGPoint(x: p.x + weight * (contact.x - start.x),
-                               y: p.y + weight * (contact.y - start.y))
-            }
+            return StrokeLandmark.moveStart(points, to: contact)
+        case .onTopBar, .throughTopBar:
+            guard repair == 3, insertion == 3, retained == 3 else { return points }
+            return landmark.verticalGuide(points, over: lines, scale: guideTransform.d) ?? points
         case .atBar, .aboveBar:
             guard repair == 2, insertion == 2, retained == 2,
                   let top = lines[0].first, let bar = lines[1].first, top.y < bar.y else { return points }

@@ -481,7 +481,17 @@
           "image": "67-personal.png"
         },
         {
-          "action": "Keep the text explicitly and open the saved excerpt.",
+          "action": "Keep the text on this device and tap View excerpts.",
+          "expect": "The order appears once. Back to sign returns to the reader you came from.",
+          "image": "67a-excerpts.png"
+        },
+        {
+          "action": "Tap Back to sign.",
+          "expect": "Both dishes and prices remain in the reader. There is one sign open, and View excerpts is available again.",
+          "image": "67b-sign.png"
+        },
+        {
+          "action": "Return to the list and open the saved excerpt.",
           "expect": "Both prices remain on this device outside the notebook.",
           "image": "68-excerpt.png"
         },
@@ -929,6 +939,21 @@
           "action": "Check the correction.",
           "expect": "The two strokes meet. The first suggestion stays Hard and the rating awaits your choice.",
           "image": "140-enter-repaired.png"
+        },
+        {
+          "action": "Write 午 as in 中午, but start the last stroke above the top line as in 牛.",
+          "expect": "Hanzi finds all four strokes and explains where to start stroke 4 in 午. Fix stroke 4 is visible before scrolling.",
+          "image": "141-noon.png"
+        },
+        {
+          "action": "Tap Fix stroke 4.",
+          "expect": "The first three strokes stay on the pad. The starting circle sits on the shorter horizontal line. The square and editing controls fit on the card at large text sizes.",
+          "image": "142-noon-fix.png"
+        },
+        {
+          "action": "Draw down from the circle and check again.",
+          "expect": "The corrected 午 matches. The first suggestion stays Hard. No rating has been recorded.",
+          "image": "143-noon-repaired.png"
         }
       ],
       "run": [

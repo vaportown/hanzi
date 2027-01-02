@@ -70,7 +70,13 @@ extension Destination {
     /// Keep the entry point and the two most recent lookups. An exact
     /// revisit goes back to that view, including its occurrence in a word.
     static func trail(_ path: [Destination]) -> [Destination] {
-        guard let last = path.last, last.isLookup else { return path }
+        guard let last = path.last else { return path }
+        // Search can reopen the sign reader, even from the reader itself.
+        // Return to that sign or its saved list with the original view state.
+        if (last == .camera || last == .clippings), let index = path.dropLast().firstIndex(of: last) {
+            return Array(path.prefix(index + 1))
+        }
+        guard last.isLookup else { return path }
         let start = path.lastIndex { !$0.isLookup }.map { $0 + 1 } ?? 0
         if let index = path[start...].dropLast().firstIndex(of: last) {
             return Array(path.prefix(index + 1))

@@ -26,6 +26,8 @@ enum Walk {
     static var silentText = CGRect.zero
     static var silentViewport = CGRect.zero
     static var cardViewport = CGRect.zero
+    static var repairButton = CGRect.zero
+    static var repairGrid = CGRect.zero
     static var ratingChoices = CGRect.zero
     static var navigationStrip = CGRect.zero
     static var cardClues: [Clue: CGRect] = [:]
@@ -413,8 +415,26 @@ enum Walk {
         try await settle()
         guard let clip = try LocalReading(directory: model.directory).clippings.first,
               clip.text == "牛肉面 28元   蛋炒饭 18元" else { throw Failure.wrongState("excerpt") }
-        model.route = [.excerpt(clip.id)]
+        let marks = model.notebook.marks
+        perform("sign.excerpts")
+        try await capture("67a-excerpts", in: output, changedFrom: "67-personal")
+        guard model.route == [.camera, .clippings] else { throw Failure.wrongState("saved list from sign") }
+        perform("clips.sign")
+        try await capture("67b-sign", in: output, changedFrom: "67a-excerpts")
+        guard model.route == [.camera] else { throw Failure.wrongState("sign opened twice") }
+        // This control only exists while the input matches the saved text.
+        perform("sign.excerpts")
+        try await settle()
+        guard model.route == [.camera, .clippings], model.local.clippings == [clip],
+              model.notebook.marks == marks else { throw Failure.wrongState("lost sign or repeated excerpt") }
+        model.route.append(.excerpt(clip.id))
         try await capture("68-excerpt", in: output)
+        let start: [Destination] = [.readings, .clippings]
+        guard Destination.trail(start + [.camera, .clippings]) == start,
+              Destination.trail([.camera, .camera]) == [.camera],
+              Destination.trail([.camera, .read("饭", nil, false), .camera]) == [.camera] else {
+            throw Failure.wrongState("sign or excerpts added an extra back step")
+        }
         var pilot = ReadingPilot(baseline: [:], seed: 5)
         let past = Date.now.addingTimeInterval(-9 * 86_400)
         let family = pilot.order[0]
@@ -857,11 +877,15 @@ enum Walk {
         }
         perform("card.miss")
         try await settle()
+        repairButton = .zero
         perform("card.flip")
         try await capture("114-parts", in: output)
+        try checkRepairFrame(repairButton, "Fix stroke 2")
+        repairGrid = .zero
         guard ink.result?.missing == [1], ink.suggestion == .hard else { throw Failure.wrongState("partial credit") }
         perform("card.repair")
         try await capture("115-fix", in: output)
+        try checkRepairFrame(repairGrid, "Correction for 清")
         guard ink.repair == 1, ink.lines.count == 10, !ink.guideTransform.isIdentity else {
             throw Failure.wrongState("preserve good strokes and match their placement")
         }
@@ -1142,6 +1166,12 @@ enum Walk {
         }
     }
 
+    private static func checkRepairFrame(_ frame: CGRect, _ name: String) throws {
+        guard !frame.isEmpty, cardViewport.insetBy(dx: -1, dy: -1).contains(frame) else {
+            throw Failure.wrongState("\(name) \(frame) outside card \(cardViewport)")
+        }
+    }
+
     private static func openingWalk(_ model: ReaderModel, in output: URL, target: String,
                                     stroke: Int, cue: StrokeFeedback, summary: String) async throws {
         // Each example starts with its own notebook. Tapping the active
@@ -1166,9 +1196,13 @@ enum Walk {
         }
         perform("card.nearMiss")
         try await settle()
+        repairButton = .zero
         perform("card.flip")
         if cue == .aboveBar { try await capture("135-opening", in: output) }
+        else if cue == .onTopBar { try await capture("141-noon", in: output) }
         else { try await capture("138-enter", in: output) }
+        try checkRepairFrame(repairButton, "Fix stroke \(stroke) of " + target)
+        repairGrid = .zero
         let revealed = model.notebook.marks
         guard revealed.dropLast().elementsEqual(book.marks), revealed.last?.action == "reveal",
               revealed.last?.text == target else {
@@ -1184,7 +1218,9 @@ enum Walk {
         kept.remove(at: index)
         perform("card.repair")
         if cue == .aboveBar { try await capture("136-opening-fix", in: output) }
+        else if cue == .onTopBar { try await capture("142-noon-fix", in: output) }
         else { try await capture("139-enter-fix", in: output) }
+        try checkRepairFrame(repairGrid, "Correction for " + target)
         guard ink.repair == index, ink.lines == kept else {
             throw Failure.wrongState("replace only \(target) stroke \(stroke)")
         }
@@ -1192,6 +1228,7 @@ enum Walk {
         try await settle()
         perform("card.flip")
         if cue == .aboveBar { try await capture("137-opening-repaired", in: output) }
+        else if cue == .onTopBar { try await capture("143-noon-repaired", in: output) }
         else { try await capture("140-enter-repaired", in: output) }
         var repaired = ink.lines
         guard repaired.indices.contains(index) else { throw Failure.wrongState("missing replacement") }
@@ -1557,6 +1594,8 @@ enum Walk {
                                   summary: "Stroke 3 needed a different start")
             try await openingWalk(model, in: output, target: "入", stroke: 1, cue: .together,
                                   summary: "Stroke 1 missed the side of stroke 2")
+            try await openingWalk(model, in: output, target: "午", stroke: 4, cue: .onTopBar,
+                                  summary: "Stroke 4 needed a different start")
             try "ok".write(to: output.appendingPathComponent("done"), atomically: true, encoding: .utf8)
         } catch {
             try? String(describing: error).write(to: output.appendingPathComponent("failed"), atomically: true, encoding: .utf8)

@@ -7,14 +7,19 @@ struct ClippingsScreen: View {
     var body: some View {
         Page(gap: 16) {
             TopBar("Your excerpts") {
-                Tool("plus", "Add an excerpt", "clips.add") { model.route.append(.camera) }
+                if !model.route.contains(.camera) {
+                    Tool("plus", "Add an excerpt", "clips.add") { model.route.append(.camera) }
+                }
             }
         } content: {
             Text("These texts belong to this notebook on this device. Photos, excerpts, and edits stay out of iCloud sync and notebook exports.")
                 .font(.subheadline).foregroundStyle(Color.secondaryInk)
             Button { model.route.append(.camera) } label: {
-                Label("Photo or pasted text", systemImage: "text.viewfinder")
-            }.buttonStyle(ReadingAction())
+                Label(model.route.contains(.camera) ? "Back to sign" : "Photo or pasted text", systemImage: "text.viewfinder")
+            }
+            .buttonStyle(ReadingAction())
+            .accessibilityIdentifier("clips.sign")
+            .walk("clips.sign") { model.route.append(.camera) }
             if model.local.clippings.isEmpty {
                 Text("Choose Keep excerpt after reading a sign or pasting a message.")
                     .font(.body).fixedSize(horizontal: false, vertical: true)

@@ -95,8 +95,13 @@ enum StrokeMatcher {
         let box = extent(ink), goal = extent(target)
         let span = max(box.width, box.height)
         guard span > 0.08, max(goal.width, goal.height) > 0 else { return best }
-        let scale = max(goal.width, goal.height) / span
-        guard (0.30...5.0).contains(scale) else { return best }
+        // A short final stroke can shrink a small drawing's overall extent.
+        // For a full set of at least three strokes, try the same 25% margin
+        // as the aspect fit below, without increasing the uniform zoom.
+        let requested = max(goal.width, goal.height) / span
+        let margin = model.count >= 3 && ink.count == model.count ? 1.25 : 1.0
+        guard requested >= 0.30, requested <= 5 * margin else { return best }
+        let scale = min(5, requested)
         func fitted(x: CGFloat, y: CGFloat) -> Handwriting {
             let transformed = ink.map { line in
                 Line(line.map { CGPoint(x: goal.midX + ($0.x - box.midX) * x,

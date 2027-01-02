@@ -25,9 +25,52 @@ class WalkTests(unittest.TestCase):
         self.products.mkdir(parents=True)
 
     def test_local_walk_builds_only_the_app(self):
-        with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0)) as run:
+        with patch("subprocess.Popen") as launch:
+            launch.return_value.wait.return_value = 0
             walk.build(self.derived)
-        self.assertEqual(run.call_args.args[0][-1], "build")
+        self.assertEqual(launch.call_args.args[0][-1], "build")
+        launch.return_value.wait.assert_called_once_with(timeout=1000)
+
+    def test_build_limits_and_cleanup(self):
+        # Each string is output from one wait that expired. An integer is an exit code.
+        cases = [
+            (False, ["idle"], [1000], "1000 seconds"),
+            (True, ["resolving", "compiling", 0], [500, 500, 400], None),
+            (True, ["resolving", ""], [500, 500], "1000 seconds"),
+            (True, ["", "compiling", "linking"], [500, 500, 400], "1400 seconds"),
+            (True, ["error: invalid source", 1], [500, 500], "error: invalid source"),
+        ]
+        for controls, responses, waits, error in cases:
+            with self.subTest(controls=controls, responses=responses), patch.object(walk, "report"), \
+                    patch("subprocess.Popen") as launch:
+                child = launch.return_value
+                child.poll.return_value = None
+                replies = iter(responses + [0])  # Final wait after a kill.
+
+                def finish(*, timeout):
+                    value = next(replies)
+                    if isinstance(value, int):
+                        child.poll.return_value = value
+                        return value
+                    log = launch.call_args.kwargs["stdout"]
+                    log.write(value)
+                    log.flush()
+                    raise subprocess.TimeoutExpired("xcodebuild", timeout)
+
+                child.wait.side_effect = finish
+                if error:
+                    with self.assertRaisesRegex(SystemExit, error):
+                        walk.build(self.derived, controls=controls)
+                else:
+                    self.assertEqual(walk.build(self.derived, controls=controls),
+                                     self.products / "Debug-iphonesimulator/Hanzi.app")
+                launch.assert_called_once()
+                if isinstance(responses[-1], str):
+                    child.kill.assert_called_once()
+                    waits = waits + [10]
+                else:
+                    child.kill.assert_not_called()
+                self.assertEqual([call.kwargs["timeout"] for call in child.wait.call_args_list], waits)
 
     def record_to_launch(self, replies, failure):
         with patch.dict(os.environ, HANZI_LARGE_TEXT="0", HANZI_CHECK_PHOTO="0"), \
@@ -76,10 +119,11 @@ class WalkTests(unittest.TestCase):
     def test_hosted_gestures_reuse_the_walk_build(self):
         manifest = self.products / "Hanzi.xctestrun"
         manifest.touch()
-        with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0)) as run:
+        with patch("subprocess.Popen") as launch, patch("subprocess.run") as run:
+            launch.return_value.wait.return_value = 0
             walk.build(self.derived, controls=True)
             self.controls()
-        build, test = (call.args[0] for call in run.call_args_list)
+        build, test = launch.call_args.args[0], run.call_args.args[0]
         self.assertEqual(build[-1], "build-for-testing")
         self.assertIn("-onlyUsePackageVersionsFromResolvedFile", build)
         self.assertIn("COMPILER_INDEX_STORE_ENABLE=NO", build)
