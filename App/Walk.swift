@@ -1128,6 +1128,18 @@ enum Walk {
               model.notebook.marks.last?.text == "水", model.notebook.marks.last?.action == "rate" else {
             throw Failure.wrongState("help leaked into a different reading")
         }
+
+        let beforeInside = model.notebook.marks
+        model.showHome("内")
+        try await capture("133-inside", in: output)
+        model.preferences.chooseTaiwan()
+        try await capture("134-inside-tw", in: output, changedFrom: "133-inside")
+        guard model.spelling("内") == "內", model.notebook.marks == beforeInside,
+              let inside = model.library.writingModel("內"),
+              let lines = inside.guide(in: WritingGrid.square), lines.count == 4,
+              lines[3][0].y < lines[2][0].y else {
+            throw Failure.wrongState("Traditional 內 lacks the long final stroke of 入")
+        }
     }
 
     static func run(_ model: ReaderModel) async {

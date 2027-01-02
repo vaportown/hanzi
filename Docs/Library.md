@@ -111,7 +111,9 @@ bash Scripts/preflight.sh
 
 `review.py` lists differences with pypinyin for a reader to resolve. It looks at each occurrence, including the two readings in 我还没还书. The numbers in brackets are one-based positions. With a packed dictionary it also compares component readings and flags possible conflicts between sound cues and the characters they describe. It never changes a reading by itself. Spoken neutral tones, context-dependent readings and erhua can differ from automatic suggestions. `forms.py` checks the two source digests and maps source stroke matches to component indices. Interleaved strokes in enclosing forms such as 国 stay with the correct part. Some forms stay whole where geometric cuts would imply a misleading origin. Each path belongs to exactly one selectable group.
 
-`guides.py` extracts the pen paths for the same outlines from the pinned graphics file. It rounds coordinates to the nearest unit and keys each group by the digest of its ordered outlines. If an update changes a shape, the reader compares its outlines without a direction hint until a matching guide ships. Run `HANZI_CHECK_INK=1 swift test --disable-automatic-resolution -j 4` to check missing, distorted, and reversed strokes across every bundled form.
+Both writing tools use the same outlines and pen paths. The pinned source draws 内 and 內 with a short final mark. For 內, the generator keeps the frame and fits the two strokes of 入 from the same source to it. The right-falling stroke starts above the frame and passes through the top. Compare [Taiwan’s entry for 內](https://dict.variants.moe.edu.tw/dictView.jsp?ID=2683) and [the stroke order](https://stroke-order.learningweb.moe.edu.tw/dictMean.jsp?ID=20839&la=0).
+
+`guides.py` extracts the pen paths for those outlines. It rounds coordinates to the nearest unit and keys each group by the digest of its ordered outlines. If an update changes a shape, the reader compares its outlines without a direction hint until a matching guide ships. Run `HANZI_CHECK_INK=1 swift test --disable-automatic-resolution -j 4` to check missing, distorted, and reversed strokes across every bundled form.
 
 ## Rebuild the book face
 

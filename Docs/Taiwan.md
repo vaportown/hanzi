@@ -85,7 +85,7 @@ Check Taiwan readings against the [Ministry of Education dictionary](https://dic
 
 ## Test a build
 
-Use the [project checks](../AGENTS.md) and inspect checkpoints 72 through 132 in both text sizes. The walk uses a synthetic notebook, muted playback requests, and an in-app preview of the same SwiftUI quiz as the [notification extension](https://developer.apple.com/documentation/usernotificationsui/customizing-the-appearance-of-notifications). Check system delivery separately.
+Use the [project checks](../AGENTS.md) and inspect checkpoints 72 through 134 in both text sizes. The walk uses a synthetic notebook, muted playback requests, and an in-app preview of the same SwiftUI quiz as the [notification extension](https://developer.apple.com/documentation/usernotificationsui/customizing-the-appearance-of-notifications). Check system delivery separately.
 
 - On a clean installation and an upgrade, find the second 還 in 我還沒還書. Open its saved source. Switch scripts, restart, and check the position and review date. Try both handwriting forms.
 - In airplane mode with a downloaded Taiwan voice, try a reply, a correction, a pause, and a resume. Check 說, 還, 長, and the number of an exit in context. Repeat with VoiceOver and large text on a compact phone and an iPad.

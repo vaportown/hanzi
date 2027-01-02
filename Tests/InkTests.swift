@@ -366,7 +366,7 @@ private let square = WritingGrid.square
     let library = try sample.get()
     #expect(library.alternateModel(for: "木", printed: "木") == nil)
     #expect(library.alternateModel(for: "发", printed: "髮") == nil)
-    for key in ["饭", "门", "丢", "车"] {
+    for key in ["饭", "门", "丢", "车", "内"] {
         for printed in [key, Scripts.traditional(key)] {
             let target = try #require(library.writingModel(printed))
             let other = try #require(library.alternateModel(for: key, printed: printed))
@@ -383,6 +383,27 @@ private let square = WritingGrid.square
             #expect(turn.suggestion != .good)
             let part = Array(other.brush.sketch(in: square).prefix(1))
             #expect(target.compare(part, in: square, contrasting: other).closerForm == nil)
+        }
+    }
+}
+
+@Test func traditionalInsideHasTheLongRightFallingStrokeOfEnter() throws {
+    let library = try sample.get()
+    for key in ["內", "内"] {
+        let brush = try #require(library.writingModel(key))
+        let lines = try #require(brush.guide(in: square))
+        try #require(lines.count == 4)
+        let left = try #require(lines[2].first), leftEnd = try #require(lines[2].last)
+        let right = try #require(lines[3].first), rightEnd = try #require(lines[3].last)
+        #expect(left.x > leftEnd.x && right.x < rightEnd.x)
+        // The longer stroke begins above the frame.
+        let top = try #require(lines[1].first)
+        if key == "內" {
+            #expect(brush.parts.last?.symbol == "入")
+            #expect(right.y < top.y && right.y < left.y)
+            #expect(rightEnd.y > top.y)
+        } else {
+            #expect(left.y < top.y && right.y > top.y)
         }
     }
 }
@@ -481,7 +502,7 @@ private let square = WritingGrid.square
         }
     }
     print("Script cues \(identified)/\(paired). Same-count comparisons \(checks), Good \(accepted.count): \(accepted).")
-    #expect(paired >= 700 && identified >= paired * 98 / 100)
+    #expect(paired >= 700 && identified == paired)
     #expect(checks >= 18_000 && accepted.isEmpty)
 }
 

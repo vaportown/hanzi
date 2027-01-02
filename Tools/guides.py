@@ -5,8 +5,8 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from forms import ROOT, load
-from taiwan_ink import GRAPHICS
+from forms import ROOT
+from taiwan_ink import writing_graphics
 
 
 def outlines():
@@ -35,7 +35,7 @@ def validate(guides):
 
 def build(source):
     expected = outlines()
-    data = load(source / "graphics.txt", GRAPHICS, expected)
+    data = writing_graphics(source, expected)
     guides = {}
     for key, strokes in sorted(expected.items()):
         if data[key]["strokes"] != strokes:
@@ -46,6 +46,7 @@ def build(source):
     output = {
         "notice": "Arphic Technology Co., Ltd. © 1999. Arphic Public License. "
                   "Make Me a Hanzi stroke medians subset reformatted by Hanzi on 2027-01-02. "
+                  "Hanzi fitted the paths of 入 to 內 on the same date. "
                   "No warranty. See Library/Notices/ARPHICPL.TXT.",
         "guides": guides,
     }
