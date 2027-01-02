@@ -135,7 +135,71 @@ private let square = WritingGrid.square
         #expect(turn.first == first)
         #expect(turn.suggestion == .hard)
         #expect(turn.result?.feedback[index] != cue)
-        if index == 2 { #expect(turn.result?.suggestion == .good) }
+        let fixed = try #require(turn.result)
+        #expect(fixed.suggestion == .good, "\(target) after replacing stroke \(index + 1) had \(fixed.feedback)")
+    }
+}
+
+@Test func touchingInTheMiddleDoesNotCountAsAnOpening() throws {
+    let library = try sample.get()
+    let eight = try #require(library.writingModel("八"))
+    let cross = [[CGPoint(x: 0.51, y: 0.33), CGPoint(x: 0.35, y: 0.51),
+                  CGPoint(x: 0.18, y: 0.70), CGPoint(x: 0.05, y: 0.81)],
+                 [CGPoint(x: 0.36, y: 0.18), CGPoint(x: 0.56, y: 0.56),
+                  CGPoint(x: 0.74, y: 0.74), CGPoint(x: 0.95, y: 0.80)]]
+    let answer = eight.compare(cross, in: square)
+    #expect(answer.feedback[0] == .apart)
+    #expect(answer.suggestion != .good)
+}
+
+@Test func correctionStartsOnTheLineThatStayedOnThePad() throws {
+    let library = try sample.get()
+    let enter = try #require(library.writingModel("入"))
+    let eight = try #require(library.writingModel("八"))
+    let selfForm = try #require(library.writingModel("己"))
+    let already = try #require(library.writingModel("已"))
+    let original = selfForm.sketch(in: square)
+    var detached = original
+    detached[2] = [CGPoint(x: 0.18, y: 0.56)] + detached[2].dropFirst(3)
+    var shifted = original
+    shifted[1] = shifted[1].map { CGPoint(x: $0.x, y: $0.y + 0.09) }
+    let cases: [(Brush, [[CGPoint]], StrokeFeedback)] = [
+        (enter, eight.sketch(in: square), .together),
+        (selfForm, already.sketch(in: square), .atBar),
+        (selfForm, detached, .atBar), (selfForm, shifted, .atBar),
+        (already, original, .aboveBar)
+    ]
+    for (brush, lines, cue) in cases {
+        for size in [1.0, 0.45] {
+            var turn = WritingRound()
+            turn.lines = lines.map { line in line.map {
+                CGPoint(x: size * $0.x + (1 - size) * 0.2, y: size * $0.y + (1 - size) * 0.8)
+            } }
+            turn.check(brush)
+            let first = try #require(turn.first)
+            let index = try #require(turn.repairable, "\(cue) at \(size) had \(first.feedback)")
+            #expect(first.feedback[index] == cue)
+            turn.fixStroke()
+            let path = try #require(turn.guidePath(brush))
+            let start = try #require(path.points.first)
+            if cue == .together {
+                let retained = try #require(turn.lines.first)
+                let contact = Brush.resample(retained, count: 1024)
+                let distance = try #require(contact.map { hypot(start.x - $0.x, start.y - $0.y) }.min())
+                #expect(distance < 0.002 * size)
+            } else {
+                let bar = turn.lines[1][0]
+                let height = bar.y - turn.lines[0][0].y
+                let rise = (bar.y - start.y) / height
+                #expect(abs(rise - (cue == .atBar ? 0 : 0.5)) < 0.05)
+                #expect(abs(start.x - bar.x) < 0.02 * size)
+            }
+            turn.lines.append(path.points)
+            turn.check(brush)
+            let second = try #require(turn.result)
+            #expect(second.feedback[index] == .matched, "\(cue) at \(size) had \(second.feedback)")
+            #expect(turn.first == first && turn.suggestion == .hard)
+        }
     }
 }
 

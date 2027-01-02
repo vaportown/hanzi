@@ -121,7 +121,41 @@ public struct WritingRound: Equatable, Sendable {
     public func guidePath(_ brush: Brush) -> (index: Int, points: [CGPoint])? {
         guard let index = nextStroke(brush), let guides = brush.guide(in: WritingGrid.square),
               guides.indices.contains(index) else { return nil }
-        return (index, guides[index].map { $0.applying(guideTransform) })
+        let points = guides[index].map { $0.applying(guideTransform) }
+        guard repair == index, let landmark = brush.landmark, retained <= lines.count else {
+            return (index, points)
+        }
+        return (index, placingStart(of: points, for: landmark))
+    }
+
+    /// A replacement must meet the learner’s retained ink. A scaled copy
+    /// of the printed stroke can otherwise teach the same gap twice.
+    private func placingStart(of points: [CGPoint], for landmark: StrokeLandmark) -> [CGPoint] {
+        guard let start = points.first else { return points }
+        switch landmark {
+        case .together where repair == 0 && insertion == 0 && retained == 1:
+            guard let contact = StrokeLandmark.junction(on: lines[0], near: start),
+                  hypot(contact.x - start.x, contact.y - start.y) < 0.18 * guideTransform.a else { return points }
+            // Move the start onto stroke 2 and taper towards the original end.
+            let path = Brush.resample(points, count: 25)
+            guard path.count > 1 else { return points }
+            return path.enumerated().map { i, p in
+                let weight = 1 - CGFloat(i) / CGFloat(path.count - 1)
+                return CGPoint(x: p.x + weight * (contact.x - start.x),
+                               y: p.y + weight * (contact.y - start.y))
+            }
+        case .atBar, .aboveBar:
+            guard repair == 2, insertion == 2, retained == 2,
+                  let top = lines[0].first, let bar = lines[1].first, top.y < bar.y else { return points }
+            let y = landmark == .atBar ? bar.y : (top.y + bar.y) / 2
+            guard abs(bar.x - start.x) < 0.2 * guideTransform.a,
+                  abs(y - start.y) < 0.24 * guideTransform.d else { return points }
+            // Replace the printed tip, keeping the turn and hook below it.
+            let tail = points.drop(while: { $0.y < y + 0.04 * guideTransform.d })
+            guard tail.count > 2 else { return points }
+            return [CGPoint(x: bar.x, y: y)] + tail
+        default: return points
+        }
     }
 }
 

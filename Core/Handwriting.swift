@@ -21,6 +21,14 @@ public struct WritingGrid: Sendable {
 /// distance between two strokes. Only apply these checks to whole forms.
 enum StrokeLandmark: String {
     case atBar = "己", aboveBar = "已", apart = "八", together = "入"
+
+    /// Find a point on the upper side of the descending stroke, excluding
+    /// its tip. The check and the replacement arrow use the same junction.
+    static func junction(on stroke: [CGPoint], near start: CGPoint) -> CGPoint? {
+        let side = Brush.resample(stroke, count: 65).dropFirst(6).prefix(36)
+        func distance(_ point: CGPoint) -> CGFloat { hypot(point.x - start.x, point.y - start.y) }
+        return side.min(by: { distance($0) < distance($1) })
+    }
 }
 
 /// All feedback refers to the reference stroke number. A stroke can have
@@ -53,20 +61,28 @@ public struct Handwriting: Sendable, Equatable {
             let height = bar.y - top.y
             guard height > 0.05 else { return }
             let rise = (bar.y - start.y) / height
-            // The printed tips extend a little beyond the junction. Leave
-            // room between a touch and a crossing for a wobbly pen.
-            if landmark == .atBar, rise > 0.41 { feedback[2] = .atBar }
-            if landmark == .aboveBar, rise < 0.33 || rise > 0.92 { feedback[2] = .aboveBar }
+            // The printed tip of 己 rises about a quarter of the way up.
+            // Keep some room for pen wobble, with a shared boundary so a
+            // single drawing cannot pass for both characters.
+            if landmark == .atBar, !(-0.25..<0.375).contains(rise) { feedback[2] = .atBar }
+            if landmark == .aboveBar, !(0.375...0.92).contains(rise) { feedback[2] = .aboveBar }
         case .apart, .together:
             guard lines.count == 2, let start = lines[0].first, let left = lines[0].last,
                   let right = lines[1].last, right.x - left.x > 0.15 else { return }
-            // The first stroke of 入 meets the side of the second stroke.
-            // Use its entire path even when a quick flick has only two points.
-            let distances = Brush.resample(lines[1], count: 32).map { hypot(start.x - $0.x, start.y - $0.y) }
-            guard let distance = distances.min() else { return }
-            let gap = distance / (right.x - left.x)
-            if landmark == .apart, gap < 0.055 { feedback[0] = .apart }
-            if landmark == .together, gap > 0.12 { feedback[0] = .together }
+            // In 八 both strokes stay apart all the way down. In 入 the
+            // first stroke starts on the side of the second, below its tip.
+            // Sample by distance so a two-point flick can cross another line.
+            let radius = (right.x - left.x) * 0.06
+            if landmark == .apart {
+                let second = Brush.resample(lines[1], count: 65)
+                let touches = Brush.resample(lines[0], count: 49).contains { p in
+                    second.contains { hypot(p.x - $0.x, p.y - $0.y) < radius }
+                }
+                if touches { feedback[0] = .apart }
+            } else if let meeting = StrokeLandmark.junction(on: lines[1], near: start),
+                      hypot(start.x - meeting.x, start.y - meeting.y) >= radius {
+                feedback[0] = .together
+            }
         }
     }
 

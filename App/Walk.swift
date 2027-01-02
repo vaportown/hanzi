@@ -1161,6 +1161,11 @@ enum Walk {
         try await settle()
         perform("card.flip")
         try await capture("135-opening", in: output)
+        let revealed = model.notebook.marks
+        guard revealed.dropLast().elementsEqual(book.marks), revealed.last?.action == "reveal",
+              revealed.last?.text == "已" else {
+            throw Failure.wrongState("checking 已 should reveal it once without a rating")
+        }
         guard let first = ink.result, first.focus == 2, first.feedback[2] == .aboveBar,
               first.suggestion == .hard, ink.lines.count == 3,
               WritingResult.firstTry(first) == "Stroke 3 needed a different start" else {
@@ -1175,7 +1180,7 @@ enum Walk {
         perform("card.flip")
         try await capture("137-opening-repaired", in: output)
         guard ink.lines.starts(with: kept), ink.result?.suggestion == .good, ink.first == first,
-              ink.suggestion == .hard, model.notebook.marks == book.marks else {
+              ink.suggestion == .hard, model.notebook.marks == revealed else {
             throw Failure.wrongState("opening repair changed the first try")
         }
     }

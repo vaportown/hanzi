@@ -248,7 +248,7 @@ struct WritingResult: View {
         let stroke = "Stroke \(i + 1)"
         switch result.feedback[i] {
         case .aboveBar, .atBar, .position: return "\(stroke) needed a different start"
-        case .apart: return "The strokes touched"
+        case .apart: return "The strokes were too close"
         case .together: return "The strokes were apart"
         case .short: return "\(stroke) was short"
         case .long: return "\(stroke) was long"
